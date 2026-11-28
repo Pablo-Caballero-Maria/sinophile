@@ -31,20 +31,31 @@ interface Mode {
   color: string;
 }
 
-/** What each flashcard option shows first (and what the back then reveals). */
-const CARD_FRONT_HELP: Record<CardFront | "mezcla", string> = {
-  es: "Ves la palabra en español; detrás, el hanzi, el pinyin y su pronunciación.",
-  hanzi: "Ves el hanzi; detrás, el pinyin, el significado y su pronunciación.",
-  pinyin: "Ves el pinyin; detrás, el hanzi, el significado y su pronunciación.",
-  audio: "Oyes la palabra; detrás, el hanzi, el pinyin y el significado.",
-  mezcla: "Cada tarjeta empieza por una cara distinta (sin audio en modo silencioso).",
+type CardContent = "palabras" | "frases";
+
+/** What each flashcard option shows first (and what the back then reveals), for words and phrases. */
+const CARD_FRONT_HELP: Record<CardContent, Record<CardFront | "mezcla", string>> = {
+  palabras: {
+    es: "Ves la palabra en español; detrás, el hanzi, el pinyin y su pronunciación.",
+    hanzi: "Ves el hanzi; detrás, el pinyin, el significado y su pronunciación.",
+    pinyin: "Ves el pinyin; detrás, el hanzi, el significado y su pronunciación.",
+    audio: "Oyes la palabra; detrás, el hanzi, el pinyin y el significado.",
+    mezcla: "Cada tarjeta empieza por una cara distinta (sin audio en modo silencioso).",
+  },
+  frases: {
+    es: "Ves la traducción; detrás, la frase en hanzi, su pinyin y su pronunciación.",
+    hanzi: "Ves la frase en hanzi; detrás, el pinyin, la traducción y su pronunciación.",
+    pinyin: "Ves el pinyin; detrás, la frase en hanzi, la traducción y su pronunciación.",
+    audio: "Oyes la frase; detrás, el hanzi, el pinyin y la traducción.",
+    mezcla: "Cada tarjeta empieza por una cara distinta (sin audio en modo silencioso).",
+  },
 };
 
 const MODES: Mode[] = [
   {
     modo: "infinito",
     title: "Modo infinito",
-    description: "Ejercicios sin fin hasta perder 3 vidas.",
+    description: "Palabras y frases reales sin fin hasta perder 3 vidas.",
     icon: InfinityIcon,
     color: "bg-brand",
   },
@@ -105,6 +116,7 @@ export default function PracticePage() {
   const [scope, setScope] = useState<string[]>([]);
   const [writingStyle, setWritingStyle] = useState<"guiado" | "libre" | "mixto">("mixto");
   const [cardFront, setCardFront] = useState<CardFront | "mezcla">("mezcla");
+  const [cardContent, setCardContent] = useState<CardContent>("palabras");
   // The audio face needs sound: in silent mode it's the mix (which then leaves audio out).
   const front = silentMode && cardFront === "audio" ? "mezcla" : cardFront;
   const [examSize, setExamSize] = useState(20);
@@ -185,24 +197,34 @@ export default function PracticePage() {
             <Layers size={24} />
           </span>
           <p className="text-sm text-muted">
-            Flashcards rápidas: ves una cara de la palabra, la recuerdas y das la vuelta a la tarjeta para ver
-            el resto. Tú decides si te la sabías.
+            Flashcards rápidas: ves una cara de la palabra (o de una frase real hecha con tus palabras), la
+            recuerdas y das la vuelta a la tarjeta para ver el resto. Tú decides si te la sabías.
           </p>
         </div>
         <Segmented
+          label="Qué repasar"
+          value={cardContent}
+          onChange={setCardContent}
+          options={[
+            { value: "palabras", label: "Palabras" },
+            { value: "frases", label: "Frases" },
+          ]}
+        />
+        <Segmented
+          label="Cara con la que empieza"
           value={front}
           onChange={setCardFront}
           options={[
-            { value: "es", label: "Español" },
+            { value: "es", label: cardContent === "frases" ? "Traducción" : "Español" },
             { value: "hanzi", label: "Hanzi" },
             { value: "pinyin", label: "Pinyin" },
             ...(silentMode ? [] : [{ value: "audio" as const, label: "Audio" }]),
             { value: "mezcla", label: "Mezcla" },
           ]}
         />
-        <p className="text-sm text-muted">{CARD_FRONT_HELP[front]}</p>
+        <p className="text-sm text-muted">{CARD_FRONT_HELP[cardContent][front]}</p>
         <ButtonLink
-          href={`/sesion?modo=tarjetas${front === "mezcla" ? "" : `&cara=${front}`}${l}`}
+          href={`/sesion?modo=tarjetas${cardContent === "frases" ? "&frases=1" : ""}${front === "mezcla" ? "" : `&cara=${front}`}${l}`}
           variant="gold"
           full
         >

@@ -1,5 +1,5 @@
 /** Runtime exercise model consumed by the session player and the exercise components. */
-import type { Sentence, Skill, VocabEntry } from "../types";
+import type { Phrase, Sentence, Skill, VocabEntry } from "../types";
 
 /** Something shown as a prompt or option. */
 export type Display =
@@ -55,7 +55,9 @@ export type Exercise =
   | (Base & { type: "typing"; prompt: Prompt; mode: "pinyin" | "es"; answers: string[]; solution: string })
   | (Base & { type: "write"; word: VocabEntry; style: WriteStyle })
   | (Base & { type: "speak"; hanzi: string; pinyin: string; translation: string })
-  | (Base & { type: "flashcard"; word: VocabEntry; front: CardFront });
+  | (Base & { type: "flashcard"; word: VocabEntry; front: CardFront })
+  /** A flashcard of a whole real phrase (phrases.json). */
+  | (Base & { type: "phrasecard"; phrase: Phrase; front: CardFront });
 
 export type ExerciseType = Exercise["type"];
 
@@ -86,7 +88,8 @@ export type SessionMode =
 
 /**
  * What the front of a flashcard shows; the back shows the rest (hanzi, pinyin, Spanish and the
- * pronunciation button). "audio" plays the word, so it's left out in silent mode.
+ * pronunciation button). "audio" plays the word, so it's left out in silent mode. Phrase cards use
+ * the same faces, "es" being the translation (in English when the phrase only has that one).
  */
 export type CardFront = "es" | "hanzi" | "pinyin" | "audio";
 
@@ -106,4 +109,6 @@ export interface SessionParams {
   withWriting?: boolean;
   /** Flashcards: the face to show first; without it, a mix of every available face. */
   front?: CardFront;
+  /** Flashcards: whole real phrases (phrases.json) instead of single words. */
+  phrases?: boolean;
 }

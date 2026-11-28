@@ -19,7 +19,30 @@ export interface VocabEntry {
 export interface Sentence {
   zh: string[];
   pinyin: string;
+  /** The translation, in Spanish (in English when `translationLang` says so). */
   es: string;
+  /** Only for phrases (phrases.json) whose sources translate them into English alone. */
+  translationLang?: "en";
+}
+
+/**
+ * A real sentence collected from open corpora (Tatoeba, Wiktionary…) by scripts/build-phrases.ts
+ * into data/lección N/phrases.json: every word is in the vocabulary, and the newest one is from
+ * that lesson.
+ */
+export interface Phrase {
+  /** Tokens: words of the vocabulary and punctuation. */
+  zh: string[];
+  pinyin: string;
+  /** Spanish, or English when no source translates it into Spanish. */
+  translation: string;
+  lang: "es" | "en";
+  /** Where it comes from: a source id of lib/phrases/sources.ts, with its reference ("tatoeba:1234"). */
+  source: string;
+  /** Vocabulary ids of its words, in order and without repeats. */
+  words: string[];
+  /** Id of its lesson. */
+  lesson: string;
 }
 
 /** Hand-made exercises stored in data/exercises.json (see instructions.txt). */

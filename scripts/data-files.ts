@@ -1,13 +1,15 @@
 /**
- * Reads the hand-edited data folder from disk (Node only: build script + tests).
+ * Reads the data folder from disk (Node only: build scripts + tests).
  *
  *   data/
  *     lección 1/             ← one folder per class: "lección" + its number
  *       vocab.json           ← words of that class (written by hand)
  *       exercises.json       ← curated exercises for those words (Claude, see instructions.txt)
+ *       phrases.json         ← real sentences that only use known words (npm run phrases)
  *     lección 2/ …
  *     cedict.json            ← general dictionary (npm run dictionary)
  *     hsk2.json              ← HSK 2 word list of HSK 3.0, 500 words (npm run hsk)
+ *     phrases-blocklist.txt  ← sentences npm run phrases must never collect
  *     instructions.txt       ← how Claude writes exercises.json
  *
  * Only JSON *syntax* is checked here (a broken file throws JsonSyntaxError, which
@@ -18,9 +20,9 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 /** Files at the root of data/ that are not lessons. */
-export const ROOT_FILES = ["cedict.json", "hsk2.json", "instructions.txt"];
+export const ROOT_FILES = ["cedict.json", "hsk2.json", "instructions.txt", "phrases-blocklist.txt"];
 /** Files inside a lesson folder. */
-export const LESSON_FILES = ["vocab.json", "exercises.json"];
+export const LESSON_FILES = ["vocab.json", "exercises.json", "phrases.json"];
 
 export interface RawLessonFolder {
   /** Folder name (should be "lección N"). */
@@ -29,6 +31,8 @@ export interface RawLessonFolder {
   vocab: unknown;
   /** Parsed exercises.json, or null when the file is missing. */
   exercises: unknown;
+  /** Parsed phrases.json, or null when the file is missing. */
+  phrases: unknown;
 }
 
 export interface RawData {
@@ -89,6 +93,7 @@ export function readDataDir(dir: string): RawData {
       folder,
       vocab: readJsonFile(dir, `${folder}/vocab.json`),
       exercises: readJsonFile(dir, `${folder}/exercises.json`),
+      phrases: readJsonFile(dir, `${folder}/phrases.json`),
     });
   }
   return { lessons, ignored };

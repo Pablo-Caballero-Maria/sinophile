@@ -1,10 +1,11 @@
 "use client";
-/** /sesion?modo=…&l=lessons&id=words&n=count&estilo=…&escritura=1&cara=… */
+/** /sesion?modo=…&l=lessons&id=words&n=count&estilo=…&escritura=1&cara=…&frases=1 */
 import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
 import { SessionRunner } from "@/components/session/Player";
 import { Skeleton } from "@/components/UI";
-import { useExercises } from "@/lib/data/remote";
+import { useExercises, usePhrases } from "@/lib/data/remote";
+import { needsPhrases } from "@/lib/exercises/generate";
 import { CARD_FRONTS, type SessionMode, type SessionParams } from "@/lib/exercises/types";
 import { useReady } from "@/lib/account/client";
 
@@ -34,6 +35,7 @@ function parseParams(sp: URLSearchParams): SessionParams {
     style: style === "guiado" || style === "libre" || style === "mixto" ? style : undefined,
     withWriting: sp.get("escritura") === "1",
     front: CARD_FRONTS.find((f) => f === front),
+    phrases: sp.get("frases") === "1",
   };
 }
 
@@ -60,13 +62,15 @@ function SessionLoader() {
   const params = useMemo(() => parseParams(new URLSearchParams(sp.toString())), [sp]);
   const ready = useReady();
   const exercises = useExercises();
+  const phrases = usePhrases(needsPhrases(params));
   const [run, setRun] = useState(0);
-  if (!ready || exercises.loading) return <SessionSkeleton />;
+  if (!ready || exercises.loading || phrases.loading) return <SessionSkeleton />;
   return (
     <SessionRunner
       key={`${sp.toString()}#${run}`}
       params={params}
       sets={exercises.data?.file.words ?? {}}
+      phrases={phrases.data?.phrases ?? []}
       onRestart={() => setRun((r) => r + 1)}
     />
   );

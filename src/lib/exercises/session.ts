@@ -71,7 +71,7 @@ export const current = (s: SessionState): Exercise | undefined => s.queue[s.inde
 /** XP for an answer given the state before it. */
 export function xpFor(s: SessionState, exercise: Exercise, correct: boolean): number {
   if (!correct) return 0;
-  if (exercise.type === "flashcard") return 5;
+  if (exercise.type === "flashcard" || exercise.type === "phrasecard") return 5;
   const isRetry = s.queue.indexOf(exercise) !== s.index; // re-queued copy of an earlier failure
   const base = isRetry ? 5 : 10;
   const comboBonus = s.mode !== "examen" && s.combo + 1 >= 5 ? 5 : 0;

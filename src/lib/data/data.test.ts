@@ -3,13 +3,14 @@ import { describe, expect, it } from "vitest";
 import { readDataDir } from "../../../scripts/data-files";
 import { normalizeLatin, splitMeanings } from "../text";
 import { suggestId, vocabLine } from "./format";
-import { lessonNumber, sanitizeAllExercises, sanitizeExercises, sanitizeLessons, type LessonBundle } from "./validate";
+import { lessonNumber, sanitizeAllExercises, sanitizeAllPhrases, sanitizeExercises, sanitizeLessons, type LessonBundle } from "./validate";
 
 const raw = readDataDir(fileURLToPath(new URL("../../../data", import.meta.url)));
 const bundle: LessonBundle = { lessons: raw.lessons.map(({ folder, vocab }) => ({ folder, vocab })), ignored: raw.ignored };
 const real = sanitizeLessons(bundle);
 const exercisesByFolder = Object.fromEntries(raw.lessons.map((l) => [l.folder, l.exercises]));
 const realExercises = sanitizeAllExercises(exercisesByFolder, real.lessons);
+const realPhrases = sanitizeAllPhrases(Object.fromEntries(raw.lessons.map((l) => [l.folder, l.phrases])), real.lessons);
 
 describe("data/ folder (the real lessons)", () => {
   it("has one valid «lección N» folder per class, in order", () => {
@@ -46,6 +47,30 @@ describe("data/ folder (the real lessons)", () => {
         }
       }
     }
+  });
+});
+
+describe("data/ folder: the real phrases (npm run phrases)", () => {
+  it("every lesson has a valid phrases.json, each phrase in the lesson of its newest word", () => {
+    expect(realPhrases.issues).toEqual([]);
+    for (const lesson of raw.lessons) {
+      const file = lesson.phrases as { phrases: unknown[] };
+      expect(Array.isArray(file?.phrases), lesson.folder).toBe(true);
+      expect(realPhrases.phrases.filter((p) => `lección ${p.lesson}` === lesson.folder)).toHaveLength(file.phrases.length);
+    }
+    expect(realPhrases.phrases.length).toBeGreaterThan(100);
+  });
+
+  it("phrases are whole sentences of known words, once each, translated and credited", () => {
+    const texts = realPhrases.phrases.map((p) => p.zh.join(""));
+    expect(new Set(texts).size).toBe(texts.length);
+    for (const p of realPhrases.phrases) {
+      expect(p.words.length, p.zh.join("")).toBeGreaterThanOrEqual(1);
+      expect(p.zh.filter((t) => !/^[，。！？、：；“”‘’《》（）…]$/.test(t)).length, p.zh.join("")).toBeGreaterThanOrEqual(2);
+      expect(p.translation).not.toMatch(/\p{Script=Han}/u);
+      expect(p.source).toMatch(/^(tatoeba:\d+|wiktionary:.+|mnemosyne|opensubtitles)$/);
+    }
+    expect(realPhrases.phrases.filter((p) => p.lang === "es").length).toBeGreaterThan(0);
   });
 });
 
@@ -96,6 +121,17 @@ describe("words the learner asked to fix", () => {
     expect(wordOf("早上好")).toMatchObject({ pinyin: "zǎoshang hǎo", es: "buenos días" });
     const sentences = (id: string) => realExercises.file.words[id].examples.map((s) => s.zh.join(""));
     expect(sentences("shishenmeyansede")).toContain("你的书包是什么颜色的？");
+  });
+
+  it("lesson 7: the mainland words 圆珠笔 and 橡皮 (the ids stay, so progress is kept)", () => {
+    expect(wordOf("圆珠笔")).toMatchObject({ id: "yuanzibi", pinyin: "yuánzhūbǐ", es: "bolígrafo", lesson: "7" });
+    expect(wordOf("橡皮")).toMatchObject({ id: "xiangpica", pinyin: "xiàngpí", es: "goma de borrar", lesson: "7" });
+    // Taiwan's words only appear in the notes that mention them.
+    const { yuanzibi, xiangpica, ...others } = realExercises.file.words;
+    const withoutNotes = JSON.stringify([{ ...yuanzibi, note: "" }, { ...xiangpica, note: "" }, others]);
+    expect(withoutNotes).not.toMatch(/原子笔|橡皮擦|yuánzǐbǐ|xiàngpícā/);
+    expect(yuanzibi.note).toContain("原子笔");
+    expect(xiangpica.note).toContain("橡皮擦");
   });
 
   it("lesson 1 has the nationalities, told apart from the languages", () => {
@@ -183,6 +219,44 @@ describe("lesson validation", () => {
     expect(text).toContain('error: lección 1/exercises.json → ni, ejercicio 0: "example" (5) no existe');
     expect(text).toContain('error: lección 1/exercises.json → ni, ejercicio 1: tipo desconocido "nope"');
     expect(text).toContain("info: lección 2/exercises.json todavía no existe");
+  });
+
+  it("validates the phrases: known words only, one translation, the lesson of the newest word", () => {
+    const lessons = sanitizeLessons({
+      lessons: [
+        { folder: "lección 1", vocab: [word("ni"), word("shi", "是")] },
+        { folder: "lección 2", vocab: [word("hao", "好")] },
+      ],
+      ignored: [],
+    }).lessons;
+    const phrase = (zh: string[], extra: object = { es: "Tú eres." }) => ({ zh, pinyin: "x", source: "tatoeba:1", ...extra });
+    const result = sanitizeAllPhrases(
+      {
+        "lección 1": {
+          version: 1,
+          phrases: [
+            phrase(["你", "是", "。"]),
+            phrase(["你", "是", "好", "。"], { en: "You are good." }),
+            phrase(["你", "是", "！"]), // the same sentence again
+            phrase(["你", "们", "是", "。"]),
+            phrase(["你", "是"], { es: "a", en: "b" }),
+            phrase("你是" as never),
+          ],
+        },
+        "lección 2": { phrases: "no" },
+      },
+      lessons,
+    );
+    expect(result.phrases).toEqual([
+      { zh: ["你", "是", "。"], pinyin: "x", translation: "Tú eres.", lang: "es", source: "tatoeba:1", words: ["ni", "shi"], lesson: "1" },
+      { zh: ["你", "是", "好", "。"], pinyin: "x", translation: "You are good.", lang: "en", source: "tatoeba:1", words: ["ni", "shi", "hao"], lesson: "2" },
+    ]);
+    const text = result.issues.map((i) => `${i.level}: ${i.message}`).join("\n");
+    expect(text).toContain("info: lección 1/phrases.json: 1 frases usan palabras que ya no están en el vocabulario (们)");
+    expect(text).toContain('error: lección 1/phrases.json, frase 5: necesita una traducción, "es" o "en" (solo una)');
+    expect(text).toContain('error: lección 1/phrases.json, frase 6: "zh" debe ser una lista');
+    expect(text).toContain('error: lección 2/phrases.json debe tener la forma { "version": 1, "phrases"');
+    expect(sanitizeAllPhrases({}, lessons)).toEqual({ phrases: [], issues: [] });
   });
 
   it("rejects an exercises.json with the wrong shape", () => {

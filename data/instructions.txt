@@ -9,9 +9,11 @@ vocabulario está organizado en una carpeta por clase dentro de data/, llamada
 
   data/lección 1/vocab.json        ← palabras de esa clase (las escribe el usuario a mano)
   data/lección 1/exercises.json    ← lo escribes tú (Claude) para esa clase
+  data/lección 1/phrases.json      ← frases reales: las recoge un script (no lo escribas)
   data/lección 2/vocab.json
   data/lección 2/exercises.json
   …
+  data/phrases-blocklist.txt       ← frases reales que el script no debe recoger
   data/instructions.txt            ← este documento
 
   • vocab.json → lo escribe el usuario: no lo modifiques, salvo en los casos de
@@ -19,6 +21,12 @@ vocabulario está organizado en una carpeta por clase dentro de data/, llamada
     { id, hanzi, pinyin, es }. Los ids son únicos en todas las clases.
   • exercises.json → por cada palabra de ESA clase, una nota, frases de ejemplo y
     ejercicios "curados".
+  • phrases.json → NO lo escribas ni lo edites: en cada push a GitHub, npm run phrases
+    (GitHub Actions) busca en Tatoeba, Wiktionary, Mnemosyne y OpenSubtitles las frases
+    hechas solo con palabras de los vocab.json y lo regenera. No sustituye a tus frases
+    de ejemplo: se practican aparte (tarjetas de frases y modo infinito con frases). Si
+    una frase recogida está mal (mal partida, como 门口 leído 门 + 口, o incorrecta),
+    añádela en una línea a data/phrases-blocklist.txt (con un comentario tras #).
 
 La app ya genera sola, a partir de vocab.json, los ejercicios mecánicos (significado,
 escucha, tonos, emparejar, escribir el hanzi, pronunciación, tarjetas…). Lo que NO puede

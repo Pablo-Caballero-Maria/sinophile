@@ -42,6 +42,8 @@ function promptLabel(ex: Exercise): string {
     case "write":
     case "flashcard":
       return ex.word.hanzi;
+    case "phrasecard":
+      return ex.phrase.zh.join("");
     case "speak":
       return ex.hanzi;
     default:

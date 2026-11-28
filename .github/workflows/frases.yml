@@ -1,0 +1,76 @@
+# Frases reales: en cada push a main, npm run phrases recoge de Tatoeba, Wiktionary, Mnemosyne y
+# OpenSubtitles las frases hechas solo con palabras de algún vocab.json y sube los phrases.json que
+# cambien (Vercel despliega ese commit como cualquier otro).
+#
+# Si una fuente no se puede descargar, se mantienen sus frases anteriores, se sube el resto y el
+# workflow acaba en rojo para avisar (GitHub lo notifica por correo).
+name: Frases
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Un push nuevo deja obsoleta la recogida anterior: se cancela y se recoge con el vocabulario nuevo.
+concurrency:
+  group: frases
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: 24
+  # OpenSubtitles (≈1 GB) va por versiones: se descarga una vez y se guarda en la caché de Actions.
+  OPUS_CACHE: .cache/phrases/object.pouta.csc.fi
+
+jobs:
+  recoger:
+    name: Recoge las frases reales
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: npm ci
+      - name: Recupera OpenSubtitles de la caché
+        id: opus
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ env.OPUS_CACHE }}
+          key: frases-opus-${{ hashFiles('scripts/phrases/sources/opus.ts') }}
+      - name: npm run phrases
+        id: frases
+        run: npm run phrases
+      # Se guarda aquí (y no al final del job) para no perderla si una fuente falla.
+      - name: Guarda OpenSubtitles en la caché
+        if: steps.opus.outputs.cache-hit != 'true' && hashFiles(format('{0}/**/*.zip', env.OPUS_CACHE)) != ''
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ env.OPUS_CACHE }}
+          key: ${{ steps.opus.outputs.cache-primary-key }}
+      - name: Sube los phrases.json que hayan cambiado
+        run: |
+          git add 'data/*/phrases.json'
+          if git diff --cached --quiet; then
+            echo "Ningún phrases.json ha cambiado."
+            exit 0
+          fi
+          git diff --cached --stat
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -qm "Frases reales recogidas por npm run phrases"
+          # Por si main ha avanzado mientras tanto (el commit solo toca los phrases.json).
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+      - name: Avisa de las fuentes que han fallado
+        if: steps.frases.outputs.failed != ''
+        env:
+          FALLIDAS: ${{ steps.frases.outputs.failed }}
+        run: |
+          echo "::error title=Frases::No se ha podido descargar: ${FALLIDAS}. Se han mantenido sus frases anteriores y se ha subido el resto."
+          exit 1

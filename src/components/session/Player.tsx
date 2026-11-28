@@ -8,7 +8,7 @@ import { Flame, Heart, VolumeX, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useReducer, useState } from "react";
 import { VOCAB, VOCAB_BY_ID, wordsOfLessons } from "@/lib/data/vocab";
-import { buildSession, nextInfinite, type GenContext } from "@/lib/exercises/generate";
+import { buildSession, nextInfiniteExercise, usesPhrases, type GenContext } from "@/lib/exercises/generate";
 import {
   current,
   initialSession,
@@ -23,7 +23,7 @@ import { addPracticeXp, answer, progressStore } from "@/lib/progress/store";
 import { useSettings } from "@/lib/settings/store";
 import { playSound } from "@/lib/sound";
 import { recognitionSupported } from "@/lib/speech";
-import type { VocabEntry, WordSet } from "@/lib/types";
+import type { Phrase, VocabEntry, WordSet } from "@/lib/types";
 import { ExerciseView } from "../exercises";
 import { Button, ButtonLink, cn, EmptyState, ProgressBar } from "../UI";
 import { FeedbackBar } from "./Feedback";
@@ -47,6 +47,9 @@ const EMPTY_MESSAGES: Partial<Record<SessionMode, string>> = {
   frases: "Estas palabras todavía no tienen frases en exercises.json.",
 };
 
+const NO_PHRASES_MESSAGE =
+  "Todavía no hay frases reales con estas palabras. Se recogen solas en cada push a GitHub, y salen más con cada lección nueva.";
+
 const SILENT_MESSAGE =
   "En modo silencioso no hay ejercicios de escucha ni de pronunciación. Desmarca la casilla en Practicar para hacerlos.";
 
@@ -68,10 +71,13 @@ export function exitHrefFor(params: SessionParams) {
 export function SessionRunner({
   params,
   sets,
+  phrases,
   onRestart,
 }: {
   params: SessionParams;
   sets: Record<string, WordSet>;
+  /** Every real phrase (phrases.json), for phrase flashcards and infinite mode. */
+  phrases: Phrase[];
   onRestart: () => void;
 }) {
   const settings = useSettings();
@@ -80,6 +86,7 @@ export function SessionRunner({
   const [ctx] = useState<GenContext>(() => ({
     vocab: VOCAB,
     sets,
+    phrases,
     progress: progressStore.get(),
     showPinyin: settings.showPinyin,
     speaking:
@@ -115,17 +122,21 @@ export function SessionRunner({
     dispatch({ type: "practice" });
   }, [state.phase]);
 
-  const onContinue = useCallback(() => {
-    const more =
-      params.mode === "infinito" ? nextInfinite(words, { ...ctx, progress: progressStore.get() }) : undefined;
-    dispatch({ type: "next", more });
-  }, [ctx, params.mode, words]);
+  /** Infinite mode: one more exercise, chosen with the progress as it is now. */
+  const more = useCallback(
+    () =>
+      params.mode === "infinito"
+        ? nextInfiniteExercise(params, words, { ...ctx, progress: progressStore.get() })
+        : undefined,
+    [ctx, params, words],
+  );
+
+  const onContinue = useCallback(() => dispatch({ type: "next", more: more() }), [more]);
 
   const onSkip = useCallback(() => {
-    if (params.mode === "infinito")
-      dispatch({ type: "next", more: nextInfinite(words, { ...ctx, progress: progressStore.get() }) });
+    if (params.mode === "infinito") dispatch({ type: "next", more: more() });
     else dispatch({ type: "skip" });
-  }, [ctx, params.mode, words]);
+  }, [more, params.mode]);
 
   const untouched = state.answered + state.practiced === 0;
   const exit = useCallback(
@@ -150,7 +161,9 @@ export function SessionRunner({
         <EmptyState icon="🎉" title="Nada que practicar aquí">
           {ctx.silent && isNoisyMode(params.mode)
             ? SILENT_MESSAGE
-            : (EMPTY_MESSAGES[params.mode] ?? "No hay palabras para esta selección.")}
+            : usesPhrases(params)
+              ? NO_PHRASES_MESSAGE
+              : (EMPTY_MESSAGES[params.mode] ?? "No hay palabras para esta selección.")}
         </EmptyState>
         <ButtonLink href={exitHref} full>
           Volver

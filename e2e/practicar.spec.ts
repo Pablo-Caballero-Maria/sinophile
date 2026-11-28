@@ -83,3 +83,19 @@ test("las tarjetas empiezan por la cara elegida (sin audio en modo silencioso)",
   await expect(page.getByRole("button", { name: "Me la sabía", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Escuchar", exact: true })).toBeVisible();
 });
+
+test("las tarjetas también pueden ser de frases reales", async ({ page }) => {
+  await page.goto("/practicar");
+  const main = page.getByRole("main");
+  await main.getByRole("radio", { name: "Frases" }).click();
+  await expect(main.getByRole("radio", { name: "Español" })).toHaveCount(0);
+  await main.getByRole("radio", { name: "Hanzi" }).click();
+  const tarjetas = main.getByRole("link", { name: "Repasar con tarjetas" });
+  await expect(tarjetas).toHaveAttribute("href", "/sesion?modo=tarjetas&frases=1&cara=hanzi");
+  await tarjetas.click();
+  await expect(page.getByText("¿Cómo se lee y qué significa?")).toBeVisible();
+  await page.getByRole("button", { name: "Mostrar respuesta" }).click();
+  await expect(page.getByRole("link", { name: /^Fuente:/ })).toBeVisible();
+  await page.getByRole("button", { name: "Me la sabía", exact: true }).click();
+  await expect(page.getByText("¿Cómo se lee y qué significa?")).toBeVisible();
+});

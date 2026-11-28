@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { readDataDir } from "../../../scripts/data-files";
-import { sanitizeAllExercises, sanitizeLessons } from "../data/validate";
+import { sanitizeAllExercises, sanitizeAllPhrases, sanitizeLessons } from "../data/validate";
 import { emptyProgress, recordAnswer } from "../progress/model";
 import { seededRandom } from "../text";
 import {
@@ -9,11 +9,13 @@ import {
   drillFor,
   meaningChoice,
   nextInfinite,
+  nextInfiniteExercise,
   reverseChoice,
   type GenContext,
   cardFronts,
 } from "./generate";
 import { checkChoice, checkTiles, checkTyping } from "./check";
+import { phraseDictation, phraseMeaning, phraseReverse, phrasesInScope } from "./phrases";
 import { accuracy, initialSession, PRACTICE_XP, sessionReducer, examGrade } from "./session";
 import { reviewable } from "./silent";
 import { CARD_FRONTS, type CardFront, type Exercise, type SessionMode } from "./types";
@@ -27,9 +29,14 @@ const exercises = sanitizeAllExercises(
   Object.fromEntries(raw.lessons.map((l) => [l.folder, l.exercises])),
   vocab.lessons,
 );
+const realPhrases = sanitizeAllPhrases(
+  Object.fromEntries(raw.lessons.map((l) => [l.folder, l.phrases])),
+  vocab.lessons,
+).phrases;
 const ctx = (seed = 1, progress = emptyProgress()): GenContext => ({
   vocab: vocab.entries,
   sets: exercises.file.words,
+  phrases: realPhrases,
   progress,
   showPinyin: true,
   speaking: true,
@@ -401,5 +408,128 @@ describe("flashcards", () => {
     const fronts = new Set([1, 2, 3, 4, 5].flatMap((seed) => cards(undefined, seed).map((ex) => ex.front)));
     expect(fronts).toEqual(new Set(CARD_FRONTS));
     expect(cardFronts(true)).toEqual(["es", "hanzi", "pinyin"]);
+  });
+});
+
+describe("phrase sessions (phrases.ts)", () => {
+  const phraseParams = (mode: SessionMode, extra = {}) => ({
+    mode,
+    lessons: [],
+    words: [],
+    phrases: true,
+    ...extra,
+  });
+  const sound = (ex: Exercise) =>
+    (ex.type === "phrasecard" && ex.front === "audio") ||
+    ((ex.type === "choice" || ex.type === "tiles") && ex.prompt.kind === "audio");
+
+  it("has phrases to work with", () => {
+    expect(realPhrases.length).toBeGreaterThan(100);
+  });
+
+  it("builds phrase flashcards, weakest words first, crediting every word of the phrase", () => {
+    let progress = emptyProgress();
+    const strong = realPhrases[0]!;
+    for (const id of strong.words) progress = recordAnswer(progress, id, "meaning", true, 10, "2026-11-01");
+    const list = buildSession(phraseParams("tarjetas", { count: 30 }), vocab.entries, ctx(1, progress));
+    expect(list).toHaveLength(30);
+    for (const ex of list) {
+      expect(ex.type).toBe("phrasecard");
+      if (ex.type === "phrasecard") expect(ex.wordIds).toEqual(ex.phrase.words);
+    }
+    expect(list.some((ex) => ex.type === "phrasecard" && ex.phrase === strong)).toBe(false);
+  });
+
+  it("starts the cards on the face asked for, except the sound one in silent mode", () => {
+    const pinyin = buildSession(phraseParams("tarjetas", { front: "pinyin" }), vocab.entries, ctx(2));
+    expect(pinyin.every((ex) => ex.type === "phrasecard" && ex.front === "pinyin")).toBe(true);
+    const silent = { ...ctx(2), silent: true };
+    const audio = buildSession(phraseParams("tarjetas", { front: "audio" }), vocab.entries, silent);
+    expect(audio.length).toBeGreaterThan(0);
+    expect(audio.some(sound)).toBe(false);
+  });
+
+  it("mixes graded phrase exercises into the infinite mode (no sound in silent mode)", () => {
+    const isPhrase = (ex: Exercise) => ex.key.startsWith("phrase-");
+    for (const silent of [false, true]) {
+      const c = { ...ctx(5), silent };
+      const params = { mode: "infinito" as const, lessons: [], words: [] };
+      expect(buildSession(params, vocab.entries, c)).toHaveLength(1);
+      const list = Array.from({ length: 400 }, () => nextInfiniteExercise(params, vocab.entries, c));
+      list.forEach(assertValid);
+      const phrases = list.filter(isPhrase);
+      // About a quarter are of phrases, every kind of them, each crediting all its words.
+      expect(phrases.length).toBeGreaterThan(60);
+      expect(phrases.length).toBeLessThan(140);
+      expect(phrases.some((ex) => ex.wordIds.length > 1)).toBe(true);
+      expect(phrases.some((ex) => ex.type === "phrasecard")).toBe(false);
+      const kinds = new Set(phrases.map((ex) => ex.key.replace(/-\d+$/, "")));
+      expect(kinds.size, [...kinds].join()).toBe(silent ? 2 : 4);
+      if (silent) expect(list.filter(sound)).toEqual([]);
+    }
+  });
+
+  it("keeps the infinite mode to the phrases of the chosen lessons, and to words when there are none", () => {
+    const params = { mode: "infinito" as const, lessons: ["2"], words: [] };
+    const c = ctx(9);
+    const words = vocab.entries.filter((w) => w.lesson === "2");
+    for (let i = 0; i < 100; i++) {
+      const ex = nextInfiniteExercise(params, words, c);
+      if (ex.key.startsWith("phrase-")) {
+        const phrase = realPhrases.find((p) => p.words.join() === ex.wordIds.join());
+        expect(phrase?.lesson).toBe("2");
+      }
+    }
+    const without = { ...ctx(9), phrases: [] };
+    for (let i = 0; i < 50; i++)
+      expect(nextInfiniteExercise(params, words, without).key).not.toMatch(/^phrase-/);
+  });
+
+  it("offers wrong options in the language of the right one, with other meanings", () => {
+    const english = realPhrases.find((p) => p.lang === "en")!;
+    const spanish = realPhrases.find((p) => p.lang === "es")!;
+    for (let seed = 1; seed <= 20; seed++) {
+      for (const phrase of [english, spanish]) {
+        const ex = phraseMeaning(phrase, ctx(seed))!;
+        expect(ex.type).toBe("choice");
+        if (ex.type !== "choice") continue;
+        const texts = ex.options.map((o) => o.display.text);
+        expect(new Set(texts).size).toBe(4);
+        const sameLang = (text: string) =>
+          realPhrases.some((p) => p.translation === text && p.lang === phrase.lang);
+        expect(texts.every(sameLang)).toBe(true);
+        expect(ex.instruction).toBe(phrase.lang === "en" ? "¿Qué significa? (en inglés)" : "¿Qué significa?");
+        expect(checkChoice(ex, "ok").correct).toBe(true);
+      }
+      const reverse = phraseReverse(spanish, ctx(seed))!;
+      if (reverse.type === "choice")
+        expect(reverse.options.map((o) => o.display.text)).toContain(spanish.zh.join(""));
+    }
+  });
+
+  it("dictates a phrase with its words and two others", () => {
+    const phrase = realPhrases.find((p) => p.words.length >= 3)!;
+    const ex = phraseDictation(phrase, ctx(1));
+    assertValid(ex);
+    if (ex.type === "tiles")
+      expect(ex.tiles).toHaveLength(phrase.zh.filter((t) => !/^[，。！？、：；“”‘’…]$/.test(t)).length + 2);
+  });
+
+  it("works with the phrases of the chosen lessons or words, and says when there are none", () => {
+    const lesson2 = phrasesInScope({ lessons: ["2"], words: [] }, realPhrases);
+    expect(lesson2.length).toBeGreaterThan(0);
+    expect(lesson2.every((p) => p.lesson === "2")).toBe(true);
+    const withWo = phrasesInScope({ lessons: [], words: ["wo"] }, realPhrases);
+    expect(withWo.length).toBeGreaterThan(0);
+    expect(withWo.every((p) => p.words.includes("wo"))).toBe(true);
+    expect(buildSession(phraseParams("tarjetas"), vocab.entries, { ...ctx(1), phrases: [] })).toEqual([]);
+  });
+
+  it("only flashcards take the phrases flag", () => {
+    for (const mode of ["tonos", "infinito"] as const) {
+      const list = buildSession(phraseParams(mode), vocab.entries, ctx(1));
+      expect(list.length).toBeGreaterThan(0);
+      expect(list.some((ex) => ex.type === "phrasecard")).toBe(false);
+    }
   });
 });

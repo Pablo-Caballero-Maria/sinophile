@@ -7,6 +7,32 @@ repositorio.
 
 ## [Sin publicar]
 
+### Añadido
+
+- **Frases reales** en cada lección (`data/lección N/phrases.json`): las frases de Tatoeba, Wiktionary
+  (vía kaikki.org), las «20,000 Chinese sentences» de Mnemosyne (HSK 1-4) y los subtítulos de
+  OpenSubtitles (OPUS, chino-español y chino-inglés) que se pueden decir solo con palabras de algún
+  `vocab.json`, cada una en la lección de su palabra más nueva. Llevan la traducción al español o, si las
+  fuentes solo la tienen en inglés, la inglesa (marcada «EN»), y el pinyin de cada `vocab.json` con los
+  cambios de tono de 一 y 不.
+- **`npm run phrases`** (`scripts/build-phrases.ts`) las recoge, y el workflow **Frases** lo ejecuta en
+  cada _push_ a `main` y sube los `phrases.json` que cambien. Si una fuente no se puede descargar, se
+  mantienen sus frases anteriores, se sube el resto y el workflow acaba en rojo para avisar. Las descargas
+  quedan en `.cache/phrases/` (y OpenSubtitles, en la caché de Actions); `data/phrases-blocklist.txt`
+  quita las frases que estén mal.
+- **Tarjetas de frases** (Practicar → Tarjetas → Frases), con las mismas caras que las de palabras
+  (traducción, hanzi, pinyin o sonido) y un enlace a la fuente de cada frase.
+- **Frases en el modo infinito**: más o menos uno de cada cuatro ejercicios es de una frase de las
+  lecciones elegidas (qué significa, cómo se dice una traducción, cuál has oído o dictado con fichas; sin
+  los de sonido en modo silencioso), con las palabras más débiles más a menudo.
+- Ajustes → Estado de los datos cuenta las frases de cada lección, y los créditos citan sus fuentes.
+
+### Cambiado
+
+- **Lección 7**: 原子笔 (la palabra de Taiwán) pasa a ser 圆珠笔 (yuánzhūbǐ), y 橡皮擦, 橡皮 (xiàngpí), las
+  de China continental, en el vocabulario, las frases y los ejercicios; las notas mencionan las de
+  Taiwán. Conservan sus ids, así que no se pierde el progreso.
+
 ## [1.3.0] - 2026-11-26
 
 ### Añadido

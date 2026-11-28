@@ -570,30 +570,30 @@
       ]
     },
     "yuanzibi": {
-      "note": "«Bolígrafo». 原子笔 es la palabra de Taiwán; en China continental se dice 圆珠笔 (yuánzhūbǐ). 笔 es «instrumento para escribir»: 铅笔, 原子笔.",
+      "note": "«Bolígrafo»: 圆珠 (bolita) + 笔 (instrumento para escribir), el «boli de bola», como 铅笔 «lápiz». En Taiwán se dice 原子笔 (yuánzǐbǐ).",
       "examples": [
         {
           "zh": [
             "你",
             "有",
-            "原子笔",
+            "圆珠笔",
             "吗",
             "？"
           ],
-          "pinyin": "Nǐ yǒu yuánzǐbǐ ma?",
+          "pinyin": "Nǐ yǒu yuánzhūbǐ ma?",
           "es": "¿Tienes un bolígrafo?"
         },
         {
           "zh": [
             "我",
             "的",
-            "原子笔",
+            "圆珠笔",
             "是",
             "蓝色",
             "的",
             "。"
           ],
-          "pinyin": "Wǒ de yuánzǐbǐ shì lánsè de.",
+          "pinyin": "Wǒ de yuánzhūbǐ shì lánsè de.",
           "es": "Mi bolígrafo es azul."
         }
       ],
@@ -602,7 +602,7 @@
           "type": "fill",
           "example": 0,
           "distractors": [
-            "橡皮擦",
+            "橡皮",
             "电脑"
           ]
         },
@@ -617,14 +617,14 @@
         },
         {
           "type": "choice",
-          "question": "¿Qué tienen en común 原子笔 y 铅笔?",
+          "question": "¿Qué tienen en común 圆珠笔 y 铅笔?",
           "options": [
             "笔: sirven para escribir",
             "Los dos son de colores",
             "Los dos son de papel"
           ],
           "answer": "笔: sirven para escribir",
-          "explanation": "笔 es «utensilio de escritura»: 原子笔 bolígrafo, 铅笔 lápiz."
+          "explanation": "笔 es «utensilio de escritura»: 圆珠笔 bolígrafo, 铅笔 lápiz."
         }
       ]
     },
@@ -658,7 +658,7 @@
           "type": "fill",
           "example": 1,
           "distractors": [
-            "原子笔",
+            "圆珠笔",
             "钱包"
           ]
         },
@@ -690,10 +690,10 @@
               "，",
               "我",
               "有",
-              "原子笔",
+              "圆珠笔",
               "。"
             ],
-            "pinyin": "Méiyǒu, wǒ yǒu yuánzǐbǐ.",
+            "pinyin": "Méiyǒu, wǒ yǒu yuánzhūbǐ.",
             "es": "No, tengo un bolígrafo."
           },
           "wrong": [
@@ -722,28 +722,28 @@
       ]
     },
     "xiangpica": {
-      "note": "«Goma de borrar»: 橡皮 (goma) + 擦 (frotar, borrar). Es la palabra de Taiwán; en China continental basta con 橡皮 (xiàngpí).",
+      "note": "«Goma de borrar»: 橡 (caucho) + 皮 (piel), la «piel de caucho». En Taiwán se dice 橡皮擦 (xiàngpícā), con 擦 (frotar, borrar).",
       "examples": [
         {
           "zh": [
             "你",
             "有",
-            "橡皮擦",
+            "橡皮",
             "吗",
             "？"
           ],
-          "pinyin": "Nǐ yǒu xiàngpícā ma?",
+          "pinyin": "Nǐ yǒu xiàngpí ma?",
           "es": "¿Tienes goma de borrar?"
         },
         {
           "zh": [
-            "橡皮擦",
+            "橡皮",
             "在",
             "桌子",
             "上",
             "。"
           ],
-          "pinyin": "Xiàngpícā zài zhuōzi shàng.",
+          "pinyin": "Xiàngpí zài zhuōzi shàng.",
           "es": "La goma está encima de la mesa."
         }
       ],

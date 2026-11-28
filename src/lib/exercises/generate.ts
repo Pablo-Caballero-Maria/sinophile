@@ -7,6 +7,9 @@
  *    practicable the moment it is added;
  *  - curated exercises from exercises.json (fill-in, translations, dialogues,
  *    questions), written per word by Claude following data/instructions.txt.
+ *
+ * Flashcards can also be of whole real phrases (phrases.json), and infinite mode mixes
+ * exercises of phrases in with those of words: see phrases.ts.
  */
 import { pinyinEquals, toneVariants } from "../pinyin";
 import { isSeen, itemOf, wordMastery, dueItems, type Progress } from "../progress/model";
@@ -24,7 +27,8 @@ import {
   splitMeanings,
   uniqueBy,
 } from "../text";
-import type { CuratedExercise, Sentence, Skill, VocabEntry, WordSet } from "../types";
+import type { CuratedExercise, Phrase, Sentence, Skill, VocabEntry, WordSet } from "../types";
+import { phraseCards, phraseDrill, phrasesInScope } from "./phrases";
 import { isNoisyExercise, isNoisyMode, reviewable } from "./silent";
 import {
   CARD_FRONTS,
@@ -41,6 +45,8 @@ export interface GenContext {
   /** Whole vocabulary (distractor pool). */
   vocab: VocabEntry[];
   sets: Record<string, WordSet>;
+  /** Every real phrase (phrases.json): what phrase sessions choose from, and their wrong options. */
+  phrases: Phrase[];
   progress: Progress;
   showPinyin: boolean;
   /** Include microphone exercises. */
@@ -528,11 +534,30 @@ function examSession(words: VocabEntry[], ctx: GenContext, count: number, withWr
   return shuffle(out, ctx.random);
 }
 
-/** Builds a finite session. (Infinite mode uses nextInfinite instead.) */
+/** Flashcards of whole real phrases (phrases.json) instead of words. */
+export const usesPhrases = (params: SessionParams): boolean => !!params.phrases && params.mode === "tarjetas";
+
+/** Sessions that need phrases.json: phrase flashcards, and infinite mode (it mixes phrases in). */
+export const needsPhrases = (params: SessionParams): boolean =>
+  usesPhrases(params) || params.mode === "infinito";
+
+/** Builds a session: the whole queue, or the first exercise in infinite mode (then nextInfiniteExercise). */
 export function buildSession(params: SessionParams, words: VocabEntry[], ctx: GenContext): Exercise[] {
+  if (usesPhrases(params)) return phraseFlashcards(params, ctx);
   if (words.length === 0 || (ctx.silent && isNoisyMode(params.mode))) return [];
   return assembleSession(params, words, ctx).map((exercise) => silenced(exercise, ctx));
 }
+
+/** Flashcards of the phrases of the session's lessons (or words). */
+function phraseFlashcards(params: SessionParams, ctx: GenContext): Exercise[] {
+  const fronts = cardFronts(ctx.silent);
+  const fixed = params.front && fronts.includes(params.front) ? [params.front] : fronts;
+  return phraseCards(phrasesInScope(params, ctx.phrases), ctx, params.count ?? 20, fixed);
+}
+
+/** The next exercise of the infinite mode: of the session's words or, now and then, of its phrases. */
+export const nextInfiniteExercise = (params: SessionParams, words: VocabEntry[], ctx: GenContext): Exercise =>
+  nextInfinite(words, ctx, phrasesInScope(params, ctx.phrases));
 
 function assembleSession(params: SessionParams, words: VocabEntry[], ctx: GenContext): Exercise[] {
   const r = ctx.random;
@@ -598,13 +623,27 @@ function assembleSession(params: SessionParams, words: VocabEntry[], ctx: GenCon
       return shuffle([...list, ...sample(dict, Math.max(2, Math.floor(length / 4)), r)], r).slice(0, length);
     }
     case "infinito":
-      return [nextInfinite(words, ctx)];
+      return [nextInfiniteExercise(params, words, ctx)];
   }
 }
 
-/** One more exercise for infinite mode: weak words are picked more often. */
-export function nextInfinite(words: VocabEntry[], ctx: GenContext): Exercise {
+/** Share of the infinite mode's exercises made of a real phrase (when there are phrases). */
+export const INFINITE_PHRASE_SHARE = 0.25;
+
+/**
+ * One more exercise for infinite mode: weak words are picked more often, and about one in four is
+ * an exercise of one of `phrases` (those with weak words more often too).
+ */
+export function nextInfinite(
+  words: VocabEntry[],
+  ctx: GenContext,
+  phrases: readonly Phrase[] = [],
+): Exercise {
   const r = ctx.random;
+  if (phrases.length && r() < INFINITE_PHRASE_SHARE) {
+    const exercise = phraseDrill(phrases, ctx);
+    if (exercise) return exercise;
+  }
   const weights = words.map((w) => 1.2 - wordMastery(ctx.progress, w.id));
   let roll = r() * weights.reduce((a, b) => a + b, 0);
   let word = words[0];

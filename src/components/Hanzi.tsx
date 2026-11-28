@@ -408,7 +408,16 @@ export function SentenceView({
           )}
         </p>
         {showPinyin && <Pinyin text={sentence.pinyin} className="mt-1 block text-sm text-muted" />}
-        {showTranslation && <p className="mt-1 text-muted">{sentence.es}</p>}
+        {showTranslation && (
+          <p className="mt-1 text-muted" lang={sentence.translationLang}>
+            {sentence.translationLang === "en" && (
+              <span className="mr-2 rounded-full bg-sky-soft px-2 py-0.5 align-middle text-xs font-bold text-sky">
+                EN
+              </span>
+            )}
+            {sentence.es}
+          </p>
+        )}
         {extra}
       </div>
     </div>

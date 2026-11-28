@@ -4,11 +4,12 @@
  *
  *  1. Reads every lesson folder data/lección N/ and fails with a clear message on
  *     JSON syntax errors (Vercel then keeps serving the previous deployment).
- *  2. Validates vocab + exercises and prints any issues (never fails on them: the
- *     app shows them in Ajustes → Estado de los datos).
+ *  2. Validates vocab, exercises and phrases and prints any issues (never fails on them:
+ *     the app shows them in Ajustes → Estado de los datos).
  *  3. Writes the generated files the app reads:
  *       src/generated/lessons.json   all vocab.json files (bundled into the JS)
  *       public/data/exercises.json   all exercises.json files, keyed by lesson folder (fetched at runtime)
+ *       public/data/phrases.json     all phrases.json files, keyed by lesson folder (fetched at runtime)
  *       public/data/cedict.json      the general dictionary
  *     and copies the stroke-order data of every character used to public/strokes/
  *     (from the hanzi-writer-data package).
@@ -19,6 +20,7 @@ import { copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node
 import { fileURLToPath } from "node:url";
 import {
   sanitizeAllExercises,
+  sanitizeAllPhrases,
   sanitizeLessons,
   type Issue,
   type LessonBundle,
@@ -46,17 +48,22 @@ const bundle: LessonBundle = {
 const exercisesByLesson = Object.fromEntries(
   raw.lessons.filter((l) => l.exercises !== null).map((l) => [l.folder, l.exercises]),
 );
+const phrasesByLesson = Object.fromEntries(
+  raw.lessons.filter((l) => l.phrases !== null).map((l) => [l.folder, l.phrases]),
+);
 const vocab = sanitizeLessons(bundle);
 const exercises = sanitizeAllExercises(exercisesByLesson, vocab.lessons);
+const phrases = sanitizeAllPhrases(phrasesByLesson, vocab.lessons);
 
 const icon = { error: "❌", warning: "⚠️ ", info: "ℹ️ " } as const;
 const report = (issues: Issue[]) =>
   issues.forEach((issue) => console.log(`${icon[issue.level]} ${issue.message}`));
-report([...vocab.issues, ...exercises.issues]);
+report([...vocab.issues, ...exercises.issues, ...phrases.issues]);
 console.log(
   `✔ ${vocab.lessons.length} lecciones · ${vocab.entries.length} palabras · ` +
     `${Object.keys(exercises.file.words).length} con ejercicios propios` +
-    (exercises.missing.length ? ` · ${exercises.missing.length} sin ejercicios` : ""),
+    (exercises.missing.length ? ` · ${exercises.missing.length} sin ejercicios` : "") +
+    ` · ${phrases.phrases.length} frases reales`,
 );
 if (checkOnly) process.exit(0);
 
@@ -70,6 +77,7 @@ writeJson("src/generated/lessons.json", bundle);
 rmSync(path("public/data"), { recursive: true, force: true });
 mkdirSync(path("public/data"), { recursive: true });
 writeJson("public/data/exercises.json", exercisesByLesson);
+writeJson("public/data/phrases.json", phrasesByLesson);
 if (existsSync(path("data/cedict.json")))
   copyFileSync(path("data/cedict.json"), path("public/data/cedict.json"));
 

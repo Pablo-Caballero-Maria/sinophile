@@ -1,0 +1,6 @@
+# Frases que npm run phrases no debe recoger nunca, una por línea (la puntuación da igual).
+# Sirve para quitar una frase de un phrases.json: si solo se borra allí, vuelve en el siguiente push.
+# Lo que va detrás de una almohadilla es un comentario.
+
+门口有个人。  # 门口 («la puerta, la entrada») no es 门 + 口 (el clasificador)
+你是哪国家？  # se dice 你是哪国人？

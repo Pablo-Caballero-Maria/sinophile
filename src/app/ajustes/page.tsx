@@ -14,7 +14,8 @@ import {
   Toggle,
 } from "@/components/UI";
 import { importProgress, resetProgress, useAccount, useReady } from "@/lib/account/client";
-import { useExercises } from "@/lib/data/remote";
+import { useExercises, usePhrases } from "@/lib/data/remote";
+import { PHRASE_SOURCES } from "@/lib/phrases/sources";
 import { LESSONS, VOCAB, VOCAB_ISSUES } from "@/lib/data/vocab";
 import { isEmptyProgress, reviveProgress } from "@/lib/progress/model";
 import { progressStore } from "@/lib/progress/store";
@@ -184,8 +185,12 @@ function BackupSection() {
 
 function DataStatus() {
   const exercises = useExercises();
-  const issues = [...VOCAB_ISSUES, ...(exercises.data?.issues ?? [])];
+  const phrases = usePhrases();
+  const loading = exercises.loading || phrases.loading;
+  const issues = [...VOCAB_ISSUES, ...(exercises.data?.issues ?? []), ...(phrases.data?.issues ?? [])];
   const missing = new Set(exercises.data?.missing ?? []);
+  const phrasesOf = (lessonId: string) =>
+    phrases.data?.phrases.filter((p) => p.lesson === lessonId).length ?? 0;
   return (
     <Card className="flex flex-col gap-3 text-sm">
       <p>
@@ -203,20 +208,21 @@ function DataStatus() {
               <span className="font-bold">Lección {lesson.number}</span>
               <span className="flex-1 text-muted">
                 {lesson.words.length} palabras ·{" "}
-                {exercises.loading
+                {loading
                   ? "…"
-                  : without === 0
-                    ? "todas con ejercicios propios"
-                    : `${without} sin ejercicios propios`}
+                  : (without === 0 ? "todas con ejercicios propios" : `${without} sin ejercicios propios`) +
+                    ` · ${phrasesOf(lesson.id)} frases reales`}
               </span>
             </li>
           );
         })}
       </ul>
-      {exercises.loading ? (
+      {loading ? (
         <Skeleton className="h-10" />
       ) : issues.length === 0 ? (
-        <p className="font-semibold text-ok">✓ Todos los vocab.json y exercises.json están correctos.</p>
+        <p className="font-semibold text-ok">
+          ✓ Todos los vocab.json, exercises.json y phrases.json están correctos.
+        </p>
       ) : (
         <ul className="flex flex-col gap-1">
           {issues.map((issue, i) => (
@@ -352,6 +358,17 @@ export default function SettingsPage() {
             ofou/hsk
           </a>{" "}
           (MIT). Traducción automática: Google Translate / MyMemory.
+        </p>
+        <p className="mt-2">
+          Frases reales:{" "}
+          {Object.values(PHRASE_SOURCES).map((source, i, all) => (
+            <span key={source.label}>
+              <a className="underline" href={source.home} target="_blank" rel="noreferrer">
+                {source.label}
+              </a>{" "}
+              ({source.license}){i < all.length - 1 ? ", " : "."}
+            </span>
+          ))}
         </p>
         <p className="mt-2">
           <Badge>sinophile</Badge> · hecho con Next.js
