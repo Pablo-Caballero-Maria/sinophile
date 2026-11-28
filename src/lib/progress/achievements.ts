@@ -7,7 +7,6 @@ export interface SessionContext {
   total: number;
   mistakes: number;
   finishedAt: Date;
-  examGrade?: number;
   infiniteScore?: number;
 }
 
@@ -91,7 +90,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     icon: "💎",
     title: "Impecable",
     description: "Termina una sesión de 8+ ejercicios sin fallos.",
-    check: (_, s) => !!s && s.mode !== "examen" && s.total >= 8 && s.mistakes === 0,
+    check: (_, s) => !!s && s.total >= 8 && s.mistakes === 0,
   },
   {
     id: "combo-20",
@@ -113,20 +112,6 @@ export const ACHIEVEMENTS: Achievement[] = [
     title: "Sin fin",
     description: "Llega a 100 aciertos en el modo infinito.",
     check: (p) => p.records.infinite >= 100,
-  },
-  {
-    id: "exam-pass",
-    icon: "📜",
-    title: "Aprobado",
-    description: "Aprueba un examen (nota ≥ 5).",
-    check: (p) => p.exams.some((e) => e.grade >= 5),
-  },
-  {
-    id: "exam-honors",
-    icon: "🎓",
-    title: "Matrícula de honor",
-    description: "Saca un 10 en un examen de 20+ preguntas.",
-    check: (p) => p.exams.some((e) => e.grade >= 10 && e.total >= 20),
   },
   {
     id: "writer-25",

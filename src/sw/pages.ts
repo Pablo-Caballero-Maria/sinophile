@@ -6,7 +6,6 @@
  */
 export const OFFLINE_PAGES = [
   "/",
-  "/practicar",
   "/diccionario",
   "/progreso",
   "/ajustes",

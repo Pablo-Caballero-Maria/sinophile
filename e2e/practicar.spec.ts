@@ -43,28 +43,20 @@ test("una lección empieza presentando sus palabras", async ({ page }) => {
   await expect(page).not.toHaveURL(/\/sesion/);
 });
 
-test("el modo silencioso quita los modos de escucha y de pronunciación", async ({ page }) => {
-  await page.goto("/practicar");
+test("cada lección enlaza a sus tres modos de práctica", async ({ page }) => {
+  await page.goto("/leccion?id=3");
   const main = page.getByRole("main");
-  await expect(main.getByRole("link", { name: /^Escucha/ })).toBeVisible();
-  await expect(main.getByRole("link", { name: /^Pronunciación/ })).toBeVisible();
-
-  await main.getByRole("checkbox", { name: /Modo silencioso/ }).check();
-  await expect(main.getByRole("link", { name: /^Escucha/ })).toHaveCount(0);
-  await expect(main.getByRole("link", { name: /^Pronunciación/ })).toHaveCount(0);
-  await expect(main.getByRole("link", { name: /^Pinyin y tonos/ })).toBeVisible();
-});
-
-test("el examen se configura antes de empezar", async ({ page }) => {
-  await page.goto("/practicar#examen");
-  await expect(page.getByRole("radio", { name: "20 preguntas" })).toBeChecked();
-  await page.getByRole("radio", { name: "10 preguntas" }).click();
-  await expect(page.getByRole("radio", { name: "10 preguntas" })).toBeChecked();
-  await expect(page.getByRole("link", { name: "Empezar examen" })).toBeVisible();
+  for (const [modo, enlace] of [
+    ["Infinito", "/sesion?modo=infinito&l=3"],
+    ["Tarjetas", "/sesion?modo=tarjetas&l=3"],
+    ["Escritura", "/sesion?modo=escritura&l=3"],
+  ])
+    await expect(main.getByRole("link", { name: modo, exact: true })).toHaveAttribute("href", enlace);
+  await expect(main.getByRole("link", { name: /Examen|Escucha|Pronunciación|Tonos|Frases/ })).toHaveCount(0);
 });
 
 test("las tarjetas empiezan por la cara elegida (sin audio en modo silencioso)", async ({ page }) => {
-  await page.goto("/practicar");
+  await page.goto("/");
   const main = page.getByRole("main");
   await main.getByRole("radio", { name: "Pinyin" }).click();
   await expect(main.getByRole("link", { name: "Repasar con tarjetas" })).toHaveAttribute(
@@ -85,7 +77,7 @@ test("las tarjetas empiezan por la cara elegida (sin audio en modo silencioso)",
 });
 
 test("las tarjetas también pueden ser de frases reales", async ({ page }) => {
-  await page.goto("/practicar");
+  await page.goto("/");
   const main = page.getByRole("main");
   await main.getByRole("radio", { name: "Frases" }).click();
   await expect(main.getByRole("radio", { name: "Español" })).toHaveCount(0);
@@ -98,4 +90,11 @@ test("las tarjetas también pueden ser de frases reales", async ({ page }) => {
   await expect(page.getByRole("link", { name: /^Fuente:/ })).toBeVisible();
   await page.getByRole("button", { name: "Me la sabía", exact: true }).click();
   await expect(page.getByText("¿Cómo se lee y qué significa?")).toBeVisible();
+});
+
+test("el modo infinito empieza con 3 vidas", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("main").getByRole("link", { name: "Empezar" }).click();
+  await expect(page).toHaveURL(/\/sesion\?modo=infinito$/);
+  await expect(page.getByRole("banner").locator("svg.fill-brand")).toHaveCount(3);
 });

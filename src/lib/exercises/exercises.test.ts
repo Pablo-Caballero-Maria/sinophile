@@ -6,18 +6,19 @@ import { emptyProgress, recordAnswer } from "../progress/model";
 import { seededRandom } from "../text";
 import {
   buildSession,
+  curatedFor,
   drillFor,
   meaningChoice,
   nextInfinite,
   nextInfiniteExercise,
   reverseChoice,
+  typePinyin,
   type GenContext,
   cardFronts,
 } from "./generate";
 import { checkChoice, checkTiles, checkTyping } from "./check";
 import { phraseDictation, phraseMeaning, phraseReverse, phrasesInScope } from "./phrases";
-import { accuracy, initialSession, PRACTICE_XP, sessionReducer, examGrade } from "./session";
-import { reviewable } from "./silent";
+import { accuracy, initialSession, PRACTICE_XP, sessionReducer } from "./session";
 import { CARD_FRONTS, type CardFront, type Exercise, type SessionMode } from "./types";
 
 const raw = readDataDir(fileURLToPath(new URL("../../../data", import.meta.url)));
@@ -43,7 +44,6 @@ const ctx = (seed = 1, progress = emptyProgress()): GenContext => ({
   silent: false,
   sessionLength: 15,
   random: seededRandom(seed),
-  today: "2026-11-03",
 });
 
 /** Structural sanity of an exercise. */
@@ -74,20 +74,9 @@ function assertValid(ex: Exercise) {
 }
 
 describe("session generation", () => {
-  const modes: SessionMode[] = [
-    "leccion",
-    "repaso",
-    "examen",
-    "escritura",
-    "tarjetas",
-    "escucha",
-    "pronunciacion",
-    "tonos",
-    "frases",
-    "infinito",
-  ];
+  const modes: SessionMode[] = ["leccion", "infinito", "tarjetas", "escritura"];
   it.each(modes)("builds a valid %s session", (mode) => {
-    // a bit of history so review mode has due items
+    // a bit of history, so some words are already known
     let progress = emptyProgress();
     for (const w of vocab.entries.slice(0, 8))
       progress = recordAnswer(progress, w.id, "meaning", true, 10, "2026-11-01");
@@ -143,16 +132,7 @@ describe("session generation", () => {
 });
 
 describe("silent mode", () => {
-  const modes: SessionMode[] = [
-    "leccion",
-    "repaso",
-    "examen",
-    "escritura",
-    "tarjetas",
-    "tonos",
-    "frases",
-    "infinito",
-  ];
+  const modes: SessionMode[] = ["leccion", "infinito", "tarjetas", "escritura"];
   const words = vocab.entries.slice(0, 8);
   let history = emptyProgress();
   for (const w of words)
@@ -162,13 +142,13 @@ describe("silent mode", () => {
 
   const needsSound = (ex: Exercise) =>
     ex.type === "speak" ||
-    (ex.type === "flashcard" && ex.front === "audio") ||
+    ((ex.type === "flashcard" || ex.type === "phrasecard") && ex.front === "audio") ||
     ((ex.type === "choice" || ex.type === "tiles" || ex.type === "typing") && ex.prompt.kind === "audio");
 
   it("the check above does detect sound exercises in normal sessions", () => {
-    const list = buildSession({ mode: "escucha", lessons: [], words: [] }, vocab.entries, ctx(1, history));
-    expect(list.length).toBeGreaterThan(0);
-    expect(list.every(needsSound)).toBe(true);
+    const c = { ...ctx(1, history), speaking: true };
+    const list = Array.from({ length: 100 }, () => nextInfinite(vocab.entries, c));
+    expect(list.some(needsSound)).toBe(true);
   });
 
   it.each(modes)("builds a %s session with nothing that needs sound", (mode) => {
@@ -190,38 +170,9 @@ describe("silent mode", () => {
     expect(list.some((ex) => ex.type === "flashcard" && ex.front === "audio")).toBe(false);
   });
 
-  it("has nothing to offer in the modes made of sound", () => {
-    for (const mode of ["escucha", "pronunciacion"] as const)
-      expect(buildSession({ mode, lessons: [], words: [] }, vocab.entries, silentCtx(1))).toEqual([]);
-  });
-
-  it("keeps the exam at the requested number of questions", () => {
-    expect(
-      buildSession({ mode: "examen", lessons: [], words: [], count: 20 }, vocab.entries, silentCtx(1)),
-    ).toHaveLength(20);
-  });
-
-  it("keeps sentence sessions made only of sentences", () => {
-    const list = buildSession({ mode: "frases", lessons: [], words: [] }, vocab.entries, silentCtx(1));
-    expect(list.every((ex) => ex.skill === "sentences")).toBe(true);
-  });
-
   it("infinite mode never asks for sound", () => {
     const c = silentCtx(7);
     for (let i = 0; i < 300; i++) expect(needsSound(nextInfinite(vocab.entries, c))).toBe(false);
-  });
-
-  it("reviews leave the listening and speaking items for later", () => {
-    const list = buildSession({ mode: "repaso", lessons: [], words: [] }, words, silentCtx(1));
-    expect(new Set(list.map((ex) => ex.skill))).toEqual(new Set(["meaning"]));
-    const due = [
-      { skill: "listening" as const },
-      { skill: "speaking" as const },
-      { skill: "meaning" as const },
-      { skill: "pinyin" as const },
-    ];
-    expect(reviewable(due, false)).toEqual(due);
-    expect(reviewable(due, true).map((d) => d.skill)).toEqual(["meaning", "pinyin"]);
   });
 });
 
@@ -241,16 +192,6 @@ describe("writing exercises", () => {
     expect(wordsOf(session("libre", 1))).not.toBe(wordsOf(session("libre", 2)));
   });
 
-  it("corrects only the writing of exams", () => {
-    const exam = buildSession(
-      { mode: "examen", withWriting: true, count: 40, lessons: [], words: [] },
-      vocab.entries,
-      ctx(),
-    );
-    expect(styles(exam)).toContain("graded");
-    expect(styles(exam)).not.toContain("free");
-  });
-
   it("spaced repetition always gets a result, so it never uses free drawing", () => {
     let progress = emptyProgress();
     const [word] = vocab.entries;
@@ -262,9 +203,7 @@ describe("writing exercises", () => {
 
 describe("answer checking", () => {
   const c = ctx(3);
-  const all = vocab.entries.flatMap((w) =>
-    buildSession({ mode: "frases", lessons: [], words: [w.id] }, [w], c),
-  );
+  const all = vocab.entries.flatMap((w) => curatedFor(w, c));
 
   it("accepts the solution of every tiles exercise", () => {
     for (const ex of all) {
@@ -289,23 +228,8 @@ describe("answer checking", () => {
 
   it("checks typed pinyin and Spanish leniently", () => {
     const [w] = vocab.entries.filter((v) => v.id === "laoshi");
-    const pin = buildSession({ mode: "tonos", lessons: [], words: [] }, [w], c).find(
-      (e) => e.type === "typing",
-    );
-    const typing: Extract<Exercise, { type: "typing" }> =
-      pin?.type === "typing"
-        ? pin
-        : {
-            key: "k",
-            skill: "pinyin",
-            wordIds: [w.id],
-            instruction: "x",
-            type: "typing",
-            prompt: { kind: "text", text: "" },
-            mode: "pinyin",
-            answers: [w.pinyin],
-            solution: w.pinyin,
-          };
+    const typing = typePinyin(w);
+    if (typing.type !== "typing") throw new Error("not a typing exercise");
     expect(checkTyping(typing, "lao3 shi1").correct).toBe(true);
     const wrongTone = checkTyping(typing, "lao2shi1");
     expect(wrongTone.correct).toBe(false);
@@ -331,7 +255,7 @@ describe("answer checking", () => {
 });
 
 describe("session state machine", () => {
-  const list = buildSession({ mode: "tonos", lessons: [], words: [] }, vocab.entries, ctx(5));
+  const list = vocab.entries.slice(0, 6).map((w) => meaningChoice(w, ctx(5)));
 
   it("re-queues a wrong answer once in learning modes and awards XP", () => {
     let s = initialSession("leccion", list.slice(0, 2));
@@ -374,14 +298,6 @@ describe("session state machine", () => {
     }
     expect(s.phase).toBe("done");
     expect(s.lives).toBe(0);
-  });
-
-  it("grades exams on the Spanish 0-10 scale without feedback", () => {
-    let s = initialSession("examen", list.slice(0, 4));
-    for (const ok of [true, true, true, false])
-      s = sessionReducer(s, { type: "answer", result: { correct: ok } });
-    expect(s.phase).toBe("done");
-    expect(examGrade(s)).toBe(7.5);
   });
 });
 
@@ -526,7 +442,7 @@ describe("phrase sessions (phrases.ts)", () => {
   });
 
   it("only flashcards take the phrases flag", () => {
-    for (const mode of ["tonos", "infinito"] as const) {
+    for (const mode of ["leccion", "infinito"] as const) {
       const list = buildSession(phraseParams(mode), vocab.entries, ctx(1));
       expect(list.length).toBeGreaterThan(0);
       expect(list.some((ex) => ex.type === "phrasecard")).toBe(false);

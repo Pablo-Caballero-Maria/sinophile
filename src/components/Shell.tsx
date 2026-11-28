@@ -1,6 +1,6 @@
 "use client";
 /** App chrome: top bar with streak/XP and account, bottom tab bar on phones, side bar on wide screens. */
-import { BookOpen, ChartColumn, CloudOff, Dumbbell, Flame, House, LogIn, Settings, Zap } from "lucide-react";
+import { BookOpen, ChartColumn, CloudOff, Flame, House, LogIn, Settings, Zap } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
@@ -14,7 +14,6 @@ import { cn, Skeleton } from "./UI";
 
 const NAV = [
   { href: "/", label: "Inicio", icon: House },
-  { href: "/practicar", label: "Practicar", icon: Dumbbell },
   { href: "/diccionario", label: "Diccionario", icon: BookOpen },
   { href: "/progreso", label: "Progreso", icon: ChartColumn },
 ];

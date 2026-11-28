@@ -93,10 +93,14 @@ describe("partial saves", () => {
         ms: 1000,
         xpBonus: 5,
         maxCombo: 3,
-        exam: { id: "e1", date: "2026-11-04", lessons: [], total: 2, correct: 1, grade: 5, ms: 1 },
       },
       "2026-11-04",
     );
+    // Exams are no longer taken, but those stored by earlier versions still travel with the progress.
+    after = {
+      ...after,
+      exams: [{ id: "e1", date: "2026-11-04", lessons: [], total: 2, correct: 1, grade: 5, ms: 1 }],
+    };
     const patch = diffProgress(before, after);
     expect(Object.keys(patch.items)).toEqual(["ni:pinyin"]);
     expect(Object.keys(patch.days)).toEqual(["2026-11-04"]);

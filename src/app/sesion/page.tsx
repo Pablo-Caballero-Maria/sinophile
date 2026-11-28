@@ -1,5 +1,5 @@
 "use client";
-/** /sesion?modo=…&l=lessons&id=words&n=count&estilo=…&escritura=1&cara=…&frases=1 */
+/** /sesion?modo=…&l=lessons&id=words&n=count&estilo=…&cara=…&frases=1 */
 import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
 import { SessionRunner } from "@/components/session/Player";
@@ -9,18 +9,7 @@ import { needsPhrases } from "@/lib/exercises/generate";
 import { CARD_FRONTS, type SessionMode, type SessionParams } from "@/lib/exercises/types";
 import { useReady } from "@/lib/account/client";
 
-const MODES: SessionMode[] = [
-  "leccion",
-  "repaso",
-  "infinito",
-  "examen",
-  "escritura",
-  "tarjetas",
-  "escucha",
-  "pronunciacion",
-  "tonos",
-  "frases",
-];
+const MODES: SessionMode[] = ["leccion", "infinito", "tarjetas", "escritura"];
 const list = (v: string | null) => (v ? v.split(",").filter(Boolean) : []);
 
 function parseParams(sp: URLSearchParams): SessionParams {
@@ -33,7 +22,6 @@ function parseParams(sp: URLSearchParams): SessionParams {
     words: list(sp.get("id")),
     count: Number(sp.get("n")) || undefined,
     style: style === "guiado" || style === "libre" || style === "mixto" ? style : undefined,
-    withWriting: sp.get("escritura") === "1",
     front: CARD_FRONTS.find((f) => f === front),
     phrases: sp.get("frases") === "1",
   };

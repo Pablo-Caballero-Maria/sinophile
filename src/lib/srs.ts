@@ -43,8 +43,5 @@ export function review(
   return { b: box, d: next, s: prev.s + 1, c: prev.c + (correct ? 1 : 0), t: now };
 }
 
-export const isDue = (state: ItemState | undefined, today: string): boolean =>
-  !!state && state.s > 0 && state.d <= today;
-
 /** 0..1 */
 export const strength = (state: ItemState | undefined): number => (state ? state.b / MAX_BOX : 0);

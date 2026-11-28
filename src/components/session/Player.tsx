@@ -17,8 +17,7 @@ import {
   sessionReducer,
   xpFor,
 } from "@/lib/exercises/session";
-import { isNoisyMode } from "@/lib/exercises/silent";
-import type { AnswerResult, SessionMode, SessionParams } from "@/lib/exercises/types";
+import type { AnswerResult, SessionParams } from "@/lib/exercises/types";
 import { addPracticeXp, answer, progressStore } from "@/lib/progress/store";
 import { useSettings } from "@/lib/settings/store";
 import { playSound } from "@/lib/sound";
@@ -29,29 +28,8 @@ import { Button, ButtonLink, cn, EmptyState, ProgressBar } from "../UI";
 import { FeedbackBar } from "./Feedback";
 import { SessionSummary } from "./Summary";
 
-export const MODE_TITLES: Record<SessionMode, string> = {
-  leccion: "Lección",
-  repaso: "Repaso",
-  infinito: "Modo infinito",
-  examen: "Examen",
-  escritura: "Escritura",
-  tarjetas: "Tarjetas",
-  escucha: "Escucha",
-  pronunciacion: "Pronunciación",
-  tonos: "Tonos",
-  frases: "Frases",
-};
-
-const EMPTY_MESSAGES: Partial<Record<SessionMode, string>> = {
-  repaso: "Aún no has practicado ninguna palabra. ¡Empieza una lección!",
-  frases: "Estas palabras todavía no tienen frases en exercises.json.",
-};
-
 const NO_PHRASES_MESSAGE =
   "Todavía no hay frases reales con estas palabras. Se recogen solas en cada push a GitHub, y salen más con cada lección nueva.";
-
-const SILENT_MESSAGE =
-  "En modo silencioso no hay ejercicios de escucha ni de pronunciación. Desmarca la casilla en Practicar para hacerlos.";
 
 const speechInputSupported = () =>
   recognitionSupported() || (typeof MediaRecorder !== "undefined" && !!navigator.mediaDevices?.getUserMedia);
@@ -65,7 +43,7 @@ export function selectWords(params: SessionParams): VocabEntry[] {
 export function exitHrefFor(params: SessionParams) {
   if (params.lessons.length === 1) return `/leccion?id=${params.lessons[0]}`;
   if (params.words.length === 1) return `/palabra?id=${encodeURIComponent(params.words[0])}`;
-  return params.mode === "leccion" ? "/" : "/practicar";
+  return "/";
 }
 
 export function SessionRunner({
@@ -89,9 +67,7 @@ export function SessionRunner({
     phrases,
     progress: progressStore.get(),
     showPinyin: settings.showPinyin,
-    speaking:
-      !settings.silentMode &&
-      (params.mode === "pronunciacion" || (settings.speakingInLessons && speechInputSupported())),
+    speaking: !settings.silentMode && settings.speakingInLessons && speechInputSupported(),
     silent: settings.silentMode,
     sessionLength: settings.sessionLength,
     random: Math.random,
@@ -110,10 +86,10 @@ export function SessionRunner({
       exercise.wordIds.forEach((id, i) =>
         answer(id, exercise.skill, result.perWord?.[id] ?? result.correct, i === 0 ? xp : 0),
       );
-      playSound(params.mode === "examen" ? "tap" : result.correct ? "correct" : "wrong");
+      playSound(result.correct ? "correct" : "wrong");
       dispatch({ type: "answer", result });
     },
-    [exercise, params.mode, state],
+    [exercise, state],
   );
 
   const onPractice = useCallback(() => {
@@ -159,11 +135,7 @@ export function SessionRunner({
     return (
       <div className="mx-auto max-w-2xl px-4 pt-16">
         <EmptyState icon="🎉" title="Nada que practicar aquí">
-          {ctx.silent && isNoisyMode(params.mode)
-            ? SILENT_MESSAGE
-            : usesPhrases(params)
-              ? NO_PHRASES_MESSAGE
-              : (EMPTY_MESSAGES[params.mode] ?? "No hay palabras para esta selección.")}
+          {usesPhrases(params) ? NO_PHRASES_MESSAGE : "No hay palabras para esta selección."}
         </EmptyState>
         <ButtonLink href={exitHref} full>
           Volver
@@ -206,7 +178,7 @@ export function SessionRunner({
           {ctx.silent && (
             <VolumeX size={22} role="img" aria-label="Modo silencioso" className="shrink-0 text-muted" />
           )}
-          {state.combo >= 3 && params.mode !== "examen" && (
+          {state.combo >= 3 && (
             <span
               key={state.combo}
               className="animate-pop rounded-full bg-gold-soft px-2 py-0.5 text-sm font-black text-gold"
@@ -215,11 +187,6 @@ export function SessionRunner({
             </span>
           )}
         </div>
-        {params.mode === "examen" && (
-          <p className="mx-auto max-w-2xl px-4 text-sm font-semibold text-muted">
-            Pregunta {state.index + 1} de {state.queue.length}
-          </p>
-        )}
       </header>
 
       <main className="mx-auto w-full max-w-2xl px-4 pt-4 pb-48">

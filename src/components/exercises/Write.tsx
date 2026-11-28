@@ -2,18 +2,13 @@
 /**
  * Writing hanzi, one character at a time:
  *  - guided: Hanzi Writer quiz over the outline, checking stroke order live;
- *  - free: drawn from memory with no evaluation (free-draw.tsx);
- *  - graded (exams): blank grid; when done, the drawing is graded against the
- *    reference strokes and the real character + stroke-order animation are revealed.
+ *  - free: drawn from memory with no evaluation (FreeDraw.tsx).
  */
-import { Eraser, Eye, Undo2 } from "lucide-react";
+import { Eye } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
-import { gradeDrawing, type DrawingGrade } from "@/lib/drawing";
-import { loadStrokes, type StrokeData } from "@/lib/strokes";
 import { hanChars } from "@/lib/text";
-import { DrawingCanvas, type DrawingCanvasHandle } from "../DrawingCanvas";
-import { CharacterSvg, HanziQuiz, Pinyin, SpeakButton, StrokeOrder, themeColor } from "../Hanzi";
-import { Button, cn } from "../UI";
+import { HanziQuiz, Pinyin, SpeakButton, StrokeOrder } from "../Hanzi";
+import { Button } from "../UI";
 import { Footer, Instruction, type ExerciseProps } from "./Common";
 import { FreeDraw } from "./FreeDraw";
 import { boxSize, CharDots, type Write } from "./WriteShared";
@@ -78,132 +73,11 @@ function GuidedWrite({ exercise: ex, answered, onAnswer, onSkip }: ExerciseProps
   );
 }
 
-function GradedWrite({ exercise: ex, answered, onAnswer, onSkip }: ExerciseProps<Write>) {
-  const chars = hanChars(ex.word.hanzi);
-  const [index, setIndex] = useState(0);
-  const [strokeCount, setStrokeCount] = useState(0);
-  const [result, setResult] = useState<{ grade: DrawingGrade; data: StrokeData; colors: string[] } | null>(
-    null,
-  );
-  const passed = useRef<boolean[]>([]);
-  const canvas = useRef<DrawingCanvasHandle>(null);
-  const [size] = useState(boxSize);
-  const isLast = index === chars.length - 1;
-
-  const check = async () => {
-    const data = await loadStrokes(chars[index]);
-    const grade = gradeDrawing(canvas.current?.strokes() ?? [], size, data.medians);
-    const drawn = canvas.current?.strokes().length ?? 0;
-    const colors = Array.from({ length: drawn }, (_, i) => themeColor(grade.strokeOk[i] ? "ok" : "bad"));
-    setResult({ grade, data, colors });
-    passed.current[index] = grade.passed; // final answer is sent from the footer, so it can be overridden first
-  };
-
-  const finish = () => {
-    const ok = passed.current.filter(Boolean).length;
-    onAnswer({
-      correct: ok === chars.length,
-      note: chars.length > 1 ? `${ok}/${chars.length} caracteres bien escritos.` : undefined,
-    });
-  };
-
-  const accept = () => {
-    passed.current[index] = true;
-    setResult((r) => r && { ...r, grade: { ...r.grade, passed: true } });
-  };
-
-  const next = () => {
-    setIndex((i) => i + 1);
-    setResult(null);
-    setStrokeCount(0);
-  };
-
-  return (
-    <>
-      <Instruction>{ex.instruction}</Instruction>
-      <WordHeader ex={ex} />
-      <CharDots total={chars.length} index={index} />
-      <div className="flex flex-wrap items-start justify-center gap-4">
-        <div className="relative">
-          <DrawingCanvas
-            key={index}
-            ref={canvas}
-            size={size}
-            disabled={!!result}
-            strokeColors={result?.colors}
-            onChange={setStrokeCount}
-          />
-          {result && (
-            <CharacterSvg
-              data={result.data}
-              className="pointer-events-none absolute inset-0 animate-fade-in text-fg opacity-20"
-            />
-          )}
-        </div>
-        {result && (
-          <div className="flex animate-fade-in flex-col items-center gap-2">
-            <StrokeOrder char={chars[index]} size={Math.min(160, size / 2)} />
-            <p
-              className={cn(
-                "max-w-[12rem] text-center text-sm font-semibold",
-                result.grade.passed ? "text-ok" : "text-bad",
-              )}
-            >
-              {result.grade.strokeOk.filter(Boolean).length}/{result.grade.expected} trazos correctos
-              {result.grade.drawn !== result.grade.expected && ` (dibujaste ${result.grade.drawn})`}
-            </p>
-            {!result.grade.passed && !answered && (
-              <Button size="sm" variant="secondary" onClick={accept}>
-                Creo que estaba bien
-              </Button>
-            )}
-          </div>
-        )}
-      </div>
-      <Footer hidden={answered}>
-        {!result ? (
-          <>
-            <Button variant="ghost" onClick={onSkip}>
-              Ahora no
-            </Button>
-            <Button variant="secondary" aria-label="Deshacer" onClick={() => canvas.current?.undo()}>
-              <Undo2 size={20} />
-            </Button>
-            <Button variant="secondary" aria-label="Borrar" onClick={() => canvas.current?.clear()}>
-              <Eraser size={20} />
-            </Button>
-            <Button
-              variant="ok"
-              size="lg"
-              className="flex-1"
-              disabled={strokeCount === 0}
-              onClick={() => void check()}
-            >
-              Comprobar
-            </Button>
-          </>
-        ) : (
-          <Button
-            variant={result.grade.passed ? "ok" : "bad"}
-            size="lg"
-            full
-            onClick={isLast ? finish : next}
-          >
-            {isLast ? "Continuar" : "Siguiente carácter"}
-          </Button>
-        )}
-      </Footer>
-    </>
-  );
-}
-
 export function WriteExercise(props: ExerciseProps<Write>) {
   switch (props.exercise.style) {
     case "guided":
       return <GuidedWrite {...props} />;
     case "free":
       return <FreeDraw {...props} />;
-    case "graded":
-      return <GradedWrite {...props} />;
   }
 }

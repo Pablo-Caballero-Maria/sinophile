@@ -51,6 +51,3 @@ export const hanziWriterLoader = (
 ) => {
   loadStrokes(char).then(onLoad, onError);
 };
-
-/** SVG transform that maps the data's coordinates to a 0..1024 screen box. */
-export const STROKE_TRANSFORM = "scale(1, -1) translate(0, -900)";

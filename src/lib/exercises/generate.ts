@@ -12,10 +12,9 @@
  * exercises of phrases in with those of words: see phrases.ts.
  */
 import { pinyinEquals, toneVariants } from "../pinyin";
-import { isSeen, itemOf, wordMastery, dueItems, type Progress } from "../progress/model";
+import { isSeen, itemOf, wordMastery, type Progress } from "../progress/model";
 import { strength } from "../srs";
 import {
-  dayKey,
   hasHan,
   isPunctuation,
   normalizeLatin,
@@ -29,7 +28,7 @@ import {
 } from "../text";
 import type { CuratedExercise, Phrase, Sentence, Skill, VocabEntry, WordSet } from "../types";
 import { phraseCards, phraseDrill, phrasesInScope } from "./phrases";
-import { isNoisyExercise, isNoisyMode, reviewable } from "./silent";
+import { isNoisyExercise } from "./silent";
 import {
   CARD_FRONTS,
   type CardFront,
@@ -55,7 +54,6 @@ export interface GenContext {
   silent: boolean;
   sessionLength: number;
   random: () => number;
-  today?: string;
 }
 
 let counter = 0;
@@ -232,14 +230,13 @@ export function matchPairs(
   };
 }
 
-const WRITE_INSTRUCTIONS: Record<WriteStyle, (word: VocabEntry) => string> = {
-  guided: () => "Traza siguiendo el orden de los trazos",
-  free: () => "Dibuja de memoria",
-  graded: (word) => `Escribe de memoria: «${word.es}»`,
+const WRITE_INSTRUCTIONS: Record<WriteStyle, string> = {
+  guided: "Traza siguiendo el orden de los trazos",
+  free: "Dibuja de memoria",
 };
 
 export const write = (word: VocabEntry, style: WriteStyle): Exercise => ({
-  ...base(style === "guided" ? "write" : "draw", "writing", word, WRITE_INSTRUCTIONS[style](word)),
+  ...base(style === "guided" ? "write" : "draw", "writing", word, WRITE_INSTRUCTIONS[style]),
   type: "write",
   word,
   style,
@@ -251,14 +248,6 @@ export const speakWord = (word: VocabEntry): Exercise => ({
   hanzi: word.hanzi,
   pinyin: word.pinyin,
   translation: word.es,
-});
-
-export const speakSentence = (word: VocabEntry, sentence: Sentence): Exercise => ({
-  ...base("speak", "speaking", word, "Lee la frase en voz alta"),
-  type: "speak",
-  hanzi: sentence.zh.join(""),
-  pinyin: sentence.pinyin,
-  translation: sentence.es,
 });
 
 /** What each flashcard face asks, and the skill it trains (hearing the word is listening). */
@@ -494,46 +483,6 @@ function lessonSession(words: VocabEntry[], ctx: GenContext): Exercise[] {
   return [...opening, ...tail];
 }
 
-function reviewSession(words: VocabEntry[], ctx: GenContext): Exercise[] {
-  const byId = new Map(words.map((w) => [w.id, w]));
-  const due = reviewable(dueItems(ctx.progress, new Set(byId.keys()), ctx.today ?? dayKey()), ctx.silent)
-    .filter((d) => d.skill !== "speaking" || ctx.speaking)
-    .slice(0, ctx.sessionLength);
-  if (due.length > 0)
-    return shuffle(
-      due.map((d) => drillFor(byId.get(d.wordId)!, d.skill, ctx)),
-      ctx.random,
-    );
-  // Nothing due: practise the weakest words already seen.
-  const seen = weakestFirst(
-    words.filter((w) => isSeen(ctx.progress, w.id)),
-    ctx,
-  ).slice(0, ctx.sessionLength);
-  return seen.map((w) =>
-    drillFor(w, pick(["meaning", "listening", "pinyin", "sentences"] as Skill[], ctx.random), ctx),
-  );
-}
-
-function examSession(words: VocabEntry[], ctx: GenContext, count: number, withWriting: boolean): Exercise[] {
-  const kinds: ((w: VocabEntry) => Exercise | null)[] = [
-    (w) => reverseChoice(w, ctx),
-    (w) => typeMeaning(w, ctx),
-    (w) => listenChoice(w, ctx),
-    (w) => pinyinChoice(w, ctx),
-    (w) => pick([...curatedFor(w, ctx), listenMeaning(w, ctx)], ctx.random),
-    (w) => meaningChoice(w, ctx, false),
-    (w) => typePinyin(w),
-    (w) => (withWriting ? write(w, "graded") : listenMeaning(w, ctx)),
-  ];
-  const pool = shuffle(words, ctx.random);
-  const out: Exercise[] = [];
-  for (let i = 0; out.length < count && i < count * 3 && pool.length; i++) {
-    const exercise = kinds[i % kinds.length](pool[i % pool.length]);
-    if (exercise) out.push(exercise);
-  }
-  return shuffle(out, ctx.random);
-}
-
 /** Flashcards of whole real phrases (phrases.json) instead of words. */
 export const usesPhrases = (params: SessionParams): boolean => !!params.phrases && params.mode === "tarjetas";
 
@@ -544,7 +493,7 @@ export const needsPhrases = (params: SessionParams): boolean =>
 /** Builds a session: the whole queue, or the first exercise in infinite mode (then nextInfiniteExercise). */
 export function buildSession(params: SessionParams, words: VocabEntry[], ctx: GenContext): Exercise[] {
   if (usesPhrases(params)) return phraseFlashcards(params, ctx);
-  if (words.length === 0 || (ctx.silent && isNoisyMode(params.mode))) return [];
+  if (words.length === 0) return [];
   return assembleSession(params, words, ctx).map((exercise) => silenced(exercise, ctx));
 }
 
@@ -561,15 +510,11 @@ export const nextInfiniteExercise = (params: SessionParams, words: VocabEntry[],
 
 function assembleSession(params: SessionParams, words: VocabEntry[], ctx: GenContext): Exercise[] {
   const r = ctx.random;
-  const length = params.count ?? ctx.sessionLength;
   switch (params.mode) {
     case "leccion":
       return lessonSession(words, ctx);
-    case "repaso":
-      return reviewSession(words, ctx);
-    case "examen":
-      return examSession(words, ctx, params.count ?? 20, !!params.withWriting);
     case "escritura": {
+      const length = ctx.sessionLength;
       const style = params.style ?? "mixto";
       // Free drawing isn't graded, so it never changes a word's strength: without shuffling, every session would repeat the same words.
       const pool = style === "libre" ? shuffle(words, r) : weakestFirst(words, ctx, "writing");
@@ -589,38 +534,6 @@ function assembleSession(params: SessionParams, words: VocabEntry[], ctx: GenCon
       return weakestFirst(words, ctx)
         .slice(0, params.count ?? 20)
         .map((w) => flashcard(w, fixed ?? pick(fronts, r)));
-    }
-    case "escucha":
-      return weakestFirst(words, ctx, "listening")
-        .slice(0, length)
-        .map((w) => drillFor(w, "listening", ctx));
-    case "pronunciacion":
-      return shuffle(words, r)
-        .slice(0, length)
-        .map((w) => {
-          const examples = examplesOf(w, ctx);
-          return examples.length && r() < 0.35 ? speakSentence(w, pick(examples, r)) : speakWord(w);
-        });
-    case "tonos": {
-      const drills = weakestFirst(words, ctx, "pinyin")
-        .slice(0, length)
-        .map((w, i) => (i % 3 === 2 ? typePinyin(w) : pinyinChoice(w, ctx)));
-      const match = matchPairs(shuffle(words, r), ctx, "pinyin");
-      return match ? [match, ...drills] : drills;
-    }
-    case "frases": {
-      const list = shuffle(
-        words.flatMap((w) => curatedFor(w, ctx)),
-        r,
-      ).slice(0, length);
-      const dict = ctx.silent
-        ? []
-        : words.flatMap((w) =>
-            examplesOf(w, ctx)
-              .slice(0, 1)
-              .map((s) => dictation(w, s, ctx)),
-          );
-      return shuffle([...list, ...sample(dict, Math.max(2, Math.floor(length / 4)), r)], r).slice(0, length);
     }
     case "infinito":
       return [nextInfiniteExercise(params, words, ctx)];

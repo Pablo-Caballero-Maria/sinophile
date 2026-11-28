@@ -249,7 +249,7 @@ export default function ProgressPage() {
           );
         })}
         <p className="text-xs text-muted">
-          Dominio medio de tus palabras en cada área (sube con repasos espaciados en días distintos).
+          Dominio medio de tus palabras en cada área (sube al acertarlas en días distintos).
         </p>
       </Card>
 
@@ -270,38 +270,6 @@ export default function ProgressPage() {
           </Link>
         ))}
       </div>
-
-      <SectionTitle>
-        <span id="examenes" className="scroll-mt-20">
-          Exámenes
-        </span>
-      </SectionTitle>
-      {progress.exams.length ? (
-        <div className="flex flex-col gap-2">
-          {[...progress.exams].reverse().map((e) => (
-            <div key={e.id} className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3">
-              <span
-                className={cn("w-14 text-center text-2xl font-black", e.grade >= 5 ? "text-ok" : "text-bad")}
-              >
-                {e.grade.toLocaleString("es-ES")}
-              </span>
-              <span className="flex-1 text-sm">
-                <b>{formatDay(e.date.slice(0, 10))}</b> · {e.correct}/{e.total} correctas
-                <span className="block text-muted">
-                  {e.lessons.length ? `${e.lessons.length} lección(es)` : "Todas las lecciones"}
-                </span>
-              </span>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <p className="text-sm text-muted">
-          Aún no has hecho ningún examen.{" "}
-          <Link href="/practicar#examen" className="text-sky underline">
-            Hacer uno
-          </Link>
-        </p>
-      )}
 
       <SectionTitle>Récords</SectionTitle>
       <div className="grid grid-cols-2 gap-3">

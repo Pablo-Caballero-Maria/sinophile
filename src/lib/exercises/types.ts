@@ -35,10 +35,9 @@ interface Base {
 /**
  * How a hanzi is written:
  *  - guided: traced over the outline, with the stroke order checked live;
- *  - free: drawn from memory with no evaluation (the hanzi is revealed afterwards);
- *  - graded: drawn from memory and corrected automatically (exams need a mark).
+ *  - free: drawn from memory with no evaluation (the hanzi is revealed afterwards).
  */
-export type WriteStyle = "guided" | "free" | "graded";
+export type WriteStyle = "guided" | "free";
 
 export type Exercise =
   | (Base & { type: "intro"; word: VocabEntry; note?: string; example?: Sentence })
@@ -64,7 +63,7 @@ export type ExerciseType = Exercise["type"];
 /** What an exercise component reports when the learner answers. */
 export interface AnswerResult {
   correct: boolean;
-  /** Learner's answer as text (for feedback / exam review). */
+  /** Learner's answer as text (for the feedback). */
   given?: string;
   /** Correct solution as text. */
   solution?: string;
@@ -74,17 +73,8 @@ export interface AnswerResult {
   perWord?: Record<string, boolean>;
 }
 
-export type SessionMode =
-  | "leccion"
-  | "repaso"
-  | "infinito"
-  | "examen"
-  | "escritura"
-  | "tarjetas"
-  | "escucha"
-  | "pronunciacion"
-  | "tonos"
-  | "frases";
+/** A lesson (new words first), and the three practice modes of the home page. */
+export type SessionMode = "leccion" | "infinito" | "tarjetas" | "escritura";
 
 /**
  * What the front of a flashcard shows; the back shows the rest (hanzi, pinyin, Spanish and the
@@ -101,12 +91,10 @@ export interface SessionParams {
   lessons: string[];
   /** Specific word ids (overrides lessons). */
   words: string[];
-  /** Number of exercises (exam, flashcards…). */
+  /** Number of flashcards. */
   count?: number;
   /** Writing style. */
   style?: "guiado" | "libre" | "mixto";
-  /** Exam includes free writing. */
-  withWriting?: boolean;
   /** Flashcards: the face to show first; without it, a mix of every available face. */
   front?: CardFront;
   /** Flashcards: whole real phrases (phrases.json) instead of single words. */

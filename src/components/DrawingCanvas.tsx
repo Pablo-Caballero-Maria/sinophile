@@ -23,14 +23,11 @@ const lineWidth = (size: number) => Math.max(6, size / 26);
 export function DrawingCanvas({
   size,
   disabled,
-  strokeColors,
   onChange,
   ref,
 }: {
   size: number;
   disabled?: boolean;
-  /** Per-stroke colours (after grading). */
-  strokeColors?: string[];
   onChange?: (count: number) => void;
   ref?: Ref<DrawingCanvasHandle>;
 }) {
@@ -50,8 +47,8 @@ export function DrawingCanvas({
     ctx.lineJoin = "round";
     ctx.lineWidth = lineWidth(size);
     const fg = themeColor("fg");
-    strokes.current.forEach((stroke, i) => {
-      ctx.strokeStyle = strokeColors?.[i] ?? fg;
+    ctx.strokeStyle = fg;
+    strokes.current.forEach((stroke) => {
       ctx.beginPath();
       stroke.forEach((p, k) => {
         if (k === 0) ctx.moveTo(p.x, p.y);

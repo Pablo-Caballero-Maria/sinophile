@@ -1,39 +1,22 @@
 "use client";
-import {
-  Flame,
-  GraduationCap,
-  Infinity as InfinityIcon,
-  Layers,
-  PenLine,
-  RotateCcw,
-  TriangleAlert,
-  UserRound,
-} from "lucide-react";
+import { Flame, TriangleAlert, UserRound } from "lucide-react";
 import Link from "next/link";
-import { LESSONS, VOCAB_IDS, VOCAB_ISSUES } from "@/lib/data/vocab";
-import { reviewable } from "@/lib/exercises/silent";
-import {
-  dueItems,
-  isSeen,
-  lessonMastery,
-  lessonStars,
-  streakInfo,
-  type Progress,
-} from "@/lib/progress/model";
+import { LESSONS, VOCAB_ISSUES } from "@/lib/data/vocab";
+import { isSeen, lessonMastery, lessonStars, streakInfo, type Progress } from "@/lib/progress/model";
 import { useProgress } from "@/lib/progress/store";
 import { useSettings } from "@/lib/settings/store";
 import { useAccount, useReady, type AccountState } from "@/lib/account/client";
 import { dayKey } from "@/lib/text";
 import type { Lesson } from "@/lib/types";
+import { PracticeModes } from "@/components/PracticeModes";
 import { SilentModeCheckbox } from "@/components/SilentMode";
 import { VocabSummary } from "@/components/VocabSummary";
 import { ButtonLink, Card, cn, EmptyState, Ring, SectionTitle, Skeleton, Stars } from "@/components/UI";
 
-function recommendation(p: Progress, due: number): { label: string; href: string } | null {
+/** The next lesson with new words or, once they are all seen, the weakest one. */
+function recommendation(p: Progress): { label: string; href: string } | null {
   if (LESSONS.length === 0) return null;
   const fresh = LESSONS.find((l) => l.words.some((w) => !isSeen(p, w.id)));
-  if (due >= 5 || (!fresh && due > 0))
-    return { label: `Repasar ${due} pendientes`, href: "/sesion?modo=repaso" };
   if (fresh)
     return { label: `Continuar lección ${fresh.number}`, href: `/sesion?modo=leccion&l=${fresh.id}` };
   const weakest = [...LESSONS].sort((a, b) => lessonMastery(p, a) - lessonMastery(p, b))[0];
@@ -41,11 +24,10 @@ function recommendation(p: Progress, due: number): { label: string; href: string
 }
 
 function DailyCard({ progress }: { progress: Progress }) {
-  const { dailyGoal, silentMode } = useSettings();
+  const dailyGoal = useSettings((s) => s.dailyGoal);
   const today = progress.days[dayKey()]?.xp ?? 0;
   const streak = streakInfo(progress);
-  const due = reviewable(dueItems(progress, VOCAB_IDS), silentMode).length;
-  const next = recommendation(progress, due);
+  const next = recommendation(progress);
   const done = today >= dailyGoal;
   return (
     <Card className="flex flex-col gap-4">
@@ -151,19 +133,10 @@ function GuestNotice({ account }: { account: AccountState }) {
   );
 }
 
-const QUICK = [
-  { href: "/sesion?modo=repaso", label: "Repaso", icon: RotateCcw, color: "text-sky" },
-  { href: "/sesion?modo=infinito", label: "Infinito", icon: InfinityIcon, color: "text-brand" },
-  { href: "/practicar#examen", label: "Examen", icon: GraduationCap, color: "text-gold" },
-  { href: "/sesion?modo=escritura", label: "Escritura", icon: PenLine, color: "text-ok" },
-  { href: "/sesion?modo=tarjetas", label: "Tarjetas", icon: Layers, color: "text-accent-orange" },
-];
-
 export default function HomePage() {
   const ready = useReady();
   const account = useAccount();
   const progress = useProgress();
-  const silentMode = useSettings((s) => s.silentMode);
 
   if (LESSONS.length === 0) {
     return (
@@ -175,7 +148,6 @@ export default function HomePage() {
   }
 
   const current = LESSONS.find((l) => l.words.some((w) => !isSeen(progress, w.id)));
-  const due = ready ? reviewable(dueItems(progress, VOCAB_IDS), silentMode).length : 0;
 
   return (
     <div className="animate-fade-in">
@@ -193,24 +165,14 @@ export default function HomePage() {
 
       {ready ? <DailyCard progress={progress} /> : <Skeleton className="h-48 rounded-3xl" />}
 
-      <div className="mt-4 grid grid-cols-5 gap-2">
-        {QUICK.map(({ href, label, icon: Icon, color }) => (
-          <Link
-            key={href}
-            href={href}
-            className="relative flex flex-col items-center gap-1 rounded-2xl border border-line bg-surface py-3 text-xs font-bold hover:bg-surface-2"
-          >
-            <Icon size={24} className={color} />
-            {label}
-            {label === "Repaso" && due > 0 && (
-              <span className="absolute -top-1 -right-1 min-w-6 rounded-full bg-brand px-1.5 text-center text-xs leading-6 text-white">
-                {due}
-              </span>
-            )}
-          </Link>
-        ))}
-      </div>
       <SilentModeCheckbox className="mt-3" />
+
+      <SectionTitle>
+        <span id="practicar" className="scroll-mt-20">
+          Practicar
+        </span>
+      </SectionTitle>
+      <PracticeModes />
 
       <SectionTitle>Tu vocabulario</SectionTitle>
       <VocabSummary />

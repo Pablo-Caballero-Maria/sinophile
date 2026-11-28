@@ -20,8 +20,8 @@ y Trainchinese.
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![MongoDB Atlas](https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-desplegada-000000?logo=vercel)
-![Vitest](https://img.shields.io/badge/Vitest-218_tests-6E9F18?logo=vitest&logoColor=white)
-![Playwright](https://img.shields.io/badge/Playwright-24_tests_e2e-2EAD33?logo=playwright&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-200_tests-6E9F18?logo=vitest&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-25_tests_e2e-2EAD33?logo=playwright&logoColor=white)
 ![Better Auth](https://img.shields.io/badge/Better_Auth-cuentas-000000)
 ![PWA](https://img.shields.io/badge/PWA-funciona_sin_conexi%C3%B3n-5A0FC8?logo=pwa&logoColor=white)
 ![Zod](https://img.shields.io/badge/Zod-4-3E67B1?logo=zod&logoColor=white)
@@ -36,7 +36,7 @@ y Trainchinese.
 [Registro de cambios](CHANGELOG.md) ·
 [Resumen en mi portfolio](https://pablo-caballero.vercel.app/projects/sinophile)
 
-<img src="docs/img/inicio.webp" alt="Inicio de sinophile: meta diaria, racha, modos de práctica y el resumen de vocabulario" width="820">
+<img src="docs/img/inicio.webp" alt="Inicio de sinophile: meta diaria, racha y los tres modos de práctica" width="820">
 
 </div>
 
@@ -105,9 +105,10 @@ flowchart LR
 
 ## Funcionalidades
 
-- **Lecciones** con introducción de palabras nuevas, **repetición espaciada** (cajas de Leitner por
-  palabra × destreza), repaso inteligente, modo infinito (3 vidas), exámenes con nota de 0 a 10 y
-  tarjetas.
+- **Lecciones** con introducción de palabras nuevas y **repetición espaciada** (cajas de Leitner por
+  palabra × destreza: las palabras más débiles salen antes y más a menudo).
+- **Tres modos de práctica**, en Inicio (con las lecciones que quieras) y en cada lección: **modo
+  infinito** (3 vidas), **tarjetas** y **escritura de hanzi**.
 - **Tarjetas** (_flashcards_) que empiezan por la cara que elijas: la palabra en español (detrás, el
   hanzi, el pinyin y el botón de pronunciación), el hanzi, el pinyin o su sonido (detrás, el resto), o
   una mezcla. La de sonido no se ofrece en modo silencioso.
@@ -117,18 +118,17 @@ flowchart LR
   «EN»). Se practican en **tarjetas de frases** (con las mismas caras), y el **modo infinito** las
   mezcla con los ejercicios de palabras (más o menos uno de cada cuatro): qué significa, cómo se dice,
   cuál has oído y dictado con fichas. Cada tarjeta enlaza a su fuente.
-- **Ejercicios**: significado, español→chino, escucha, dictado de frases, pinyin y tonos (elegir y
-  escribir), emparejar, rellenar huecos, traducir con fichas en ambas direcciones, diálogos, preguntas,
-  pronunciación (reconocimiento de voz o grabación + comparación) y escritura de hanzi:
+- **Ejercicios** de las lecciones y del modo infinito: significado, español→chino, escucha, dictado de
+  frases, pinyin y tonos (elegir y escribir), emparejar, rellenar huecos, traducir con fichas en ambas
+  direcciones, diálogos, preguntas, pronunciación (reconocimiento de voz o grabación + comparación, si se
+  activa en Ajustes) y escritura de hanzi:
   - **guiada**, con el orden de trazos de Hanzi Writer;
   - **libre**, pensada para iPad + Apple Pencil: ves la palabra en español, la dibujas en un lienzo en
     blanco y se revela el hanzi, sin corrección, con la opción de repetirla o pasar a la siguiente; da XP
-    pero no cuenta para la precisión ni para la repetición espaciada. La escritura de memoria de los
-    exámenes sí se corrige trazo a trazo, porque el examen necesita una nota.
-- **Modo silencioso**, para practicar rodeado de gente: una casilla en Inicio, Practicar y cada lección
-  (también en Ajustes → Audio y voz) que quita los ejercicios de escucha y de pronunciación y apaga todos
-  los sonidos. Los modos Escucha y Pronunciación desaparecen mientras está marcada, y se guarda con los
-  ajustes de la cuenta.
+    pero no cuenta para la precisión ni para la repetición espaciada.
+- **Modo silencioso**, para practicar rodeado de gente: una casilla en Inicio y en cada lección (también
+  en Ajustes → Audio y voz) que quita los ejercicios de escucha y de pronunciación y la cara de sonido de
+  las tarjetas y apaga todos los sonidos; se guarda con los ajustes de la cuenta.
 - **Tu vocabulario** (en Inicio): cuántas palabras conoces, cuántas de ellas son del **HSK 2 del HSK
   3.0** y qué parte conoces ya, con la lista de sus 500 palabras (las 300 del nivel 1 y las 200 del nivel
   2 del temario de 2025), por nivel y filtrada (todas, conocidas o por aprender). Una palabra cuenta como
@@ -362,7 +362,8 @@ flowchart LR
 scripts/          prepare-data (genera los datos), data-files (lee data/), diccionario, iconos,
                   build-phrases + phrases/ (las frases reales: fuentes, descargas, segmentación, pinyin)
 src/
-  app/            páginas: inicio, leccion, practicar, sesion, diccionario, palabra, progreso, ajustes, cuenta
+  app/            páginas: inicio (con los modos de práctica), leccion, sesion, diccionario, palabra, progreso,
+                  ajustes, cuenta
   app/api/        rutas de la API (cuentas, progreso, ajustes)
   app/~offline/   lo que se ve sin conexión en una página aún no guardada
   app/serwist/    el service worker (/serwist/sw.js), construido con Serwist
@@ -380,7 +381,7 @@ src/
     settings/     ajustes (modelo + store en memoria) y tema claro/oscuro
     pinyin.ts     tonos, comparación tolerante, división en sílabas (con erhua)
     srs.ts        repetición espaciada
-    drawing.ts    dibujo a mano: corrección (exámenes) y conversión de trazos a SVG
+    drawing.ts    dibujo a mano: conversión de trazos a SVG
     speech.ts     voz (TTS) y reconocimiento
     dictionary.ts búsqueda
     hsk.ts        comparación del vocabulario con la lista del HSK 2 (HSK 3.0)

@@ -1,10 +1,10 @@
 /**
  * Session state machine (pure; the player component performs side effects).
  *
- * answer → feedback → next … → done.  Wrong answers are re-queued once at the
- * end in learning modes (Duolingo-style); infinite mode has 3 lives; exams give
- * no feedback until the end. Ungraded exercises (free drawing) skip the feedback:
- * they earn flat XP and count as practice, never for or against accuracy.
+ * answer → feedback → next … → done.  Wrong answers of a lesson are re-queued once
+ * at the end (Duolingo-style); infinite mode has 3 lives. Ungraded exercises (free
+ * drawing) skip the feedback: they earn flat XP and count as practice, never for or
+ * against accuracy.
  */
 import type { AnswerResult, Exercise, SessionMode } from "./types";
 
@@ -42,7 +42,7 @@ export type SessionAction =
   | { type: "skip" }
   | { type: "restart"; queue: Exercise[] };
 
-const REQUEUE_MODES: SessionMode[] = ["leccion", "repaso", "escucha", "tonos", "frases"];
+const REQUEUE_MODES: SessionMode[] = ["leccion"];
 export const MAX_LIVES = 3;
 /** XP for finishing an ungraded exercise. */
 export const PRACTICE_XP = 5;
@@ -74,7 +74,7 @@ export function xpFor(s: SessionState, exercise: Exercise, correct: boolean): nu
   if (exercise.type === "flashcard" || exercise.type === "phrasecard") return 5;
   const isRetry = s.queue.indexOf(exercise) !== s.index; // re-queued copy of an earlier failure
   const base = isRetry ? 5 : 10;
-  const comboBonus = s.mode !== "examen" && s.combo + 1 >= 5 ? 5 : 0;
+  const comboBonus = s.combo + 1 >= 5 ? 5 : 0;
   return base + comboBonus;
 }
 
@@ -93,7 +93,7 @@ export function sessionReducer(s: SessionState, action: SessionAction): SessionS
         exercise.type !== "write" &&
         exercise.type !== "speak";
       const lives = s.lives === null ? null : correct ? s.lives : s.lives - 1;
-      const next: SessionState = {
+      return {
         ...s,
         queue: requeue ? [...s.queue, exercise] : s.queue,
         retried: requeue ? [...s.retried, exercise.key] : s.retried,
@@ -108,8 +108,6 @@ export function sessionReducer(s: SessionState, action: SessionAction): SessionS
         log: [...s.log, { exercise, result: action.result }],
         phase: "feedback",
       };
-      // Exams move on silently; results are revealed at the end.
-      return s.mode === "examen" ? advance(next) : next;
     }
     case "next":
       return advance(action.more ? { ...s, queue: [...s.queue, action.more] } : s);
@@ -133,7 +131,3 @@ function advance(s: SessionState): SessionState {
 /** Accuracy 0-100 over graded answers. */
 export const accuracy = (s: SessionState): number =>
   s.answered ? Math.round((s.correct / s.answered) * 100) : 100;
-
-/** Spanish 0-10 grade for exams, one decimal. */
-export const examGrade = (s: SessionState): number =>
-  s.answered ? Math.round((s.correct / s.answered) * 100) / 10 : 0;

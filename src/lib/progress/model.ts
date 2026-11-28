@@ -6,7 +6,7 @@
  * per-item timestamps, so two devices (or a partial update, see diffProgress)
  * can be merged with max / last-writer-wins.
  */
-import { MAX_BOX, review, strength, isDue, type ItemState } from "../srs.ts";
+import { MAX_BOX, review, strength, type ItemState } from "../srs.ts";
 import { addDays, dayKey } from "../text.ts";
 import type { Lesson, Skill, VocabEntry } from "../types.ts";
 
@@ -27,6 +27,7 @@ export interface LessonStats {
   last: string;
 }
 
+/** An exam of the versions of the app that had them (up to 1.3): kept so stored progress isn't lost. */
 export interface ExamRecord {
   id: string;
   date: string;
@@ -271,7 +272,6 @@ export interface SessionSummaryInput {
   xpBonus: number;
   maxCombo: number;
   infiniteScore?: number;
-  exam?: ExamRecord;
 }
 
 export function recordSession(p: Progress, s: SessionSummaryInput, today = dayKey()): Progress {
@@ -292,7 +292,6 @@ export function recordSession(p: Progress, s: SessionSummaryInput, today = dayKe
       [today]: { ...day, xp: day.xp + s.xpBonus, sessions: day.sessions + 1, ms: day.ms + s.ms },
     },
     lessons,
-    exams: s.exam ? [...p.exams, s.exam] : p.exams,
     records: {
       infinite: Math.max(p.records.infinite, s.infiniteScore ?? 0),
       combo: Math.max(p.records.combo, s.maxCombo),
@@ -365,23 +364,6 @@ export function lessonStars(p: Progress, lesson: Lesson): number {
   if (!lesson.words.every((w) => isSeen(p, w.id))) return 0;
   const m = lessonMastery(p, lesson);
   return m >= 2 / 3 ? 3 : m >= 1 / 3 ? 2 : 1;
-}
-
-export interface DueItem {
-  wordId: string;
-  skill: Skill;
-  item: ItemState;
-}
-
-/** Items due for review today (only for words still present in the vocabulary). */
-export function dueItems(p: Progress, vocabIds: Set<string>, today = dayKey()): DueItem[] {
-  return Object.entries(p.items)
-    .map(([key, item]) => {
-      const sep = key.lastIndexOf(":");
-      return { wordId: key.slice(0, sep), skill: key.slice(sep + 1) as Skill, item };
-    })
-    .filter((d) => vocabIds.has(d.wordId) && isDue(d.item, today))
-    .sort((a, b) => a.item.d.localeCompare(b.item.d) || a.item.b - b.item.b);
 }
 
 /** Correct answers per skill (all time). */

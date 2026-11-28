@@ -31,6 +31,10 @@ const baseConfig = (phase: string): NextConfig => ({
   images: { unoptimized: true },
   reactStrictMode: true,
   poweredByHeader: false,
+  // Practice used to have its own page: its modes are now on the home page.
+  async redirects() {
+    return [{ source: "/practicar", destination: "/#practicar", permanent: true }];
+  },
   async headers() {
     const options = { ...SITE_SECURITY, ...deploymentOptions(), dev: phase === PHASE_DEVELOPMENT_SERVER };
     return [{ source: "/(.*)", headers: securityHeaders(options) }];

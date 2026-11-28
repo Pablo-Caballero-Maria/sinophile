@@ -20,7 +20,7 @@ repositorio.
   mantienen sus frases anteriores, se sube el resto y el workflow acaba en rojo para avisar. Las descargas
   quedan en `.cache/phrases/` (y OpenSubtitles, en la caché de Actions); `data/phrases-blocklist.txt`
   quita las frases que estén mal.
-- **Tarjetas de frases** (Practicar → Tarjetas → Frases), con las mismas caras que las de palabras
+- **Tarjetas de frases** (Inicio → Tarjetas → Frases), con las mismas caras que las de palabras
   (traducción, hanzi, pinyin o sonido) y un enlace a la fuente de cada frase.
 - **Frases en el modo infinito**: más o menos uno de cada cuatro ejercicios es de una frase de las
   lecciones elegidas (qué significa, cómo se dice una traducción, cuál has oído o dictado con fichas; sin
@@ -32,6 +32,19 @@ repositorio.
 - **Lección 7**: 原子笔 (la palabra de Taiwán) pasa a ser 圆珠笔 (yuánzhūbǐ), y 橡皮擦, 橡皮 (xiàngpí), las
   de China continental, en el vocabulario, las frases y los ejercicios; las notas mencionan las de
   Taiwán. Conservan sus ids, así que no se pierde el progreso.
+- **Solo tres modos de práctica, en Inicio**: modo infinito, tarjetas y escritura de hanzi, con sus
+  opciones (las lecciones que practicar, palabras o frases y la cara de las tarjetas, escritura guiada,
+  libre o ambas). Cada lección enlaza a los tres con sus palabras, y las lecciones siguen presentando las
+  palabras nuevas. `/practicar` lleva a esa sección de Inicio.
+- La ficha de cada palabra muestra los aciertos por destreza en lugar de la fecha del próximo repaso.
+
+### Eliminado
+
+- La pestaña y la página **Practicar**.
+- Los modos **Repaso** (con «Repaso inteligente» y «Repasar N pendientes»), **Examen** (con su historial
+  en Progreso, sus dos logros y la escritura corregida trazo a trazo, que solo usaba él), **Escucha**,
+  **Pronunciación**, **Pinyin y tonos** y **Frases** (huecos, traducciones y diálogos, que siguen saliendo
+  en las lecciones y en el modo infinito). Los exámenes ya hechos se conservan en la cuenta.
 
 ## [1.3.0] - 2026-11-26
 

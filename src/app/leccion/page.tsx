@@ -1,15 +1,5 @@
 "use client";
-import {
-  ChevronRight,
-  GraduationCap,
-  Headphones,
-  Layers,
-  Mic,
-  MessageSquareText,
-  Music,
-  PenLine,
-  type LucideIcon,
-} from "lucide-react";
+import { ChevronRight, Infinity as InfinityIcon, Layers, PenLine, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
@@ -26,20 +16,16 @@ import {
   Stars,
 } from "@/components/UI";
 import { LESSON_BY_ID } from "@/lib/data/vocab";
-import { isNoisyMode } from "@/lib/exercises/silent";
 import type { SessionMode } from "@/lib/exercises/types";
 import { lessonMastery, lessonStars, wordMastery } from "@/lib/progress/model";
 import { useProgress } from "@/lib/progress/store";
-import { useSettings } from "@/lib/settings/store";
 import { useReady } from "@/lib/account/client";
 
+/** The practice modes, with this lesson's words (their options are on the home page). */
 const MODES: { modo: SessionMode; label: string; icon: LucideIcon; color: string }[] = [
-  { modo: "escritura", label: "Escritura", icon: PenLine, color: "text-ok" },
+  { modo: "infinito", label: "Infinito", icon: InfinityIcon, color: "text-brand" },
   { modo: "tarjetas", label: "Tarjetas", icon: Layers, color: "text-accent-orange" },
-  { modo: "escucha", label: "Escucha", icon: Headphones, color: "text-sky" },
-  { modo: "pronunciacion", label: "Pronunciación", icon: Mic, color: "text-brand" },
-  { modo: "tonos", label: "Tonos", icon: Music, color: "text-accent-blue" },
-  { modo: "frases", label: "Frases", icon: MessageSquareText, color: "text-gold" },
+  { modo: "escritura", label: "Escritura", icon: PenLine, color: "text-ok" },
 ];
 
 function LessonView() {
@@ -47,7 +33,6 @@ function LessonView() {
   const lesson = LESSON_BY_ID.get(id);
   const ready = useReady();
   const progress = useProgress();
-  const silentMode = useSettings((s) => s.silentMode);
 
   if (!lesson)
     return (
@@ -76,23 +61,18 @@ function LessonView() {
         <ButtonLink href={`/sesion?modo=leccion&l=${lesson.id}`} size="lg" full>
           Practicar lección
         </ButtonLink>
-        <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
-          {MODES.filter(({ modo }) => !silentMode || !isNoisyMode(modo)).map(
-            ({ modo, label, icon: Icon, color }) => (
-              <Link
-                key={modo}
-                href={`/sesion?modo=${modo}&l=${lesson.id}`}
-                className="flex flex-col items-center gap-1 rounded-2xl border border-line py-3 text-xs font-bold hover:bg-surface-2"
-              >
-                <Icon size={22} className={color} />
-                {label}
-              </Link>
-            ),
-          )}
+        <div className="grid grid-cols-3 gap-2">
+          {MODES.map(({ modo, label, icon: Icon, color }) => (
+            <Link
+              key={modo}
+              href={`/sesion?modo=${modo}&l=${lesson.id}`}
+              className="flex flex-col items-center gap-1 rounded-2xl border border-line py-3 text-xs font-bold hover:bg-surface-2"
+            >
+              <Icon size={22} className={color} />
+              {label}
+            </Link>
+          ))}
         </div>
-        <ButtonLink href={`/sesion?modo=examen&l=${lesson.id}&n=20`} variant="secondary" full>
-          <GraduationCap size={20} className="text-gold" /> Examen de la lección
-        </ButtonLink>
       </Card>
 
       <SectionTitle>Palabras</SectionTitle>

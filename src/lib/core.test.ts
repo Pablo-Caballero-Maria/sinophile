@@ -10,9 +10,8 @@ import {
   streakInfo,
   totalXp,
   lessonStars,
-  dueItems,
 } from "./progress/model";
-import { LESSONS, VOCAB } from "./data/vocab";
+import { LESSONS } from "./data/vocab";
 
 describe("text helpers", () => {
   it("normalises Spanish and Chinese", () => {
@@ -79,13 +78,12 @@ describe("progress model", () => {
     expect(mergeProgress(merged, merged)).toEqual(merged);
   });
 
-  it("computes stars and due items for the real lesson", () => {
+  it("computes stars and schedules the next review of the real lesson", () => {
     const lesson = LESSONS[0];
     let p = emptyProgress();
     expect(lessonStars(p, lesson)).toBe(0);
     for (const w of lesson.words) p = recordAnswer(p, w.id, "meaning", true, 10, "2026-11-03");
     expect(lessonStars(p, lesson)).toBe(1);
-    expect(dueItems(p, new Set(VOCAB.map((v) => v.id)), "2026-11-03")).toHaveLength(0);
-    expect(dueItems(p, new Set(VOCAB.map((v) => v.id)), "2026-11-04")).toHaveLength(lesson.words.length);
+    for (const w of lesson.words) expect(p.items[`${w.id}:meaning`]!.d > "2026-11-03").toBe(true);
   });
 });

@@ -1,7 +1,7 @@
 "use client";
 /** /palabra?id=<vocab id>  or  /palabra?h=<hanzi>  — word details, strokes, examples, progress. */
 import { useQuery } from "@tanstack/react-query";
-import { Copy, Languages, Mic, PenLine } from "lucide-react";
+import { Copy, Languages, PenLine } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
@@ -33,10 +33,9 @@ import { LESSON_BY_ID, VOCAB, VOCAB_BY_ID, vocabByHanzi } from "@/lib/data/vocab
 import { lookup } from "@/lib/dictionary";
 import { itemOf } from "@/lib/progress/model";
 import { useProgress } from "@/lib/progress/store";
-import { useSettings } from "@/lib/settings/store";
 import { useReady } from "@/lib/account/client";
 import { MAX_BOX } from "@/lib/srs";
-import { formatDay, hanChars } from "@/lib/text";
+import { hanChars } from "@/lib/text";
 import { translationQuery } from "@/lib/translate";
 import { SKILLS, type Sentence } from "@/lib/types";
 import { useCedict } from "@/lib/use-cedict";
@@ -71,7 +70,6 @@ function CharacterCard({ char, definition }: { char: string; definition?: string
 }
 
 function WordView() {
-  const silentMode = useSettings((s) => s.silentMode);
   const sp = useSearchParams();
   const ready = useReady();
   const progress = useProgress();
@@ -159,16 +157,14 @@ function WordView() {
       </Card>
 
       {word ? (
-        <div className={cn("mt-4 grid gap-3", !silentMode && "grid-cols-2")}>
-          <ButtonLink href={`/sesion?modo=escritura&estilo=mixto&id=${word.id}`} variant="ok">
-            <PenLine size={20} /> Escribir
-          </ButtonLink>
-          {!silentMode && (
-            <ButtonLink href={`/sesion?modo=pronunciacion&id=${word.id}`} variant="secondary">
-              <Mic size={20} className="text-brand" /> Pronunciar
-            </ButtonLink>
-          )}
-        </div>
+        <ButtonLink
+          href={`/sesion?modo=escritura&estilo=mixto&id=${word.id}`}
+          variant="ok"
+          full
+          className="mt-4"
+        >
+          <PenLine size={20} /> Escribir
+        </ButtonLink>
       ) : (
         pinyin && (
           <Button
@@ -230,7 +226,7 @@ function WordView() {
                     <span className="w-32 text-sm font-semibold">{skill.label}</span>
                     <ProgressBar value={(item?.b ?? 0) / MAX_BOX} className="flex-1" barClassName="bg-gold" />
                     <span className="w-24 text-right text-xs text-muted">
-                      {item ? `repaso ${formatDay(item.d, false)}` : "sin practicar"}
+                      {item ? `${item.c}/${item.s} aciertos` : "sin practicar"}
                     </span>
                   </div>
                 );

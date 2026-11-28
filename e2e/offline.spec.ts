@@ -15,7 +15,7 @@ async function esperarServiceWorker(page: Page) {
   });
   await expect
     .poll(() => page.evaluate(async () => (await (await caches.open("pages")).keys()).length))
-    .toBeGreaterThanOrEqual(9);
+    .toBeGreaterThanOrEqual(8); // OFFLINE_PAGES (src/sw/pages.ts)
 }
 
 test.describe("sin conexión", () => {
