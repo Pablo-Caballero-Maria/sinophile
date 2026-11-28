@@ -2,7 +2,7 @@
 /** Short synthesised UI sounds (Web Audio, no audio files). */
 import { settingsStore } from "./settings/store";
 
-type SoundName = "correct" | "wrong" | "complete" | "tap";
+type SoundName = "correct" | "wrong" | "tap";
 
 const NOTES: Record<SoundName, [frequency: number, start: number, duration: number][]> = {
   correct: [
@@ -12,12 +12,6 @@ const NOTES: Record<SoundName, [frequency: number, start: number, duration: numb
   wrong: [
     [220, 0, 0.18],
     [180, 0.12, 0.22],
-  ],
-  complete: [
-    [523, 0, 0.14],
-    [659, 0.12, 0.14],
-    [784, 0.24, 0.14],
-    [1047, 0.36, 0.3],
   ],
   tap: [[520, 0, 0.05]],
 };

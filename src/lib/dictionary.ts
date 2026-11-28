@@ -1,14 +1,14 @@
 /**
- * Search over your vocabulary (instant, Spanish) and CC-CEDICT (lazy-loaded,
- * English glosses). Queries can be hanzi, pinyin (with or without tones/numbers)
- * or Spanish/English words.
+ * Search over your vocabulary (instant, Spanish) and CC-CEDICT (English glosses). Queries can be
+ * hanzi, pinyin (with or without tones/numbers) or Spanish/English words.
+ *
+ * Pure functions: the page searches the vocabulary itself, and the data worker (src/worker/)
+ * downloads, indexes and searches CC-CEDICT's 108 000 entries off the main thread.
  */
-import { queryOptions } from "@tanstack/react-query";
-import { fetchJson } from "./data/fetch-json";
-import { canonicalPinyin, stripTones } from "./pinyin";
-import { hasHan, normalizeLatin } from "./text";
-import type { DictEntry, VocabEntry } from "./types";
-import { z } from "./zod";
+import { canonicalPinyin, stripTones } from "./pinyin.ts";
+import { hasHan, normalizeLatin } from "./text.ts";
+import type { DictEntry, VocabEntry } from "./types.ts";
+import { z } from "./zod.ts";
 
 interface Indexed {
   entry: DictEntry;
@@ -35,17 +35,17 @@ export const indexVocab = (vocab: VocabEntry[]): Indexed[] =>
 
 export type DictIndex = Indexed[];
 
-/** public/data/cedict.json: [hanzi, pinyin, English glosses] per entry (scripts/prepare-data.ts). */
+/** Where CC-CEDICT is served (public/data/cedict.json, ~3 MB gzip, written by scripts/prepare-data.ts). */
+export const CEDICT_URL = "/data/cedict.json";
+
+/** public/data/cedict.json: [hanzi, pinyin, English glosses] per entry. */
 export const cedictFileSchema = z.object({ entries: z.array(z.tuple([z.string(), z.string(), z.string()])) });
 
-/** CC-CEDICT (~3 MB gzip), downloaded, checked and indexed once, when first needed. */
-export const cedictQuery = queryOptions({
-  queryKey: ["cedict"],
-  queryFn: async (): Promise<DictIndex> =>
-    cedictFileSchema
-      .parse(await fetchJson("/data/cedict.json"))
-      .entries.map(([hanzi, pinyin, meaning]) => index({ hanzi, pinyin, meaning, source: "cedict" })),
-});
+/** Checks a downloaded CC-CEDICT (throws if it isn't one) and indexes it. */
+export const indexCedict = (raw: unknown): DictIndex =>
+  cedictFileSchema
+    .parse(raw)
+    .entries.map(([hanzi, pinyin, meaning]) => index({ hanzi, pinyin, meaning, source: "cedict" }));
 
 /** Relevance score of an entry for a query (0 = no match). */
 function score(
@@ -122,6 +122,13 @@ export function segmentText(text: string, known: Set<string>, maxLength = 4): st
   return out;
 }
 
-/** Exact headword lookups (for the word page and sentence tokens). */
-export const lookup = (items: DictIndex, hanzi: string): DictEntry[] =>
-  items.filter((i) => i.entry.hanzi === hanzi).map((i) => i.entry);
+/** The entries of each headword, for exact lookups (the word page and its characters). */
+export function byHeadword(items: DictIndex): Map<string, DictEntry[]> {
+  const map = new Map<string, DictEntry[]>();
+  for (const { entry } of items) {
+    const list = map.get(entry.hanzi);
+    if (list) list.push(entry);
+    else map.set(entry.hanzi, [entry]);
+  }
+  return map;
+}

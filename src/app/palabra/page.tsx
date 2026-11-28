@@ -1,7 +1,7 @@
 "use client";
-/** /palabra?id=<vocab id>  or  /palabra?h=<hanzi>  — word details, strokes, examples, progress. */
+/** /palabra?id=<vocab id>  or  /palabra?h=<hanzi>  — word details, strokes, examples, answers per skill. */
 import { useQuery } from "@tanstack/react-query";
-import { Copy, Languages, PenLine } from "lucide-react";
+import { Copy, Languages, PenLine, Shuffle } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
@@ -29,19 +29,29 @@ import {
 } from "@/components/UI";
 import { suggestId, vocabLine } from "@/lib/data/format";
 import { useExercises } from "@/lib/data/remote";
+import { DEFAULT_PRACTICE, practiceQuery } from "@/lib/exercises/config";
 import { LESSON_BY_ID, VOCAB, VOCAB_BY_ID, vocabByHanzi } from "@/lib/data/vocab";
-import { lookup } from "@/lib/dictionary";
 import { itemOf } from "@/lib/progress/model";
 import { useProgress } from "@/lib/progress/store";
 import { useReady } from "@/lib/account/client";
-import { MAX_BOX } from "@/lib/srs";
 import { hanChars } from "@/lib/text";
 import { translationQuery } from "@/lib/translate";
 import { SKILLS, type Sentence } from "@/lib/types";
-import { useCedict } from "@/lib/use-cedict";
+import { useDefinitions } from "@/lib/use-dictionary";
 
-function CharacterCard({ char, definition }: { char: string; definition?: string }) {
+/** A session of this word's writing exercises: traced, and written from memory with and without correction. */
+const writingQuery = (id: string) =>
+  practiceQuery({
+    ...DEFAULT_PRACTICE,
+    words: [id],
+    contents: ["words"],
+    answers: ["hanzi"],
+    methods: ["trace", "draw", "sketch"],
+  });
+
+function CharacterCard({ char }: { char: string }) {
   const { data } = useStrokeData(char);
+  const definition = useDefinitions(char).data?.[0]?.meaning;
   const [tracing, setTracing] = useState(false);
   const [done, setDone] = useState<number | null>(null);
   const inVocab = vocabByHanzi(char)[0];
@@ -77,7 +87,7 @@ function WordView() {
   const id = sp.get("id");
   const word = id ? VOCAB_BY_ID.get(id) : vocabByHanzi(sp.get("h") ?? "")[0];
   const hanzi = word?.hanzi ?? sp.get("h") ?? "";
-  const cedict = useCedict(!!hanzi);
+  const cedict = useDefinitions(hanzi);
   // The Spanish translation of a word that isn't in the course, asked for with a button.
   const [askedFor, setAskedFor] = useState<string | null>(null);
   const translation = useQuery({
@@ -87,7 +97,7 @@ function WordView() {
   const spanish = askedFor === hanzi ? (translation.data ?? translation.error?.message ?? null) : null;
   const [copied, setCopied] = useState(false);
 
-  const definitions = cedict.items ? lookup(cedict.items, hanzi) : [];
+  const definitions = cedict.data ?? [];
   const chars = [...new Set(hanChars(hanzi))];
   const set = word ? exercises.data?.file.words[word.id] : undefined;
 
@@ -157,14 +167,14 @@ function WordView() {
       </Card>
 
       {word ? (
-        <ButtonLink
-          href={`/sesion?modo=escritura&estilo=mixto&id=${word.id}`}
-          variant="ok"
-          full
-          className="mt-4"
-        >
-          <PenLine size={20} /> Escribir
-        </ButtonLink>
+        <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+          <ButtonLink href={`/practicar?id=${word.id}`} full className="sm:flex-1">
+            <Shuffle size={20} /> Practicar esta palabra
+          </ButtonLink>
+          <ButtonLink href={`/sesion?${writingQuery(word.id)}`} variant="ok" full className="sm:flex-1">
+            <PenLine size={20} /> Escribirla
+          </ButtonLink>
+        </div>
       ) : (
         pinyin && (
           <Button
@@ -188,11 +198,7 @@ function WordView() {
       <SectionTitle>Caracteres y orden de trazos</SectionTitle>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {chars.map((c) => (
-          <CharacterCard
-            key={c}
-            char={c}
-            definition={cedict.items ? lookup(cedict.items, c)[0]?.meaning : undefined}
-          />
+          <CharacterCard key={c} char={c} />
         ))}
       </div>
 
@@ -213,7 +219,7 @@ function WordView() {
 
       {word && (
         <>
-          <SectionTitle>Tu dominio</SectionTitle>
+          <SectionTitle>Tus respuestas</SectionTitle>
           <Card className="flex flex-col gap-3">
             {ready ? (
               SKILLS.map((skill) => {
@@ -224,7 +230,11 @@ function WordView() {
                       {skill.icon}
                     </span>
                     <span className="w-32 text-sm font-semibold">{skill.label}</span>
-                    <ProgressBar value={(item?.b ?? 0) / MAX_BOX} className="flex-1" barClassName="bg-gold" />
+                    <ProgressBar
+                      value={item?.s ? item.c / item.s : 0}
+                      className="flex-1"
+                      barClassName="bg-ok"
+                    />
                     <span className="w-24 text-right text-xs text-muted">
                       {item ? `${item.c}/${item.s} aciertos` : "sin practicar"}
                     </span>

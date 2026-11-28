@@ -1,31 +1,17 @@
 "use client";
-/** /sesion?modo=…&l=lessons&id=words&n=count&estilo=…&cara=…&frases=1 */
+/**
+ * /sesion?l=lessons&id=words&contenido=…&ves=…&respondes=…&forma=…&sin=… — a practice session
+ * with the choices of the practice screen (lib/exercises/config.ts: what's missing is the default).
+ */
 import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
 import { SessionRunner } from "@/components/session/Player";
 import { Skeleton } from "@/components/UI";
-import { useExercises, usePhrases } from "@/lib/data/remote";
-import { needsPhrases } from "@/lib/exercises/generate";
-import { CARD_FRONTS, type SessionMode, type SessionParams } from "@/lib/exercises/types";
 import { useReady } from "@/lib/account/client";
-
-const MODES: SessionMode[] = ["leccion", "infinito", "tarjetas", "escritura"];
-const list = (v: string | null) => (v ? v.split(",").filter(Boolean) : []);
-
-function parseParams(sp: URLSearchParams): SessionParams {
-  const mode = sp.get("modo") as SessionMode;
-  const style = sp.get("estilo");
-  const front = sp.get("cara");
-  return {
-    mode: MODES.includes(mode) ? mode : "leccion",
-    lessons: list(sp.get("l")),
-    words: list(sp.get("id")),
-    count: Number(sp.get("n")) || undefined,
-    style: style === "guiado" || style === "libre" || style === "mixto" ? style : undefined,
-    front: CARD_FRONTS.find((f) => f === front),
-    phrases: sp.get("frases") === "1",
-  };
-}
+import { useExercises, usePhrases } from "@/lib/data/remote";
+import { VOCAB } from "@/lib/data/vocab";
+import { parsePracticeQuery, practiceQuery } from "@/lib/exercises/config";
+import { allSentences } from "@/lib/exercises/pool";
 
 function SessionSkeleton() {
   return (
@@ -47,18 +33,24 @@ function SessionSkeleton() {
 
 function SessionLoader() {
   const sp = useSearchParams();
-  const params = useMemo(() => parseParams(new URLSearchParams(sp.toString())), [sp]);
+  const config = useMemo(() => parsePracticeQuery(new URLSearchParams(sp.toString())), [sp]);
   const ready = useReady();
   const exercises = useExercises();
-  const phrases = usePhrases(needsPhrases(params));
+  const phrases = usePhrases(config.contents.includes("sentences"));
   const [run, setRun] = useState(0);
+  const sets = exercises.data?.file.words;
+  const sentences = useMemo(
+    () => (sets ? allSentences(sets, phrases.data?.phrases ?? [], VOCAB) : []),
+    [sets, phrases.data],
+  );
   if (!ready || exercises.loading || phrases.loading) return <SessionSkeleton />;
   return (
     <SessionRunner
       key={`${sp.toString()}#${run}`}
-      params={params}
-      sets={exercises.data?.file.words ?? {}}
-      phrases={phrases.data?.phrases ?? []}
+      config={config}
+      sets={sets ?? {}}
+      sentences={sentences}
+      setupHref={`/practicar?${practiceQuery(config)}`}
       onRestart={() => setRun((r) => r + 1)}
     />
   );

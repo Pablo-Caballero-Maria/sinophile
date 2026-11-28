@@ -77,7 +77,7 @@ export interface ExercisesFile {
   words: Record<string, WordSet>;
 }
 
-/** Practice areas; progress and spaced repetition are tracked per word and skill. */
+/** Practice areas: every answer counts for one, for each word it practises (lib/progress/model.ts). */
 export type Skill = "meaning" | "listening" | "pinyin" | "writing" | "speaking" | "sentences";
 
 export const SKILLS: { id: Skill; label: string; icon: string }[] = [

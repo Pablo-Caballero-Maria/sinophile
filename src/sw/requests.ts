@@ -25,3 +25,22 @@ export const isDictionary = ({ url, sameOrigin }: RequestInfo): boolean =>
 /** The fallback page is for documents only (a missing image or script just fails). */
 export const isDocument = ({ request }: Pick<RequestInfo, "request">): boolean =>
   request.destination === "document";
+
+/** A Web Worker's script (the data worker's, src/worker/). */
+export const isWorkerScript = ({ request }: Pick<RequestInfo, "request">): boolean =>
+  request.destination === "worker";
+
+/**
+ * A copy of a cached response with no URL of its own, so the page takes the request's. Turbopack
+ * starts a worker from a bootstrap script whose configuration travels in the URL's fragment
+ * (`turbopack-worker-….js#params=…`). A worker's location is its script's response URL; a cached
+ * response keeps the URL it was stored under, which has no fragment, so the worker wouldn't find
+ * its configuration ("Missing worker bootstrap config"). A response built here has an empty URL,
+ * and then the browser uses the request's, fragment included.
+ */
+export const withRequestUrl = (response: Response): Response =>
+  new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers: response.headers,
+  });

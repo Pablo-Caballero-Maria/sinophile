@@ -11,9 +11,9 @@ export interface ExerciseProps<T> {
   /** True once graded (feedback is showing): reveal answers, disable input. */
   answered: boolean;
   onAnswer: (result: AnswerResult) => void;
-  /** Skip without grading (intro cards, "can't listen now"). */
+  /** Skip without grading ("can't listen now"). */
   onSkip: () => void;
-  /** An ungraded exercise was finished (free drawing): earns practice XP and moves on. */
+  /** An ungraded exercise was finished (drawing without correction): counts as practised and moves on. */
   onPractice: () => void;
 }
 
@@ -21,19 +21,25 @@ export function Instruction({ children }: { children: ReactNode }) {
   return <h2 className="mb-5 text-xl font-extrabold sm:text-2xl">{children}</h2>;
 }
 
-/** Renders the prompt of an exercise. `filled` fills a sentence blank. */
+/**
+ * Renders the prompt of an exercise. `filled` fills a sentence blank. With `audio` false nothing
+ * can be heard before answering (when the sound is the answer: pronunciation exercises).
+ */
 export function PromptView({
   prompt,
   revealed,
   filled,
+  audio = true,
 }: {
   prompt: Prompt;
   revealed: boolean;
   filled?: string;
+  audio?: boolean;
 }) {
   const settings = useSettings();
   switch (prompt.kind) {
     case "word": {
+      // The pinyin and the sound tell how it's read: hidden when that is what's asked.
       const show = prompt.showPinyin || revealed;
       return (
         <div className="flex flex-col items-center gap-3 py-4">
@@ -48,14 +54,22 @@ export function PromptView({
           ) : (
             <span className="h-7" />
           )}
-          <SpeakButton
-            text={prompt.word.hanzi}
-            size="sm"
-            autoPlay={settings.autoplayAudio && prompt.showPinyin}
-          />
+          {show && (audio || revealed) && (
+            <SpeakButton
+              text={prompt.word.hanzi}
+              size="sm"
+              autoPlay={settings.autoplayAudio && prompt.showPinyin && audio}
+            />
+          )}
         </div>
       );
     }
+    case "pinyin":
+      return (
+        <div className="mx-auto mb-2 w-fit max-w-full rounded-3xl border-2 border-line bg-surface px-6 py-4 text-center">
+          <Pinyin text={prompt.text} className="text-3xl font-semibold" />
+        </div>
+      );
     case "text":
       return (
         <div className="mx-auto mb-2 w-fit max-w-full rounded-3xl border-2 border-line bg-surface px-6 py-4 text-center text-2xl font-bold">
@@ -89,7 +103,7 @@ export function PromptView({
             filled={filled}
             showPinyin={settings.showPinyin && (!isFill || revealed)}
             showTranslation={prompt.showTranslation || revealed}
-            audio={!isFill || revealed}
+            audio={(!isFill && audio) || revealed}
           />
         </div>
       );

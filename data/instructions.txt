@@ -24,12 +24,15 @@ vocabulario está organizado en una carpeta por clase dentro de data/, llamada
   • phrases.json → NO lo escribas ni lo edites: en cada push a GitHub, npm run phrases
     (GitHub Actions) busca en Tatoeba, Wiktionary, Mnemosyne y OpenSubtitles las frases
     hechas solo con palabras de los vocab.json y lo regenera. No sustituye a tus frases
-    de ejemplo: se practican aparte (tarjetas de frases y modo infinito con frases). Si
+    de ejemplo: unas y otras se practican juntas, con los mismos ejercicios de frases. Si
     una frase recogida está mal (mal partida, como 门口 leído 门 + 口, o incorrecta),
     añádela en una línea a data/phrases-blocklist.txt (con un comentario tras #).
 
-La app ya genera sola, a partir de vocab.json, los ejercicios mecánicos (significado,
-escucha, tonos, emparejar, escribir el hanzi, pronunciación, tarjetas…). Lo que NO puede
+La app ya genera sola, a partir de vocab.json, los ejercicios mecánicos (cualquier cara
+de la palabra a partir de otra: significado, escucha, tonos, emparejar, escribir el hanzi,
+pronunciación, tarjetas…), y con tus frases de ejemplo, los de frases (traducirlas con
+fichas, dictado, leerlas en voz alta…; las traducciones de exercises.json les dan las
+respuestas alternativas y las fichas de más). Lo que NO puede
 inventar es lenguaje natural: frases de ejemplo, huecos con distractores con sentido,
 traducciones con alternativas válidas, diálogos y preguntas de gramática. Eso es lo que
 aportas tú en exercises.json.

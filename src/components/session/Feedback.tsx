@@ -6,7 +6,8 @@ import * as m from "motion/react-m";
 import { useEffect, useState } from "react";
 import type { AnswerResult } from "@/lib/exercises/types";
 import { pop, sheet } from "@/lib/motion";
-import { hasHan, pick } from "@/lib/text";
+import { pick } from "@/lib/random";
+import { hasHan } from "@/lib/text";
 import { Hanzi } from "../Hanzi";
 import { Button, cn } from "../UI";
 
@@ -20,15 +21,7 @@ const PRAISE = [
   "¡太好了!",
 ];
 
-export function FeedbackBar({
-  result,
-  xp,
-  onContinue,
-}: {
-  result: AnswerResult;
-  xp: number;
-  onContinue: () => void;
-}) {
+export function FeedbackBar({ result, onContinue }: { result: AnswerResult; onContinue: () => void }) {
   const [praise] = useState(() => pick(PRAISE));
   // False while the sheet slides away (the next exercise is already showing): it no longer reacts.
   const present = useIsPresent();
@@ -74,7 +67,6 @@ export function FeedbackBar({
           <div className={cn("min-w-0", ok ? "text-ok" : "text-bad")}>
             <p className="text-xl font-black">
               {ok ? praise : result.solution ? "Respuesta correcta:" : "¡Casi!"}
-              {xp > 0 && <span className="ml-2 align-middle text-sm font-bold text-gold">+{xp} XP</span>}
             </p>
             {!ok &&
               result.solution &&

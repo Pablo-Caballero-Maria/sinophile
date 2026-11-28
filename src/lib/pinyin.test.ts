@@ -11,7 +11,7 @@ import {
   toneOf,
   toneVariants,
 } from "./pinyin";
-import { seededRandom } from "./text";
+import { seededRandom } from "./random";
 import { VOCAB } from "./data/vocab";
 
 describe("pinyin", () => {

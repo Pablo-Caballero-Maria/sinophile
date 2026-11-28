@@ -20,9 +20,10 @@ y Trainchinese.
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![MongoDB Atlas](https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-desplegada-000000?logo=vercel)
-![Vitest](https://img.shields.io/badge/Vitest-200_tests-6E9F18?logo=vitest&logoColor=white)
-![Playwright](https://img.shields.io/badge/Playwright-25_tests_e2e-2EAD33?logo=playwright&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-256_tests-6E9F18?logo=vitest&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-24_tests_e2e-2EAD33?logo=playwright&logoColor=white)
 ![Better Auth](https://img.shields.io/badge/Better_Auth-cuentas-000000)
+![Comlink](https://img.shields.io/badge/Comlink-Web_Worker-4285F4)
 ![PWA](https://img.shields.io/badge/PWA-funciona_sin_conexi%C3%B3n-5A0FC8?logo=pwa&logoColor=white)
 ![Zod](https://img.shields.io/badge/Zod-4-3E67B1?logo=zod&logoColor=white)
 ![TanStack Query](https://img.shields.io/badge/TanStack_Query-5-FF4154?logo=reactquery&logoColor=white)
@@ -36,7 +37,7 @@ y Trainchinese.
 [Registro de cambios](CHANGELOG.md) ·
 [Resumen en mi portfolio](https://pablo-caballero.vercel.app/projects/sinophile)
 
-<img src="docs/img/inicio.webp" alt="Inicio de sinophile: meta diaria, racha y los tres modos de práctica" width="820">
+<img src="docs/img/practicar.webp" alt="La pantalla de práctica de sinophile: las lecciones, palabras o frases, lo que ves, lo que respondes y cómo, y los tipos de ejercicio que saldrán" width="820">
 
 </div>
 
@@ -51,7 +52,7 @@ demás cabeceras de seguridad, y el Firewall de Vercel vigila el tráfico.
 
 | 📚 Lecciones | 🈶 Palabras | ✍️ Tipos de ejercicio |        📖 Diccionario        | ⏱️ De la clase a la web |
 | :----------: | :---------: | :-------------------: | :--------------------------: | :---------------------: |
-|      7       |     205     |       más de 12       | CC-CEDICT (108 563 entradas) |         1-2 min         |
+|      7       |     205     |          53           | CC-CEDICT (108 563 entradas) |         1-2 min         |
 
 ## Índice
 
@@ -105,40 +106,55 @@ flowchart LR
 
 ## Funcionalidades
 
-- **Lecciones** con introducción de palabras nuevas y **repetición espaciada** (cajas de Leitner por
-  palabra × destreza: las palabras más débiles salen antes y más a menudo).
-- **Tres modos de práctica**, en Inicio (con las lecciones que quieras) y en cada lección: **modo
-  infinito** (3 vidas), **tarjetas** y **escritura de hanzi**.
-- **Tarjetas** (_flashcards_) que empiezan por la cara que elijas: la palabra en español (detrás, el
-  hanzi, el pinyin y el botón de pronunciación), el hanzi, el pinyin o su sonido (detrás, el resto), o
-  una mezcla. La de sonido no se ofrece en modo silencioso.
-- **Frases reales**: de Tatoeba, Wiktionary, las «20 000 frases» de Mnemosyne y los subtítulos de
-  OpenSubtitles, las que se pueden decir solo con mis palabras (cada una en la lección de su palabra más
-  nueva, con la traducción al español o, si las fuentes solo la tienen en inglés, la inglesa, marcada
-  «EN»). Se practican en **tarjetas de frases** (con las mismas caras), y el **modo infinito** las
-  mezcla con los ejercicios de palabras (más o menos uno de cada cuatro): qué significa, cómo se dice,
-  cuál has oído y dictado con fichas. Cada tarjeta enlaza a su fuente.
-- **Ejercicios** de las lecciones y del modo infinito: significado, español→chino, escucha, dictado de
-  frases, pinyin y tonos (elegir y escribir), emparejar, rellenar huecos, traducir con fichas en ambas
-  direcciones, diálogos, preguntas, pronunciación (reconocimiento de voz o grabación + comparación, si se
-  activa en Ajustes) y escritura de hanzi:
-  - **guiada**, con el orden de trazos de Hanzi Writer;
-  - **libre**, pensada para iPad + Apple Pencil: ves la palabra en español, la dibujas en un lienzo en
-    blanco y se revela el hanzi, sin corrección, con la opción de repetirla o pasar a la siguiente; da XP
-    pero no cuenta para la precisión ni para la repetición espaciada.
-- **Modo silencioso**, para practicar rodeado de gente: una casilla en Inicio y en cada lección (también
-  en Ajustes → Audio y voz) que quita los ejercicios de escucha y de pronunciación y la cara de sonido de
-  las tarjetas y apaga todos los sonidos; se guarda con los ajustes de la cuenta.
+- **Un solo modo de práctica**, infinito y sin vidas: ejercicios uno tras otro hasta que lo terminas
+  (con la ✕ de arriba o Esc), y entonces un resumen con las respuestas, los aciertos, el tiempo y los
+  fallos para repasar.
+- **La pantalla de práctica** (`/practicar`, la pestaña **Practicar** y el botón de cada lección y de
+  cada palabra) decide qué entra antes de empezar, y se guarda con los ajustes de la cuenta:
+  - las **lecciones** (o la palabra de la ficha) y si practicar **palabras**, **frases** o ambas;
+  - **lo que ves u oyes** en la pregunta: el **hanzi** (leer), el **pinyin**, el **significado** o el
+    **sonido** (escuchar);
+  - **lo que respondes**: el hanzi (escribirlo o reconocerlo), el pinyin y los tonos, el significado
+    (traducir) o la pronunciación (hablar);
+  - **cómo respondes**: eligiendo entre opciones, tecleando, ordenando fichas, emparejando, con una
+    tarjeta (te autoevalúas), trazando el hanzi, escribiéndolo de memoria con corrección o dibujándolo de
+    memoria sin corrección;
+  - y, de los **53 tipos de ejercicio** que salen de esas combinaciones, la lista de los que entran, para
+    quitar los que quieras uno a uno (con el motivo de los que no pueden salir: el modo silencioso, sin
+    micrófono o sin frases en esas lecciones).
+- **Combinaciones de todo con todo**: de cada palabra, cualquier cara a partir de cualquier otra (pinyin →
+  hanzi, sonido → pinyin tecleado, significado → decirlo en chino, dictado escrito a mano…); de cada frase,
+  traducirla con fichas en los dos sentidos, montarla desde su pinyin o desde lo que oyes, elegir qué
+  significa al oírla, leerla en voz alta o repetirla; y los ejercicios de las clases (huecos, diálogos y
+  preguntas).
+- **Aleatoriedad de verdad**, sin repetición espaciada: cada ejercicio es de un tipo al azar entre los
+  elegidos, todos con la misma probabilidad, sobre una palabra o frase al azar; solo se evita repetir la del
+  ejercicio anterior. Los números salen del generador criptográfico del navegador (`crypto.getRandomValues`).
+- **Frases**: las de ejemplo de las clases y las **frases reales** de Tatoeba, Wiktionary, las «20 000
+  frases» de Mnemosyne y los subtítulos de OpenSubtitles que se pueden decir solo con mis palabras (cada una
+  en la lección de su palabra más nueva, con la traducción al español o, si las fuentes solo la tienen en
+  inglés, la inglesa, marcada «EN»). Cada tarjeta de una frase real enlaza a su fuente.
+- **Escritura de hanzi**: **guiada**, con el orden de trazos de Hanzi Writer; **de memoria con
+  corrección**, en una cuadrícula en blanco y corregida trazo a trazo al terminar (a partir del significado,
+  del pinyin o de lo que oyes); y **de memoria sin corrección**, pensada para iPad + Apple Pencil: la dibujas
+  y se revela el hanzi para compararlo, sin contar para los aciertos.
+- **Pronunciación** con reconocimiento de voz (o grabación + comparación con el modelo, si el navegador no
+  lo tiene): a partir del hanzi, del pinyin, del significado o repitiendo lo que oyes. Está desmarcada por
+  defecto, porque necesita el micrófono.
+- **Modo silencioso**, para practicar rodeado de gente: una casilla en Inicio y en la pantalla de práctica
+  (también en Ajustes → Audio y voz) que quita los ejercicios de escucha y de pronunciación y apaga todos
+  los sonidos; se guarda con los ajustes de la cuenta.
 - **Tu vocabulario** (en Inicio): cuántas palabras conoces, cuántas de ellas son del **HSK 2 del HSK
   3.0** y qué parte conoces ya, con la lista de sus 500 palabras (las 300 del nivel 1 y las 200 del nivel
   2 del temario de 2025), por nivel y filtrada (todas, conocidas o por aprender). Una palabra cuenta como
   conocida si está en tus lecciones o dentro de otra que conoces (书 en 本书, 月 en 一月; 杯 cuenta por
   杯子); las que se escriben igual (点, 花, 过) muestran su categoría gramatical.
-- **Gamificación**: XP, niveles, racha diaria, meta diaria, combos, logros, estrellas por lección y
-  récords.
+- **Estadísticas** en Progreso, sin puntos, rachas ni logros: respuestas, aciertos, tiempo, días y
+  palabras practicadas, la actividad por día y los aciertos por destreza y por lección.
 - **Diccionario** (tu vocabulario + CC-CEDICT) con búsqueda por hanzi, pinyin con o sin tonos, español o
-  inglés; traductor español ⇄ chino; ficha de palabra con trazos animados, ejemplos y dominio por
-  destreza.
+  inglés; traductor español ⇄ chino; ficha de palabra con trazos animados, ejemplos y aciertos por
+  destreza. CC-CEDICT (108 563 entradas) se descarga, se indexa y se busca en un **Web Worker**, así que
+  escribir en el buscador nunca bloquea la página.
 - **Colores por tono**, voz china (TTS del navegador), tema claro (por defecto) u oscuro (el botón de la
   barra superior o Ajustes → Apariencia) y diseño para móvil e iPad.
 - **Funciona sin conexión**: tras la primera visita, un _service worker_ guarda la app entera (páginas,
@@ -151,8 +167,8 @@ flowchart LR
 | Ejemplo |   mā    |    má    |     mǎ      |   mà    |   ma    |
 
 <p align="center">
-  <img src="docs/img/palabra.webp" alt="Ficha de la palabra 北京 (Běijīng) con los colores por tono, audio y el orden de los trazos" width="49%">
-  <img src="docs/img/portada.webp" alt="Una lección que presenta 你好 (nǐ hǎo, hola) con su pinyin, audio y el orden de trazos animado" width="49%">
+  <img src="docs/img/palabra.webp" alt="Ficha de la palabra 电脑 (diànnǎo) con los colores por tono, audio, su nota y los botones para practicarla o escribirla" width="49%">
+  <img src="docs/img/sesion.webp" alt="Un ejercicio de la práctica, una de las combinaciones nuevas: ves el pinyin tāmen y eliges su hanzi, 他们" width="49%">
 </p>
 
 ## Cómo está hecha
@@ -161,6 +177,7 @@ flowchart LR
 flowchart LR
     subgraph Navegador
         UI["Páginas estáticas<br/>React 19"]
+        W["Web Worker (Comlink)<br/>CC-CEDICT, ejercicios y frases"]
         S["Sesión: invitado o cuenta<br/>(cookie HttpOnly de Better Auth)"]
         SW["Service worker<br/>(la app sin conexión)"]
     end
@@ -169,21 +186,28 @@ flowchart LR
         API["API · src/app/api<br/>Better Auth + progreso<br/>(funciones en París, cdg1)"]
     end
     DB[("MongoDB Atlas<br/>user · account · session · progress<br/>GCP europe-west1")]
+    UI <-- "Comlink" --> W
     UI --> SW --> CDN
+    W --> SW
     UI -- "JSON (solo cambios)" --> API
     API --> DB
     S -.-> API
 ```
 
-La lógica vive en módulos de TypeScript sin React (repetición espaciada, pinyin con _erhua_, corrección
-tolerante, puntuación de la escritura, voz, búsqueda en el diccionario, comparación con el HSK 2) y los
-componentes solo la presentan. En producción, **Vercel Web Analytics** (visitas, sin cookies) y **Speed
+La lógica vive en módulos de TypeScript sin React (el catálogo de ejercicios y su generación al azar,
+pinyin con _erhua_, corrección tolerante, corrección de la escritura, voz, búsqueda en el diccionario,
+comparación con el HSK 2) y los componentes solo la presentan. Lo pesado va en segundo plano: un **Web
+Worker** ([`src/worker/`](src/worker)) descarga, valida e indexa CC-CEDICT (7 MB, 108 563 entradas) y busca
+en él a cada tecla, parte en palabras las traducciones y descarga y valida los ejercicios y las frases de
+todas las lecciones; [Comlink](https://github.com/GoogleChromeLabs/comlink) convierte sus funciones en
+promesas para la página, y TanStack Query guarda cada respuesta. En producción, **Vercel Web Analytics** (visitas, sin cookies) y **Speed
 Insights** (Core Web Vitals de visitas reales) miden el uso y el rendimiento; solo se incluyen en el build que
 hace Vercel. Más detalle en la wiki:
 [Arquitectura](https://github.com/Pablo-Caballero-Maria/sinophile/wiki/Arquitectura).
 
 | Pieza                                                                   | Para qué                                                                                                                                                  |
 | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Comlink](https://github.com/GoogleChromeLabs/comlink)                  | el Web Worker de los datos (`src/worker/`): la página llama a sus funciones como si fueran suyas y recibe promesas                                        |
 | [Zustand](https://zustand.docs.pmnd.rs)                                 | los ajustes, el progreso y el estado de la cuenta; los cambios del alumno se suben solos a su cuenta                                                      |
 | [TanStack Query](https://tanstack.com/query)                            | lo que se descarga (ejercicios, CC-CEDICT, trazos, traducciones) y las acciones de la cuenta                                                              |
 | [React Hook Form](https://react-hook-form.com) + [Zod](https://zod.dev) | los formularios (entrar, crear o borrar la cuenta, el traductor), validados con los mismos esquemas que usa el servidor                                   |
@@ -249,8 +273,9 @@ El formato completo de cada fichero está en la wiki: [Datos y lecciones](https:
 ## Cuentas y progreso
 
 - **Modo invitado**: se puede usar todo sin cuenta, pero no se guarda nada (al cerrar la app se pierde).
-- **Con cuenta** (`/cuenta`): el progreso (XP, rachas, repetición espaciada, exámenes, logros) y los
-  ajustes se guardan en MongoDB y se comparten entre dispositivos. Al entrar o crear la cuenta se puede
+- **Con cuenta** (`/cuenta`): el progreso (las respuestas y los aciertos de cada palabra en cada destreza
+  y de cada día, y el tiempo practicado) y los ajustes (también lo elegido para practicar) se guardan en
+  MongoDB y se comparten entre dispositivos. Al entrar o crear la cuenta se puede
   añadir lo practicado como invitado.
 - Las cuentas son de [Better Auth](https://www.better-auth.com) (usuario y contraseña): la sesión es su
   cookie HttpOnly, lo único que guarda el navegador además de la caché del _service worker_.
@@ -344,17 +369,17 @@ flowchart LR
     P --> F["Frases reales<br/>npm run phrases → commit<br/>(solo en main)"]
 ```
 
-| Comprobación                                                                                                                                                           | Herramienta                                         | Dónde                                      |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------------ |
-| Datos de las lecciones                                                                                                                                                 | `scripts/prepare-data.ts --check`                   | [ci.yml](.github/workflows/ci.yml)         |
-| Lint, formato y tipos                                                                                                                                                  | ESLint (Next.js), Prettier y TypeScript estricto    | [ci.yml](.github/workflows/ci.yml)         |
-| Tests unitarios, de integración (API + MongoDB en memoria) y de componentes                                                                                            | Vitest, Testing Library, cobertura v8               | [ci.yml](.github/workflows/ci.yml)         |
-| Build de producción                                                                                                                                                    | Next.js                                             | [ci.yml](.github/workflows/ci.yml)         |
-| Tests de extremo a extremo (invitado, lecciones de `data/`, diccionario, cuentas, ajustes, tarjetas y cabeceras de seguridad); fallan ante cualquier violación del CSP | Playwright en Chromium, con la API real y MongoDB 8 | [ci.yml](.github/workflows/ci.yml)         |
-| Análisis de seguridad                                                                                                                                                  | CodeQL                                              | [codeql.yml](.github/workflows/codeql.yml) |
-| Frases reales de cada lección (sube los `phrases.json` que cambian; en rojo si falla alguna fuente)                                                                    | `npm run phrases`                                   | [frases.yml](.github/workflows/frases.yml) |
-| Dependencias                                                                                                                                                           | Dependabot (npm y Actions)                          | [dependabot.yml](.github/dependabot.yml)   |
-| Secretos                                                                                                                                                               | escaneo de secretos con protección al hacer _push_  | ajustes del repositorio                    |
+| Comprobación                                                                                                                                                                                                    | Herramienta                                         | Dónde                                      |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------------ |
+| Datos de las lecciones                                                                                                                                                                                          | `scripts/prepare-data.ts --check`                   | [ci.yml](.github/workflows/ci.yml)         |
+| Lint, formato y tipos                                                                                                                                                                                           | ESLint (Next.js), Prettier y TypeScript estricto    | [ci.yml](.github/workflows/ci.yml)         |
+| Tests unitarios, de integración (API + MongoDB en memoria) y de componentes                                                                                                                                     | Vitest, Testing Library, cobertura v8               | [ci.yml](.github/workflows/ci.yml)         |
+| Build de producción                                                                                                                                                                                             | Next.js                                             | [ci.yml](.github/workflows/ci.yml)         |
+| Tests de extremo a extremo (invitado, lecciones de `data/`, la pantalla de práctica y la sesión, diccionario, cuentas, ajustes, sin conexión y cabeceras de seguridad); fallan ante cualquier violación del CSP | Playwright en Chromium, con la API real y MongoDB 8 | [ci.yml](.github/workflows/ci.yml)         |
+| Análisis de seguridad                                                                                                                                                                                           | CodeQL                                              | [codeql.yml](.github/workflows/codeql.yml) |
+| Frases reales de cada lección (sube los `phrases.json` que cambian; en rojo si falla alguna fuente)                                                                                                             | `npm run phrases`                                   | [frases.yml](.github/workflows/frases.yml) |
+| Dependencias                                                                                                                                                                                                    | Dependabot (npm y Actions)                          | [dependabot.yml](.github/dependabot.yml)   |
+| Secretos                                                                                                                                                                                                        | escaneo de secretos con protección al hacer _push_  | ajustes del repositorio                    |
 
 ## Estructura
 
@@ -362,26 +387,29 @@ flowchart LR
 scripts/          prepare-data (genera los datos), data-files (lee data/), diccionario, iconos,
                   build-phrases + phrases/ (las frases reales: fuentes, descargas, segmentación, pinyin)
 src/
-  app/            páginas: inicio (con los modos de práctica), leccion, sesion, diccionario, palabra, progreso,
-                  ajustes, cuenta
+  app/            páginas: inicio, practicar (la pantalla de práctica), sesion, leccion, diccionario, palabra,
+                  progreso, ajustes, cuenta
   app/api/        rutas de la API (cuentas, progreso, ajustes)
   app/~offline/   lo que se ve sin conexión en una página aún no guardada
   app/serwist/    el service worker (/serwist/sw.js), construido con Serwist
   server/         solo servidor: MongoDB con colecciones tipadas, Better Auth (auth.ts), contraseñas,
                   bloqueo por intentos, migración de las cuentas antiguas, progreso y ajustes
   sw/             el service worker (worker.ts) y qué se cachea y cómo
-  components/     componentes de React, en PascalCase: UI (UI.tsx), hanzi (Hanzi.tsx), lienzo, ejercicios/, sesión/
+  worker/         el Web Worker de los datos (CC-CEDICT, ejercicios, frases) y su cliente con Comlink
+  components/     componentes de React, en PascalCase: UI (UI.tsx), hanzi (Hanzi.tsx), lienzo, practice/
+                  (la pantalla de práctica), exercises/, session/
   lib/
     account/      sesión en el navegador (invitado / cuenta), cliente de Better Auth, guardado en segundo plano
     data/         carga + validación de las lecciones
-    exercises/    tipos, generador de sesiones (y de las de frases), corrección, máquina de estados de la sesión,
-                  modo silencioso
+    exercises/    el catálogo de tipos de ejercicio (kinds.ts) y lo que la práctica incluye (config.ts),
+                  palabras, frases y ejercicios de clase, la generación al azar, corrección y la sesión
     phrases/      las fuentes de las frases reales y cómo se citan
-    progress/     modelo de progreso (XP, rachas, dominio, combinación), logros, store en memoria
+    progress/     modelo de progreso (respuestas y aciertos por palabra, destreza y día; combinación),
+                  estadísticas, store en memoria
     settings/     ajustes (modelo + store en memoria) y tema claro/oscuro
     pinyin.ts     tonos, comparación tolerante, división en sílabas (con erhua)
-    srs.ts        repetición espaciada
-    drawing.ts    dibujo a mano: conversión de trazos a SVG
+    random.ts     el azar (crypto.getRandomValues) y un generador con semilla para los tests
+    drawing.ts    dibujo a mano: trazos a SVG y la corrección de lo escrito de memoria
     speech.ts     voz (TTS) y reconocimiento
     dictionary.ts búsqueda
     hsk.ts        comparación del vocabulario con la lista del HSK 2 (HSK 3.0)
@@ -400,7 +428,7 @@ La [wiki](https://github.com/Pablo-Caballero-Maria/sinophile/wiki) explica el pr
 | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
 | [Arquitectura](https://github.com/Pablo-Caballero-Maria/sinophile/wiki/Arquitectura)                         | páginas estáticas, API, datos generados y despliegue                           |
 | [Datos y lecciones](https://github.com/Pablo-Caballero-Maria/sinophile/wiki/Datos-y-lecciones)               | formato de `vocab.json` y `exercises.json`, validación y cómo añadir una clase |
-| [Aprendizaje y ejercicios](https://github.com/Pablo-Caballero-Maria/sinophile/wiki/Aprendizaje-y-ejercicios) | repetición espaciada, sesiones, corrección, escritura y voz                    |
+| [Aprendizaje y ejercicios](https://github.com/Pablo-Caballero-Maria/sinophile/wiki/Aprendizaje-y-ejercicios) | la práctica: combinaciones, azar, sesión, corrección, escritura y voz          |
 | [API y cuentas](https://github.com/Pablo-Caballero-Maria/sinophile/wiki/API-y-cuentas)                       | Better Auth, rutas, sesiones, contraseñas, sincronización del progreso         |
 | [Desarrollo y pruebas](https://github.com/Pablo-Caballero-Maria/sinophile/wiki/Desarrollo-y-pruebas)         | entorno local, tests, cobertura, CI y publicación de versiones                 |
 | [Preguntas frecuentes](https://github.com/Pablo-Caballero-Maria/sinophile/wiki/Preguntas-frecuentes)         | dudas habituales                                                               |

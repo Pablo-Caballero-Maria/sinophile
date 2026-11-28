@@ -1,110 +1,49 @@
 "use client";
-import { Flame, TriangleAlert, UserRound } from "lucide-react";
+import { ChevronRight, Shuffle, SlidersHorizontal, TriangleAlert, UserRound } from "lucide-react";
 import Link from "next/link";
 import { LESSONS, VOCAB_ISSUES } from "@/lib/data/vocab";
-import { isSeen, lessonMastery, lessonStars, streakInfo, type Progress } from "@/lib/progress/model";
+import { practiceQuery } from "@/lib/exercises/config";
+import { lessonTally } from "@/lib/progress/model";
 import { useProgress } from "@/lib/progress/store";
 import { useSettings } from "@/lib/settings/store";
 import { useAccount, useReady, type AccountState } from "@/lib/account/client";
-import { dayKey } from "@/lib/text";
-import type { Lesson } from "@/lib/types";
-import { PracticeModes } from "@/components/PracticeModes";
 import { SilentModeCheckbox } from "@/components/SilentMode";
 import { VocabSummary } from "@/components/VocabSummary";
-import { ButtonLink, Card, cn, EmptyState, Ring, SectionTitle, Skeleton, Stars } from "@/components/UI";
+import { ButtonLink, Card, EmptyState, SectionTitle, Skeleton } from "@/components/UI";
 
-/** The next lesson with new words or, once they are all seen, the weakest one. */
-function recommendation(p: Progress): { label: string; href: string } | null {
-  if (LESSONS.length === 0) return null;
-  const fresh = LESSONS.find((l) => l.words.some((w) => !isSeen(p, w.id)));
-  if (fresh)
-    return { label: `Continuar lección ${fresh.number}`, href: `/sesion?modo=leccion&l=${fresh.id}` };
-  const weakest = [...LESSONS].sort((a, b) => lessonMastery(p, a) - lessonMastery(p, b))[0];
-  return { label: `Practicar lección ${weakest.number}`, href: `/sesion?modo=leccion&l=${weakest.id}` };
-}
-
-function DailyCard({ progress }: { progress: Progress }) {
-  const dailyGoal = useSettings((s) => s.dailyGoal);
-  const today = progress.days[dayKey()]?.xp ?? 0;
-  const streak = streakInfo(progress);
-  const next = recommendation(progress);
-  const done = today >= dailyGoal;
+/** The one practice mode: straight in with the last choices, or to the practice screen to change them. */
+function PracticeCard() {
+  const practice = useSettings((s) => s.practice);
+  const lessons = practice.lessons.length
+    ? `${practice.lessons.length === 1 ? "La lección" : "Las lecciones"} ${practice.lessons.join(", ")}`
+    : "Todas tus lecciones";
   return (
     <Card className="flex flex-col gap-4">
-      <div className="flex items-center gap-4">
-        <Ring value={today / dailyGoal} size={76} color={done ? "var(--ok)" : "var(--gold)"}>
-          <span className="text-center text-xs leading-tight font-bold">
-            <span className="block text-lg">{today}</span>/{dailyGoal}
-          </span>
-        </Ring>
+      <div className="flex items-center gap-3">
+        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand text-white">
+          <Shuffle size={24} />
+        </span>
         <div className="min-w-0 flex-1">
-          <p className="text-lg font-extrabold">
-            {done ? "¡Meta diaria cumplida! 🎉" : today ? "¡Sigue así!" : "¡你好! ¿Practicamos?"}
-          </p>
+          <h2 className="text-lg font-extrabold">Practicar</h2>
           <p className="text-sm text-muted">
-            {done ? "Puedes seguir sumando XP." : `Te faltan ${dailyGoal - today} XP para tu meta diaria.`}
-          </p>
-          <p className="mt-1 flex items-center gap-1 text-sm font-semibold">
-            <Flame size={16} className={streak.practicedToday ? "fill-gold text-gold" : "text-muted"} />
-            {streak.current} {streak.current === 1 ? "día" : "días"} de racha
-            {!streak.practicedToday && streak.current > 0 && (
-              <span className="font-normal text-muted"> · ¡practica hoy para no perderla!</span>
-            )}
+            Ejercicios al azar y sin fin de lo que elijas: palabras o frases, leer, escribir, escuchar,
+            traducir, pinyin… {lessons}.
           </p>
         </div>
       </div>
-      {next && (
-        <ButtonLink href={next.href} size="lg" full>
-          {next.label}
-        </ButtonLink>
-      )}
-    </Card>
-  );
-}
-
-const ZIGZAG = [0, 44, 66, 44, 0, -44, -66, -44];
-
-function LessonNode({
-  lesson,
-  progress,
-  index,
-  current,
-}: {
-  lesson: Lesson;
-  progress: Progress;
-  index: number;
-  current: boolean;
-}) {
-  const stars = lessonStars(progress, lesson);
-  const started = lesson.words.some((w) => isSeen(progress, w.id));
-  return (
-    <div
-      className="flex flex-col items-center"
-      style={{ transform: `translateX(${ZIGZAG[index % ZIGZAG.length]}px)` }}
-    >
-      <Link
-        href={`/leccion?id=${lesson.id}`}
-        className="group relative"
-        aria-label={`Lección ${lesson.number}`}
-      >
-        {current && <span className="absolute -inset-2 animate-ping rounded-full bg-brand/20" />}
-        <span
-          className={cn(
-            "relative grid h-20 w-20 place-items-center rounded-full border-b-[6px] text-3xl font-black text-white transition-transform group-active:translate-y-1",
-            stars >= 1
-              ? "border-gold-strong bg-gold"
-              : started || current
-                ? "border-brand-strong bg-brand"
-                : "border-line bg-surface-2 text-muted",
-          )}
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <ButtonLink
+          href={`/sesion?${practiceQuery({ ...practice, words: [] })}`}
+          size="lg"
+          className="flex-1"
         >
-          {stars === 3 ? "★" : lesson.number}
-        </span>
-      </Link>
-      <Stars count={stars} className="mt-2" />
-      <span className="mt-0.5 text-sm font-bold">Lección {lesson.number}</span>
-      <span className="text-xs text-muted">{lesson.words.length} palabras</span>
-    </div>
+          Empezar
+        </ButtonLink>
+        <ButtonLink href="/practicar" variant="secondary" size="lg" className="flex-1">
+          <SlidersHorizontal size={20} /> Elegir los ejercicios
+        </ButtonLink>
+      </div>
+    </Card>
   );
 }
 
@@ -147,8 +86,6 @@ export default function HomePage() {
     );
   }
 
-  const current = LESSONS.find((l) => l.words.some((w) => !isSeen(progress, w.id)));
-
   return (
     <div className="animate-fade-in">
       {VOCAB_ISSUES.length > 0 && (
@@ -163,16 +100,9 @@ export default function HomePage() {
 
       <GuestNotice account={account} />
 
-      {ready ? <DailyCard progress={progress} /> : <Skeleton className="h-48 rounded-3xl" />}
+      {ready ? <PracticeCard /> : <Skeleton className="h-44 rounded-3xl" />}
 
       <SilentModeCheckbox className="mt-3" />
-
-      <SectionTitle>
-        <span id="practicar" className="scroll-mt-20">
-          Practicar
-        </span>
-      </SectionTitle>
-      <PracticeModes />
 
       <SectionTitle>Tu vocabulario</SectionTitle>
       <VocabSummary />
@@ -180,19 +110,32 @@ export default function HomePage() {
       <SectionTitle action={<span className="text-sm text-muted">{LESSONS.length} lecciones</span>}>
         Tus lecciones
       </SectionTitle>
-      <div className="flex flex-col items-center gap-8 py-4">
-        {ready
-          ? LESSONS.map((lesson, i) => (
-              <LessonNode
-                key={lesson.id}
-                lesson={lesson}
-                progress={progress}
-                index={i}
-                current={lesson === current}
-              />
-            ))
-          : LESSONS.map((l) => <Skeleton key={l.id} className="h-28 w-28 rounded-full" />)}
-      </div>
+      <ul className="grid gap-2 sm:grid-cols-2">
+        {LESSONS.map((lesson) => {
+          const practised = lessonTally(progress, lesson).practised;
+          return (
+            <li key={lesson.id}>
+              <Link
+                href={`/leccion?id=${lesson.id}`}
+                className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3 hover:bg-surface-2"
+                aria-label={`Lección ${lesson.number}`}
+              >
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-surface-2 text-xl font-black">
+                  {lesson.number}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-bold">Lección {lesson.number}</span>
+                  <span className="block text-sm text-muted">
+                    {lesson.words.length} palabras
+                    {ready && practised > 0 && ` · ${practised} practicadas`}
+                  </span>
+                </span>
+                <ChevronRight size={18} className="text-muted" />
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

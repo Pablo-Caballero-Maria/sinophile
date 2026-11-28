@@ -12,6 +12,7 @@ export const OFFLINE_PAGES = [
   "/cuenta",
   "/leccion",
   "/palabra",
+  "/practicar",
   "/sesion",
 ];
 

@@ -20,11 +20,25 @@ repositorio.
   mantienen sus frases anteriores, se sube el resto y el workflow acaba en rojo para avisar. Las descargas
   quedan en `.cache/phrases/` (y OpenSubtitles, en la caché de Actions); `data/phrases-blocklist.txt`
   quita las frases que estén mal.
-- **Tarjetas de frases** (Inicio → Tarjetas → Frases), con las mismas caras que las de palabras
-  (traducción, hanzi, pinyin o sonido) y un enlace a la fuente de cada frase.
-- **Frases en el modo infinito**: más o menos uno de cada cuatro ejercicios es de una frase de las
-  lecciones elegidas (qué significa, cómo se dice una traducción, cuál has oído o dictado con fichas; sin
-  los de sonido en modo silencioso), con las palabras más débiles más a menudo.
+- **Un solo modo de práctica, infinito y sin vidas**, y una **pantalla de práctica** (`/practicar`, la
+  pestaña **Practicar**, y desde cada lección y cada palabra) para decidir antes qué entra: las lecciones (o
+  la palabra), palabras y/o frases, lo que ves u oyes en la pregunta (hanzi, pinyin, significado, sonido), lo
+  que respondes (hanzi, pinyin, significado, pronunciación) y cómo (eligiendo, tecleando, con fichas,
+  emparejando, con tarjetas, trazando, escribiendo de memoria con corrección o dibujando sin ella); y, de los
+  53 tipos de ejercicio que salen, la lista de los que entran para quitar los que quieras. Se guarda con los
+  ajustes de la cuenta, y la sesión dura hasta que la terminas, con un resumen de respuestas, aciertos,
+  tiempo y fallos.
+- **Combinaciones nuevas**: de cada palabra, cualquier cara a partir de cualquier otra (pinyin → hanzi o
+  significado, significado → pinyin, sonido → pinyin elegido o tecleado, sonido → significado tecleado,
+  significado o pinyin → decirlo en voz alta, repetir lo que oyes, dictado escrito a mano…); de cada frase
+  (las reales y las de ejemplo de las clases), traducirla con fichas al español (o al inglés), montarla
+  desde su pinyin, elegir su pinyin, elegir qué significa al oírla o desde su pinyin y repetirla.
+- Vuelven, como tipos de ejercicio: **escribir de memoria con corrección** trazo a trazo (ahora a partir del
+  significado, del pinyin o de lo que oyes), **leer frases en voz alta**, el **dictado** de las frases de
+  ejemplo y los ejercicios de **tonos** y de **escucha**.
+- **Un Web Worker con Comlink** (`src/worker/`) descarga, valida e indexa CC-CEDICT y busca en él (y parte en
+  palabras las traducciones), y descarga y valida los ejercicios y las frases de las lecciones, fuera del
+  hilo de la página: escribir en el diccionario ya no la bloquea.
 - Ajustes → Estado de los datos cuenta las frases de cada lección, y los créditos citan sus fuentes.
 
 ### Cambiado
@@ -32,19 +46,31 @@ repositorio.
 - **Lección 7**: 原子笔 (la palabra de Taiwán) pasa a ser 圆珠笔 (yuánzhūbǐ), y 橡皮擦, 橡皮 (xiàngpí), las
   de China continental, en el vocabulario, las frases y los ejercicios; las notas mencionan las de
   Taiwán. Conservan sus ids, así que no se pierde el progreso.
-- **Solo tres modos de práctica, en Inicio**: modo infinito, tarjetas y escritura de hanzi, con sus
-  opciones (las lecciones que practicar, palabras o frases y la cara de las tarjetas, escritura guiada,
-  libre o ambas). Cada lección enlaza a los tres con sus palabras, y las lecciones siguen presentando las
-  palabras nuevas. `/practicar` lleva a esa sección de Inicio.
-- La ficha de cada palabra muestra los aciertos por destreza en lugar de la fecha del próximo repaso.
+- **Aleatoriedad de verdad en lugar de repetición espaciada**: cada ejercicio es de un tipo al azar entre los
+  elegidos, todos igual de probables, sobre una palabra o frase al azar (solo se evita la del ejercicio
+  anterior), con números de `crypto.getRandomValues`.
+- **El progreso solo guarda estadísticas**: respuestas y aciertos por palabra y destreza y por día, y el
+  tiempo practicado. Progreso los muestra (actividad, destrezas, lecciones) y la ficha de cada palabra, sus
+  aciertos por destreza.
+- Inicio: una tarjeta **Practicar** (empezar con lo último elegido o elegir los ejercicios) y las lecciones
+  en una lista, con cuántas palabras de cada una has practicado.
 
 ### Eliminado
 
-- La pestaña y la página **Practicar**.
-- Los modos **Repaso** (con «Repaso inteligente» y «Repasar N pendientes»), **Examen** (con su historial
-  en Progreso, sus dos logros y la escritura corregida trazo a trazo, que solo usaba él), **Escucha**,
-  **Pronunciación**, **Pinyin y tonos** y **Frases** (huecos, traducciones y diálogos, que siguen saliendo
-  en las lecciones y en el modo infinito). Los exámenes ya hechos se conservan en la cuenta.
+- Las **cajas de Leitner** (la repetición espaciada) y la presentación de palabras nuevas de las lecciones.
+- La **gamificación**: XP, niveles, meta diaria, rachas, combos, logros, estrellas por lección, récords, vidas
+  y el confeti. De lo que se guardó con versiones anteriores, la cuenta conserva las respuestas y los
+  aciertos; XP, logros, récords, exámenes y cajas se descartan al guardar.
+- Los modos de práctica por separado (lección, infinito con vidas, tarjetas y escritura) y, de versiones
+  anteriores, Repaso, Examen, Escucha, Pronunciación, Pinyin y tonos y Frases: todos son ahora tipos de
+  ejercicio del único modo.
+- Los ajustes **Meta diaria**, **Ejercicios por sesión** y **Pronunciación en las lecciones** (la
+  pronunciación se marca en la pantalla de práctica).
+
+### Corregido
+
+- El _service worker_ sirve los scripts de los Web Workers con la URL con la que se piden: Turbopack lleva
+  en ella (`#params=…`) la configuración del worker, que se perdía al servirlo desde la caché.
 
 ## [1.3.0] - 2026-11-26
 

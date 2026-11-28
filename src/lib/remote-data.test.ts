@@ -1,7 +1,7 @@
 import { QueryClient } from "@tanstack/react-query";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { exercisesQuery, exercisesUnavailable } from "./data/remote";
-import { cedictQuery } from "./dictionary";
+import { fetchJson } from "./data/fetch-json";
+import { exercisesUnavailable, loadExercises } from "./data/load";
 import { strokesQuery } from "./strokes";
 import { STROKES_CDN } from "./strokes-cdn";
 import { translate } from "./translate";
@@ -11,21 +11,9 @@ const json = (body: unknown, status = 200) => new Response(JSON.stringify(body),
 afterEach(() => vi.unstubAllGlobals());
 
 describe("data loaded with TanStack Query and checked with zod", () => {
-  it("indexes CC-CEDICT and rejects a file of another shape", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(json({ entries: [["你好", "ni3 hao3", "hello; hi"]] })));
-    const items = await new QueryClient().fetchQuery(cedictQuery);
-    expect(items[0]!.entry).toMatchObject({ hanzi: "你好", source: "cedict" });
-    expect(items[0]!.glosses).toEqual(["hello", "hi"]);
-
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(json({ entries: [["你好", 3]] })));
-    await expect(new QueryClient().fetchQuery(cedictQuery)).rejects.toThrow();
-  });
-
   it("loads the exercises, and says why there are none when it can't", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(json({}, 503)));
-    await expect(new QueryClient().fetchQuery({ ...exercisesQuery, retry: false })).rejects.toThrow(
-      "HTTP 503",
-    );
+    await expect(loadExercises(fetchJson)).rejects.toThrow("HTTP 503");
     expect(exercisesUnavailable(new Error("HTTP 503")).issues[0]!.message).toMatch(/No se pudieron cargar/);
   });
 

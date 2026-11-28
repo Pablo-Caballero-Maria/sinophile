@@ -11,7 +11,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { useAccount } from "@/lib/account/client";
 import { VOCAB } from "@/lib/data/vocab";
 import { HOMOGRAPHS, HSK, hskSummary, percent, posLabel, type HskSummary, type HskWord } from "@/lib/hsk";
-import { isSeen } from "@/lib/progress/model";
+import { isPractised } from "@/lib/progress/model";
 import { useProgress } from "@/lib/progress/store";
 import { Hanzi } from "./Hanzi";
 import { Card, cn, Ring, Segmented, Skeleton } from "./UI";
@@ -134,7 +134,7 @@ function HskList({ summary }: { summary: HskSummary }) {
 export function VocabSummary() {
   const { status } = useAccount();
   const progress = useProgress();
-  const words = useMemo(() => VOCAB.filter((w) => isSeen(progress, w.id)), [progress]);
+  const words = useMemo(() => VOCAB.filter((w) => isPractised(progress, w.id)), [progress]);
   const summary = useMemo(() => hskSummary(words), [words]);
 
   if (status === "loading") return <Skeleton className="h-56 rounded-3xl" />;

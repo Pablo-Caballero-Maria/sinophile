@@ -1,7 +1,7 @@
 "use client";
 /** Picks the component for an exercise type. */
 import type { Exercise } from "@/lib/exercises/types";
-import { FlashcardExercise, IntroCard, PhraseCardExercise } from "./Cards";
+import { FlashcardExercise, PhraseCardExercise } from "./Cards";
 import { ChoiceExercise } from "./Choice";
 import type { ExerciseProps } from "./Common";
 import { MatchExercise } from "./Match";
@@ -13,8 +13,6 @@ import { WriteExercise } from "./Write";
 export function ExerciseView(props: ExerciseProps<Exercise>) {
   const { exercise } = props;
   switch (exercise.type) {
-    case "intro":
-      return <IntroCard {...props} exercise={exercise} />;
     case "choice":
       return <ChoiceExercise {...props} exercise={exercise} />;
     case "match":

@@ -1,33 +1,24 @@
 "use client";
-/** End-of-session screen: XP, accuracy, records, achievements and the mistakes to go over. */
-import { Clock, Flame, Target, UserRound, Zap } from "lucide-react";
+/** End-of-session screen: answers, accuracy and time, and the mistakes to go over. */
+import { CircleCheck, Clock, PenLine, Target, UserRound } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useAccount } from "@/lib/account/client";
-import type { Achievement } from "@/lib/progress/achievements";
-import { finishSession, progressStore } from "@/lib/progress/store";
-import { accuracy, type SessionState } from "@/lib/exercises/session";
-import type { Exercise, SessionParams } from "@/lib/exercises/types";
-import { playSound } from "@/lib/sound";
-import { dayKey, hasHan } from "@/lib/text";
+import { accuracy, mistakes, type SessionState } from "@/lib/exercises/session";
+import type { Exercise } from "@/lib/exercises/types";
+import { hasHan } from "@/lib/text";
 import { Hanzi } from "../Hanzi";
-import { Button, ButtonLink, Card, cn } from "../UI";
-
-/** Guards against recording a session twice (React StrictMode double-invokes initialisers). */
-const finished = new Map<
-  number,
-  { unlocked: Achievement[]; previousRecord: number; bonus: number; ms: number }
->();
+import { Button, ButtonLink, cn } from "../UI";
 
 /** Short text describing what an exercise asked (for the list of mistakes). */
-function promptLabel(ex: Exercise): string {
+export function promptLabel(ex: Exercise): string {
   switch (ex.type) {
     case "choice":
     case "tiles":
     case "typing": {
       const p = ex.prompt;
       if (p.kind === "word") return p.word.hanzi;
-      if (p.kind === "text") return p.text;
+      if (p.kind === "text" || p.kind === "pinyin") return p.text;
       if (p.kind === "audio") return "zh" in p.reveal ? p.reveal.zh.join("") : p.reveal.hanzi;
       return p.sentence.zh.join("");
     }
@@ -38,8 +29,8 @@ function promptLabel(ex: Exercise): string {
       return ex.phrase.zh.join("");
     case "speak":
       return ex.hanzi;
-    default:
-      return ex.instruction;
+    case "match":
+      return ex.pairs.map((p) => p.left.text).join(" · ");
   }
 }
 
@@ -67,156 +58,70 @@ function Tile({
 
 export function SessionSummary({
   state,
-  params,
   exitHref,
+  setupHref,
   onRestart,
 }: {
   state: SessionState;
-  params: SessionParams;
   exitHref: string;
+  /** The practice screen with the session's choices. */
+  setupHref: string;
   onRestart: () => void;
 }) {
   const account = useAccount();
-  const acc = accuracy(state);
-  const isInfinite = params.mode === "infinito";
-  /** Anything done at all; a free-drawing session has no graded answers (and so no accuracy). */
-  const activity = state.answered + state.practiced;
-
-  const [{ unlocked, previousRecord, bonus, ms }] = useState(() => {
-    if (!finished.has(state.startedAt)) {
-      const ms = Date.now() - state.startedAt;
-      const previousRecord = progressStore.get().records.infinite;
-      const perfect = state.answered >= 8 && state.correct === state.answered;
-      const bonus = perfect ? 20 : 0;
-      const unlocked =
-        activity === 0
-          ? []
-          : finishSession(
-              {
-                lessonId:
-                  params.mode === "leccion" && params.lessons.length === 1 ? params.lessons[0] : undefined,
-                accuracy: acc,
-                ms,
-                xpBonus: bonus,
-                maxCombo: state.maxCombo,
-                infiniteScore: isInfinite ? state.correct : undefined,
-              },
-              {
-                mode: params.mode,
-                total: state.answered,
-                mistakes: state.answered - state.correct,
-                finishedAt: new Date(),
-              },
-            );
-      finished.set(state.startedAt, { unlocked, previousRecord, bonus, ms });
-    }
-    return finished.get(state.startedAt)!;
-  });
-
-  const newRecord = isInfinite && state.correct > previousRecord;
-  const celebrate = activity > 0 && (isInfinite ? newRecord : acc >= 70);
-
-  useEffect(() => {
-    if (!celebrate) return;
-    playSound("complete");
-    void import("canvas-confetti").then(({ default: confetti }) =>
-      confetti({
-        particleCount: 140,
-        spread: 80,
-        origin: { y: 0.35 },
-        colors: ["#d93a3f", "#e6a116", "#2f9e5b", "#2f7fe0"],
-      }),
-    );
-  }, [celebrate]);
-
-  const title = isInfinite
-    ? newRecord
-      ? "¡Nuevo récord!"
-      : "Fin de la partida"
-    : activity === 0
-      ? "Sesión terminada"
-      : acc === 100 && state.answered > 0
-        ? "¡Sesión perfecta!"
-        : "¡Sesión completada!";
-  const mistakes = state.log.filter((l) => !l.result.correct);
-  const minutes = Math.max(1, Math.round(ms / 60000));
+  const score = accuracy(state);
+  const [minutes] = useState(() => Math.max(1, Math.round((Date.now() - state.startedAt) / 60_000)));
+  const wrong = mistakes(state);
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-2xl animate-fade-in flex-col px-4 pt-10 pb-32">
-      <h1 className="text-center text-3xl font-black">{title}</h1>
-      <p className="mt-1 text-center text-muted">{dayKey()}</p>
-
-      {isInfinite && (
-        <p className="mt-6 text-center text-lg">
-          Has conseguido <b>{state.correct}</b> aciertos. Récord:{" "}
-          <b>{Math.max(previousRecord, state.correct)}</b>
-        </p>
-      )}
+      <h1 className="text-center text-3xl font-black">Sesión terminada</h1>
 
       <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Tile
-          icon={<Zap size={20} />}
-          label="XP"
-          value={`${state.xp + bonus}`}
-          color="border-gold text-gold"
+          icon={<CircleCheck size={20} />}
+          label="Respuestas"
+          value={`${state.answered}`}
+          color="border-sky text-sky"
         />
         <Tile
           icon={<Target size={20} />}
-          label="Precisión"
-          value={state.answered > 0 ? `${acc}%` : "—"}
+          label="Aciertos"
+          value={score === null ? "—" : `${score}%`}
           color="border-ok text-ok"
         />
         <Tile
           icon={<Clock size={20} />}
           label="Tiempo"
           value={`${minutes} min`}
-          color="border-sky text-sky"
+          color="border-line text-fg"
         />
         <Tile
-          icon={<Flame size={20} />}
-          label="Combo"
-          value={`${state.maxCombo}`}
-          color="border-brand text-brand"
+          icon={<PenLine size={20} />}
+          label="Dibujos"
+          value={`${state.practiced}`}
+          color="border-line text-fg"
         />
       </div>
-      {bonus > 0 && (
-        <p className="mt-3 text-center text-sm font-semibold text-gold">
-          Incluye +{bonus} XP de bonificación
-        </p>
-      )}
 
-      {account.status !== "user" && activity > 0 && (
+      {account.status !== "user" && (
         <Link
           href="/cuenta"
           className="mt-6 flex items-center gap-3 rounded-2xl border-2 border-sky/40 bg-sky-soft p-3 text-sm"
         >
           <UserRound size={22} className="shrink-0 text-sky" />
           <span>
-            <b>Modo invitado:</b> este progreso se perderá al cerrar la app. Entra o crea una cuenta para
+            <b>Modo invitado:</b> lo practicado se perderá al cerrar la app. Entra o crea una cuenta para
             guardarlo.
           </span>
         </Link>
       )}
 
-      {unlocked.length > 0 && (
-        <Card tone="gold" className="mt-6">
-          <p className="mb-2 font-black text-gold-strong">🏆 ¡Logro desbloqueado!</p>
-          {unlocked.map((a) => (
-            <p key={a.id} className="flex items-center gap-2">
-              <span className="text-2xl">{a.icon}</span>
-              <span>
-                <b>{a.title}</b> — {a.description}
-              </span>
-            </p>
-          ))}
-        </Card>
-      )}
-
-      {mistakes.length > 0 && (
+      {wrong.length > 0 && (
         <div className="mt-6">
           <h2 className="mb-2 font-extrabold">Para repasar</h2>
           <ul className="flex flex-col gap-2">
-            {mistakes.map(({ exercise, result }, i) => (
+            {wrong.map(({ exercise, result }, i) => (
               <li key={i} className="rounded-2xl border border-line bg-surface p-3 text-sm">
                 <p className="text-muted">{exercise.instruction}</p>
                 <p className="font-semibold">
@@ -235,12 +140,15 @@ export function SessionSummary({
       )}
 
       <div className="pb-safe fixed inset-x-0 bottom-0 border-t border-line bg-bg/95">
-        <div className="mx-auto flex max-w-2xl gap-3 px-4 pt-3">
-          <Button variant="secondary" size="lg" className="flex-1" onClick={onRestart}>
-            Repetir
+        <div className="mx-auto flex max-w-2xl flex-wrap gap-3 px-4 pt-3">
+          <Button size="lg" className="flex-1" onClick={onRestart}>
+            Seguir practicando
           </Button>
-          <ButtonLink href={exitHref} size="lg" className="flex-1">
-            Continuar
+          <ButtonLink href={setupHref} variant="secondary" size="lg" className="flex-1">
+            Cambiar ejercicios
+          </ButtonLink>
+          <ButtonLink href={exitHref} variant="ghost" size="lg" className="basis-full">
+            Salir
           </ButtonLink>
         </div>
       </div>

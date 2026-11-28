@@ -3,9 +3,9 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { flashcard } from "@/lib/exercises/generate";
-import { phraseCard } from "@/lib/exercises/phrases";
+import { sentenceCard } from "@/lib/exercises/sentences";
 import type { CardFront, Exercise } from "@/lib/exercises/types";
+import { flashcard } from "@/lib/exercises/words";
 import { DEFAULT_SETTINGS } from "@/lib/settings/model";
 import { settingsStore } from "@/lib/settings/store";
 
@@ -22,7 +22,7 @@ const word = { id: "diannao", hanzi: "电脑", pinyin: "diànnǎo", es: "ordenad
 
 function show(front: CardFront) {
   const onAnswer = vi.fn();
-  const card = flashcard(word, front) as Extract<Exercise, { type: "flashcard" }>;
+  const card = flashcard("card", word, front) as Extract<Exercise, { type: "flashcard" }>;
   render(
     <FlashcardExercise
       exercise={card}
@@ -82,7 +82,7 @@ const phrase: Phrase = {
 
 function showPhrase(front: CardFront, p: Phrase = phrase) {
   const onAnswer = vi.fn();
-  const card = phraseCard(p, front) as Extract<Exercise, { type: "phrasecard" }>;
+  const card = sentenceCard("card", p, front) as Extract<Exercise, { type: "phrasecard" }>;
   render(
     <PhraseCardExercise
       exercise={card}

@@ -10,19 +10,23 @@
  *   connection in lib/account/saver.ts);
  * - the dictionary (CC-CEDICT, 7 MB) is kept after its first download;
  * - the rest: Serwist's defaults for Next.js (static assets cache first, images and fonts
- *   stale-while-revalidate…).
+ *   stale-while-revalidate…);
+ * - a Web Worker's script, wherever it comes from, keeps the URL it was asked for (requests.ts,
+ *   withRequestUrl): Turbopack's workers read their configuration from it.
  */
 import { defaultCache } from "@serwist/turbopack/worker";
 import {
+  CacheFirst,
   NetworkFirst,
   NetworkOnly,
   Serwist,
   StaleWhileRevalidate,
   type PrecacheEntry,
   type SerwistGlobalConfig,
+  type SerwistPlugin,
 } from "serwist";
 import { OFFLINE_FALLBACK, OFFLINE_PAGES, PAGES_CACHE } from "./pages";
-import { isApi, isDictionary, isDocument, isPage } from "./requests";
+import { isApi, isDictionary, isDocument, isPage, isWorkerScript, withRequestUrl } from "./requests";
 
 declare global {
   interface WorkerGlobalScope extends SerwistGlobalConfig {
@@ -32,8 +36,15 @@ declare global {
 
 declare const self: ServiceWorkerGlobalScope;
 
+/** Gives a worker's script, cached or not, the URL it was asked for (requests.ts, withRequestUrl). */
+const workerScripts: SerwistPlugin = {
+  handlerWillRespond: async ({ request, response }) =>
+    isWorkerScript({ request }) ? withRequestUrl(response) : response,
+};
+
 const serwist = new Serwist({
   precacheEntries: self.__SW_MANIFEST,
+  precacheOptions: { plugins: [workerScripts] },
   skipWaiting: true,
   clientsClaim: true,
   navigationPreload: true,
@@ -48,6 +59,8 @@ const serwist = new Serwist({
       }),
     },
     { matcher: isDictionary, handler: new StaleWhileRevalidate({ cacheName: "dictionary" }) },
+    // Precached scripts go through the precache's plugin above; any other worker script, through this.
+    { matcher: isWorkerScript, handler: new CacheFirst({ cacheName: "workers", plugins: [workerScripts] }) },
     ...defaultCache,
   ],
   fallbacks: { entries: [{ url: OFFLINE_FALLBACK, matcher: isDocument }] },

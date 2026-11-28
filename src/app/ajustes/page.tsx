@@ -254,18 +254,6 @@ export default function SettingsPage() {
       <PageHeader title="Ajustes" />
       <AccountSection />
 
-      <SectionTitle>Meta diaria</SectionTitle>
-      <Segmented
-        value={settings.dailyGoal}
-        onChange={(dailyGoal) => updateSettings({ dailyGoal })}
-        options={[
-          { value: 20, label: "Suave · 20" },
-          { value: 50, label: "Normal · 50" },
-          { value: 100, label: "Seria · 100" },
-          { value: 150, label: "Intensa · 150" },
-        ]}
-      />
-
       <SectionTitle>Apariencia</SectionTitle>
       <Card>
         <Segmented
@@ -286,6 +274,7 @@ export default function SettingsPage() {
           checked={settings.showPinyin}
           onChange={(showPinyin) => updateSettings({ showPinyin })}
           label="Mostrar pinyin en los ejercicios"
+          description="Bajo los hanzi de las preguntas, salvo cuando el pinyin es lo que se pregunta."
         />
       </Card>
 
@@ -312,18 +301,9 @@ export default function SettingsPage() {
 
       <SectionTitle>Práctica</SectionTitle>
       <Card>
-        <p className="py-2 font-medium">Ejercicios por sesión</p>
-        <Segmented
-          value={settings.sessionLength}
-          onChange={(sessionLength) => updateSettings({ sessionLength })}
-          options={[10, 15, 20, 25].map((n) => ({ value: n, label: `${n}` }))}
-        />
-        <Toggle
-          checked={settings.speakingInLessons}
-          onChange={(speakingInLessons) => updateSettings({ speakingInLessons })}
-          label="Pronunciación en las lecciones"
-          description="Incluye un ejercicio de micrófono en cada lección."
-        />
+        <Link href="/practicar" className="flex items-center justify-between py-2 font-medium">
+          Qué ejercicios salen <span className="text-sm font-semibold text-sky">Elegir →</span>
+        </Link>
         <Toggle
           checked={settings.penOnly}
           onChange={(penOnly) => updateSettings({ penOnly })}

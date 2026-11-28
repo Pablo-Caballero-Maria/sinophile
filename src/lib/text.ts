@@ -1,5 +1,5 @@
 /**
- * Small text and randomness helpers shared across the app.
+ * Small text helpers shared across the app (randomness is in random.ts).
  * (No path-alias imports: also used by Node build scripts.)
  */
 
@@ -42,34 +42,6 @@ export const spanishWords = (sentence: string): string[] =>
     .replace(/[¡!¿?.,;:"«»()]/g, " ")
     .split(/\s+/)
     .filter(Boolean);
-
-/** Seedable PRNG (mulberry32) so sessions can be reproduced in tests. */
-export function seededRandom(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-export function shuffle<T>(items: readonly T[], random = Math.random): T[] {
-  const copy = [...items];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
-
-export const pick = <T>(items: readonly T[], random = Math.random): T =>
-  items[Math.floor(random() * items.length)];
-
-/** `count` distinct random items. */
-export const sample = <T>(items: readonly T[], count: number, random = Math.random): T[] =>
-  shuffle(items, random).slice(0, count);
 
 export function uniqueBy<T>(items: readonly T[], key: (item: T) => string): T[] {
   const seen = new Set<string>();

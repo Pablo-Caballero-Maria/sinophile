@@ -111,7 +111,7 @@ export function ProgressBar({
   );
 }
 
-/** Circular progress (daily goal). */
+/** Circular progress: a percentage (the HSK words you know). */
 export function Ring({
   value,
   size = 64,
@@ -157,15 +157,44 @@ export function Ring({
   );
 }
 
-export function Stars({ count, max = 3, className }: { count: number; max?: number; className?: string }) {
+/**
+ * Several choices that can be on at once (the lessons to practise, the faces of the exercises…):
+ * toggle buttons in a row that wraps.
+ */
+export function Chips<T extends string>({
+  options,
+  selected,
+  onToggle,
+  label,
+  className,
+}: {
+  options: { value: T; label: ReactNode }[];
+  selected: readonly T[];
+  onToggle: (value: T) => void;
+  /** What the group chooses, for screen readers. */
+  label: string;
+  className?: string;
+}) {
   return (
-    <span className={cn("inline-flex gap-0.5", className)} aria-label={`${count} de ${max} estrellas`}>
-      {Array.from({ length: max }, (_, i) => (
-        <svg key={i} viewBox="0 0 24 24" className={cn("h-4 w-4", i < count ? "fill-gold" : "fill-line")}>
-          <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" />
-        </svg>
-      ))}
-    </span>
+    <div className={cn("flex flex-wrap gap-2", className)} role="group" aria-label={label}>
+      {options.map((o) => {
+        const on = selected.includes(o.value);
+        return (
+          <button
+            key={o.value}
+            type="button"
+            aria-pressed={on}
+            onClick={() => onToggle(o.value)}
+            className={cn(
+              "rounded-full border-2 px-4 py-1.5 text-sm font-bold transition-colors",
+              on ? "border-sky bg-sky-soft text-sky" : "border-line text-muted hover:text-fg",
+            )}
+          >
+            {o.label}
+          </button>
+        );
+      })}
+    </div>
   );
 }
 

@@ -1,22 +1,20 @@
 "use client";
-import { BookCheck, Clock, Flame, Lock, Target, Trophy, Zap } from "lucide-react";
+/** /progreso — statistics of what has been practised: answers, accuracy, time, activity, skills, lessons. */
+import { BookCheck, CalendarDays, CircleCheck, Clock, Target } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { Card, cn, PageHeader, ProgressBar, SectionTitle, Skeleton, Stars } from "@/components/UI";
+import { Card, cn, PageHeader, ProgressBar, SectionTitle, Skeleton } from "@/components/UI";
 import { LESSONS, VOCAB } from "@/lib/data/vocab";
-import { ACHIEVEMENTS } from "@/lib/progress/achievements";
 import {
-  isLearned,
-  lessonMastery,
-  lessonStars,
-  levelInfo,
-  skillMastery,
-  streakInfo,
-  totalXp,
+  isPractised,
+  lessonTally,
+  ratio,
+  skillTally,
+  totals,
   type Progress,
+  type Tally,
 } from "@/lib/progress/model";
 import { useProgress } from "@/lib/progress/store";
-import { useSettings } from "@/lib/settings/store";
 import { useReady } from "@/lib/account/client";
 import { addDays, dayKey, formatDay } from "@/lib/text";
 import { SKILLS } from "@/lib/types";
@@ -36,13 +34,18 @@ function StatTile({ icon, label, value }: { icon: React.ReactNode; label: string
   );
 }
 
-/** Column chart of the last 7 days' XP with the daily-goal reference line. */
+/** "85 %" of a tally ("—" without answers). */
+const percent = (t: Tally) => {
+  const r = ratio(t);
+  return r === null ? "—" : `${Math.round(r * 100)} %`;
+};
+
+/** Column chart of the answers of the last 7 days. */
 function WeekChart({ progress }: { progress: Progress }) {
-  const dailyGoal = useSettings((s) => s.dailyGoal);
   const today = dayKey();
   const days = Array.from({ length: 7 }, (_, i) => addDays(today, i - 6));
-  const values = days.map((d) => progress.days[d]?.xp ?? 0);
-  const max = Math.max(dailyGoal * 1.2, ...values, 1);
+  const values = days.map((d) => progress.days[d]?.answered ?? 0);
+  const max = Math.max(...values, 1);
   const [hover, setHover] = useState<number | null>(null);
   const shown = hover ?? 6;
   const H = 140;
@@ -52,17 +55,9 @@ function WeekChart({ progress }: { progress: Progress }) {
         <b className="text-fg">
           {weekday(days[shown])} {formatDay(days[shown], false)}
         </b>
-        : {values[shown]} XP
-        {values[shown] >= dailyGoal ? " · meta cumplida ✓" : ""}
+        : {values[shown]} {values[shown] === 1 ? "respuesta" : "respuestas"}
       </p>
       <div className="relative" style={{ height: H }}>
-        {/* goal reference line */}
-        <div
-          className="absolute inset-x-0 border-t-2 border-dashed border-gold/70"
-          style={{ bottom: (dailyGoal / max) * H }}
-        >
-          <span className="absolute -top-5 left-0 text-xs font-semibold text-muted">meta {dailyGoal}</span>
-        </div>
         <div className="absolute inset-0 flex items-end justify-around border-b border-line">
           {values.map((v, i) => (
             <button
@@ -73,7 +68,7 @@ function WeekChart({ progress }: { progress: Progress }) {
               onMouseLeave={() => setHover(null)}
               onFocus={() => setHover(i)}
               onClick={() => setHover(i)}
-              aria-label={`${weekday(days[i])}: ${v} XP`}
+              aria-label={`${weekday(days[i])}: ${v} respuestas`}
             >
               <span
                 className={cn(
@@ -103,7 +98,8 @@ function Heatmap({ progress }: { progress: Progress }) {
   const today = dayKey();
   const todayDow = (new Date().getDay() + 6) % 7; // Monday = 0
   const start = addDays(today, -(WEEKS - 1) * 7 - todayDow);
-  const level = (xp: number) => (xp <= 0 ? 0 : xp < 20 ? 1 : xp < 50 ? 2 : xp < 100 ? 3 : 4);
+  const level = (answers: number) =>
+    answers <= 0 ? 0 : answers < 10 ? 1 : answers < 30 ? 2 : answers < 60 ? 3 : 4;
   const FILL = ["bg-surface-2", "bg-ok/30", "bg-ok/55", "bg-ok/80", "bg-ok"];
   const [hover, setHover] = useState<string | null>(null);
   return (
@@ -111,8 +107,8 @@ function Heatmap({ progress }: { progress: Progress }) {
       <p className="mb-3 text-sm text-muted" aria-live="polite">
         {hover ? (
           <>
-            <b className="text-fg">{formatDay(hover)}</b>: {progress.days[hover]?.xp ?? 0} XP ·{" "}
-            {progress.days[hover]?.answered ?? 0} ejercicios
+            <b className="text-fg">{formatDay(hover)}</b>: {progress.days[hover]?.answered ?? 0} respuestas ·{" "}
+            {Math.round((progress.days[hover]?.ms ?? 0) / 60_000)} min
           </>
         ) : (
           "Toca un día para ver el detalle."
@@ -127,17 +123,17 @@ function Heatmap({ progress }: { progress: Progress }) {
             {Array.from({ length: 7 }, (_, d) => {
               const key = addDays(start, w * 7 + d);
               if (key > today) return <span key={d} className="aspect-square w-full" />;
-              const xp = progress.days[key]?.xp ?? 0;
+              const answers = progress.days[key]?.answered ?? 0;
               return (
                 <button
                   key={d}
                   type="button"
-                  title={`${formatDay(key)}: ${xp} XP`}
+                  title={`${formatDay(key)}: ${answers} respuestas`}
                   onMouseEnter={() => setHover(key)}
                   onClick={() => setHover(key)}
                   className={cn(
                     "aspect-square w-full rounded-[3px]",
-                    FILL[level(xp)],
+                    FILL[level(answers)],
                     key === today && "ring-2 ring-sky ring-offset-1 ring-offset-surface",
                   )}
                 />
@@ -174,52 +170,24 @@ export default function ProgressPage() {
       </div>
     );
 
-  const xp = totalXp(progress);
-  const level = levelInfo(xp);
-  const streak = streakInfo(progress);
-  const days = Object.values(progress.days);
-  const answered = days.reduce((n, d) => n + d.answered, 0);
-  const correct = days.reduce((n, d) => n + d.correct, 0);
-  const minutes = Math.round(days.reduce((n, d) => n + d.ms, 0) / 60000);
-  const learned = VOCAB.filter((w) => isLearned(progress, w.id)).length;
+  const all = totals(progress);
+  const minutes = Math.round(all.ms / 60_000);
+  const practised = VOCAB.filter((w) => isPractised(progress, w.id)).length;
 
   return (
     <div className="animate-fade-in">
-      <PageHeader title="Tu progreso" />
+      <PageHeader title="Tu progreso" subtitle="Lo que has practicado, sin puntos ni rachas." />
 
-      <Card className="flex items-center gap-4">
-        <div className="grid h-20 w-20 shrink-0 place-items-center rounded-3xl border-b-[6px] border-gold-strong bg-gold text-white">
-          <span className="text-center leading-none">
-            <span className="block text-xs font-bold uppercase">Nivel</span>
-            <span className="text-4xl font-black">{level.level}</span>
-          </span>
-        </div>
-        <div className="min-w-0 flex-1">
-          <p className="text-3xl font-black tabular-nums">
-            {xp} <span className="text-base font-bold text-muted">XP</span>
-          </p>
-          <ProgressBar value={level.ratio} className="mt-2" barClassName="bg-gold" />
-          <p className="mt-1 text-sm text-muted">
-            {level.span - level.into} XP para el nivel {level.level + 1}
-          </p>
-        </div>
-      </Card>
-
-      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <StatTile icon={<Flame size={14} />} label="Racha" value={`${streak.current} d`} />
-        <StatTile icon={<Trophy size={14} />} label="Mejor racha" value={`${streak.best} d`} />
-        <StatTile icon={<BookCheck size={14} />} label="Aprendidas" value={`${learned}/${VOCAB.length}`} />
-        <StatTile
-          icon={<Target size={14} />}
-          label="Precisión"
-          value={answered ? `${Math.round((correct / answered) * 100)}%` : "—"}
-        />
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <StatTile icon={<CircleCheck size={14} />} label="Respuestas" value={`${all.answered}`} />
+        <StatTile icon={<Target size={14} />} label="Aciertos" value={percent(all)} />
         <StatTile
           icon={<Clock size={14} />}
           label="Tiempo"
           value={minutes >= 60 ? `${Math.floor(minutes / 60)} h ${minutes % 60} min` : `${minutes} min`}
         />
-        <StatTile icon={<Zap size={14} />} label="Ejercicios" value={`${answered}`} />
+        <StatTile icon={<CalendarDays size={14} />} label="Días" value={`${all.days}`} />
+        <StatTile icon={<BookCheck size={14} />} label="Palabras" value={`${practised}/${VOCAB.length}`} />
       </div>
 
       <SectionTitle>Últimos 7 días</SectionTitle>
@@ -228,10 +196,10 @@ export default function ProgressPage() {
       <SectionTitle>Actividad</SectionTitle>
       <Heatmap progress={progress} />
 
-      <SectionTitle>Áreas</SectionTitle>
+      <SectionTitle>Destrezas</SectionTitle>
       <Card className="flex flex-col gap-3">
         {SKILLS.map((skill) => {
-          const value = skillMastery(progress, VOCAB, skill.id);
+          const tally = skillTally(progress, VOCAB, skill.id);
           return (
             <div key={skill.id} className="flex items-center gap-3">
               <span
@@ -241,67 +209,36 @@ export default function ProgressPage() {
                 {skill.icon}
               </span>
               <span className="w-32 shrink-0 text-sm font-semibold">{skill.label}</span>
-              <ProgressBar value={value} className="flex-1" barClassName="bg-gold" />
-              <span className="w-10 text-right text-sm text-muted tabular-nums">
-                {Math.round(value * 100)}%
+              <ProgressBar value={ratio(tally) ?? 0} className="flex-1" />
+              <span className="w-20 text-right text-sm text-muted tabular-nums">
+                {tally.correct}/{tally.answered}
               </span>
             </div>
           );
         })}
-        <p className="text-xs text-muted">
-          Dominio medio de tus palabras en cada área (sube al acertarlas en días distintos).
-        </p>
+        <p className="text-xs text-muted">Aciertos de todas tus respuestas en cada destreza.</p>
       </Card>
 
       <SectionTitle>Lecciones</SectionTitle>
       <div className="flex flex-col gap-2">
-        {LESSONS.map((lesson) => (
-          <Link
-            key={lesson.id}
-            href={`/leccion?id=${lesson.id}`}
-            className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3 hover:bg-surface-2"
-          >
-            <span className="w-24 shrink-0 font-bold">Lección {lesson.number}</span>
-            <Stars count={lessonStars(progress, lesson)} />
-            <ProgressBar value={lessonMastery(progress, lesson)} className="flex-1" barClassName="bg-gold" />
-            <span className="w-12 text-right text-xs text-muted">
-              {progress.lessons[lesson.id]?.sessions ?? 0} ses.
-            </span>
-          </Link>
-        ))}
-      </div>
-
-      <SectionTitle>Récords</SectionTitle>
-      <div className="grid grid-cols-2 gap-3">
-        <StatTile icon={<span>∞</span>} label="Modo infinito" value={`${progress.records.infinite}`} />
-        <StatTile icon={<Flame size={14} />} label="Mejor combo" value={`${progress.records.combo}`} />
-      </div>
-
-      <SectionTitle>
-        Logros · {Object.keys(progress.achievements).length}/{ACHIEVEMENTS.length}
-      </SectionTitle>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {ACHIEVEMENTS.map((a) => {
-          const unlocked = progress.achievements[a.id];
+        {LESSONS.map((lesson) => {
+          const tally = lessonTally(progress, lesson);
           return (
-            <div
-              key={a.id}
-              className={cn(
-                "flex flex-col items-center gap-1 rounded-2xl border p-3 text-center",
-                unlocked ? "border-gold bg-gold-soft" : "border-line bg-surface opacity-60",
-              )}
+            <Link
+              key={lesson.id}
+              href={`/leccion?id=${lesson.id}`}
+              className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3 hover:bg-surface-2"
             >
-              <span className="grid h-12 place-items-center text-3xl" lang="zh-CN">
-                {unlocked ? a.icon : <Lock size={24} className="text-muted" />}
+              <span className="w-24 shrink-0 font-bold">Lección {lesson.number}</span>
+              <ProgressBar
+                value={tally.practised / Math.max(1, lesson.words.length)}
+                className="flex-1"
+                barClassName="bg-sky"
+              />
+              <span className="w-40 text-right text-xs text-muted">
+                {tally.practised}/{lesson.words.length} practicadas · {percent(tally)}
               </span>
-              <span className="text-sm font-extrabold">{a.title}</span>
-              <span className="text-xs text-muted">{a.description}</span>
-              {unlocked && (
-                <span className="text-xs font-semibold text-gold-strong">
-                  {formatDay(unlocked.slice(0, 10))}
-                </span>
-              )}
-            </div>
+            </Link>
           );
         })}
       </div>

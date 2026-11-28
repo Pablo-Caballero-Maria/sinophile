@@ -1,32 +1,24 @@
 "use client";
-import { ChevronRight, Infinity as InfinityIcon, Layers, PenLine, type LucideIcon } from "lucide-react";
+import { ChevronRight, Shuffle } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { Hanzi, Pinyin, SpeakButton, wordHref } from "@/components/Hanzi";
-import { SilentModeCheckbox } from "@/components/SilentMode";
-import {
-  ButtonLink,
-  Card,
-  EmptyState,
-  PageHeader,
-  ProgressBar,
-  SectionTitle,
-  Skeleton,
-  Stars,
-} from "@/components/UI";
+import { ButtonLink, EmptyState, PageHeader, SectionTitle, Skeleton } from "@/components/UI";
 import { LESSON_BY_ID } from "@/lib/data/vocab";
-import type { SessionMode } from "@/lib/exercises/types";
-import { lessonMastery, lessonStars, wordMastery } from "@/lib/progress/model";
+import { lessonTally, wordTally, type Tally } from "@/lib/progress/model";
 import { useProgress } from "@/lib/progress/store";
 import { useReady } from "@/lib/account/client";
 
-/** The practice modes, with this lesson's words (their options are on the home page). */
-const MODES: { modo: SessionMode; label: string; icon: LucideIcon; color: string }[] = [
-  { modo: "infinito", label: "Infinito", icon: InfinityIcon, color: "text-brand" },
-  { modo: "tarjetas", label: "Tarjetas", icon: Layers, color: "text-accent-orange" },
-  { modo: "escritura", label: "Escritura", icon: PenLine, color: "text-ok" },
-];
+/** How often a word has been answered right, as "8/10" (nothing before the first answer). */
+function WordTally({ tally: { answered, correct } }: { tally: Tally }) {
+  if (!answered) return null;
+  return (
+    <span className="shrink-0 text-xs text-muted tabular-nums" title="Aciertos / respuestas">
+      {correct}/{answered}
+    </span>
+  );
+}
 
 function LessonView() {
   const id = useSearchParams().get("id") ?? "";
@@ -43,37 +35,17 @@ function LessonView() {
       </EmptyState>
     );
 
-  const mastery = lessonMastery(progress, lesson);
+  const practised = lessonTally(progress, lesson).practised;
   return (
     <div className="animate-fade-in">
-      <PageHeader back="/" title={`Lección ${lesson.number}`} subtitle={`${lesson.words.length} palabras`} />
-      <Card className="flex flex-col gap-3">
-        {ready ? (
-          <div className="flex items-center gap-3">
-            <Stars count={lessonStars(progress, lesson)} />
-            <ProgressBar value={mastery} className="flex-1" barClassName="bg-gold" />
-            <span className="text-sm font-bold text-muted">{Math.round(mastery * 100)}%</span>
-          </div>
-        ) : (
-          <Skeleton className="h-5" />
-        )}
-        <SilentModeCheckbox />
-        <ButtonLink href={`/sesion?modo=leccion&l=${lesson.id}`} size="lg" full>
-          Practicar lección
-        </ButtonLink>
-        <div className="grid grid-cols-3 gap-2">
-          {MODES.map(({ modo, label, icon: Icon, color }) => (
-            <Link
-              key={modo}
-              href={`/sesion?modo=${modo}&l=${lesson.id}`}
-              className="flex flex-col items-center gap-1 rounded-2xl border border-line py-3 text-xs font-bold hover:bg-surface-2"
-            >
-              <Icon size={22} className={color} />
-              {label}
-            </Link>
-          ))}
-        </div>
-      </Card>
+      <PageHeader
+        back="/"
+        title={`Lección ${lesson.number}`}
+        subtitle={`${lesson.words.length} palabras${ready && practised ? ` · ${practised} practicadas` : ""}`}
+      />
+      <ButtonLink href={`/practicar?l=${lesson.id}`} size="lg" full>
+        <Shuffle size={20} /> Practicar esta lección
+      </ButtonLink>
 
       <SectionTitle>Palabras</SectionTitle>
       <ul className="flex flex-col gap-2">
@@ -86,13 +58,7 @@ function LessonView() {
                 <Pinyin text={w.pinyin} className="block text-sm font-semibold" />
                 <span className="block truncate text-sm text-muted">{w.es}</span>
               </span>
-              {ready && (
-                <ProgressBar
-                  value={wordMastery(progress, w.id)}
-                  className="h-2 w-14"
-                  barClassName="bg-gold"
-                />
-              )}
+              {ready && <WordTally tally={wordTally(progress, w.id)} />}
               <ChevronRight size={18} className="text-muted" />
             </Link>
           </li>

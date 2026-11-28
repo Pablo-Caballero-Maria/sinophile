@@ -1,7 +1,7 @@
 "use client";
 /**
- * Free drawing from memory, with no evaluation: the Spanish word is shown, the
- * learner draws its characters one by one and then the real hanzi is revealed to
+ * Free drawing from memory, with no evaluation: the meaning, the pinyin or the sound of the word
+ * is given, the learner draws its characters one by one and then the real hanzi is revealed to
  * compare by eye. They can repeat the word as often as they like or move on.
  */
 import { Eraser, RotateCcw, Undo2 } from "lucide-react";
@@ -100,7 +100,7 @@ function Attempt({
   return (
     <>
       <Instruction>{ex.instruction}</Instruction>
-      <PromptView prompt={{ kind: "text", text: ex.word.es }} revealed={false} />
+      <PromptView prompt={ex.prompt ?? { kind: "text", text: ex.word.es }} revealed={false} />
       <div className="mt-4">
         <CharDots total={chars.length} index={index} />
       </div>

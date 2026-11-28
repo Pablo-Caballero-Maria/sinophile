@@ -15,7 +15,7 @@ async function esperarServiceWorker(page: Page) {
   });
   await expect
     .poll(() => page.evaluate(async () => (await (await caches.open("pages")).keys()).length))
-    .toBeGreaterThanOrEqual(8); // OFFLINE_PAGES (src/sw/pages.ts)
+    .toBeGreaterThanOrEqual(9); // OFFLINE_PAGES (src/sw/pages.ts)
 }
 
 test.describe("sin conexión", () => {
@@ -33,6 +33,10 @@ test.describe("sin conexión", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Lección 2");
     await page.reload();
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Lección 2");
+
+    // The data worker downloads the lessons' exercises through the service worker too.
+    await page.goto("/sesion?l=2&contenido=sentences&forma=choice");
+    await expect(page.getByRole("main").getByRole("heading", { level: 2 })).toBeVisible();
 
     await context.setOffline(false);
   });

@@ -1,19 +1,17 @@
 "use client";
-/** App chrome: top bar with streak/XP and account, bottom tab bar on phones, side bar on wide screens. */
-import { BookOpen, ChartColumn, CloudOff, Flame, House, LogIn, Settings, Zap } from "lucide-react";
+/** App chrome: top bar with the account, bottom tab bar on phones, side bar on wide screens. */
+import { BookOpen, ChartColumn, CloudOff, House, LogIn, Settings, Shuffle } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
-import { bootAccount, useAccount, useReady } from "@/lib/account/client";
-import { streakInfo, totalXp } from "@/lib/progress/model";
-import { useProgress } from "@/lib/progress/store";
+import { bootAccount, useAccount } from "@/lib/account/client";
 import { applyTheme, useSettings } from "@/lib/settings/store";
-import { dayKey } from "@/lib/text";
 import { ThemeToggle } from "./ThemeToggle";
 import { cn, Skeleton } from "./UI";
 
 const NAV = [
   { href: "/", label: "Inicio", icon: House },
+  { href: "/practicar", label: "Practicar", icon: Shuffle },
   { href: "/diccionario", label: "Diccionario", icon: BookOpen },
   { href: "/progreso", label: "Progreso", icon: ChartColumn },
 ];
@@ -32,38 +30,6 @@ export function Logo() {
       </span>
       <span className="text-xl font-black tracking-tight max-[400px]:hidden">sinophile</span>
     </Link>
-  );
-}
-
-function Stats() {
-  const ready = useReady();
-  const progress = useProgress();
-  const settings = useSettings();
-  if (!ready) return <Skeleton className="h-8 w-28" />;
-  const streak = streakInfo(progress);
-  const today = progress.days[dayKey()]?.xp ?? 0;
-  return (
-    <div className="flex items-center gap-1.5 text-sm font-bold">
-      <Link
-        href="/progreso"
-        className={cn(
-          "flex items-center gap-1 rounded-xl px-2 py-1",
-          streak.practicedToday ? "text-gold" : "text-muted",
-        )}
-        title="Racha de días"
-      >
-        <Flame size={20} className={streak.practicedToday ? "fill-gold" : undefined} />
-        {streak.current}
-      </Link>
-      <Link
-        href="/progreso"
-        className="flex items-center gap-1 rounded-xl px-2 py-1 text-sky"
-        title={`Hoy: ${today}/${settings.dailyGoal} XP`}
-      >
-        <Zap size={20} className="fill-sky" />
-        {totalXp(progress)}
-      </Link>
-    </div>
   );
 }
 
@@ -144,7 +110,6 @@ export function AppShell({ children }: { children: ReactNode }) {
               <Logo />
             </div>
             <div className="flex items-center gap-1">
-              <Stats />
               <ThemeToggle />
               <Link
                 href="/ajustes"

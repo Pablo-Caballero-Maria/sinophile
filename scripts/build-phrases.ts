@@ -1,5 +1,5 @@
 /**
- * Collects real sentences for the phrase flashcards and the infinite mode: from every source of
+ * Collects real sentences for the practice's sentence exercises: from every source of
  * scripts/phrases/sources/ (Tatoeba, Wiktionary, Mnemosyne's 20,000 sentences and OpenSubtitles),
  * the ones made only of words of some vocab.json, into data/lección N/phrases.json (N: the lesson
  * of the sentence's newest word). Only what is collected is kept in the repository; the downloads

@@ -22,10 +22,12 @@ export default defineConfig({
         "src/server/**/*.ts",
         "src/app/api/**/*.ts",
         "src/sw/**/*.ts",
+        "src/worker/**/*.ts",
         "scripts/**/*.ts",
       ],
-      // The service worker's entry (src/sw/worker.ts) only runs in a browser: e2e/offline.spec.ts.
-      exclude: ["**/*.test.ts", "src/generated/**", "src/sw/worker.ts"],
+      // The entries of the service worker (src/sw/worker.ts) and of the data worker
+      // (src/worker/data.worker.ts) only run in a browser: e2e/offline.spec.ts, e2e/diccionario.spec.ts.
+      exclude: ["**/*.test.ts", "src/generated/**", "src/sw/worker.ts", "src/worker/data.worker.ts"],
       reporter: ["text-summary", "json-summary", "lcov", "html"],
     },
   },

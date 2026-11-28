@@ -1,55 +1,19 @@
 "use client";
 /**
- * Word introduction card and self-graded flashcards. A flashcard starts on one face of a word or
- * of a real phrase (the Spanish, the hanzi, the pinyin or its sound) and its back shows the rest.
+ * Self-graded flashcards. A flashcard starts on one face of a word or of a sentence (the Spanish,
+ * the hanzi, the pinyin or its sound) and its back shows the rest.
  */
 import { ExternalLink, Volume2 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
-import type { AnswerResult, CardFront, Exercise } from "@/lib/exercises/types";
+import type { AnswerResult, CardFront, Exercise, SentenceItem } from "@/lib/exercises/types";
 import { sourceCredit } from "@/lib/phrases/sources";
-import { useSettings } from "@/lib/settings/store";
 import { speak } from "@/lib/speech";
-import { hanChars } from "@/lib/text";
-import type { Phrase } from "@/lib/types";
-import { Hanzi, Pinyin, SentenceView, SpeakButton, StrokeOrder } from "../Hanzi";
+import { Hanzi, Pinyin, SpeakButton } from "../Hanzi";
 import { Badge, Button } from "../UI";
 import { Footer, Instruction, type ExerciseProps } from "./Common";
 
-type Intro = Extract<Exercise, { type: "intro" }>;
 type Flashcard = Extract<Exercise, { type: "flashcard" }>;
 type PhraseCard = Extract<Exercise, { type: "phrasecard" }>;
-
-export function IntroCard({ exercise: ex, onSkip }: ExerciseProps<Intro>) {
-  const autoplayAudio = useSettings((s) => s.autoplayAudio);
-  const { word } = ex;
-  return (
-    <>
-      <Badge className="mb-3 bg-brand-soft text-brand">✨ Palabra nueva</Badge>
-      <div className="flex flex-col items-center gap-2 text-center">
-        <Hanzi text={word.hanzi} pinyin={word.pinyin} className="text-8xl" />
-        <Pinyin text={word.pinyin} className="text-2xl font-semibold" />
-        <p className="text-2xl font-bold">{word.es}</p>
-        <SpeakButton text={word.hanzi} autoPlay={autoplayAudio} className="mt-1" />
-      </div>
-      <div className="mt-6 flex flex-wrap justify-center gap-3">
-        {hanChars(word.hanzi).map((c, i) => (
-          <StrokeOrder key={`${c}-${i}`} char={c} size={96} />
-        ))}
-      </div>
-      {ex.note && <p className="mt-6 rounded-2xl bg-gold-soft p-4 text-sm">💡 {ex.note}</p>}
-      {ex.example && (
-        <div className="mt-4 rounded-2xl border border-line bg-surface p-4">
-          <SentenceView sentence={ex.example} highlight={word.hanzi} size="text-xl" />
-        </div>
-      )}
-      <Footer>
-        <Button variant="primary" size="lg" full onClick={onSkip}>
-          ¡Entendido!
-        </Button>
-      </Footer>
-    </>
-  );
-}
 
 /** The audio face: nothing written until the card turns. */
 function ListenFace({ what }: { what: string }) {
@@ -175,7 +139,7 @@ export function FlashcardExercise({ exercise: ex, answered, onAnswer }: Exercise
 }
 
 /** A phrase's translation, marked when it is the English one. */
-export function Translation({ phrase, className }: { phrase: Phrase; className?: string }) {
+export function Translation({ phrase, className }: { phrase: SentenceItem; className?: string }) {
   return (
     <span className={className} lang={phrase.lang}>
       {phrase.lang === "en" && <Badge className="mr-2 bg-sky-soft align-middle text-sky">EN</Badge>}
@@ -184,8 +148,8 @@ export function Translation({ phrase, className }: { phrase: Phrase; className?:
   );
 }
 
-/** Where a phrase comes from, linked (the sources' licences ask for it). */
-function SourceCredit({ phrase }: { phrase: Phrase }) {
+/** Where a real phrase comes from, linked (the sources' licences ask for it); nothing for the lessons' own. */
+function SourceCredit({ phrase }: { phrase: SentenceItem }) {
   const credit = sourceCredit(phrase.source);
   if (!credit) return null;
   return (

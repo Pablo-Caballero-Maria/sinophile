@@ -1,202 +1,189 @@
 "use client";
 /**
- * Runs a practice session: builds the exercise queue, renders the current
- * exercise, records every answer (SRS + XP), shows feedback and the summary.
+ * Runs a practice session: an endless series of exercises of the kinds chosen on the practice
+ * screen, each drawn at random (lib/exercises/generate.ts). It renders the current exercise,
+ * records every answer (with the time it took), shows the feedback and, when the learner ends the
+ * session, the summary.
  */
 import { AnimatePresence } from "motion/react";
-import { Flame, Heart, VolumeX, X } from "lucide-react";
+import { VolumeX, X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useReducer, useState } from "react";
-import { VOCAB, VOCAB_BY_ID, wordsOfLessons } from "@/lib/data/vocab";
-import { buildSession, nextInfiniteExercise, usesPhrases, type GenContext } from "@/lib/exercises/generate";
-import {
-  current,
-  initialSession,
-  MAX_LIVES,
-  PRACTICE_XP,
-  sessionReducer,
-  xpFor,
-} from "@/lib/exercises/session";
-import type { AnswerResult, SessionParams } from "@/lib/exercises/types";
-import { addPracticeXp, answer, progressStore } from "@/lib/progress/store";
+import { useCallback, useEffect, useReducer, useRef, useState } from "react";
+import { VOCAB } from "@/lib/data/vocab";
+import type { PracticeConfig } from "@/lib/exercises/config";
+import { nextExercise, sessionKinds } from "@/lib/exercises/generate";
+import { selectWords } from "@/lib/exercises/plan";
+import { buildPool, type GenContext } from "@/lib/exercises/pool";
+import { accuracy, initialSession, sessionReducer } from "@/lib/exercises/session";
+import type { AnswerResult, Exercise, SentenceItem } from "@/lib/exercises/types";
+import { addPracticeTime, answer } from "@/lib/progress/store";
+import { secureRandom } from "@/lib/random";
 import { useSettings } from "@/lib/settings/store";
 import { playSound } from "@/lib/sound";
-import { recognitionSupported } from "@/lib/speech";
-import type { Phrase, VocabEntry, WordSet } from "@/lib/types";
+import { speechInputSupported } from "@/lib/speech";
+import type { WordSet } from "@/lib/types";
 import { ExerciseView } from "../exercises";
-import { Button, ButtonLink, cn, EmptyState, ProgressBar } from "../UI";
+import { ButtonLink, EmptyState } from "../UI";
 import { FeedbackBar } from "./Feedback";
 import { SessionSummary } from "./Summary";
 
-const NO_PHRASES_MESSAGE =
-  "Todavía no hay frases reales con estas palabras. Se recogen solas en cada push a GitHub, y salen más con cada lección nueva.";
+/** Longer than this between two answers is a break, not practice: the time counted stops there. */
+export const MAX_ANSWER_MS = 3 * 60_000;
 
-const speechInputSupported = () =>
-  recognitionSupported() || (typeof MediaRecorder !== "undefined" && !!navigator.mediaDevices?.getUserMedia);
-
-export function selectWords(params: SessionParams): VocabEntry[] {
-  if (params.words.length)
-    return params.words.map((id) => VOCAB_BY_ID.get(id)).filter((w): w is VocabEntry => !!w);
-  return wordsOfLessons(params.lessons);
-}
-
-export function exitHrefFor(params: SessionParams) {
-  if (params.lessons.length === 1) return `/leccion?id=${params.lessons[0]}`;
-  if (params.words.length === 1) return `/palabra?id=${encodeURIComponent(params.words[0])}`;
+/** Where leaving the session goes: the lesson or word it practised, or the home page. */
+export function exitHrefFor(config: Pick<PracticeConfig, "lessons" | "words">) {
+  if (config.words.length === 1) return `/palabra?id=${encodeURIComponent(config.words[0]!)}`;
+  if (config.lessons.length === 1) return `/leccion?id=${config.lessons[0]}`;
   return "/";
 }
 
 export function SessionRunner({
-  params,
+  config,
   sets,
-  phrases,
+  sentences,
+  setupHref,
   onRestart,
 }: {
-  params: SessionParams;
+  config: PracticeConfig;
   sets: Record<string, WordSet>;
-  /** Every real phrase (phrases.json), for phrase flashcards and infinite mode. */
-  phrases: Phrase[];
+  /** Every sentence of the course (lib/exercises/pool.ts, allSentences). */
+  sentences: SentenceItem[];
+  /** The practice screen with these choices. */
+  setupHref: string;
   onRestart: () => void;
 }) {
   const settings = useSettings();
   const router = useRouter();
-  const [words] = useState(() => selectWords(params));
-  const [ctx] = useState<GenContext>(() => ({
-    vocab: VOCAB,
-    sets,
-    phrases,
-    progress: progressStore.get(),
-    showPinyin: settings.showPinyin,
-    speaking: !settings.silentMode && settings.speakingInLessons && speechInputSupported(),
-    silent: settings.silentMode,
-    sessionLength: settings.sessionLength,
-    random: Math.random,
-  }));
-  const [state, dispatch] = useReducer(sessionReducer, undefined, () =>
-    initialSession(params.mode, buildSession(params, words, ctx)),
+  // Fixed for the whole session: changing a setting mid-session doesn't reshuffle it.
+  const [{ kinds, pool, ctx, env }] = useState(() => {
+    const words = selectWords(config);
+    const env = { silent: settings.silentMode, speechInput: speechInputSupported() };
+    const ctx: GenContext = {
+      vocab: VOCAB,
+      sentences,
+      showPinyin: settings.showPinyin,
+      random: secureRandom,
+      recent: new Set(),
+    };
+    return { kinds: sessionKinds(config, env), pool: buildPool(words, sentences, sets, config), ctx, env };
+  });
+  const draw = useCallback(
+    (after?: Exercise) => nextExercise(kinds, pool, { ...ctx, recent: new Set(after?.items) }),
+    [ctx, kinds, pool],
   );
-  const [confirmExit, setConfirmExit] = useState(false);
-  const exercise = current(state);
-  const exitHref = exitHrefFor(params);
+  const [state, dispatch] = useReducer(sessionReducer, undefined, () => initialSession(draw()));
+  const exercise = state.current;
+  const exitHref = exitHrefFor(config);
+
+  /** The time since the last answer (or the start), up to MAX_ANSWER_MS: what the next answer took. */
+  const lastAnswerAt = useRef(state.startedAt);
+  const elapsed = useCallback(() => {
+    const now = Date.now();
+    const ms = Math.min(MAX_ANSWER_MS, now - lastAnswerAt.current);
+    lastAnswerAt.current = now;
+    return ms;
+  }, []);
 
   const onAnswer = useCallback(
     (result: AnswerResult) => {
       if (!exercise || state.phase !== "answer") return;
-      const xp = xpFor(state, exercise, result.correct);
+      const ms = elapsed();
       exercise.wordIds.forEach((id, i) =>
-        answer(id, exercise.skill, result.perWord?.[id] ?? result.correct, i === 0 ? xp : 0),
+        answer(id, exercise.skill, result.perWord?.[id] ?? result.correct, i === 0 ? ms : 0),
       );
       playSound(result.correct ? "correct" : "wrong");
       dispatch({ type: "answer", result });
     },
-    [exercise, state],
+    [elapsed, exercise, state.phase],
   );
 
   const onPractice = useCallback(() => {
     if (state.phase !== "answer") return;
-    addPracticeXp(PRACTICE_XP);
-    dispatch({ type: "practice" });
-  }, [state.phase]);
+    addPracticeTime(elapsed());
+    dispatch({ type: "practiced", exercise: draw(exercise ?? undefined) });
+  }, [draw, elapsed, exercise, state.phase]);
 
-  /** Infinite mode: one more exercise, chosen with the progress as it is now. */
-  const more = useCallback(
-    () =>
-      params.mode === "infinito"
-        ? nextInfiniteExercise(params, words, { ...ctx, progress: progressStore.get() })
-        : undefined,
-    [ctx, params, words],
+  const onNext = useCallback(
+    () => dispatch({ type: "next", exercise: draw(exercise ?? undefined) }),
+    [draw, exercise],
   );
 
-  const onContinue = useCallback(() => dispatch({ type: "next", more: more() }), [more]);
-
-  const onSkip = useCallback(() => {
-    if (params.mode === "infinito") dispatch({ type: "next", more: more() });
-    else dispatch({ type: "skip" });
-  }, [more, params.mode]);
-
   const untouched = state.answered + state.practiced === 0;
-  const exit = useCallback(
-    () => (untouched ? router.push(exitHref) : setConfirmExit(true)),
+  const finish = useCallback(
+    () => (untouched ? router.push(exitHref) : dispatch({ type: "finish" })),
     [exitHref, router, untouched],
   );
 
   // Every new exercise starts at the top of the page.
   useEffect(() => {
     window.scrollTo({ top: 0 }); // (scrollTo returns a Promise in recent browsers: don't return it)
-  }, [state.index]);
+  }, [exercise]);
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && exit();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && finish();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [exit]);
+  }, [finish]);
 
-  if (state.queue.length === 0)
+  if (state.phase === "done" && untouched)
     return (
       <div className="mx-auto max-w-2xl px-4 pt-16">
-        <EmptyState icon="🎉" title="Nada que practicar aquí">
-          {usesPhrases(params) ? NO_PHRASES_MESSAGE : "No hay palabras para esta selección."}
+        <EmptyState icon="🧩" title="Nada que practicar con esta selección">
+          {kinds.length === 0
+            ? "No queda ningún tipo de ejercicio con lo que has marcado (o no se puede hacer ahora, como los de sonido en modo silencioso)."
+            : pool.words.length === 0
+              ? "No hay palabras en esta selección."
+              : "Estas lecciones todavía no tienen frases ni ejercicios de los tipos que has marcado. Prueba a incluir más."}
         </EmptyState>
-        <ButtonLink href={exitHref} full>
-          Volver
-        </ButtonLink>
+        <div className="flex flex-col gap-3">
+          <ButtonLink href={setupHref} full>
+            Cambiar los ejercicios
+          </ButtonLink>
+          <ButtonLink href={exitHref} variant="ghost" full>
+            Volver
+          </ButtonLink>
+        </div>
       </div>
     );
 
   if (state.phase === "done")
-    return <SessionSummary state={state} params={params} exitHref={exitHref} onRestart={onRestart} />;
+    return <SessionSummary state={state} exitHref={exitHref} setupHref={setupHref} onRestart={onRestart} />;
 
-  const finite = state.lives === null;
-  const progress = (state.index + (state.phase === "feedback" ? 1 : 0)) / state.queue.length;
-
+  const score = accuracy(state);
   return (
     <div className="min-h-dvh">
       <header className="sticky top-0 z-30 bg-bg/95" style={{ paddingTop: "env(safe-area-inset-top)" }}>
         <div className="mx-auto flex h-16 max-w-2xl items-center gap-3 px-4">
+          {/* Nothing is lost by ending: what was answered is already saved, and the summary shows it. */}
           <button
             type="button"
-            onClick={exit}
-            aria-label="Salir"
-            className="rounded-xl p-1 text-muted hover:bg-surface-2"
+            onClick={finish}
+            aria-label={untouched ? "Salir" : undefined}
+            title={untouched ? undefined : "Terminar y ver el resumen"}
+            className="flex items-center gap-1 rounded-xl p-1 font-bold text-muted hover:bg-surface-2"
           >
             <X size={28} />
+            {!untouched && <span className="text-sm">Terminar</span>}
           </button>
-          {finite ? (
-            <ProgressBar value={progress} className="h-4 flex-1" />
-          ) : (
-            <div className="flex flex-1 items-center gap-1">
-              {Array.from({ length: MAX_LIVES }, (_, i) => (
-                <Heart
-                  key={i}
-                  size={26}
-                  className={i < (state.lives ?? 0) ? "fill-brand text-brand" : "text-line"}
-                />
-              ))}
-              <span className="ml-auto text-lg font-black text-gold">{state.correct}</span>
-            </div>
-          )}
-          {ctx.silent && (
+          <p className="flex-1 text-sm font-semibold text-muted" aria-live="polite">
+            {state.answered === 0
+              ? "Practica todo lo que quieras"
+              : `${state.answered} ${state.answered === 1 ? "respuesta" : "respuestas"} · ${score} % de aciertos`}
+          </p>
+          {env.silent && (
             <VolumeX size={22} role="img" aria-label="Modo silencioso" className="shrink-0 text-muted" />
-          )}
-          {state.combo >= 3 && (
-            <span
-              key={state.combo}
-              className="animate-pop rounded-full bg-gold-soft px-2 py-0.5 text-sm font-black text-gold"
-            >
-              <Flame size={14} className="inline fill-gold align-[-2px]" /> {state.combo}
-            </span>
           )}
         </div>
       </header>
 
       <main className="mx-auto w-full max-w-2xl px-4 pt-4 pb-48">
         {exercise && (
-          <div key={`${exercise.key}-${state.index}`} className="animate-fade-in">
+          <div key={exercise.key} className="animate-fade-in">
             <ExerciseView
               exercise={exercise}
               answered={state.phase === "feedback"}
               onAnswer={onAnswer}
-              onSkip={onSkip}
+              onSkip={onNext}
               onPractice={onPractice}
             />
           </div>
@@ -205,35 +192,10 @@ export function SessionRunner({
 
       {/* The feedback sheet slides back down when the next exercise comes. */}
       <AnimatePresence>
-        {state.phase === "feedback" && state.last && (
-          <FeedbackBar key={state.index} result={state.last} xp={state.lastXp} onContinue={onContinue} />
+        {state.phase === "feedback" && state.last && exercise && (
+          <FeedbackBar key={exercise.key} result={state.last} onContinue={onNext} />
         )}
       </AnimatePresence>
-
-      {confirmExit && (
-        <div
-          className="fixed inset-0 z-50 flex items-end bg-black/40 sm:items-center"
-          onClick={() => setConfirmExit(false)}
-        >
-          <div
-            className="pb-safe mx-auto w-full max-w-md animate-slide-up rounded-t-3xl bg-surface p-6 sm:rounded-3xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <p className="text-xl font-black">¿Salir de la sesión?</p>
-            <p className="mt-1 text-muted">
-              Lo que ya has respondido queda guardado, pero no recibirás el resumen ni las bonificaciones.
-            </p>
-            <div className={cn("mt-5 flex flex-col gap-3")}>
-              <Button size="lg" full onClick={() => setConfirmExit(false)}>
-                Seguir practicando
-              </Button>
-              <Button variant="ghost" full onClick={() => router.push(exitHref)}>
-                Salir
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

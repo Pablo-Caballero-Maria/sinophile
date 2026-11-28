@@ -15,32 +15,25 @@ test.describe("inicio como invitado", () => {
     );
   });
 
-  test("tiene los tres modos de práctica, y nada más", async ({ page }) => {
+  test("tiene un solo modo de práctica, sin puntos, rachas ni logros", async ({ page }) => {
     await page.goto("/");
     const main = page.getByRole("main");
-    for (const modo of ["Modo infinito", "Tarjetas", "Escritura de hanzi"])
-      await expect(main.getByRole("heading", { name: modo })).toBeVisible();
-    await expect(main.getByRole("link", { name: "Empezar" })).toHaveAttribute(
+    await expect(main.getByRole("heading", { name: "Practicar" })).toBeVisible();
+    await expect(main.getByRole("link", { name: "Empezar" })).toHaveAttribute("href", "/sesion?");
+    await expect(main.getByRole("link", { name: "Elegir los ejercicios" })).toHaveAttribute(
       "href",
-      "/sesion?modo=infinito",
+      "/practicar",
     );
-    for (const quitado of [/Repas(o|ar) .*pendientes/, /Examen/, /Pinyin y tonos/])
-      await expect(main.getByText(quitado)).toHaveCount(0);
-
-    // Las lecciones elegidas pasan a los tres modos.
-    await main.getByRole("button", { name: "Lección 2", exact: true }).click();
-    await expect(main.getByRole("link", { name: "Empezar" })).toHaveAttribute(
-      "href",
-      "/sesion?modo=infinito&l=2",
-    );
-    await expect(main.getByRole("link", { name: "Escribir" })).toHaveAttribute(
-      "href",
-      "/sesion?modo=escritura&estilo=mixto&l=2",
-    );
-
-    // La antigua página de Practicar lleva a esta sección.
-    await page.goto("/practicar");
-    await expect(page).toHaveURL(/\/#practicar$/);
+    for (const quitado of [
+      /Modo infinito/,
+      /Tarjetas/,
+      /Escritura de hanzi/,
+      /\bXP\b/,
+      /racha/i,
+      /Meta diaria/,
+      /Logros/,
+    ])
+      await expect(page.getByText(quitado)).toHaveCount(0);
   });
 
   test("resume el vocabulario frente al HSK 2 (HSK 3.0, 500 palabras)", async ({ page }) => {
@@ -55,8 +48,8 @@ test.describe("inicio como invitado", () => {
   test("la navegación lleva a cada sección", async ({ page }) => {
     await page.goto("/");
     const nav = page.getByRole("complementary");
-    await expect(nav.getByRole("link", { name: "Practicar" })).toHaveCount(0);
     for (const [nombre, ruta, titulo] of [
+      ["Practicar", "/practicar", "Practicar"],
       ["Progreso", "/progreso", "Tu progreso"],
       ["Diccionario", "/diccionario", "Diccionario"],
       ["Ajustes", "/ajustes", "Ajustes"],

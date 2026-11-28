@@ -30,7 +30,7 @@ import {
   type AuthFormInput,
   type Credentials,
 } from "@/lib/account/types";
-import { isEmptyProgress, totalXp } from "@/lib/progress/model";
+import { isEmptyProgress, totals } from "@/lib/progress/model";
 import { rise } from "@/lib/motion";
 import { useProgress } from "@/lib/progress/store";
 import type { z } from "@/lib/zod";
@@ -146,7 +146,7 @@ function AuthForm({ account }: { account: AccountState }) {
             checked={adopt}
             onChange={setAdopt}
             label="Añadir a la cuenta lo que has practicado"
-            description={`${totalXp(progress)} XP conseguidos en esta visita${account.expired ? " (antes de que caducara la sesión)" : " como invitado"}.`}
+            description={`${totals(progress).answered} respuestas en esta visita${account.expired ? " (antes de que caducara la sesión)" : " como invitado"}.`}
           />
         )}
         {auth.error && <p className="text-sm font-semibold text-bad">{errorText(auth.error)}</p>}

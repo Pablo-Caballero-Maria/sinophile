@@ -1,5 +1,10 @@
+/**
+ * La práctica: un único modo, infinito y sin vidas. La pantalla intermedia (/practicar) decide qué
+ * entra en los ejercicios y la sesión solo da esos, al azar, hasta que se termina.
+ */
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import type { Page } from "@playwright/test";
 
 import { expect, test } from "./fixtures";
 
@@ -15,6 +20,18 @@ const lecciones = readdirSync(join(process.cwd(), "data"))
   })
   .sort((a, b) => a.numero - b.numero);
 
+/** Deja marcada solo `opcion` en el grupo de botones `grupo` de la pantalla de práctica. */
+async function soloMarcada(page: Page, grupo: string, opcion: string) {
+  // The choices show once the account (or guest mode) is loaded.
+  await expect(page.getByRole("group", { name: grupo })).toBeVisible();
+  const botones = page.getByRole("group", { name: grupo }).getByRole("button");
+  for (const boton of await botones.all()) {
+    const marcado = (await boton.getAttribute("aria-pressed")) === "true";
+    const nombre = (await boton.textContent()) ?? "";
+    if (marcado !== nombre.startsWith(opcion)) await boton.click();
+  }
+}
+
 test("cada lección de data/ tiene su página con todas sus palabras", async ({ page }) => {
   expect(lecciones.length).toBeGreaterThan(0);
   for (const { numero, palabras } of lecciones) {
@@ -25,76 +42,67 @@ test("cada lección de data/ tiene su página con todas sus palabras", async ({ 
   }
 });
 
-test("una lección empieza presentando sus palabras", async ({ page }) => {
-  await page.goto("/");
-  await page.getByRole("link", { name: "Continuar lección 1" }).click();
-  await expect(page).toHaveURL(/\/sesion\?modo=leccion&l=1$/);
-  await expect(page.getByText("Palabra nueva")).toBeVisible();
-  await expect(page.getByText("你好", { exact: true }).first()).toBeVisible();
-  await expect(page.getByText("hola", { exact: true })).toBeVisible();
-  const progreso = page.getByRole("banner").getByRole("progressbar");
-  await expect(progreso).toHaveAttribute("aria-valuenow", "0");
-
-  await page.getByRole("button", { name: "¡Entendido!" }).click();
-  // La sesión avanza: la barra de progreso deja de estar a 0.
-  await expect(progreso).not.toHaveAttribute("aria-valuenow", "0");
-
-  await page.getByRole("button", { name: "Salir" }).click();
-  await expect(page).not.toHaveURL(/\/sesion/);
-});
-
-test("cada lección enlaza a sus tres modos de práctica", async ({ page }) => {
+test("una lección lleva a la pantalla de práctica con ella elegida", async ({ page }) => {
   await page.goto("/leccion?id=3");
-  const main = page.getByRole("main");
-  for (const [modo, enlace] of [
-    ["Infinito", "/sesion?modo=infinito&l=3"],
-    ["Tarjetas", "/sesion?modo=tarjetas&l=3"],
-    ["Escritura", "/sesion?modo=escritura&l=3"],
-  ])
-    await expect(main.getByRole("link", { name: modo, exact: true })).toHaveAttribute("href", enlace);
-  await expect(main.getByRole("link", { name: /Examen|Escucha|Pronunciación|Tonos|Frases/ })).toHaveCount(0);
-});
-
-test("las tarjetas empiezan por la cara elegida (sin audio en modo silencioso)", async ({ page }) => {
-  await page.goto("/");
-  const main = page.getByRole("main");
-  await main.getByRole("radio", { name: "Pinyin" }).click();
-  await expect(main.getByRole("link", { name: "Repasar con tarjetas" })).toHaveAttribute(
-    "href",
-    "/sesion?modo=tarjetas&cara=pinyin",
+  await page.getByRole("link", { name: "Practicar esta lección" }).click();
+  await expect(page).toHaveURL(/\/practicar\?l=3$/);
+  const lecciones = page.getByRole("group", { name: "Lecciones que practicar" });
+  await expect(lecciones.getByRole("button", { name: "Lección 3", exact: true })).toHaveAttribute(
+    "aria-pressed",
+    "true",
   );
-  await expect(main.getByRole("radio", { name: "Audio" })).toBeVisible();
-  await main.getByRole("checkbox", { name: /Modo silencioso/ }).check();
-  await expect(main.getByRole("radio", { name: "Audio" })).toHaveCount(0);
-  await main.getByRole("checkbox", { name: /Modo silencioso/ }).uncheck();
-
-  await main.getByRole("radio", { name: "Español" }).click();
-  await main.getByRole("link", { name: "Repasar con tarjetas" }).click();
-  await expect(page.getByText("¿Cómo se dice en chino?")).toBeVisible();
-  await page.getByRole("button", { name: "Mostrar respuesta" }).click();
-  await expect(page.getByRole("button", { name: "Me la sabía", exact: true })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Escuchar", exact: true })).toBeVisible();
+  await expect(lecciones.getByRole("button", { name: "Todas" })).toHaveAttribute("aria-pressed", "false");
+  await expect(page.getByRole("link", { name: "Empezar" }).first()).toHaveAttribute("href", "/sesion?l=3");
 });
 
-test("las tarjetas también pueden ser de frases reales", async ({ page }) => {
-  await page.goto("/");
-  const main = page.getByRole("main");
-  await main.getByRole("radio", { name: "Frases" }).click();
-  await expect(main.getByRole("radio", { name: "Español" })).toHaveCount(0);
-  await main.getByRole("radio", { name: "Hanzi" }).click();
-  const tarjetas = main.getByRole("link", { name: "Repasar con tarjetas" });
-  await expect(tarjetas).toHaveAttribute("href", "/sesion?modo=tarjetas&frases=1&cara=hanzi");
-  await tarjetas.click();
-  await expect(page.getByText("¿Cómo se lee y qué significa?")).toBeVisible();
-  await page.getByRole("button", { name: "Mostrar respuesta" }).click();
-  await expect(page.getByRole("link", { name: /^Fuente:/ })).toBeVisible();
-  await page.getByRole("button", { name: "Me la sabía", exact: true }).click();
-  await expect(page.getByText("¿Cómo se lee y qué significa?")).toBeVisible();
+test("la pantalla de práctica decide qué ejercicios salen, y la sesión no tiene fin ni vidas", async ({
+  page,
+}) => {
+  await page.goto("/practicar");
+  await soloMarcada(page, "Lo que ves u oyes", "Pinyin");
+  await soloMarcada(page, "Lo que respondes", "Hanzi");
+  await soloMarcada(page, "Cómo respondes", "Elegir");
+  await expect(page.getByRole("heading", { name: "2 tipos de ejercicio" })).toBeVisible();
+  await expect(page.getByRole("checkbox", { name: "Ves el pinyin y eliges el hanzi" })).toBeChecked();
+
+  await page.getByRole("link", { name: "Empezar" }).first().click();
+  await expect(page).toHaveURL(/\/sesion\?ves=pinyin&respondes=hanzi&forma=choice$/);
+  for (let i = 0; i < 4; i++) {
+    await expect(page.getByRole("heading", { level: 2, name: /^¿Qué (palabra|frase) es\?$/ })).toBeVisible();
+    await page.getByRole("main").getByRole("button").first().click();
+    await page.getByRole("button", { name: "Comprobar" }).click();
+    await page.getByRole("button", { name: "Continuar" }).click();
+  }
+  await expect(page.getByText(/^4 respuestas · \d+ % de aciertos$/)).toBeVisible();
+  await expect(page.getByText(/XP|vidas/)).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Terminar" }).click();
+  await expect(page.getByRole("heading", { name: "Sesión terminada" })).toBeVisible();
+  await page.getByRole("link", { name: "Cambiar ejercicios" }).click();
+  await expect(page).toHaveURL(/\/practicar\?ves=pinyin&respondes=hanzi&forma=choice$/);
 });
 
-test("el modo infinito empieza con 3 vidas", async ({ page }) => {
-  await page.goto("/");
-  await page.getByRole("main").getByRole("link", { name: "Empezar" }).click();
-  await expect(page).toHaveURL(/\/sesion\?modo=infinito$/);
-  await expect(page.getByRole("banner").locator("svg.fill-brand")).toHaveCount(3);
+test("en modo silencioso no salen los ejercicios de sonido", async ({ page }) => {
+  await page.goto("/practicar");
+  const oir = page.getByRole("checkbox", { name: "Oyes la palabra y eliges el hanzi" });
+  await expect(oir).toBeVisible();
+  await page.getByRole("checkbox", { name: /Modo silencioso/ }).check();
+  await expect(page.getByText("No saldrá: en modo silencioso no hay sonido.").first()).toBeVisible();
+});
+
+test("escribir de memoria se corrige trazo a trazo", async ({ page }) => {
+  await page.goto("/sesion?id=ni-hao&contenido=words&ves=meaning&respondes=hanzi&forma=draw");
+  await expect(page.getByRole("heading", { name: "Escribe en hanzi, de memoria" })).toBeVisible();
+  await expect(page.getByText("hola", { exact: true })).toBeVisible();
+  const comprobar = page.getByRole("button", { name: "Comprobar" });
+  await expect(comprobar).toBeDisabled();
+
+  const lienzo = page.locator("canvas").first();
+  const caja = (await lienzo.boundingBox())!;
+  await page.mouse.move(caja.x + caja.width * 0.3, caja.y + caja.height * 0.2);
+  await page.mouse.down();
+  await page.mouse.move(caja.x + caja.width * 0.2, caja.y + caja.height * 0.5, { steps: 8 });
+  await page.mouse.up();
+  await comprobar.click();
+  await expect(page.getByText(/\d+\/\d+ trazos correctos/)).toBeVisible();
 });

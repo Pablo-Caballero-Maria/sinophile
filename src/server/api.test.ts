@@ -194,13 +194,27 @@ describe("accounts (Better Auth) and the account's data", () => {
     });
   });
 
-  it("saves settings (light theme unless dark is chosen)", async () => {
+  it("saves settings, the practice's choices among them (light theme unless dark is chosen)", async () => {
     const res = await call(settings.PUT, "PUT", {
       cookie: session,
-      body: { settings: { dailyGoal: 150, sessionLength: 20, theme: "auto" } },
+      body: {
+        settings: {
+          silentMode: true,
+          practice: { answers: ["sound"], lessons: ["2"] },
+          theme: "auto",
+          dailyGoal: 150,
+        },
+      },
     });
-    expect(res.body.settings).toMatchObject({ dailyGoal: 150, sessionLength: 20, theme: "light" });
-    expect((await call(account.GET, "GET", { cookie: session })).body.settings.dailyGoal).toBe(150);
+    expect(res.body.settings).toMatchObject({
+      silentMode: true,
+      theme: "light",
+      practice: { answers: ["sound"], lessons: ["2"] },
+    });
+    expect(res.body.settings).not.toHaveProperty("dailyGoal");
+    expect((await call(account.GET, "GET", { cookie: session })).body.settings.practice.answers).toEqual([
+      "sound",
+    ]);
   });
 
   it("signs out (the old session no longer works) and back in", async () => {
@@ -219,7 +233,7 @@ describe("accounts (Better Auth) and the account's data", () => {
     session = res.cookie!;
     const payload = (await call(account.GET, "GET", { cookie: session })).body;
     expect(payload.progress.items).toHaveProperty("ni:meaning");
-    expect(payload.settings.dailyGoal).toBe(150);
+    expect(payload.settings.practice.lessons).toEqual(["2"]);
   });
 
   it("doesn't sign in by e-mail (sinophile accounts have no real address)", async () => {
@@ -281,7 +295,7 @@ async function insertLegacyAccount(username: string, password: string): Promise<
     _id,
     username,
     passwordHash: await legacyHash(password),
-    settings: { ...DEFAULT_SETTINGS, dailyGoal: 20 },
+    settings: { ...DEFAULT_SETTINGS, silentMode: true },
     createdAt: new Date("2026-11-01"),
     failedLogins: 2,
     lockedUntil: null,
@@ -305,7 +319,7 @@ describe("accounts from before Better Auth", () => {
     const db = await getDatabase();
     const user = await db.users.findOne({ username: "maria" });
     expect(user?._id.equals(id)).toBe(true);
-    expect(user?.settings?.dailyGoal).toBe(20);
+    expect(user?.settings?.silentMode).toBe(true);
     expect(await db.legacyUsers.countDocuments({ _id: id })).toBe(0);
     expect(await db.legacySessions.countDocuments({ userId: id })).toBe(0);
     expect((await db.accounts.findOne({ userId: id }))?.password).toMatch(/^scrypt\$/);

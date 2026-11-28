@@ -19,13 +19,13 @@ import {
   Skeleton,
 } from "@/components/UI";
 import { LESSONS, VOCAB } from "@/lib/data/vocab";
-import { indexVocab, search, segmentText } from "@/lib/dictionary";
+import { indexVocab, search } from "@/lib/dictionary";
 import { suggestId, vocabLine } from "@/lib/data/format";
 import { listen, recognitionSupported } from "@/lib/speech";
 import { hasHan } from "@/lib/text";
 import { translateMutation, type Lang } from "@/lib/translate";
 import type { DictEntry } from "@/lib/types";
-import { useCedict } from "@/lib/use-cedict";
+import { useDictionarySearch, useSegmentation } from "@/lib/use-dictionary";
 import { z } from "@/lib/zod";
 
 const vocabIndex = indexVocab(VOCAB);
@@ -60,12 +60,10 @@ function SkeletonRows({ count = 4 }: { count?: number }) {
 function SearchTab({ initial }: { initial: string }) {
   const [query, setQuery] = useState(initial);
   const q = useDeferredValue(query.trim());
-  const cedict = useCedict(q.length > 0);
+  // Your vocabulary is searched here, instantly; CC-CEDICT by the data worker (src/worker/).
   const mine = useMemo(() => search(vocabIndex, q, 30), [q]);
-  const general = useMemo(
-    () => (cedict.items && q ? search(cedict.items, q, 40).filter((e) => !vocabHanzi.has(e.hanzi)) : []),
-    [cedict.items, q],
-  );
+  const cedict = useDictionarySearch(q);
+  const general = useMemo(() => (cedict.data ?? []).filter((e) => !vocabHanzi.has(e.hanzi)), [cedict.data]);
 
   return (
     <>
@@ -115,7 +113,7 @@ function SearchTab({ initial }: { initial: string }) {
           <SectionTitle action={<Badge>CC-CEDICT · inglés</Badge>}>Diccionario general</SectionTitle>
           {cedict.error ? (
             <p className="text-sm text-bad">{cedict.error}</p>
-          ) : !cedict.items ? (
+          ) : !cedict.data ? (
             <SkeletonRows />
           ) : general.length ? (
             <ul className="flex flex-col gap-2">
@@ -149,7 +147,6 @@ function TranslateTab() {
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [listening, setListening] = useState(false);
-  const cedict = useCedict(!!result);
   const [from, to] = direction.split("-") as [Lang, Lang];
   const {
     register,
@@ -164,11 +161,6 @@ function TranslateTab() {
   const text = useWatch({ control, name: "text" });
   const translation = useMutation(translateMutation);
   const busy = translation.isPending;
-
-  const known = useMemo(
-    () => new Set([...vocabHanzi, ...(cedict.items?.map((i) => i.entry.hanzi) ?? [])]),
-    [cedict.items],
-  );
 
   const run = handleSubmit(async ({ text }) => {
     setError(null);
@@ -195,7 +187,9 @@ function TranslateTab() {
     }
   };
 
-  const tokens = result ? segmentText(result.zh, known).filter(hasHan) : [];
+  // Split into known words by the data worker (the vocabulary's and CC-CEDICT's).
+  const segmentation = useSegmentation(result?.zh ?? "");
+  const tokens = (segmentation.data ?? []).filter(hasHan);
   const singleWord = result && to === "zh" && [...result.zh].length <= 6 && !/[，。！？,.!?]/.test(result.zh);
 
   return (

@@ -75,6 +75,16 @@ const recognitionCtor = (): RecognitionCtor | null => {
 
 export const recognitionSupported = () => recognitionCtor() !== null;
 
+/**
+ * Can the learner answer by speaking: with speech recognition, or else by recording themselves
+ * (MediaRecorder) to compare with the model. Pronunciation exercises need one of them.
+ */
+export const speechInputSupported = (): boolean =>
+  recognitionSupported() ||
+  (typeof MediaRecorder !== "undefined" &&
+    typeof navigator !== "undefined" &&
+    !!navigator.mediaDevices?.getUserMedia);
+
 export interface Listening {
   /** Resolves with the recognised alternatives (best first); rejects with a Spanish message. */
   result: Promise<string[]>;

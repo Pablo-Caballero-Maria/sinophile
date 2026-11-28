@@ -3,9 +3,10 @@
  * syllable splitting (for tone colouring) and tone-variant generation
  * (for multiple-choice distractors).
  *
- * This module has NO imports on purpose: it is also loaded directly by the
- * Node build scripts (via native TypeScript type stripping).
+ * It imports only random.ts (which imports nothing) on purpose: it is also loaded
+ * directly by the Node build scripts (via native TypeScript type stripping).
  */
+import { secureRandom, type Random } from "./random.ts";
 
 export type Tone = 1 | 2 | 3 | 4 | 5;
 
@@ -180,9 +181,9 @@ export function charTones(hanzi: string, pinyin: string): Tone[] | null {
 
 /**
  * Plausible wrong spellings with altered tones, used as distractors.
- * "nǐ hǎo" -> ["ní hǎo", "nǐ hào", "nì háo", ...]. `random` defaults to Math.random.
+ * "nǐ hǎo" -> ["ní hǎo", "nǐ hào", "nì háo", ...]. `random` defaults to the secure generator (random.ts).
  */
-export function toneVariants(pinyin: string, count: number, random = Math.random): string[] {
+export function toneVariants(pinyin: string, count: number, random: Random = secureRandom): string[] {
   const chars = [...pinyin];
   let positions = chars.flatMap((ch, i) => (UNMARK.has(ch) ? [i] : []));
   if (positions.length === 0) {

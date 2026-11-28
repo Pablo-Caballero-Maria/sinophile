@@ -36,19 +36,26 @@ test("crear una cuenta, cerrar sesión y volver a entrar", async ({ page }) => {
   await expect(page.getByRole("link", { name: `Cuenta de ${usuario}` })).toBeVisible();
 });
 
-test("los ajustes se guardan en la cuenta", async ({ page }) => {
+test("los ajustes, también lo elegido para practicar, se guardan en la cuenta", async ({ page }) => {
   await crearCuenta(page, usuarioNuevo());
-  await page.goto("/ajustes");
+  await page.goto("/practicar");
+  const sonido = page
+    .getByRole("group", { name: "Lo que ves u oyes" })
+    .getByRole("button", { name: "Sonido (escuchar)" });
+  await expect(sonido).toHaveAttribute("aria-pressed", "true");
   const saved = page.waitForResponse(
     (r) => r.url().endsWith("/api/settings") && r.request().method() === "PUT",
   );
-  await page.getByRole("radio", { name: "Seria · 100" }).click();
+  await sonido.click();
   expect((await saved).ok()).toBe(true);
 
   await page.reload();
-  await expect(page.getByRole("radio", { name: "Seria · 100" })).toBeChecked();
+  await expect(sonido).toHaveAttribute("aria-pressed", "false");
   await page.goto("/");
-  await expect(page.getByText("/100")).toBeVisible();
+  await expect(page.getByRole("main").getByRole("link", { name: "Empezar" })).toHaveAttribute(
+    "href",
+    "/sesion?ves=hanzi,pinyin,meaning",
+  );
 });
 
 test.describe("con una contraseña incorrecta", () => {

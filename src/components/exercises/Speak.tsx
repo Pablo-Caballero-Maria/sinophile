@@ -1,8 +1,9 @@
 "use client";
 /**
- * Pronunciation: listen to the model, then speak. With speech recognition the
- * result is scored automatically (syllable match); without it, the learner
- * records themselves, compares with the model and self-assesses.
+ * Pronunciation: shown the hanzi, the pinyin or the meaning of a word or sentence (or after
+ * hearing it), the learner says it aloud. With speech recognition the result is scored
+ * automatically (syllable match); without it, the learner records themselves, compares with the
+ * model and self-assesses. The model can only be heard first when hearing it is the prompt.
  */
 import { Mic, Square } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -10,7 +11,7 @@ import type { Exercise } from "@/lib/exercises/types";
 import { listen, recognitionSupported, scorePronunciation, type PronunciationScore } from "@/lib/speech";
 import { Hanzi, Pinyin, SpeakButton } from "../Hanzi";
 import { Button, cn } from "../UI";
-import { Footer, Instruction, type ExerciseProps } from "./Common";
+import { Footer, Instruction, PromptView, type ExerciseProps } from "./Common";
 
 type Speak = Extract<Exercise, { type: "speak" }>;
 
@@ -105,8 +106,16 @@ function Recognizer({
   );
 }
 
-/** Fallback without recognition: record, play back, self-assess. */
-function Recorder({ answered, onAnswer }: { answered: boolean; onAnswer: ExerciseProps<Speak>["onAnswer"] }) {
+/** Fallback without recognition: record, play back, compare with the model, self-assess. */
+function Recorder({
+  ex,
+  answered,
+  onAnswer,
+}: {
+  ex: Speak;
+  answered: boolean;
+  onAnswer: ExerciseProps<Speak>["onAnswer"];
+}) {
   const [recording, setRecording] = useState(false);
   const [url, setUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -156,6 +165,7 @@ function Recorder({ answered, onAnswer }: { answered: boolean; onAnswer: Exercis
       {url && (
         <>
           <audio src={url} controls className="w-full max-w-sm" />
+          <Model ex={ex} />
           {!answered && (
             <div className="flex w-full gap-3">
               <Button variant="bad" className="flex-1" onClick={() => onAnswer({ correct: false })}>
@@ -172,21 +182,32 @@ function Recorder({ answered, onAnswer }: { answered: boolean; onAnswer: Exercis
   );
 }
 
+/** What was to be said, and how it sounds: shown once answered (or to compare a recording). */
+function Model({ ex }: { ex: Speak }) {
+  return (
+    <div className="flex animate-fade-in flex-col items-center gap-2 text-center">
+      <Hanzi text={ex.hanzi} pinyin={ex.pinyin} className={ex.hanzi.length > 4 ? "text-4xl" : "text-6xl"} />
+      <Pinyin text={ex.pinyin} className="text-xl font-semibold" />
+      <p className="text-muted">{ex.translation}</p>
+      <SpeakButton text={ex.hanzi} className="mt-1" />
+    </div>
+  );
+}
+
 export function SpeakExercise({ exercise: ex, answered, onAnswer, onSkip }: ExerciseProps<Speak>) {
   const [canRecognize] = useState(recognitionSupported);
   return (
     <>
       <Instruction>{ex.instruction}</Instruction>
-      <div className="flex flex-col items-center gap-2 text-center">
-        <Hanzi text={ex.hanzi} pinyin={ex.pinyin} className={ex.hanzi.length > 4 ? "text-4xl" : "text-7xl"} />
-        <Pinyin text={ex.pinyin} className="text-xl font-semibold" />
-        <p className="text-muted">{ex.translation}</p>
-        <SpeakButton text={ex.hanzi} className="mt-2" />
-      </div>
+      {answered ? (
+        <Model ex={ex} />
+      ) : (
+        <PromptView prompt={ex.prompt} revealed={false} audio={ex.prompt.kind === "audio"} />
+      )}
       {canRecognize ? (
         <Recognizer ex={ex} answered={answered} onAnswer={onAnswer} />
       ) : (
-        <Recorder answered={answered} onAnswer={onAnswer} />
+        <Recorder ex={ex} answered={answered} onAnswer={onAnswer} />
       )}
       <Footer hidden={answered}>
         <Button variant="ghost" full onClick={onSkip}>

@@ -8,7 +8,13 @@ import { vocabByHanzi } from "@/lib/data/vocab";
 import { charTones, segmentPinyin, type Tone } from "@/lib/pinyin";
 import { useSettings } from "@/lib/settings/store";
 import { speak } from "@/lib/speech";
-import { hanziWriterLoader, loadStrokes, strokesQuery } from "@/lib/strokes";
+import {
+  hanziWriterLoader,
+  loadStrokes,
+  STROKE_TRANSFORM,
+  strokesQuery,
+  type StrokeData,
+} from "@/lib/strokes";
 import { hasHan, isPunctuation } from "@/lib/text";
 import type { Sentence } from "@/lib/types";
 import { cn, Skeleton } from "./UI";
@@ -145,6 +151,27 @@ export function RiceGrid({ className }: { className?: string }) {
         <line x1="0" y1="50" x2="100" y2="50" />
         <line x1="0" y1="0" x2="100" y2="100" />
         <line x1="100" y1="0" x2="0" y2="100" />
+      </g>
+    </svg>
+  );
+}
+
+/** Static SVG of a character from its stroke data (to compare a drawing with), optionally colouring strokes. */
+export function CharacterSvg({
+  data,
+  colors,
+  className,
+}: {
+  data: StrokeData;
+  colors?: string[];
+  className?: string;
+}) {
+  return (
+    <svg viewBox="0 0 1024 1024" className={className} aria-hidden>
+      <g transform={STROKE_TRANSFORM}>
+        {data.strokes.map((d, i) => (
+          <path key={i} d={d} fill={colors?.[i] ?? "currentColor"} />
+        ))}
       </g>
     </svg>
   );

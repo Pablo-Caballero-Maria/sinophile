@@ -23,15 +23,21 @@ describe("settings", () => {
   it("keeps known, well-typed values and falls back to the defaults", () => {
     expect(sanitizeSettings(null)).toEqual(DEFAULT_SETTINGS);
     const s = sanitizeSettings({
-      dailyGoal: 100,
       theme: "dark",
       sound: "yes",
       ttsRate: 9,
-      sessionLength: 20,
+      practice: { contents: ["sentences"] },
       sync: { token: "secret" },
+      // Settings of the versions with points and sessions of a fixed length (up to 1.3).
+      dailyGoal: 100,
+      sessionLength: 20,
     });
-    expect(s).toEqual({ ...DEFAULT_SETTINGS, dailyGoal: 100, theme: "dark", sessionLength: 20 });
-    expect(s).not.toHaveProperty("sync");
+    expect(s).toEqual({
+      ...DEFAULT_SETTINGS,
+      theme: "dark",
+      practice: { ...DEFAULT_SETTINGS.practice, contents: ["sentences"] },
+    });
+    for (const gone of ["sync", "dailyGoal", "sessionLength"]) expect(s).not.toHaveProperty(gone);
   });
 
   it("keeps silent mode, which is off by default", () => {
