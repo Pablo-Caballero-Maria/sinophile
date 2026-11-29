@@ -5,7 +5,7 @@ import type { Exercise } from "@/lib/exercises/types";
 import { playSound } from "@/lib/sound";
 import { speak } from "@/lib/speech";
 import { shuffle } from "@/lib/random";
-import { cn } from "../UI";
+import { cn } from "@/components/ui/UI";
 import { DisplayView, Instruction, optionClass, type ExerciseProps } from "./Common";
 
 type Match = Extract<Exercise, { type: "match" }>;

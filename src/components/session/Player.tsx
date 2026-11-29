@@ -23,7 +23,7 @@ import { playSound } from "@/lib/sound";
 import { speechInputSupported } from "@/lib/speech";
 import type { WordSet } from "@/lib/types";
 import { ExerciseView } from "../exercises";
-import { ButtonLink, EmptyState } from "../UI";
+import { ButtonLink, EmptyState } from "@/components/ui/UI";
 import { FeedbackBar } from "./Feedback";
 import { SessionSummary } from "./Summary";
 
@@ -152,7 +152,7 @@ export function SessionRunner({
   const score = accuracy(state);
   return (
     <div className="min-h-dvh">
-      <header className="sticky top-0 z-30 bg-bg/95" style={{ paddingTop: "env(safe-area-inset-top)" }}>
+      <header className="sticky top-0 z-30 bg-bg/95 pt-safe-top">
         <div className="mx-auto flex h-16 max-w-2xl items-center gap-3 px-4">
           {/* Nothing is lost by ending: what was answered is already saved, and the summary shows it. */}
           <button

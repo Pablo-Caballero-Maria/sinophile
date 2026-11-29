@@ -6,7 +6,7 @@
 import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
 import { SessionRunner } from "@/components/session/Player";
-import { Skeleton } from "@/components/UI";
+import { Skeleton } from "@/components/ui/UI";
 import { useReady } from "@/lib/account/client";
 import { useExercises, usePhrases } from "@/lib/data/remote";
 import { VOCAB } from "@/lib/data/vocab";

@@ -9,9 +9,9 @@ import { useRef, useState } from "react";
 import type { Point } from "@/lib/drawing";
 import type { VocabEntry } from "@/lib/types";
 import { hanChars } from "@/lib/text";
-import { DrawingCanvas, DrawingPreview, type DrawingCanvasHandle } from "../DrawingCanvas";
-import { Hanzi, Pinyin, SpeakButton, StrokeOrder } from "../Hanzi";
-import { Button } from "../UI";
+import { DrawingCanvas, DrawingPreview, type DrawingCanvasHandle } from "@/components/hanzi/DrawingCanvas";
+import { Hanzi, Pinyin, SpeakButton, StrokeOrder } from "@/components/hanzi/Hanzi";
+import { Button } from "@/components/ui/UI";
 import { Footer, Instruction, PromptView, type ExerciseProps } from "./Common";
 import { boxSize, CharDots, type Write } from "./WriteShared";
 

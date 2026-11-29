@@ -78,7 +78,7 @@ export function Skeleton({ className }: { className?: string }) {
     <div
       aria-hidden
       className={cn(
-        "animate-shimmer rounded-xl bg-[linear-gradient(90deg,var(--surface-2)_25%,var(--line)_50%,var(--surface-2)_75%)] bg-size-[200%_100%]",
+        "animate-shimmer rounded-xl bg-[linear-gradient(90deg,var(--color-surface-2)_25%,var(--color-line)_50%,var(--color-surface-2)_75%)] bg-size-[200%_100%]",
         className,
       )}
     />
@@ -116,7 +116,7 @@ export function Ring({
   value,
   size = 64,
   stroke = 7,
-  color = "var(--gold)",
+  color = "var(--color-gold)",
   children,
 }: {
   value: number;
@@ -136,7 +136,7 @@ export function Ring({
           cy={size / 2}
           r={r}
           fill="none"
-          stroke="var(--surface-2)"
+          stroke="var(--color-surface-2)"
           strokeWidth={stroke}
         />
         <circle

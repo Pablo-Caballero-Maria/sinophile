@@ -7,9 +7,9 @@ import { lessonTally } from "@/lib/progress/model";
 import { useProgress } from "@/lib/progress/store";
 import { useSettings } from "@/lib/settings/store";
 import { useAccount, useReady, type AccountState } from "@/lib/account/client";
-import { SilentModeCheckbox } from "@/components/SilentMode";
-import { VocabSummary } from "@/components/VocabSummary";
-import { ButtonLink, Card, EmptyState, SectionTitle, Skeleton } from "@/components/UI";
+import { SilentModeCheckbox } from "@/components/settings/SilentMode";
+import { VocabSummary } from "@/components/home/VocabSummary";
+import { ButtonLink, Card, EmptyState, SectionTitle, Skeleton } from "@/components/ui/UI";
 
 /** The one practice mode: straight in with the last choices, or to the practice screen to change them. */
 function PracticeCard() {

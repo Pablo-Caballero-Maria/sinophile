@@ -17,7 +17,7 @@ import {
 } from "@/lib/strokes";
 import { hasHan, isPunctuation } from "@/lib/text";
 import type { Sentence } from "@/lib/types";
-import { cn, Skeleton } from "./UI";
+import { cn, Skeleton } from "@/components/ui/UI";
 
 const TONE_CLASS: Record<Tone, string> = {
   1: "text-tone-1",
@@ -145,8 +145,17 @@ export function RiceGrid({ className }: { className?: string }) {
       className={cn("pointer-events-none absolute inset-0 h-full w-full", className)}
       aria-hidden
     >
-      <rect x="0.5" y="0.5" width="99" height="99" fill="none" stroke="var(--line)" strokeWidth="1" rx="2" />
-      <g stroke="var(--line)" strokeWidth="0.6" strokeDasharray="2 2">
+      <rect
+        x="0.5"
+        y="0.5"
+        width="99"
+        height="99"
+        fill="none"
+        stroke="var(--color-line)"
+        strokeWidth="1"
+        rx="2"
+      />
+      <g stroke="var(--color-line)" strokeWidth="0.6" strokeDasharray="2 2">
         <line x1="50" y1="0" x2="50" y2="100" />
         <line x1="0" y1="50" x2="100" y2="50" />
         <line x1="0" y1="0" x2="100" y2="100" />
@@ -185,7 +194,7 @@ export function useStrokeData(char: string) {
 
 /** Theme colours resolved for libraries that need concrete values (Hanzi Writer). */
 export function themeColor(name: string): string {
-  return getComputedStyle(document.documentElement).getPropertyValue(`--${name}`).trim() || "#888";
+  return getComputedStyle(document.documentElement).getPropertyValue(`--color-${name}`).trim() || "#888";
 }
 
 type HanziWriterType = typeof import("hanzi-writer").default;

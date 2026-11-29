@@ -130,7 +130,7 @@ export function DrawingCanvas({
       <canvas
         ref={canvas}
         className="relative touch-none select-none"
-        style={{ width: size, height: size, touchAction: "none" }}
+        style={{ width: size, height: size }}
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}

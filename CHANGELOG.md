@@ -20,8 +20,8 @@ repositorio.
   mantienen sus frases anteriores, se sube el resto y el workflow acaba en rojo para avisar. Las descargas
   quedan en `.cache/phrases/` (y OpenSubtitles, en la caché de Actions); `data/phrases-blocklist.txt`
   quita las frases que estén mal.
-- **Un solo modo de práctica, infinito y sin vidas**, y una **pantalla de práctica** (`/practicar`, la
-  pestaña **Practicar**, y desde cada lección y cada palabra) para decidir antes qué entra: las lecciones (o
+- **Un solo modo de práctica, infinito y sin vidas**, y una **pantalla de práctica** (`/practicar`, con
+  **Elegir los ejercicios** en Inicio y desde cada lección y cada palabra) para decidir antes qué entra: las lecciones (o
   la palabra), palabras y/o frases, lo que ves u oyes en la pregunta (hanzi, pinyin, significado, sonido), lo
   que respondes (hanzi, pinyin, significado, pronunciación) y cómo (eligiendo, tecleando, con fichas,
   emparejando, con tarjetas, trazando, escribiendo de memoria con corrección o dibujando sin ella); y, de los
@@ -54,6 +54,15 @@ repositorio.
   aciertos por destreza.
 - Inicio: una tarjeta **Practicar** (empezar con lo último elegido o elegir los ejercicios) y las lecciones
   en una lista, con cuántas palabras de cada una has practicado.
+- **Tres secciones** en la barra de pestañas (móvil) y en la lateral (ordenador): Inicio, Diccionario y
+  Progreso. La práctica empieza en Inicio, y los ajustes se abren con el engranaje de la barra superior,
+  que ahora también se ve en el ordenador.
+- El estilo es solo Tailwind: `globals.css` guarda únicamente su configuración (los colores de los dos temas
+  en `@theme` y `@variant dark`, las fuentes, las animaciones y los márgenes de las zonas seguras del móvil,
+  `pt-safe-top` y `pb-safe`), y lo demás son clases en cada elemento, también los valores por defecto de la
+  página en `<html>` y `<body>`. Los componentes se ordenan por área (`layout/`, `ui/`, `hanzi/`, `home/`,
+  `settings/`…) y el hook del diccionario está en `src/hooks/useDictionary.ts`.
+- La descripción de la app (metadatos y manifiesto) ya no menciona los exámenes.
 
 ### Eliminado
 

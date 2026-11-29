@@ -6,7 +6,8 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "sinophile · aprende chino",
     short_name: "sinophile",
-    description: "Vocabulario de chino mandarín: lecciones, escritura, pronunciación y exámenes.",
+    description:
+      "Vocabulario de chino mandarín: ejercicios al azar de lectura, escritura, escucha, habla, traducción y pinyin.",
     start_url: "/",
     display: "standalone",
     background_color: "#f7f4ee",

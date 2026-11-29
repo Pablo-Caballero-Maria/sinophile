@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { checkChoice } from "@/lib/exercises/check";
 import type { Exercise } from "@/lib/exercises/types";
 import { speak } from "@/lib/speech";
-import { cn } from "../UI";
+import { cn } from "@/components/ui/UI";
 import { CheckFooter, DisplayView, Instruction, optionClass, PromptView, type ExerciseProps } from "./Common";
 
 type Choice = Extract<Exercise, { type: "choice" }>;

@@ -12,9 +12,16 @@ import { useCallback, useRef, useState } from "react";
 import { gradeDrawing, type DrawingGrade } from "@/lib/drawing";
 import { loadStrokes, type StrokeData } from "@/lib/strokes";
 import { hanChars } from "@/lib/text";
-import { DrawingCanvas, type DrawingCanvasHandle } from "../DrawingCanvas";
-import { CharacterSvg, HanziQuiz, Pinyin, SpeakButton, StrokeOrder, themeColor } from "../Hanzi";
-import { Button, cn } from "../UI";
+import { DrawingCanvas, type DrawingCanvasHandle } from "@/components/hanzi/DrawingCanvas";
+import {
+  CharacterSvg,
+  HanziQuiz,
+  Pinyin,
+  SpeakButton,
+  StrokeOrder,
+  themeColor,
+} from "@/components/hanzi/Hanzi";
+import { Button, cn } from "@/components/ui/UI";
 import { Footer, Instruction, PromptView, type ExerciseProps } from "./Common";
 import { FreeDraw } from "./FreeDraw";
 import { boxSize, CharDots, type Write } from "./WriteShared";

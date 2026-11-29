@@ -7,8 +7,8 @@ import { useAccount } from "@/lib/account/client";
 import { accuracy, mistakes, type SessionState } from "@/lib/exercises/session";
 import type { Exercise } from "@/lib/exercises/types";
 import { hasHan } from "@/lib/text";
-import { Hanzi } from "../Hanzi";
-import { Button, ButtonLink, cn } from "../UI";
+import { Hanzi } from "@/components/hanzi/Hanzi";
+import { Button, ButtonLink, cn } from "@/components/ui/UI";
 
 /** Short text describing what an exercise asked (for the list of mistakes). */
 export function promptLabel(ex: Exercise): string {
@@ -139,7 +139,7 @@ export function SessionSummary({
         </div>
       )}
 
-      <div className="pb-safe fixed inset-x-0 bottom-0 border-t border-line bg-bg/95">
+      <div className="fixed inset-x-0 bottom-0 border-t border-line bg-bg/95 pb-safe">
         <div className="mx-auto flex max-w-2xl flex-wrap gap-3 px-4 pt-3">
           <Button size="lg" className="flex-1" onClick={onRestart}>
             Seguir practicando

@@ -6,7 +6,7 @@ const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8")
 /** One palette per block: light, dark. */
 const palettes = [
   ...css.matchAll(
-    /--tone-1: (#\w+);\s+--tone-2: (#\w+);\s+--tone-3: (#\w+);\s+--tone-4: (#\w+);\s+--tone-5: (#\w+);/g,
+    /--color-tone-1: (#\w+);\s+--color-tone-2: (#\w+);\s+--color-tone-3: (#\w+);\s+--color-tone-4: (#\w+);\s+--color-tone-5: (#\w+);/g,
   ),
 ].map((m) => m.slice(1));
 

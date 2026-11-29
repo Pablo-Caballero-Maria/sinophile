@@ -1,4 +1,4 @@
-import { Skeleton } from "@/components/UI";
+import { Skeleton } from "@/components/ui/UI";
 
 /** Skeleton of a page while it loads (also what a navigation shows at once, before the page arrives). */
 export default function Loading() {

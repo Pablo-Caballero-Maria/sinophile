@@ -20,8 +20,8 @@ y Trainchinese.
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 ![MongoDB Atlas](https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-desplegada-000000?logo=vercel)
-![Vitest](https://img.shields.io/badge/Vitest-256_tests-6E9F18?logo=vitest&logoColor=white)
-![Playwright](https://img.shields.io/badge/Playwright-24_tests_e2e-2EAD33?logo=playwright&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-265_tests-6E9F18?logo=vitest&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-25_tests_e2e-2EAD33?logo=playwright&logoColor=white)
 ![Better Auth](https://img.shields.io/badge/Better_Auth-cuentas-000000)
 ![Comlink](https://img.shields.io/badge/Comlink-Web_Worker-4285F4)
 ![PWA](https://img.shields.io/badge/PWA-funciona_sin_conexi%C3%B3n-5A0FC8?logo=pwa&logoColor=white)
@@ -109,8 +109,8 @@ flowchart LR
 - **Un solo modo de práctica**, infinito y sin vidas: ejercicios uno tras otro hasta que lo terminas
   (con la ✕ de arriba o Esc), y entonces un resumen con las respuestas, los aciertos, el tiempo y los
   fallos para repasar.
-- **La pantalla de práctica** (`/practicar`, la pestaña **Practicar** y el botón de cada lección y de
-  cada palabra) decide qué entra antes de empezar, y se guarda con los ajustes de la cuenta:
+- **La pantalla de práctica** (`/practicar`: **Elegir los ejercicios** en Inicio y el botón de cada
+  lección y de cada palabra) decide qué entra antes de empezar, y se guarda con los ajustes de la cuenta:
   - las **lecciones** (o la palabra de la ficha) y si practicar **palabras**, **frases** o ambas;
   - **lo que ves u oyes** en la pregunta: el **hanzi** (leer), el **pinyin**, el **significado** o el
     **sonido** (escuchar);
@@ -156,7 +156,8 @@ flowchart LR
   destreza. CC-CEDICT (108 563 entradas) se descarga, se indexa y se busca en un **Web Worker**, así que
   escribir en el buscador nunca bloquea la página.
 - **Colores por tono**, voz china (TTS del navegador), tema claro (por defecto) u oscuro (el botón de la
-  barra superior o Ajustes → Apariencia) y diseño para móvil e iPad.
+  barra superior o Ajustes → Apariencia) y diseño para móvil e iPad: tres secciones (Inicio, Diccionario y
+  Progreso) en la barra de pestañas o en la lateral, y los ajustes en el engranaje de arriba.
 - **Funciona sin conexión**: tras la primera visita, un _service worker_ guarda la app entera (páginas,
   lecciones, ejercicios y trazos) y se puede practicar sin internet; el diccionario general se guarda la
   primera vez que se usa. Mientras algo carga se ve su esqueleto (_skeleton loader_), no un hueco.
@@ -396,8 +397,10 @@ src/
                   bloqueo por intentos, migración de las cuentas antiguas, progreso y ajustes
   sw/             el service worker (worker.ts) y qué se cachea y cómo
   worker/         el Web Worker de los datos (CC-CEDICT, ejercicios, frases) y su cliente con Comlink
-  components/     componentes de React, en PascalCase: UI (UI.tsx), hanzi (Hanzi.tsx), lienzo, practice/
-                  (la pantalla de práctica), exercises/, session/
+  components/     componentes de React, en PascalCase y por área: layout/ (barras, tema, proveedores),
+                  ui/ (UI.tsx), hanzi/ (caracteres y lienzo), home/, settings/, practice/ (la pantalla
+                  de práctica), exercises/, session/
+  hooks/          hooks de React: useDictionary.ts (CC-CEDICT a través del worker)
   lib/
     account/      sesión en el navegador (invitado / cuenta), cliente de Better Auth, guardado en segundo plano
     data/         carga + validación de las lecciones

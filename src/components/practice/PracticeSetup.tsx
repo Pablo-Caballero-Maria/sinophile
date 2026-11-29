@@ -32,9 +32,9 @@ import { allSentences, buildPool, type GenContext } from "@/lib/exercises/pool";
 import { secureRandom } from "@/lib/random";
 import { updateSettings, useSettings } from "@/lib/settings/store";
 import { speechInputSupported } from "@/lib/speech";
-import { Hanzi } from "../Hanzi";
-import { SilentModeCheckbox } from "../SilentMode";
-import { Button, ButtonLink, Card, Checkbox, Chips, cn, Skeleton } from "../UI";
+import { Hanzi } from "@/components/hanzi/Hanzi";
+import { SilentModeCheckbox } from "@/components/settings/SilentMode";
+import { Button, ButtonLink, Card, Checkbox, Chips, cn, Skeleton } from "@/components/ui/UI";
 
 /** Adds `value` to the list, or takes it out (keeping the canonical order of `all`). */
 const toggled = <T extends string>(list: readonly T[], value: T, all: readonly T[]): T[] =>

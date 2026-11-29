@@ -3,7 +3,7 @@
 import { BookCheck, CalendarDays, CircleCheck, Clock, Target } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { Card, cn, PageHeader, ProgressBar, SectionTitle, Skeleton } from "@/components/UI";
+import { Card, cn, PageHeader, ProgressBar, SectionTitle, Skeleton } from "@/components/ui/UI";
 import { LESSONS, VOCAB } from "@/lib/data/vocab";
 import {
   isPractised,

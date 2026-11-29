@@ -14,7 +14,7 @@ import {
   StrokeOrder,
   useStrokeData,
   wordHref,
-} from "@/components/Hanzi";
+} from "@/components/hanzi/Hanzi";
 import {
   Badge,
   Button,
@@ -26,7 +26,7 @@ import {
   ProgressBar,
   SectionTitle,
   Skeleton,
-} from "@/components/UI";
+} from "@/components/ui/UI";
 import { suggestId, vocabLine } from "@/lib/data/format";
 import { useExercises } from "@/lib/data/remote";
 import { DEFAULT_PRACTICE, practiceQuery } from "@/lib/exercises/config";
@@ -37,7 +37,7 @@ import { useReady } from "@/lib/account/client";
 import { hanChars } from "@/lib/text";
 import { translationQuery } from "@/lib/translate";
 import { SKILLS, type Sentence } from "@/lib/types";
-import { useDefinitions } from "@/lib/use-dictionary";
+import { useDefinitions } from "@/hooks/useDictionary";
 
 /** A session of this word's writing exercises: traced, and written from memory with and without correction. */
 const writingQuery = (id: string) =>

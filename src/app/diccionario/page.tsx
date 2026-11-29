@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useDeferredValue, useMemo, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
-import { Hanzi, Pinyin, SpeakButton, wordHref } from "@/components/Hanzi";
+import { Hanzi, Pinyin, SpeakButton, wordHref } from "@/components/hanzi/Hanzi";
 import {
   Badge,
   Button,
@@ -17,7 +17,7 @@ import {
   SectionTitle,
   Segmented,
   Skeleton,
-} from "@/components/UI";
+} from "@/components/ui/UI";
 import { LESSONS, VOCAB } from "@/lib/data/vocab";
 import { indexVocab, search } from "@/lib/dictionary";
 import { suggestId, vocabLine } from "@/lib/data/format";
@@ -25,7 +25,7 @@ import { listen, recognitionSupported } from "@/lib/speech";
 import { hasHan } from "@/lib/text";
 import { translateMutation, type Lang } from "@/lib/translate";
 import type { DictEntry } from "@/lib/types";
-import { useDictionarySearch, useSegmentation } from "@/lib/use-dictionary";
+import { useDictionarySearch, useSegmentation } from "@/hooks/useDictionary";
 import { z } from "@/lib/zod";
 
 const vocabIndex = indexVocab(VOCAB);

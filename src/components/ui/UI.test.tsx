@@ -6,7 +6,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_SETTINGS } from "@/lib/settings/model";
 import { settingsStore } from "@/lib/settings/store";
 
-import { SilentModeCheckbox } from "./SilentMode";
+import { SilentModeCheckbox } from "@/components/settings/SilentMode";
 import { Segmented, Toggle } from "./UI";
 
 afterEach(() => settingsStore.set(DEFAULT_SETTINGS));

@@ -1,23 +1,31 @@
 "use client";
-/** App chrome: top bar with the account, bottom tab bar on phones, side bar on wide screens. */
-import { BookOpen, ChartColumn, CloudOff, House, LogIn, Settings, Shuffle } from "lucide-react";
+/**
+ * App chrome: the top bar (theme, settings and account), and the three sections (Inicio, Diccionario,
+ * Progreso) as a tab bar on phones and a side bar on wide screens. Practice starts from Inicio (and from
+ * every lesson and word), so it counts as part of it.
+ */
+import { BookOpen, ChartColumn, CloudOff, House, LogIn, Settings } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import { bootAccount, useAccount } from "@/lib/account/client";
 import { applyTheme, useSettings } from "@/lib/settings/store";
 import { ThemeToggle } from "./ThemeToggle";
-import { cn, Skeleton } from "./UI";
+import { cn, Skeleton } from "@/components/ui/UI";
 
 const NAV = [
   { href: "/", label: "Inicio", icon: House },
-  { href: "/practicar", label: "Practicar", icon: Shuffle },
   { href: "/diccionario", label: "Diccionario", icon: BookOpen },
   { href: "/progreso", label: "Progreso", icon: ChartColumn },
 ];
 
+/** Pages reached from Inicio, which keep its tab lit. */
+const HOME_PAGES = ["/leccion", "/practicar"];
+
 const isActive = (pathname: string, href: string) =>
-  href === "/" ? pathname === "/" || pathname.startsWith("/leccion") : pathname.startsWith(href);
+  href === "/"
+    ? pathname === "/" || HOME_PAGES.some((page) => pathname.startsWith(page))
+    : pathname.startsWith(href);
 
 export function Logo() {
   return (
@@ -81,30 +89,26 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="mb-6 px-2 pt-2">
           <Logo />
         </div>
-        {[...NAV, { href: "/ajustes", label: "Ajustes", icon: Settings }].map(
-          ({ href, label, icon: Icon }) => (
-            <Link
-              key={href}
-              href={href}
-              className={cn(
-                "flex items-center gap-3 rounded-2xl border-2 px-4 py-3 font-bold transition-colors",
-                isActive(pathname, href)
-                  ? "border-sky/40 bg-sky-soft text-sky"
-                  : "border-transparent text-muted hover:bg-surface-2",
-              )}
-            >
-              <Icon size={22} />
-              {label}
-            </Link>
-          ),
-        )}
+        {NAV.map(({ href, label, icon: Icon }) => (
+          <Link
+            key={href}
+            href={href}
+            aria-current={isActive(pathname, href) ? "page" : undefined}
+            className={cn(
+              "flex items-center gap-3 rounded-2xl border-2 px-4 py-3 font-bold transition-colors",
+              isActive(pathname, href)
+                ? "border-sky/40 bg-sky-soft text-sky"
+                : "border-transparent text-muted hover:bg-surface-2",
+            )}
+          >
+            <Icon size={22} />
+            {label}
+          </Link>
+        ))}
       </aside>
 
       <div className="min-w-0 flex-1">
-        <header
-          className="sticky top-0 z-30 border-b border-line bg-bg/90"
-          style={{ paddingTop: "env(safe-area-inset-top)" }}
-        >
+        <header className="sticky top-0 z-30 border-b border-line bg-bg/90 pt-safe-top">
           <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-4">
             <div className="lg:invisible">
               <Logo />
@@ -114,7 +118,11 @@ export function AppShell({ children }: { children: ReactNode }) {
               <Link
                 href="/ajustes"
                 aria-label="Ajustes"
-                className="rounded-xl p-2 text-muted hover:bg-surface-2 lg:hidden"
+                aria-current={pathname.startsWith("/ajustes") ? "page" : undefined}
+                className={cn(
+                  "rounded-xl p-2 hover:bg-surface-2",
+                  pathname.startsWith("/ajustes") ? "text-sky" : "text-muted",
+                )}
               >
                 <Settings size={22} />
               </Link>
@@ -125,12 +133,13 @@ export function AppShell({ children }: { children: ReactNode }) {
         <main className="mx-auto max-w-3xl px-4 pt-4 pb-28 lg:pb-12">{children}</main>
       </div>
 
-      <nav className="pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 lg:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 pb-safe lg:hidden">
         <div className="mx-auto flex max-w-3xl justify-around px-2 pt-2">
           {NAV.map(({ href, label, icon: Icon }) => (
             <Link
               key={href}
               href={href}
+              aria-current={isActive(pathname, href) ? "page" : undefined}
               className={cn(
                 "flex w-20 flex-col items-center gap-0.5 rounded-xl py-1 text-xs font-bold",
                 isActive(pathname, href) ? "text-sky" : "text-muted",

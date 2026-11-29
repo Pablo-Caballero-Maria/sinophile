@@ -1,7 +1,7 @@
 /// <reference lib="webworker" />
 /**
  * The service worker (Serwist), built by src/app/serwist/[path]/route.ts into /serwist/sw.js and
- * registered by components/ServiceWorker.tsx, so the app works without a connection:
+ * registered by components/layout/ServiceWorker.tsx, so the app works without a connection:
  *
  * - at install it precaches the build's scripts, styles and fonts, the files in public/ (lesson
  *   exercises, stroke data, icons) and the offline page, and downloads every page (pages.ts);

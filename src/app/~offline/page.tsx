@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ButtonLink, EmptyState } from "@/components/UI";
+import { ButtonLink, EmptyState } from "@/components/ui/UI";
 
 export const metadata: Metadata = { title: "Sin conexión" };
 

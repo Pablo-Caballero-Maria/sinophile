@@ -8,8 +8,8 @@ import type { AnswerResult } from "@/lib/exercises/types";
 import { pop, sheet } from "@/lib/motion";
 import { pick } from "@/lib/random";
 import { hasHan } from "@/lib/text";
-import { Hanzi } from "../Hanzi";
-import { Button, cn } from "../UI";
+import { Hanzi } from "@/components/hanzi/Hanzi";
+import { Button, cn } from "@/components/ui/UI";
 
 const PRAISE = [
   "¡Correcto!",
@@ -46,7 +46,7 @@ export function FeedbackBar({ result, onContinue }: { result: AnswerResult; onCo
     <m.div
       {...sheet}
       className={cn(
-        "pb-safe fixed inset-x-0 bottom-0 z-40 border-t-2",
+        "fixed inset-x-0 bottom-0 z-40 border-t-2 pb-safe",
         !present && "pointer-events-none",
         ok ? "border-ok/30 bg-ok-soft" : "border-bad/30 bg-bad-soft",
       )}

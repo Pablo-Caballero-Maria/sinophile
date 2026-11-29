@@ -6,8 +6,8 @@ import { checkTiles } from "@/lib/exercises/check";
 import type { Exercise } from "@/lib/exercises/types";
 import { useSettings } from "@/lib/settings/store";
 import { speak } from "@/lib/speech";
-import { Hanzi, Pinyin } from "../Hanzi";
-import { cn } from "../UI";
+import { Hanzi, Pinyin } from "@/components/hanzi/Hanzi";
+import { cn } from "@/components/ui/UI";
 import { CheckFooter, Instruction, PromptView, type ExerciseProps } from "./Common";
 
 type Tiles = Extract<Exercise, { type: "tiles" }>;
@@ -51,12 +51,7 @@ export function TilesExercise({ exercise: ex, answered, onAnswer }: ExerciseProp
       <Instruction>{ex.instruction}</Instruction>
       <PromptView prompt={ex.prompt} revealed={answered} />
       {/* answer line */}
-      <div
-        className="mt-6 flex min-h-[8rem] flex-wrap content-start gap-2 border-b-2 border-line pb-3"
-        style={{
-          backgroundImage: "repeating-linear-gradient(transparent 0 3.9rem, var(--line) 3.9rem 4rem)",
-        }}
-      >
+      <div className="mt-6 flex min-h-[8rem] flex-wrap content-start gap-2 border-b-2 border-line bg-[repeating-linear-gradient(transparent_0_3.9rem,var(--color-line)_3.9rem_4rem)] pb-3">
         {chosen.map((i, k) => (
           <button
             key={`${i}-${k}`}

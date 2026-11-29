@@ -9,8 +9,8 @@ import { Mic, Square } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { Exercise } from "@/lib/exercises/types";
 import { listen, recognitionSupported, scorePronunciation, type PronunciationScore } from "@/lib/speech";
-import { Hanzi, Pinyin, SpeakButton } from "../Hanzi";
-import { Button, cn } from "../UI";
+import { Hanzi, Pinyin, SpeakButton } from "@/components/hanzi/Hanzi";
+import { Button, cn } from "@/components/ui/UI";
 import { Footer, Instruction, PromptView, type ExerciseProps } from "./Common";
 
 type Speak = Extract<Exercise, { type: "speak" }>;

@@ -1,7 +1,7 @@
 /**
  * The page's side of the data worker (data.worker.ts): started the first time something needs it
  * and kept for the whole visit, as it holds CC-CEDICT once indexed. Every call returns a promise
- * (Comlink); TanStack Query keeps the answers (lib/data/remote.ts, lib/use-dictionary.ts).
+ * (Comlink); TanStack Query keeps the answers (lib/data/remote.ts, hooks/useDictionary.ts).
  */
 import { wrap, type Endpoint, type Remote } from "comlink";
 import type { DataApi } from "./api";

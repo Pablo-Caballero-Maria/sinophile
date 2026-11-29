@@ -12,7 +12,7 @@ import { CloudCheck, CloudOff, LoaderCircle, LogOut, RefreshCw, Trash2, UserRoun
 import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { useForm } from "react-hook-form";
-import { Button, Card, cn, PageHeader, SectionTitle, Segmented, Skeleton, Toggle } from "@/components/UI";
+import { Button, Card, cn, PageHeader, SectionTitle, Segmented, Skeleton, Toggle } from "@/components/ui/UI";
 import {
   deleteAccount,
   reconnect,

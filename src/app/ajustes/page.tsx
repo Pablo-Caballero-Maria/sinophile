@@ -12,7 +12,7 @@ import {
   Segmented,
   Skeleton,
   Toggle,
-} from "@/components/UI";
+} from "@/components/ui/UI";
 import { importProgress, resetProgress, useAccount, useReady } from "@/lib/account/client";
 import { useExercises, usePhrases } from "@/lib/data/remote";
 import { PHRASE_SOURCES } from "@/lib/phrases/sources";

@@ -5,7 +5,7 @@
  */
 import type { Settings } from "./model";
 
-/** The page background of each theme (globals.css → --bg). */
+/** The page background of each theme (globals.css → --color-bg). */
 export const THEME_COLORS: Record<Settings["theme"], string> = { light: "#f7f4ee", dark: "#121315" };
 
 export const otherTheme = (theme: Settings["theme"]): Settings["theme"] =>

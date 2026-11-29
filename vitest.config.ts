@@ -19,6 +19,7 @@ export default defineConfig({
       // La cobertura mide la lógica y la API, no las páginas ni los componentes de React.
       include: [
         "src/lib/**/*.ts",
+        "src/hooks/**/*.ts",
         "src/server/**/*.ts",
         "src/app/api/**/*.ts",
         "src/sw/**/*.ts",

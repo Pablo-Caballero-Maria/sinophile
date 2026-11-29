@@ -8,8 +8,8 @@ import { useEffect, useState, type ReactNode } from "react";
 import type { AnswerResult, CardFront, Exercise, SentenceItem } from "@/lib/exercises/types";
 import { sourceCredit } from "@/lib/phrases/sources";
 import { speak } from "@/lib/speech";
-import { Hanzi, Pinyin, SpeakButton } from "../Hanzi";
-import { Badge, Button } from "../UI";
+import { Hanzi, Pinyin, SpeakButton } from "@/components/hanzi/Hanzi";
+import { Badge, Button } from "@/components/ui/UI";
 import { Footer, Instruction, type ExerciseProps } from "./Common";
 
 type Flashcard = Extract<Exercise, { type: "flashcard" }>;

@@ -1,7 +1,7 @@
 "use client";
 /** Pieces shared by the writing exercises. */
 import type { Exercise } from "@/lib/exercises/types";
-import { cn } from "../UI";
+import { cn } from "@/components/ui/UI";
 
 export type Write = Extract<Exercise, { type: "write" }>;
 

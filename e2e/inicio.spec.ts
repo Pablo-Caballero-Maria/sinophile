@@ -45,18 +45,37 @@ test.describe("inicio como invitado", () => {
     await expect(page.getByRole("region", { name: "Nivel 2" }).getByRole("listitem")).toHaveCount(200);
   });
 
-  test("la navegación lleva a cada sección", async ({ page }) => {
+  test("la navegación lleva a cada sección, y el engranaje a los ajustes", async ({ page }) => {
     await page.goto("/");
     const nav = page.getByRole("complementary");
+    await expect(nav.getByRole("link").filter({ hasNotText: "sinophile" })).toHaveText([
+      "Inicio",
+      "Diccionario",
+      "Progreso",
+    ]);
     for (const [nombre, ruta, titulo] of [
-      ["Practicar", "/practicar", "Practicar"],
       ["Progreso", "/progreso", "Tu progreso"],
       ["Diccionario", "/diccionario", "Diccionario"],
-      ["Ajustes", "/ajustes", "Ajustes"],
     ]) {
       await nav.getByRole("link", { name: nombre, exact: true }).click();
       await expect(page).toHaveURL(new RegExp(`${ruta}$`));
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(titulo);
     }
+    await page.getByRole("banner").getByRole("link", { name: "Ajustes" }).click();
+    await expect(page).toHaveURL(/\/ajustes$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ajustes");
+    await nav.getByRole("link", { name: "Inicio", exact: true }).click();
+    await expect(page.getByRole("main").getByRole("heading", { name: "Practicar" })).toBeVisible();
+  });
+
+  test("en el móvil hay tres pestañas", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await expect(page.getByRole("navigation").getByRole("link")).toHaveText([
+      "Inicio",
+      "Diccionario",
+      "Progreso",
+    ]);
+    await expect(page.getByRole("banner").getByRole("link", { name: "Ajustes" })).toBeVisible();
   });
 });

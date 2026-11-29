@@ -13,8 +13,8 @@ import { VOCAB } from "@/lib/data/vocab";
 import { HOMOGRAPHS, HSK, hskSummary, percent, posLabel, type HskSummary, type HskWord } from "@/lib/hsk";
 import { isPractised } from "@/lib/progress/model";
 import { useProgress } from "@/lib/progress/store";
-import { Hanzi } from "./Hanzi";
-import { Card, cn, Ring, Segmented, Skeleton } from "./UI";
+import { Hanzi } from "@/components/hanzi/Hanzi";
+import { Card, cn, Ring, Segmented, Skeleton } from "@/components/ui/UI";
 
 type Filter = "todas" | "conocidas" | "pendientes";
 
@@ -163,13 +163,13 @@ export function VocabSummary() {
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
         <Stat
           percent={percent(own, total)}
-          color="var(--sky)"
+          color="var(--color-sky)"
           value={own}
           caption={<>de ellas son del HSK&nbsp;2</>}
         />
         <Stat
           percent={percent(known, HSK.length)}
-          color="var(--ok)"
+          color="var(--color-ok)"
           value={
             <>
               {known}

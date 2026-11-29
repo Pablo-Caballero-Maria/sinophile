@@ -5,8 +5,8 @@
  * keeps each answer. Nothing is downloaded until a hook is enabled.
  */
 import { keepPreviousData, queryOptions, useQuery } from "@tanstack/react-query";
-import { dataWorker } from "../worker/client";
-import type { DictEntry } from "./types";
+import { dataWorker } from "@/worker/client";
+import type { DictEntry } from "@/lib/types";
 
 export const DICTIONARY_ERROR = "No se pudo cargar el diccionario general.";
 

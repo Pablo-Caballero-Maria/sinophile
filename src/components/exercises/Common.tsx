@@ -3,8 +3,8 @@
 import { useEffect, type ReactNode } from "react";
 import type { AnswerResult, Display, Prompt } from "@/lib/exercises/types";
 import { useSettings } from "@/lib/settings/store";
-import { Hanzi, Pinyin, SentenceView, SpeakButton } from "../Hanzi";
-import { Button, cn } from "../UI";
+import { Hanzi, Pinyin, SentenceView, SpeakButton } from "@/components/hanzi/Hanzi";
+import { Button, cn } from "@/components/ui/UI";
 
 export interface ExerciseProps<T> {
   exercise: T;
@@ -142,7 +142,7 @@ export function DisplayView({
 export function Footer({ children, hidden }: { children: ReactNode; hidden?: boolean }) {
   if (hidden) return null;
   return (
-    <div className="pb-safe fixed inset-x-0 bottom-0 z-20 border-t border-line bg-bg/95">
+    <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-bg/95 pb-safe">
       <div className="mx-auto flex max-w-2xl gap-3 px-4 pt-3">{children}</div>
     </div>
   );

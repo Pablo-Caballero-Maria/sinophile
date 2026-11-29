@@ -6,7 +6,7 @@
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { PracticeSetup } from "@/components/practice/PracticeSetup";
-import { PageHeader, Skeleton } from "@/components/UI";
+import { PageHeader, Skeleton } from "@/components/ui/UI";
 
 const list = (value: string | null) => (value ? value.split(",").filter(Boolean) : []);
 
