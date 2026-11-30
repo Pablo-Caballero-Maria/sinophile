@@ -134,6 +134,18 @@ describe("words the learner asked to fix", () => {
     expect(xiangpica.note).toContain("橡皮擦");
   });
 
+  it("lesson 8: the class list, without repeating the countries of lessons 1 and 7", () => {
+    const words = ["法国", "法国人", "英国", "英国人", "日本", "日本人", "德国", "德国人", "美国人", "认识", "但", "家人", "意大利人", "意大利", "明天", "可以", "马德里", "马德里本地人", "用", "要", "冰水", "这些", "贵", "米饭", "可乐", "学", "汉语", "和", "逛街", "去看电影", "去", "看", "电影", "位", "客人", "名", "员工", "杂志", "纸", "照片", "事情", "条", "裤子", "鱼", "路", "把", "伞", "根", "筷子", "绳子", "支"];
+    expect(words.map((hanzi) => wordOf(hanzi)?.lesson)).toEqual(words.map(() => "8"));
+    expect(["中国", "中国人", "西班牙", "西班牙人", "美国"].map((hanzi) => real.entries.filter((w) => w.hanzi === hanzi).map((w) => w.lesson))).toEqual([["1"], ["1"], ["1"], ["1"], ["7"]]);
+    const meanings = (hanzi: string) => splitMeanings(wordOf(hanzi)!.es).map(normalizeLatin);
+    expect(meanings("家人")).toEqual(expect.arrayContaining(meanings("家").filter((m) => m === "familia")));
+    expect(meanings("汉语")).toEqual(meanings("中文"));
+    // «francés/esa» would split into the meanings «francés» and «esa» (那 is «ese, esa, eso»).
+    expect(meanings("法国人")).toEqual(["frances", "francesa"]);
+    expect(meanings("马德里本地人")).toEqual(["madrileno", "madrilena"]);
+  });
+
   it("lesson 1 has the nationalities, told apart from the languages", () => {
     expect(wordOf("中国人")).toMatchObject({ pinyin: "Zhōngguórén", es: "chino (nacionalidad)", lesson: "1" });
     expect(wordOf("西班牙人")).toMatchObject({ pinyin: "Xībānyárén", es: "español (nacionalidad)", lesson: "1" });

@@ -1,0 +1,3794 @@
+{
+  "version": 1,
+  "words": {
+    "faguo": {
+      "note": "«Francia». 法 viene de 法兰西 (Fǎlánxī, «Francia», por el sonido) y 国 es «país». País + 人 es la nacionalidad: 法国人. Los países van con mayúscula en pinyin.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "的",
+            "老师",
+            "住",
+            "在",
+            "法国",
+            "。"
+          ],
+          "pinyin": "Wǒ de lǎoshī zhù zài Fǎguó.",
+          "es": "Mi profesor vive en Francia."
+        },
+        {
+          "zh": [
+            "你",
+            "想",
+            "去",
+            "法国",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Nǐ xiǎng qù Fǎguó ma?",
+          "es": "¿Quieres ir a Francia?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "法国人",
+            "汉语"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "法国人",
+            "都"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "Inglaterra",
+            "trabaja"
+          ]
+        }
+      ]
+    },
+    "faguoren": {
+      "note": "«Francés, francesa» (la persona): 法国 + 人. En pinyin es una sola palabra con mayúscula: Fǎguórén.",
+      "examples": [
+        {
+          "zh": [
+            "她",
+            "是",
+            "法国人",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Tā shì Fǎguórén ma?",
+          "es": "¿Es francesa?"
+        },
+        {
+          "zh": [
+            "我",
+            "的",
+            "邻居",
+            "是",
+            "法国人",
+            "。"
+          ],
+          "pinyin": "Wǒ de línjū shì Fǎguórén.",
+          "es": "Mi vecino es francés."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "法国",
+            "汉语"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "francés",
+            "está"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "她",
+              "是",
+              "法国人",
+              "吗",
+              "？"
+            ],
+            "pinyin": "Tā shì Fǎguórén ma?",
+            "es": "¿Es francesa?"
+          },
+          "answer": {
+            "zh": [
+              "不",
+              "是",
+              "，",
+              "她",
+              "是",
+              "意大利人",
+              "。"
+            ],
+            "pinyin": "Bú shì, tā shì Yìdàlìrén.",
+            "es": "No, es italiana."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "她",
+                "在",
+                "法国",
+                "。"
+              ],
+              "pinyin": "Tā zài Fǎguó.",
+              "es": "Está en Francia."
+            },
+            {
+              "zh": [
+                "她",
+                "二",
+                "十",
+                "岁",
+                "。"
+              ],
+              "pinyin": "Tā èrshí suì.",
+              "es": "Tiene veinte años."
+            }
+          ]
+        }
+      ]
+    },
+    "yingguo": {
+      "note": "«Inglaterra» (en rigor, 英国 es todo el Reino Unido). 英 imita el sonido de «Eng(land)». Con 语 es el idioma (英语) y con 人, la persona (英国人).",
+      "examples": [
+        {
+          "zh": [
+            "伦敦",
+            "在",
+            "英国",
+            "。"
+          ],
+          "pinyin": "Lúndūn zài Yīngguó.",
+          "es": "Londres está en Inglaterra."
+        },
+        {
+          "zh": [
+            "他们",
+            "都",
+            "住",
+            "在",
+            "英国",
+            "。"
+          ],
+          "pinyin": "Tāmen dōu zhù zài Yīngguó.",
+          "es": "Todos ellos viven en Inglaterra."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "英语",
+            "美国"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "英语",
+            "也"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "«Él vive en Inglaterra» se dice…",
+          "options": [
+            "他住在英国。",
+            "他住在英语。",
+            "他在住英国。"
+          ],
+          "answer": "他住在英国。",
+          "explanation": "英国 es el país y 英语, el idioma. El lugar va detrás de 住在."
+        }
+      ]
+    },
+    "yingguoren": {
+      "note": "«Inglés, inglesa», la persona. No lo confundas con 英语, el idioma: 他是英国人 (es inglés) / 他学英语 (estudia inglés).",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "的",
+            "老师",
+            "是",
+            "英国人",
+            "。"
+          ],
+          "pinyin": "Wǒ de lǎoshī shì Yīngguórén.",
+          "es": "Mi profesor es inglés."
+        },
+        {
+          "zh": [
+            "他们",
+            "是",
+            "英国人",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Tāmen shì Yīngguórén ma?",
+          "es": "¿Son ingleses?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "英语",
+            "英国"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "inglés",
+            "están"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "«Ella es inglesa» se dice…",
+          "options": [
+            "她是英国人。",
+            "她是英语。",
+            "她是英国。"
+          ],
+          "answer": "她是英国人。",
+          "explanation": "La nacionalidad es país + 人: 英国 + 人. 英语 es el idioma y 英国, el país."
+        }
+      ]
+    },
+    "riben": {
+      "note": "«Japón»: literalmente «origen (本) del sol (日)», el país del sol naciente. Es el mismo 日 de 星期日.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "想",
+            "去",
+            "日本",
+            "。"
+          ],
+          "pinyin": "Wǒ xiǎng qù Rìběn.",
+          "es": "Quiero ir a Japón."
+        },
+        {
+          "zh": [
+            "我",
+            "哥哥",
+            "在",
+            "日本",
+            "工作",
+            "。"
+          ],
+          "pinyin": "Wǒ gēge zài Rìběn gōngzuò.",
+          "es": "Mi hermano mayor trabaja en Japón."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "日本人",
+            "中文"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "日本人",
+            "喜欢"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "China",
+            "vive"
+          ]
+        }
+      ]
+    },
+    "ribenren": {
+      "note": "«Japonés, japonesa»: 日本 + 人. Para decir que todos lo son, 都 va delante del verbo: 他们都是日本人.",
+      "examples": [
+        {
+          "zh": [
+            "他们",
+            "都",
+            "是",
+            "日本人",
+            "。"
+          ],
+          "pinyin": "Tāmen dōu shì Rìběnrén.",
+          "es": "Todos ellos son japoneses."
+        },
+        {
+          "zh": [
+            "你",
+            "是",
+            "日本人",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Nǐ shì Rìběnrén ma?",
+          "es": "¿Eres japonés?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "日本",
+            "中文"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "也",
+            "日本"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "你",
+              "是",
+              "日本人",
+              "吗",
+              "？"
+            ],
+            "pinyin": "Nǐ shì Rìběnrén ma?",
+            "es": "¿Eres japonés?"
+          },
+          "answer": {
+            "zh": [
+              "不",
+              "是",
+              "，",
+              "我",
+              "是",
+              "中国人",
+              "。"
+            ],
+            "pinyin": "Bú shì, wǒ shì Zhōngguórén.",
+            "es": "No, soy chino."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "在",
+                "日本",
+                "。"
+              ],
+              "pinyin": "Wǒ zài Rìběn.",
+              "es": "Estoy en Japón."
+            },
+            {
+              "zh": [
+                "我",
+                "想",
+                "去",
+                "日本",
+                "。"
+              ],
+              "pinyin": "Wǒ xiǎng qù Rìběn.",
+              "es": "Quiero ir a Japón."
+            }
+          ]
+        }
+      ]
+    },
+    "deguo": {
+      "note": "«Alemania». 德 viene de 德意志 (Déyìzhì, por el sonido de «Deutsch»). La persona, 德国人.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "爸爸",
+            "在",
+            "德国",
+            "工作",
+            "。"
+          ],
+          "pinyin": "Wǒ bàba zài Déguó gōngzuò.",
+          "es": "Mi padre trabaja en Alemania."
+        },
+        {
+          "zh": [
+            "德国",
+            "的",
+            "汽车",
+            "很",
+            "有名",
+            "。"
+          ],
+          "pinyin": "Déguó de qìchē hěn yǒumíng.",
+          "es": "Los coches alemanes son muy famosos."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "德国人",
+            "英语"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "德国人",
+            "都"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "caros",
+            "Francia"
+          ]
+        }
+      ]
+    },
+    "deguoren": {
+      "note": "«Alemán, alemana»: 德国 + 人. Para preguntar si todos lo son: 他们都是德国人吗？",
+      "examples": [
+        {
+          "zh": [
+            "这",
+            "位",
+            "客人",
+            "是",
+            "德国人",
+            "。"
+          ],
+          "pinyin": "Zhè wèi kèrén shì Déguórén.",
+          "es": "Este invitado es alemán."
+        },
+        {
+          "zh": [
+            "你",
+            "的",
+            "朋友",
+            "都",
+            "是",
+            "德国人",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Nǐ de péngyou dōu shì Déguórén ma?",
+          "es": "¿Todos tus amigos son alemanes?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "德国",
+            "法国"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "也",
+            "德国"
+          ],
+          "accept": [
+            "你朋友都是德国人吗？"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "你",
+              "的",
+              "朋友",
+              "都",
+              "是",
+              "德国人",
+              "吗",
+              "？"
+            ],
+            "pinyin": "Nǐ de péngyou dōu shì Déguórén ma?",
+            "es": "¿Todos tus amigos son alemanes?"
+          },
+          "answer": {
+            "zh": [
+              "不",
+              "是",
+              "，",
+              "他们",
+              "是",
+              "法国人",
+              "。"
+            ],
+            "pinyin": "Bú shì, tāmen shì Fǎguórén.",
+            "es": "No, son franceses."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "他们",
+                "在",
+                "德国",
+                "。"
+              ],
+              "pinyin": "Tāmen zài Déguó.",
+              "es": "Están en Alemania."
+            },
+            {
+              "zh": [
+                "我",
+                "有",
+                "两",
+                "个",
+                "朋友",
+                "。"
+              ],
+              "pinyin": "Wǒ yǒu liǎng gè péngyou.",
+              "es": "Tengo dos amigos."
+            }
+          ]
+        }
+      ]
+    },
+    "meiguoren": {
+      "note": "«Estadounidense»: 美国 + 人. 美 es «bonito» y se eligió por el sonido de «(A)mé(rica)».",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "的",
+            "女朋友",
+            "是",
+            "美国人",
+            "。"
+          ],
+          "pinyin": "Wǒ de nǚpéngyou shì Měiguórén.",
+          "es": "Mi novia es estadounidense."
+        },
+        {
+          "zh": [
+            "你",
+            "认识",
+            "那",
+            "个",
+            "美国人",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Nǐ rènshi nàge Měiguórén ma?",
+          "es": "¿Conoces a ese estadounidense?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "美国",
+            "英语"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "conozco",
+            "este"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "美国",
+            "他"
+          ],
+          "accept": [
+            "我女朋友是美国人。"
+          ]
+        }
+      ]
+    },
+    "renshi": {
+      "note": "«Conocer» a una persona o un sitio (y reconocer un carácter: 认识这个字). Para «saber» un dato hay otra palabra, 知道. Se lee con shi átona: rènshi. Negación: 不认识 (bú rènshi).",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "认识",
+            "他",
+            "。"
+          ],
+          "pinyin": "Wǒ rènshi tā.",
+          "es": "Lo conozco."
+        },
+        {
+          "zh": [
+            "你",
+            "认识",
+            "我",
+            "的",
+            "老师",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Nǐ rènshi wǒ de lǎoshī ma?",
+          "es": "¿Conoces a mi profesor?"
+        },
+        {
+          "zh": [
+            "我",
+            "不",
+            "认识",
+            "那",
+            "个",
+            "人",
+            "。"
+          ],
+          "pinyin": "Wǒ bú rènshi nàge rén.",
+          "es": "No conozco a esa persona."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "喜欢",
+            "叫"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "没有",
+            "这"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "tu",
+            "sabes"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "你",
+              "认识",
+              "她",
+              "吗",
+              "？"
+            ],
+            "pinyin": "Nǐ rènshi tā ma?",
+            "es": "¿La conoces?"
+          },
+          "answer": {
+            "zh": [
+              "认识",
+              "，",
+              "她",
+              "是",
+              "我",
+              "同学",
+              "。"
+            ],
+            "pinyin": "Rènshi, tā shì wǒ tóngxué.",
+            "es": "Sí, es mi compañera de clase."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "是",
+                "学生",
+                "。"
+              ],
+              "pinyin": "Wǒ shì xuéshēng.",
+              "es": "Soy estudiante."
+            },
+            {
+              "zh": [
+                "她",
+                "不",
+                "喜欢",
+                "咖啡",
+                "。"
+              ],
+              "pinyin": "Tā bù xǐhuan kāfēi.",
+              "es": "No le gusta el café."
+            }
+          ]
+        }
+      ]
+    },
+    "dan": {
+      "note": "«Pero». Une dos frases y va al principio de la segunda, tras una coma: 我喜欢咖啡，但我不喜欢牛奶. También existe la forma larga 但是.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "喜欢",
+            "咖啡",
+            "，",
+            "但",
+            "我",
+            "不",
+            "喜欢",
+            "牛奶",
+            "。"
+          ],
+          "pinyin": "Wǒ xǐhuan kāfēi, dàn wǒ bù xǐhuan niúnǎi.",
+          "es": "Me gusta el café, pero no me gusta la leche."
+        },
+        {
+          "zh": [
+            "他",
+            "是",
+            "中国人",
+            "，",
+            "但",
+            "他",
+            "住",
+            "在",
+            "西班牙",
+            "。"
+          ],
+          "pinyin": "Tā shì Zhōngguórén, dàn tā zhù zài Xībānyá.",
+          "es": "Es chino, pero vive en España."
+        },
+        {
+          "zh": [
+            "这",
+            "个",
+            "手机",
+            "很",
+            "贵",
+            "，",
+            "但",
+            "我",
+            "想",
+            "买",
+            "。"
+          ],
+          "pinyin": "Zhège shǒujī hěn guì, dàn wǒ xiǎng mǎi.",
+          "es": "Este móvil es muy caro, pero quiero comprarlo."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "和",
+            "也"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "y",
+            "gustan"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "不",
+            "那"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "«Soy estudiante, pero no me gustan los exámenes» se dice…",
+          "options": [
+            "我是学生，但我不喜欢考试。",
+            "我是学生，我但不喜欢考试。",
+            "我是学生，但不我喜欢考试。"
+          ],
+          "answer": "我是学生，但我不喜欢考试。",
+          "explanation": "但 va al principio de la segunda frase, delante del sujeto; 不 va justo delante del verbo."
+        }
+      ]
+    },
+    "jiaren": {
+      "note": "«Familia» (las personas). 家 solo es «casa» o «familia»; 家人 son los miembros de la familia: 我的家人 = mi familia.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "的",
+            "家人",
+            "都",
+            "住",
+            "在",
+            "马德里",
+            "。"
+          ],
+          "pinyin": "Wǒ de jiārén dōu zhù zài Mǎdélǐ.",
+          "es": "Toda mi familia vive en Madrid."
+        },
+        {
+          "zh": [
+            "这",
+            "是",
+            "我",
+            "家人",
+            "的",
+            "照片",
+            "。"
+          ],
+          "pinyin": "Zhè shì wǒ jiārén de zhàopiàn.",
+          "es": "Esta es una foto de mi familia."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "客人",
+            "员工"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "客人",
+            "不"
+          ],
+          "accept": [
+            "我家人都住在马德里。"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "casa",
+            "mis"
+          ],
+          "accept": [
+            "Es una foto de mi familia."
+          ]
+        }
+      ]
+    },
+    "yidaliren": {
+      "note": "«Italiano, italiana»: 意大利 imita el sonido de «Italia» (Yì-dà-lì) y 人 es la persona.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "的",
+            "同学",
+            "是",
+            "意大利人",
+            "。"
+          ],
+          "pinyin": "Wǒ de tóngxué shì Yìdàlìrén.",
+          "es": "Mi compañero de clase es italiano."
+        },
+        {
+          "zh": [
+            "那",
+            "位",
+            "客人",
+            "是",
+            "意大利人",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Nà wèi kèrén shì Yìdàlìrén ma?",
+          "es": "¿Aquel invitado es italiano?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "意大利",
+            "日本"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "这",
+            "意大利"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "italiana",
+            "amigo"
+          ]
+        }
+      ]
+    },
+    "yidali": {
+      "note": "«Italia», por el sonido: Yì-dà-lì. Los nombres de países van con mayúscula en pinyin.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "妈妈",
+            "常常",
+            "去",
+            "意大利",
+            "。"
+          ],
+          "pinyin": "Wǒ māma chángcháng qù Yìdàlì.",
+          "es": "Mi madre va a menudo a Italia."
+        },
+        {
+          "zh": [
+            "意大利",
+            "的",
+            "咖啡",
+            "很",
+            "有名",
+            "。"
+          ],
+          "pinyin": "Yìdàlì de kāfēi hěn yǒumíng.",
+          "es": "El café italiano es muy famoso."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "意大利人",
+            "西班牙语"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "vive",
+            "padre"
+          ],
+          "accept": [
+            "Mi madre va a Italia a menudo.",
+            "A menudo mi madre va a Italia."
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "意大利人",
+            "不"
+          ],
+          "accept": [
+            "意大利咖啡很有名。"
+          ]
+        }
+      ]
+    },
+    "mingtian": {
+      "note": "«Mañana». Como las demás expresiones de tiempo, va delante del verbo, antes o después del sujeto: 明天我去 / 我明天去.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "明天",
+            "去",
+            "马德里",
+            "。"
+          ],
+          "pinyin": "Wǒ míngtiān qù Mǎdélǐ.",
+          "es": "Mañana voy a Madrid."
+        },
+        {
+          "zh": [
+            "明天",
+            "我们",
+            "有",
+            "考试",
+            "。"
+          ],
+          "pinyin": "Míngtiān wǒmen yǒu kǎoshì.",
+          "es": "Mañana tenemos examen."
+        },
+        {
+          "zh": [
+            "明天",
+            "是",
+            "星期五",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Míngtiān shì xīngqīwǔ ma?",
+          "es": "¿Mañana es viernes?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "星期一",
+            "时间"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "在",
+            "工作"
+          ],
+          "accept": [
+            "明天我去马德里。"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "exámenes",
+            "tienen"
+          ],
+          "accept": [
+            "Tenemos examen mañana."
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "明天",
+              "是",
+              "星期五",
+              "吗",
+              "？"
+            ],
+            "pinyin": "Míngtiān shì xīngqīwǔ ma?",
+            "es": "¿Mañana es viernes?"
+          },
+          "answer": {
+            "zh": [
+              "不",
+              "是",
+              "，",
+              "明天",
+              "是",
+              "星期四",
+              "。"
+            ],
+            "pinyin": "Bú shì, míngtiān shì xīngqīsì.",
+            "es": "No, mañana es jueves."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "明天",
+                "去",
+                "马德里",
+                "。"
+              ],
+              "pinyin": "Wǒ míngtiān qù Mǎdélǐ.",
+              "es": "Mañana voy a Madrid."
+            },
+            {
+              "zh": [
+                "他",
+                "是",
+                "我",
+                "的",
+                "老师",
+                "。"
+              ],
+              "pinyin": "Tā shì wǒ de lǎoshī.",
+              "es": "Es mi profesor."
+            }
+          ]
+        }
+      ]
+    },
+    "keyi": {
+      "note": "«Poder» en el sentido de tener permiso o ser posible: 我可以…吗？ (¿puedo…?). Para responder que sí basta con 可以; que no, 不可以 (bù kěyǐ).",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "可以",
+            "用",
+            "你",
+            "的",
+            "手机",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Wǒ kěyǐ yòng nǐ de shǒujī ma?",
+          "es": "¿Puedo usar tu móvil?"
+        },
+        {
+          "zh": [
+            "你",
+            "不",
+            "可以",
+            "在",
+            "教室",
+            "吃",
+            "巧克力",
+            "。"
+          ],
+          "pinyin": "Nǐ bù kěyǐ zài jiàoshì chī qiǎokèlì.",
+          "es": "No puedes comer chocolate en el aula."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "想",
+            "认识"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "没有",
+            "厕所"
+          ],
+          "accept": [
+            "你在教室不可以吃巧克力。"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "quieres",
+            "ordenador"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "我",
+              "可以",
+              "看",
+              "你",
+              "的",
+              "照片",
+              "吗",
+              "？"
+            ],
+            "pinyin": "Wǒ kěyǐ kàn nǐ de zhàopiàn ma?",
+            "es": "¿Puedo ver tus fotos?"
+          },
+          "answer": {
+            "zh": [
+              "可以",
+              "。"
+            ],
+            "pinyin": "Kěyǐ.",
+            "es": "Sí, claro."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "是",
+                "马德里本地人",
+                "。"
+              ],
+              "pinyin": "Wǒ shì Mǎdélǐ běndìrén.",
+              "es": "Soy madrileño."
+            },
+            {
+              "zh": [
+                "明天",
+                "是",
+                "星期六",
+                "。"
+              ],
+              "pinyin": "Míngtiān shì xīngqīliù.",
+              "es": "Mañana es sábado."
+            }
+          ]
+        }
+      ]
+    },
+    "madeli": {
+      "note": "«Madrid», por el sonido: Mǎ-dé-lǐ. Cada carácter se elige por cómo suena (马 es «caballo»). Los nombres de lugares van con mayúscula en pinyin.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "住",
+            "在",
+            "马德里",
+            "。"
+          ],
+          "pinyin": "Wǒ zhù zài Mǎdélǐ.",
+          "es": "Vivo en Madrid."
+        },
+        {
+          "zh": [
+            "马德里",
+            "在",
+            "西班牙",
+            "。"
+          ],
+          "pinyin": "Mǎdélǐ zài Xībānyá.",
+          "es": "Madrid está en España."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "伦敦",
+            "马德里本地人"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "伦敦",
+            "是"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "«Madrid está en España» se dice…",
+          "options": [
+            "马德里在西班牙。",
+            "马德里是西班牙。",
+            "西班牙在马德里。"
+          ],
+          "answer": "马德里在西班牙。",
+          "explanation": "Para decir dónde está algo se usa 在, no 是: lo que está + 在 + el lugar."
+        }
+      ]
+    },
+    "madelibendiren": {
+      "note": "«Madrileño, madrileña»: 马德里 + 本地人 («persona del lugar, nativo»). Sirve con cualquier ciudad: 伦敦本地人, un londinense.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "是",
+            "马德里本地人",
+            "。"
+          ],
+          "pinyin": "Wǒ shì Mǎdélǐ běndìrén.",
+          "es": "Soy madrileño."
+        },
+        {
+          "zh": [
+            "你",
+            "是",
+            "马德里本地人",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Nǐ shì Mǎdélǐ běndìrén ma?",
+          "es": "¿Eres madrileño?"
+        },
+        {
+          "zh": [
+            "我",
+            "的",
+            "家人",
+            "都",
+            "是",
+            "马德里本地人",
+            "。"
+          ],
+          "pinyin": "Wǒ de jiārén dōu shì Mǎdélǐ běndìrén.",
+          "es": "Toda mi familia es madrileña."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "马德里",
+            "西班牙"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "zh-es",
+          "distractors": [
+            "madrileño",
+            "casa"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "你",
+              "是",
+              "马德里本地人",
+              "吗",
+              "？"
+            ],
+            "pinyin": "Nǐ shì Mǎdélǐ běndìrén ma?",
+            "es": "¿Eres madrileño?"
+          },
+          "answer": {
+            "zh": [
+              "是",
+              "，",
+              "我",
+              "是",
+              "马德里本地人",
+              "。"
+            ],
+            "pinyin": "Shì, wǒ shì Mǎdélǐ běndìrén.",
+            "es": "Sí, soy madrileño."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "有",
+                "两",
+                "个",
+                "弟弟",
+                "。"
+              ],
+              "pinyin": "Wǒ yǒu liǎng gè dìdi.",
+              "es": "Tengo dos hermanos pequeños."
+            },
+            {
+              "zh": [
+                "我",
+                "喜欢",
+                "米饭",
+                "。"
+              ],
+              "pinyin": "Wǒ xǐhuan mǐfàn.",
+              "es": "Me gusta el arroz."
+            }
+          ]
+        }
+      ]
+    },
+    "yong": {
+      "note": "«Usar». 用 + lo que usas + verbo = hacer algo con eso: 我用筷子吃米饭 (como arroz con palillos). Ya lo conoces en 有用 («útil», literalmente «tener uso»).",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "用",
+            "电脑",
+            "工作",
+            "。"
+          ],
+          "pinyin": "Wǒ yòng diànnǎo gōngzuò.",
+          "es": "Trabajo con el ordenador."
+        },
+        {
+          "zh": [
+            "我",
+            "可以",
+            "用",
+            "你",
+            "的",
+            "圆珠笔",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Wǒ kěyǐ yòng nǐ de yuánzhūbǐ ma?",
+          "es": "¿Puedo usar tu bolígrafo?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "买",
+            "修"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "铅笔",
+            "想"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "«Como con palillos» se dice…",
+          "options": [
+            "我用筷子吃。",
+            "我吃用筷子。",
+            "用我筷子吃。"
+          ],
+          "answer": "我用筷子吃。",
+          "explanation": "Lo que se usa (用筷子) va delante del verbo principal (吃), al revés que en español."
+        }
+      ]
+    },
+    "yao": {
+      "note": "«Querer, desear» algo, sobre todo al pedir: 我要一杯咖啡 (quiero un café). Con un sustantivo se usa 要, no 想 (我想一杯咖啡 está mal). Negación: 不要 (bú yào).",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "要",
+            "一",
+            "杯",
+            "可乐",
+            "。"
+          ],
+          "pinyin": "Wǒ yào yì bēi kělè.",
+          "es": "Quiero una coca-cola."
+        },
+        {
+          "zh": [
+            "你",
+            "要",
+            "冰水",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Nǐ yào bīngshuǐ ma?",
+          "es": "¿Quieres agua helada?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "想",
+            "是"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "café",
+            "tienes"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "你",
+              "要",
+              "什么",
+              "？"
+            ],
+            "pinyin": "Nǐ yào shénme?",
+            "es": "¿Qué quieres?"
+          },
+          "answer": {
+            "zh": [
+              "我",
+              "要",
+              "一",
+              "杯",
+              "咖啡",
+              "。"
+            ],
+            "pinyin": "Wǒ yào yì bēi kāfēi.",
+            "es": "Quiero un café."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "是",
+                "学生",
+                "。"
+              ],
+              "pinyin": "Wǒ shì xuéshēng.",
+              "es": "Soy estudiante."
+            },
+            {
+              "zh": [
+                "我",
+                "不",
+                "认识",
+                "他",
+                "。"
+              ],
+              "pinyin": "Wǒ bú rènshi tā.",
+              "es": "No lo conozco."
+            }
+          ]
+        }
+      ]
+    },
+    "bingshui": {
+      "note": "«Agua helada»: 冰 (hielo) + 水 (agua). En China se suele beber el agua templada o caliente; si la quieres fría, pide 冰水.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "要",
+            "一",
+            "杯",
+            "冰水",
+            "。"
+          ],
+          "pinyin": "Wǒ yào yì bēi bīngshuǐ.",
+          "es": "Quiero un vaso de agua helada."
+        },
+        {
+          "zh": [
+            "你",
+            "喜欢",
+            "冰水",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Nǐ xǐhuan bīngshuǐ ma?",
+          "es": "¿Te gusta el agua helada?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "米饭",
+            "肉"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "可乐",
+            "两"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "leche",
+            "tienes"
+          ]
+        }
+      ]
+    },
+    "zhexie": {
+      "note": "«Estos, estas»: 这 + 些 («algunos, varios»). Es el plural de 这; el de 那 es 那些. No lleva clasificador: 这些照片 (estas fotos).",
+      "examples": [
+        {
+          "zh": [
+            "这些",
+            "是",
+            "我",
+            "的",
+            "照片",
+            "。"
+          ],
+          "pinyin": "Zhèxiē shì wǒ de zhàopiàn.",
+          "es": "Estas son mis fotos."
+        },
+        {
+          "zh": [
+            "这些",
+            "杂志",
+            "是",
+            "谁",
+            "的",
+            "？"
+          ],
+          "pinyin": "Zhèxiē zázhì shì shéi de?",
+          "es": "¿De quién son estas revistas?"
+        },
+        {
+          "zh": [
+            "这些",
+            "苹果",
+            "很",
+            "贵",
+            "。"
+          ],
+          "pinyin": "Zhèxiē píngguǒ hěn guì.",
+          "es": "Estas manzanas son muy caras."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "那",
+            "几"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "那",
+            "不"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "esas",
+            "tus"
+          ]
+        }
+      ]
+    },
+    "gui": {
+      "note": "«Caro». Como los demás adjetivos, va sin 是 y casi siempre con 很, que apenas significa «muy»: 这个很贵 (esto es caro). Lo contrario es 便宜 (piányi).",
+      "examples": [
+        {
+          "zh": [
+            "这",
+            "件衣服",
+            "很",
+            "贵",
+            "。"
+          ],
+          "pinyin": "Zhè jiàn yīfu hěn guì.",
+          "es": "Esta ropa es muy cara."
+        },
+        {
+          "zh": [
+            "你",
+            "的",
+            "手机",
+            "贵",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Nǐ de shǒujī guì ma?",
+          "es": "¿Tu móvil es caro?"
+        },
+        {
+          "zh": [
+            "米饭",
+            "不",
+            "贵",
+            "。"
+          ],
+          "pinyin": "Mǐfàn bú guì.",
+          "es": "El arroz no es caro."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "小",
+            "有名"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "是",
+            "小"
+          ],
+          "accept": [
+            "你手机贵吗？"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "zh-es",
+          "distractors": [
+            "barato",
+            "carne"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "你",
+              "的",
+              "电脑",
+              "贵",
+              "吗",
+              "？"
+            ],
+            "pinyin": "Nǐ de diànnǎo guì ma?",
+            "es": "¿Tu ordenador es caro?"
+          },
+          "answer": {
+            "zh": [
+              "不",
+              "贵",
+              "。"
+            ],
+            "pinyin": "Bú guì.",
+            "es": "No es caro."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "想",
+                "买",
+                "电脑",
+                "。"
+              ],
+              "pinyin": "Wǒ xiǎng mǎi diànnǎo.",
+              "es": "Quiero comprar un ordenador."
+            },
+            {
+              "zh": [
+                "我",
+                "用",
+                "电脑",
+                "工作",
+                "。"
+              ],
+              "pinyin": "Wǒ yòng diànnǎo gōngzuò.",
+              "es": "Trabajo con el ordenador."
+            }
+          ]
+        }
+      ]
+    },
+    "mifan": {
+      "note": "«Arroz (cocido)»: 米 es el grano y 饭, la comida. En China acompaña casi todo y se come con palillos (筷子).",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "常常",
+            "吃",
+            "米饭",
+            "。"
+          ],
+          "pinyin": "Wǒ chángcháng chī mǐfàn.",
+          "es": "Como arroz a menudo."
+        },
+        {
+          "zh": [
+            "我",
+            "要",
+            "米饭",
+            "和",
+            "鱼",
+            "。"
+          ],
+          "pinyin": "Wǒ yào mǐfàn hé yú.",
+          "es": "Quiero arroz y pescado."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "冰水",
+            "可乐"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "carne",
+            "bebo"
+          ],
+          "accept": [
+            "A menudo como arroz.",
+            "Como a menudo arroz."
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "肉",
+            "可以"
+          ],
+          "accept": [
+            "我要鱼和米饭。"
+          ]
+        }
+      ]
+    },
+    "kele": {
+      "note": "«Coca-cola» (o cualquier refresco de cola): 可乐 imita el sonido «co-la» y además significa «que puede alegrar». La marca completa es 可口可乐.",
+      "examples": [
+        {
+          "zh": [
+            "你",
+            "喜欢",
+            "可乐",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Nǐ xǐhuan kělè ma?",
+          "es": "¿Te gusta la coca-cola?"
+        },
+        {
+          "zh": [
+            "我",
+            "要",
+            "两",
+            "杯",
+            "可乐",
+            "。"
+          ],
+          "pinyin": "Wǒ yào liǎng bēi kělè.",
+          "es": "Quiero dos coca-colas."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "米饭",
+            "鱼"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "二",
+            "块"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "你",
+              "要",
+              "可乐",
+              "吗",
+              "？"
+            ],
+            "pinyin": "Nǐ yào kělè ma?",
+            "es": "¿Quieres coca-cola?"
+          },
+          "answer": {
+            "zh": [
+              "不",
+              "要",
+              "，",
+              "我",
+              "要",
+              "冰水",
+              "。"
+            ],
+            "pinyin": "Bú yào, wǒ yào bīngshuǐ.",
+            "es": "No, quiero agua helada."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "不",
+                "认识",
+                "他",
+                "。"
+              ],
+              "pinyin": "Wǒ bú rènshi tā.",
+              "es": "No lo conozco."
+            },
+            {
+              "zh": [
+                "我",
+                "在",
+                "马德里",
+                "。"
+              ],
+              "pinyin": "Wǒ zài Mǎdélǐ.",
+              "es": "Estoy en Madrid."
+            }
+          ]
+        }
+      ]
+    },
+    "xue": {
+      "note": "«Estudiar, aprender»: 学汉语 (estudiar chino). Es el 学 de 学生 (el que estudia) y de 同学 (el que estudia contigo).",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "学",
+            "汉语",
+            "。"
+          ],
+          "pinyin": "Wǒ xué Hànyǔ.",
+          "es": "Estudio chino."
+        },
+        {
+          "zh": [
+            "你们",
+            "在",
+            "教室",
+            "学",
+            "什么",
+            "？"
+          ],
+          "pinyin": "Nǐmen zài jiàoshì xué shénme?",
+          "es": "¿Qué estudiáis en el aula?"
+        },
+        {
+          "zh": [
+            "我",
+            "妹妹",
+            "不",
+            "学",
+            "英语",
+            "。"
+          ],
+          "pinyin": "Wǒ mèimei bù xué Yīngyǔ.",
+          "es": "Mi hermana pequeña no estudia inglés."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "用",
+            "看"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "dónde",
+            "estudiamos"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "也",
+            "英国"
+          ]
+        }
+      ]
+    },
+    "hanyu": {
+      "note": "«Chino», el idioma: 汉 es la etnia han, la mayoritaria de China, y 语, «lengua». 中文 también es «chino»; 汉语 se usa más para el idioma que se habla y se estudia (学汉语), y 中文, sobre todo para el escrito.",
+      "examples": [
+        {
+          "zh": [
+            "汉语",
+            "很",
+            "有意思",
+            "。"
+          ],
+          "pinyin": "Hànyǔ hěn yǒu yìsi.",
+          "es": "El chino es muy interesante."
+        },
+        {
+          "zh": [
+            "我",
+            "和",
+            "我",
+            "的",
+            "朋友",
+            "学",
+            "汉语",
+            "。"
+          ],
+          "pinyin": "Wǒ hé wǒ de péngyou xué Hànyǔ.",
+          "es": "Mi amigo y yo estudiamos chino."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "中国",
+            "中国人"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "英语",
+            "也"
+          ],
+          "accept": [
+            "我的朋友和我学汉语。",
+            "我和我朋友学汉语。",
+            "我朋友和我学汉语。"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "inglés",
+            "difícil"
+          ]
+        }
+      ]
+    },
+    "he": {
+      "note": "«Y», pero solo entre palabras (personas, cosas): 我和你, 咖啡和牛奶. No une frases: entre dos frases basta una coma.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "喜欢",
+            "咖啡",
+            "和",
+            "巧克力",
+            "。"
+          ],
+          "pinyin": "Wǒ xǐhuan kāfēi hé qiǎokèlì.",
+          "es": "Me gustan el café y el chocolate."
+        },
+        {
+          "zh": [
+            "我",
+            "爸爸",
+            "和",
+            "我",
+            "妈妈",
+            "都",
+            "是",
+            "老师",
+            "。"
+          ],
+          "pinyin": "Wǒ bàba hé wǒ māma dōu shì lǎoshī.",
+          "es": "Mi padre y mi madre son profesores."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "但",
+            "也"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "也",
+            "有"
+          ],
+          "accept": [
+            "我妈妈和我爸爸都是老师。",
+            "我爸爸和我妈妈是老师。",
+            "我妈妈和我爸爸是老师。"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "«Soy estudiante y me gusta el chino» se dice…",
+          "options": [
+            "我是学生，我喜欢汉语。",
+            "我是学生和我喜欢汉语。",
+            "我和是学生，我喜欢汉语。"
+          ],
+          "answer": "我是学生，我喜欢汉语。",
+          "explanation": "和 solo une palabras (我和你); entre dos frases basta una coma."
+        }
+      ]
+    },
+    "guangjie": {
+      "note": "«Ir de compras, ir de tiendas»: pasear (逛) por la calle (街) mirando escaparates, se compre o no. Es un verbo: 我喜欢逛街. Se suele decir 去逛街.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "喜欢",
+            "逛街",
+            "。"
+          ],
+          "pinyin": "Wǒ xǐhuan guàngjiē.",
+          "es": "Me gusta ir de compras."
+        },
+        {
+          "zh": [
+            "明天",
+            "我",
+            "和",
+            "妈妈",
+            "去",
+            "逛街",
+            "。"
+          ],
+          "pinyin": "Míngtiān wǒ hé māma qù guàngjiē.",
+          "es": "Mañana mi madre y yo vamos de compras."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "工作",
+            "学"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "也",
+            "买"
+          ],
+          "accept": [
+            "我和妈妈明天去逛街。",
+            "明天妈妈和我去逛街。",
+            "妈妈和我明天去逛街。"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "comprar",
+            "gustan"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "你",
+              "想",
+              "去",
+              "逛街",
+              "吗",
+              "？"
+            ],
+            "pinyin": "Nǐ xiǎng qù guàngjiē ma?",
+            "es": "¿Quieres ir de compras?"
+          },
+          "answer": {
+            "zh": [
+              "想",
+              "，",
+              "但",
+              "我",
+              "没有",
+              "钱",
+              "。"
+            ],
+            "pinyin": "Xiǎng, dàn wǒ méiyǒu qián.",
+            "es": "Sí, pero no tengo dinero."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "是",
+                "马德里本地人",
+                "。"
+              ],
+              "pinyin": "Wǒ shì Mǎdélǐ běndìrén.",
+              "es": "Soy madrileño."
+            },
+            {
+              "zh": [
+                "这",
+                "是",
+                "我",
+                "的",
+                "照片",
+                "。"
+              ],
+              "pinyin": "Zhè shì wǒ de zhàopiàn.",
+              "es": "Esta es mi foto."
+            }
+          ]
+        }
+      ]
+    },
+    "qukandianying": {
+      "note": "«Ir al cine, ir a ver una película»: 去 (ir) + 看 (ver) + 电影 (película). Dos verbos seguidos dicen a qué vas: 去 + lo que vas a hacer.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "想",
+            "去看电影",
+            "。"
+          ],
+          "pinyin": "Wǒ xiǎng qù kàn diànyǐng.",
+          "es": "Quiero ir a ver una película."
+        },
+        {
+          "zh": [
+            "你",
+            "明天",
+            "想",
+            "去看电影",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Nǐ míngtiān xiǎng qù kàn diànyǐng ma?",
+          "es": "¿Quieres ir al cine mañana?"
+        },
+        {
+          "zh": [
+            "我",
+            "和",
+            "我",
+            "女朋友",
+            "常常",
+            "去看电影",
+            "。"
+          ],
+          "pinyin": "Wǒ hé wǒ nǚpéngyou chángcháng qù kàn diànyǐng.",
+          "es": "Mi novia y yo vamos al cine a menudo."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "逛街",
+            "工作"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "可以",
+            "逛街"
+          ],
+          "accept": [
+            "明天你想去看电影吗？"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "zh-es",
+          "distractors": [
+            "película",
+            "amigo"
+          ],
+          "accept": [
+            "Mi novia y yo vamos a menudo al cine.",
+            "A menudo mi novia y yo vamos al cine."
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "你",
+              "想",
+              "去看电影",
+              "吗",
+              "？"
+            ],
+            "pinyin": "Nǐ xiǎng qù kàn diànyǐng ma?",
+            "es": "¿Quieres ir al cine?"
+          },
+          "answer": {
+            "zh": [
+              "想",
+              "，",
+              "明天",
+              "可以",
+              "吗",
+              "？"
+            ],
+            "pinyin": "Xiǎng, míngtiān kěyǐ ma?",
+            "es": "Sí, ¿te va bien mañana?"
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "不",
+                "认识",
+                "你",
+                "妈妈",
+                "。"
+              ],
+              "pinyin": "Wǒ bú rènshi nǐ māma.",
+              "es": "No conozco a tu madre."
+            },
+            {
+              "zh": [
+                "这些",
+                "是",
+                "我",
+                "的",
+                "杂志",
+                "。"
+              ],
+              "pinyin": "Zhèxiē shì wǒ de zázhì.",
+              "es": "Estas son mis revistas."
+            }
+          ]
+        }
+      ]
+    },
+    "qu": {
+      "note": "«Ir». El lugar va justo detrás, sin preposición: 去马德里 (ir a Madrid). Lo que vas a hacer va detrás: 去逛街, 去看电影.",
+      "examples": [
+        {
+          "zh": [
+            "他们",
+            "明天",
+            "去",
+            "伦敦",
+            "。"
+          ],
+          "pinyin": "Tāmen míngtiān qù Lúndūn.",
+          "es": "Mañana van a Londres."
+        },
+        {
+          "zh": [
+            "你",
+            "去",
+            "中国",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Nǐ qù Zhōngguó ma?",
+          "es": "¿Vas a China?"
+        },
+        {
+          "zh": [
+            "我",
+            "不",
+            "去",
+            "教室",
+            "。"
+          ],
+          "pinyin": "Wǒ bú qù jiàoshì.",
+          "es": "No voy al aula."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "在",
+            "住"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "在",
+            "也"
+          ],
+          "accept": [
+            "明天他们去伦敦。"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "zh-es",
+          "distractors": [
+            "vas",
+            "casa"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "«Voy a Madrid» se dice…",
+          "options": [
+            "我去马德里。",
+            "我去在马德里。",
+            "我马德里去。"
+          ],
+          "answer": "我去马德里。",
+          "explanation": "El lugar va justo detrás de 去, sin nada en medio (no lleva 在)."
+        }
+      ]
+    },
+    "kan": {
+      "note": "«Ver, mirar», y también «leer» (看杂志) y «ver» una película (看电影).",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "喜欢",
+            "看",
+            "电影",
+            "。"
+          ],
+          "pinyin": "Wǒ xǐhuan kàn diànyǐng.",
+          "es": "Me gusta ver películas."
+        },
+        {
+          "zh": [
+            "你",
+            "想",
+            "看",
+            "我",
+            "的",
+            "照片",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Nǐ xiǎng kàn wǒ de zhàopiàn ma?",
+          "es": "¿Quieres ver mis fotos?"
+        },
+        {
+          "zh": [
+            "我",
+            "妈妈",
+            "常常",
+            "看",
+            "杂志",
+            "。"
+          ],
+          "pinyin": "Wǒ māma chángcháng kàn zázhì.",
+          "es": "Mi madre lee revistas a menudo."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "吃",
+            "买"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "吃",
+            "买"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "zh-es",
+          "distractors": [
+            "compra",
+            "padre"
+          ],
+          "accept": [
+            "Mi madre lee a menudo revistas.",
+            "A menudo mi madre lee revistas."
+          ]
+        }
+      ]
+    },
+    "dianying": {
+      "note": "«Película»: 电 (electricidad) + 影 (sombra, imagen). El cine es 电影院 (diànyǐngyuàn).",
+      "examples": [
+        {
+          "zh": [
+            "这",
+            "个",
+            "电影",
+            "很",
+            "有意思",
+            "。"
+          ],
+          "pinyin": "Zhège diànyǐng hěn yǒu yìsi.",
+          "es": "Esta película es muy interesante."
+        },
+        {
+          "zh": [
+            "你",
+            "喜欢",
+            "中国",
+            "电影",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Nǐ xǐhuan Zhōngguó diànyǐng ma?",
+          "es": "¿Te gustan las películas chinas?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "照片",
+            "杂志"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "中国人",
+            "汉语"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "foto",
+            "aburrida"
+          ]
+        }
+      ]
+    },
+    "wei": {
+      "note": "Clasificador de personas, más educado que 个: 一位老师, 这位客人. Se usa con quien se trata con respeto (profesores, invitados, clientes), no para hablar de uno mismo. 一 delante de 位 se lee yí.",
+      "examples": [
+        {
+          "zh": [
+            "这",
+            "位",
+            "是",
+            "我",
+            "的",
+            "老师",
+            "。"
+          ],
+          "pinyin": "Zhè wèi shì wǒ de lǎoshī.",
+          "es": "Este es mi profesor."
+        },
+        {
+          "zh": [
+            "我",
+            "家",
+            "有",
+            "两",
+            "位",
+            "客人",
+            "。"
+          ],
+          "pinyin": "Wǒ jiā yǒu liǎng wèi kèrén.",
+          "es": "En mi casa hay dos invitados."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "口",
+            "顶"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "二",
+            "顶"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "«Un profesor», dicho con respeto, es…",
+          "options": [
+            "一位老师",
+            "一只老师",
+            "一顶老师"
+          ],
+          "answer": "一位老师",
+          "explanation": "位 es el clasificador cortés de las personas; 只 es para animales y 顶 para sombreros."
+        }
+      ]
+    },
+    "keren": {
+      "note": "«Invitado, visita», y también «cliente» en una tienda o un restaurante. Se cuenta con el clasificador cortés 位: 三位客人.",
+      "examples": [
+        {
+          "zh": [
+            "明天",
+            "我",
+            "家",
+            "有",
+            "三",
+            "位",
+            "客人",
+            "。"
+          ],
+          "pinyin": "Míngtiān wǒ jiā yǒu sān wèi kèrén.",
+          "es": "Mañana hay tres invitados en mi casa."
+        },
+        {
+          "zh": [
+            "这",
+            "位",
+            "客人",
+            "是",
+            "美国人",
+            "。"
+          ],
+          "pinyin": "Zhè wèi kèrén shì Měiguórén.",
+          "es": "Este invitado es estadounidense."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "员工",
+            "老师"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "四",
+            "员工"
+          ],
+          "accept": [
+            "我家明天有三位客人。"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "empleado",
+            "esta"
+          ]
+        }
+      ]
+    },
+    "ming": {
+      "note": "Clasificador de personas en contextos formales o al dar una cifra, sobre todo estudiantes y trabajadores: 二十名学生, 八名员工. Es el 名 de 名字 («nombre»): se cuentan los nombres de una lista.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "的",
+            "办公室",
+            "有",
+            "八",
+            "名",
+            "员工",
+            "。"
+          ],
+          "pinyin": "Wǒ de bàngōngshì yǒu bā míng yuángōng.",
+          "es": "En mi oficina hay ocho empleados."
+        },
+        {
+          "zh": [
+            "这",
+            "个",
+            "教室",
+            "有",
+            "二",
+            "十",
+            "名",
+            "学生",
+            "。"
+          ],
+          "pinyin": "Zhège jiàoshì yǒu èrshí míng xuéshēng.",
+          "es": "En esta aula hay veinte estudiantes."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "口",
+            "顶"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "口",
+            "九"
+          ],
+          "accept": [
+            "我办公室有八名员工。"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "¿Qué clasificador NO se usa para personas?",
+          "options": [
+            "条",
+            "位",
+            "名",
+            "个"
+          ],
+          "answer": "条",
+          "explanation": "位 (cortés), 名 (formal: estudiantes, trabajadores) y 个 (general) cuentan personas; 条 es para cosas largas, como 裤子 o 路."
+        }
+      ]
+    },
+    "yuangong": {
+      "note": "«Empleado, trabajador» de una empresa: 员 (miembro) + 工 (trabajo). Se cuenta con 名 (o con 个): 十名员工.",
+      "examples": [
+        {
+          "zh": [
+            "他",
+            "是",
+            "我",
+            "爸爸",
+            "的",
+            "员工",
+            "。"
+          ],
+          "pinyin": "Tā shì wǒ bàba de yuángōng.",
+          "es": "Es empleado de mi padre."
+        },
+        {
+          "zh": [
+            "这些",
+            "员工",
+            "都",
+            "在",
+            "办公室",
+            "工作",
+            "。"
+          ],
+          "pinyin": "Zhèxiē yuángōng dōu zài bàngōngshì gōngzuò.",
+          "es": "Todos estos empleados trabajan en la oficina."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "客人",
+            "邻居"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "那",
+            "住"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "invitado",
+            "madre"
+          ]
+        }
+      ]
+    },
+    "zazhi": {
+      "note": "«Revista»: 杂 (variado, mezclado) + 志 (registro): un poco de todo. Se cuenta con 本, como los libros (一本书, 一本杂志).",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "喜欢",
+            "看",
+            "杂志",
+            "。"
+          ],
+          "pinyin": "Wǒ xǐhuan kàn zázhì.",
+          "es": "Me gusta leer revistas."
+        },
+        {
+          "zh": [
+            "你",
+            "有",
+            "中文",
+            "杂志",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Nǐ yǒu Zhōngwén zázhì ma?",
+          "es": "¿Tienes revistas en chino?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "电影",
+            "照片"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "英语",
+            "照片"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "comprar",
+            "fotos"
+          ]
+        }
+      ]
+    },
+    "zhi-papel": {
+      "note": "«Papel» (una hoja se cuenta con 张, como las cosas planas de 张桌子: 一张纸). El radical 纟 (seda, hilo) recuerda que el primer papel se hacía con fibras.",
+      "examples": [
+        {
+          "zh": [
+            "你",
+            "有",
+            "纸",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Nǐ yǒu zhǐ ma?",
+          "es": "¿Tienes papel?"
+        },
+        {
+          "zh": [
+            "我",
+            "要",
+            "纸",
+            "和",
+            "铅笔",
+            "。"
+          ],
+          "pinyin": "Wǒ yào zhǐ hé qiānbǐ.",
+          "es": "Quiero papel y lápiz."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "伞",
+            "鱼"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "有",
+            "橡皮"
+          ],
+          "accept": [
+            "我要铅笔和纸。"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "tengo",
+            "dinero"
+          ]
+        }
+      ]
+    },
+    "zhaopian": {
+      "note": "«Foto»: 照 (iluminar, fotografiar) + 片 (lámina). Se cuenta con 张, como el papel: 一张照片.",
+      "examples": [
+        {
+          "zh": [
+            "这",
+            "是",
+            "我",
+            "女朋友",
+            "的",
+            "照片",
+            "。"
+          ],
+          "pinyin": "Zhè shì wǒ nǚpéngyou de zhàopiàn.",
+          "es": "Esta es una foto de mi novia."
+        },
+        {
+          "zh": [
+            "你",
+            "的",
+            "照片",
+            "很",
+            "有意思",
+            "。"
+          ],
+          "pinyin": "Nǐ de zhàopiàn hěn yǒu yìsi.",
+          "es": "Tus fotos son muy interesantes."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "杂志",
+            "手机"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "我们",
+            "杂志"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "revistas",
+            "tu"
+          ]
+        }
+      ]
+    },
+    "shiqing": {
+      "note": "«Asunto, cosa (que hacer)»: 我有事情 = tengo cosas que hacer, estoy ocupado. Se lee con qing átona: shìqing. Se cuenta con 件, como la ropa.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "明天",
+            "有",
+            "事情",
+            "。"
+          ],
+          "pinyin": "Wǒ míngtiān yǒu shìqing.",
+          "es": "Mañana tengo cosas que hacer."
+        },
+        {
+          "zh": [
+            "这",
+            "是",
+            "我",
+            "的",
+            "事情",
+            "。"
+          ],
+          "pinyin": "Zhè shì wǒ de shìqing.",
+          "es": "Esto es asunto mío."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "照片",
+            "钱"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "没有",
+            "时间"
+          ],
+          "accept": [
+            "明天我有事情。"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "tuyo",
+            "problema"
+          ]
+        }
+      ]
+    },
+    "tiao": {
+      "note": "Clasificador de cosas largas y flexibles o que se extienden en línea: 一条裤子, 一条路; y de algunos animales alargados: 一条鱼. 一 delante de 条 se lee yì.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "想",
+            "买",
+            "一",
+            "条",
+            "裤子",
+            "。"
+          ],
+          "pinyin": "Wǒ xiǎng mǎi yì tiáo kùzi.",
+          "es": "Quiero comprar un pantalón."
+        },
+        {
+          "zh": [
+            "我",
+            "家",
+            "有",
+            "两",
+            "条",
+            "鱼",
+            "。"
+          ],
+          "pinyin": "Wǒ jiā yǒu liǎng tiáo yú.",
+          "es": "En mi casa hay dos peces."
+        },
+        {
+          "zh": [
+            "我",
+            "有",
+            "三",
+            "条",
+            "黑色",
+            "的",
+            "裤子",
+            "。"
+          ],
+          "pinyin": "Wǒ yǒu sān tiáo hēisè de kùzi.",
+          "es": "Tengo tres pantalones negros."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "顶",
+            "把"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "二",
+            "顶"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "¿Qué clasificador lleva 裤子 (pantalón)?",
+          "options": [
+            "条",
+            "顶",
+            "把"
+          ],
+          "answer": "条",
+          "explanation": "Los pantalones son largos: 一条裤子. 顶 es para sombreros y 把 para cosas con mango."
+        }
+      ]
+    },
+    "kuzi": {
+      "note": "«Pantalón». Se cuenta con 条, porque es largo: 一条裤子. Como 帽子, 桌子 o 椅子, lleva el sufijo 子 átono: kùzi.",
+      "examples": [
+        {
+          "zh": [
+            "这",
+            "条",
+            "裤子",
+            "很",
+            "贵",
+            "。"
+          ],
+          "pinyin": "Zhè tiáo kùzi hěn guì.",
+          "es": "Este pantalón es muy caro."
+        },
+        {
+          "zh": [
+            "你",
+            "的",
+            "裤子",
+            "是",
+            "黑色",
+            "的",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Nǐ de kùzi shì hēisè de ma?",
+          "es": "¿Tu pantalón es negro?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "帽子",
+            "伞"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "白色",
+            "都"
+          ],
+          "accept": [
+            "你裤子是黑色的吗？"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "barato",
+            "esta"
+          ]
+        }
+      ]
+    },
+    "yu": {
+      "note": "«Pez», y también «pescado» (para comer): 我不吃鱼. Se cuenta con 条: 一条鱼. El carácter dibuja el pez: la cabeza arriba, el cuerpo con escamas y la cola abajo.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "不",
+            "吃",
+            "鱼",
+            "。"
+          ],
+          "pinyin": "Wǒ bù chī yú.",
+          "es": "No como pescado."
+        },
+        {
+          "zh": [
+            "我",
+            "的",
+            "猫",
+            "喜欢",
+            "鱼",
+            "。"
+          ],
+          "pinyin": "Wǒ de māo xǐhuan yú.",
+          "es": "A mi gato le gusta el pescado."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "肉",
+            "牛奶"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "carne",
+            "bebo"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "肉",
+            "只狗"
+          ],
+          "accept": [
+            "我猫喜欢鱼。"
+          ]
+        }
+      ]
+    },
+    "lu": {
+      "note": "«Carretera, camino, calle». Se cuenta con 条: 这条路. El radical 足 (pie) indica que es por donde se camina.",
+      "examples": [
+        {
+          "zh": [
+            "这",
+            "条",
+            "路",
+            "很",
+            "有名",
+            "。"
+          ],
+          "pinyin": "Zhè tiáo lù hěn yǒumíng.",
+          "es": "Esta carretera es muy famosa."
+        },
+        {
+          "zh": [
+            "我",
+            "家",
+            "在",
+            "这",
+            "条",
+            "路",
+            "上",
+            "。"
+          ],
+          "pinyin": "Wǒ jiā zài zhè tiáo lù shàng.",
+          "es": "Mi casa está en esta carretera."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "裤子",
+            "鱼"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "住",
+            "个"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "casa",
+            "este"
+          ]
+        }
+      ]
+    },
+    "ba": {
+      "note": "Clasificador de lo que se coge con la mano (把 es «agarrar»): 一把伞 (un paraguas), y también de las sillas: 一把椅子. 把 tiene además otro uso gramatical que verás más adelante.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "有",
+            "一",
+            "把",
+            "伞",
+            "。"
+          ],
+          "pinyin": "Wǒ yǒu yì bǎ sǎn.",
+          "es": "Tengo un paraguas."
+        },
+        {
+          "zh": [
+            "教室",
+            "有",
+            "二",
+            "十",
+            "把",
+            "椅子",
+            "。"
+          ],
+          "pinyin": "Jiàoshì yǒu èrshí bǎ yǐzi.",
+          "es": "En el aula hay veinte sillas."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "条",
+            "支"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "根",
+            "支"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "«Una silla» se dice…",
+          "options": [
+            "一把椅子",
+            "一条椅子",
+            "一根椅子"
+          ],
+          "answer": "一把椅子",
+          "explanation": "Las sillas se cuentan con 把, como lo que tiene mango o asa; 条 y 根 son para cosas largas."
+        }
+      ]
+    },
+    "san": {
+      "note": "«Paraguas»: el carácter dibuja un paraguas abierto con su mango. Se cuenta con 把, porque se coge por el mango: 一把伞.",
+      "examples": [
+        {
+          "zh": [
+            "这",
+            "把",
+            "伞",
+            "是",
+            "谁",
+            "的",
+            "？"
+          ],
+          "pinyin": "Zhè bǎ sǎn shì shéi de?",
+          "es": "¿De quién es este paraguas?"
+        },
+        {
+          "zh": [
+            "你",
+            "有",
+            "伞",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Nǐ yǒu sǎn ma?",
+          "es": "¿Tienes paraguas?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "椅子",
+            "筷子"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "什么",
+            "那"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "tengo",
+            "papel"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "这",
+              "把",
+              "伞",
+              "是",
+              "谁",
+              "的",
+              "？"
+            ],
+            "pinyin": "Zhè bǎ sǎn shì shéi de?",
+            "es": "¿De quién es este paraguas?"
+          },
+          "answer": {
+            "zh": [
+              "是",
+              "我",
+              "的",
+              "。"
+            ],
+            "pinyin": "Shì wǒ de.",
+            "es": "Es mío."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "是",
+                "红色",
+                "的",
+                "。"
+              ],
+              "pinyin": "Shì hóngsè de.",
+              "es": "Es rojo."
+            },
+            {
+              "zh": [
+                "我",
+                "要",
+                "一",
+                "杯",
+                "冰水",
+                "。"
+              ],
+              "pinyin": "Wǒ yào yì bēi bīngshuǐ.",
+              "es": "Quiero un vaso de agua helada."
+            }
+          ]
+        }
+      ]
+    },
+    "gen": {
+      "note": "Clasificador de cosas largas y finas: 一根绳子 (una cuerda), 一根筷子 (un palillo). 根 es «raíz». Un par de palillos es 一双筷子; la cuerda también puede ir con 条.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "要",
+            "一",
+            "根",
+            "绳子",
+            "。"
+          ],
+          "pinyin": "Wǒ yào yì gēn shéngzi.",
+          "es": "Quiero una cuerda."
+        },
+        {
+          "zh": [
+            "我",
+            "有",
+            "三",
+            "根",
+            "筷子",
+            "。"
+          ],
+          "pinyin": "Wǒ yǒu sān gēn kuàizi.",
+          "es": "Tengo tres palillos."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "把",
+            "名"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "支",
+            "两"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "«Dos palillos» se dice…",
+          "options": [
+            "两根筷子",
+            "两把筷子",
+            "二根筷子"
+          ],
+          "answer": "两根筷子",
+          "explanation": "Delante de un clasificador, «dos» es 两 (no 二); los palillos, largos y finos, van con 根."
+        }
+      ]
+    },
+    "kuaizi": {
+      "note": "«Palillo» (para comer). El radical ⺮ (bambú) dice de qué se hacían. Uno es 一根筷子; un par, 一双筷子. Comer con palillos: 用筷子吃.",
+      "examples": [
+        {
+          "zh": [
+            "你",
+            "有",
+            "筷子",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Nǐ yǒu kuàizi ma?",
+          "es": "¿Tienes palillos?"
+        },
+        {
+          "zh": [
+            "中国人",
+            "用",
+            "筷子",
+            "吃",
+            "米饭",
+            "。"
+          ],
+          "pinyin": "Zhōngguórén yòng kuàizi chī mǐfàn.",
+          "es": "Los chinos comen el arroz con palillos."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "绳子",
+            "伞"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "根",
+            "纸"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "comemos",
+            "carne"
+          ],
+          "accept": [
+            "Los chinos comen arroz con palillos."
+          ]
+        }
+      ]
+    },
+    "shengzi": {
+      "note": "«Cuerda». Lleva el radical 纟 (seda, hilo), como 纸. Se cuenta con 根 o con 条: 一根绳子 / 一条绳子.",
+      "examples": [
+        {
+          "zh": [
+            "这",
+            "根",
+            "绳子",
+            "很",
+            "有用",
+            "。"
+          ],
+          "pinyin": "Zhè gēn shéngzi hěn yǒuyòng.",
+          "es": "Esta cuerda es muy útil."
+        },
+        {
+          "zh": [
+            "我",
+            "想",
+            "买",
+            "两",
+            "根",
+            "绳子",
+            "。"
+          ],
+          "pinyin": "Wǒ xiǎng mǎi liǎng gēn shéngzi.",
+          "es": "Quiero comprar dos cuerdas."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "筷子",
+            "鱼"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "二",
+            "支"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "cara",
+            "palillo"
+          ]
+        }
+      ]
+    },
+    "zhi-clasificador": {
+      "note": "Clasificador de bolígrafos, lápices y otras cosas finas y rígidas: 一支铅笔, 两支圆珠笔. Suena igual que 只 (zhī), el de los animales (只狗), pero es otro carácter.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "有",
+            "两",
+            "支",
+            "铅笔",
+            "。"
+          ],
+          "pinyin": "Wǒ yǒu liǎng zhī qiānbǐ.",
+          "es": "Tengo dos lápices."
+        },
+        {
+          "zh": [
+            "这",
+            "支",
+            "圆珠笔",
+            "是",
+            "谁",
+            "的",
+            "？"
+          ],
+          "pinyin": "Zhè zhī yuánzhūbǐ shì shéi de?",
+          "es": "¿De quién es este bolígrafo?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "把",
+            "条"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "只",
+            "那"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "¿Qué clasificador lleva 铅笔 (lápiz)?",
+          "options": [
+            "支",
+            "只",
+            "顶"
+          ],
+          "answer": "支",
+          "explanation": "支 (bolígrafos, lápices) y 只 (animales) se leen igual, zhī, pero son caracteres distintos; 顶 es para sombreros."
+        }
+      ]
+    }
+  }
+}

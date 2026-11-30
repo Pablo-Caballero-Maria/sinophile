@@ -9,6 +9,13 @@ repositorio.
 
 ### Añadido
 
+- **Lección 8**: 51 palabras nuevas de la clase (los países 法国, 英国, 日本, 德国, 意大利 y sus
+  nacionalidades, 美国人, 马德里 y 马德里本地人; 认识, 但, 家人, 明天, 可以, 用, 要, 冰水, 这些, 贵, 米饭,
+  可乐, 学, 汉语, 和, 逛街, 去看电影, 去, 看, 电影, 客人, 员工, 杂志, 纸, 照片, 事情, 裤子, 鱼, 路, 伞,
+  筷子, 绳子, y los clasificadores 位, 名, 条, 把, 根 y 支), con notas, frases de ejemplo y ejercicios.
+  中国, 中国人, 西班牙, 西班牙人 (lección 1) y 美国 (lección 7) ya estaban. Las frases reales con 美国人 y
+  家人 pasan a la lección 8, ya sin partir, y la lista de bloqueo quita 20 frases mal partidas (你好看,
+  去年…), mal traducidas o malsonantes.
 - **Frases reales** en cada lección (`data/lección N/phrases.json`): las frases de Tatoeba, Wiktionary
   (vía kaikki.org), las «20,000 Chinese sentences» de Mnemosyne (HSK 1-4) y los subtítulos de
   OpenSubtitles (OPUS, chino-español y chino-inglés) que se pueden decir solo con palabras de algún

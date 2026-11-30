@@ -4,3 +4,23 @@
 
 门口有个人。  # 门口 («la puerta, la entrada») no es 门 + 口 (el clasificador)
 你是哪国家？  # se dice 你是哪国人？
+你好看。  # 好看 («guapo») no es 你好 + 看
+我是去年认识他的。  # 去年 («el año pasado») no es 去 + 年
+他小看女人。  # 小看 («menospreciar») no es 小 + 看
+工作日是：周一，周二，周三，周四，和周五。  # 工作日 («día laborable») no es 工作 + 日
+你的姐姐在这里上学吗？  # 上学 («ir a la escuela») no es 上 (encima) + 学
+我不喜欢上学。  # 上学 («ir a la escuela») no es 上 (encima) + 学
+在你们国家吃米饭吗？  # 国家 («país») no es 国 + 家
+法国鱼！  # subtítulo sin sentido («¡Boca de pescado!»)
+我要在你这星期五。  # frase rota («Espero verte este viernes»)
+我想纸。  # incorrecta: con un sustantivo es 我要纸 o 我想要纸
+你去那里。  # mal traducida («Ahí tienes», del inglés «there you go»)
+那里你去。  # mal traducida («There you go»)
+在这里你去。  # mal traducida («Aquí tienes»)
+我们去那里。  # mal traducida («There we go»)
+买你想要的。  # mal traducida («Pay what you want»)
+去你的。  # insulto («Vete a la mierda»)
+去他的。  # insulto («A la mierda»)
+去他们的。  # insulto («Que se jodan»)
+去我的？  # malsonante («Fuck me?»)
+时间去。  # incorrecta («Time to go» es 该走了)
