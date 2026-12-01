@@ -1,5 +1,6 @@
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import hsk from "../../../data/hsk2.json";
 import { readDataDir } from "../../../scripts/data-files";
 import { normalizeLatin, splitMeanings } from "../text";
 import { suggestId, vocabLine } from "./format";
@@ -77,12 +78,12 @@ describe("data/ folder: the real phrases (npm run phrases)", () => {
 describe("words the learner asked to fix", () => {
   const wordOf = (hanzi: string) => real.entries.find((w) => w.hanzi === hanzi);
 
-  it("«domingo» is 星期日 and no exercise offers 星期天 (only the word's note mentions it)", () => {
+  it("«domingo» is 星期日; 星期天 (lesson 9, from the HSK 1 list) only appears in its own word set", () => {
     expect(wordOf("星期日")).toMatchObject({ id: "xingqitian", pinyin: "xīngqīrì", es: "domingo", lesson: "2" });
-    expect(wordOf("星期天")).toBeUndefined();
+    expect(wordOf("星期天")).toMatchObject({ id: "xingqitian-coloquial", pinyin: "xīngqītiān", es: "domingo", lesson: "9" });
     const { note, ...exercises } = realExercises.file.words.xingqitian;
     expect(note).toContain("星期天");
-    const others = Object.entries(realExercises.file.words).filter(([id]) => id !== "xingqitian");
+    const others = Object.entries(realExercises.file.words).filter(([id]) => id !== "xingqitian" && id !== "xingqitian-coloquial");
     expect(JSON.stringify([exercises, others])).not.toContain("星期天");
     expect(JSON.stringify([exercises, others])).not.toMatch(/ngqītiān/i);
   });
@@ -144,6 +145,29 @@ describe("words the learner asked to fix", () => {
     // «francés/esa» would split into the meanings «francés» and «esa» (那 is «ese, esa, eso»).
     expect(meanings("法国人")).toEqual(["frances", "francesa"]);
     expect(meanings("马德里本地人")).toEqual(["madrileno", "madrilena"]);
+  });
+
+  it("lesson 9: the class list from the HSK 1, with 大学(生), 小学(生), 中学(生) and 它(们) split in two", () => {
+    const words = ["爱", "吧", "白天", "半", "包子", "边", "不要", "唱", "大学", "大学生", "点", "分", "分钟", "歌", "公司", "还", "汉字", "好吃", "好看", "回", "今年", "今天", "开车", "来", "冷", "零", "卖", "没事", "们", "明年", "哪个", "哪里", "哪儿", "哪些", "那边", "那个", "那儿", "那些", "女士", "少", "事", "水果", "它", "它们", "她们", "太", "天", "问", "下", "小学", "小学生", "些", "写", "星期天", "一半", "一下", "一些", "有的", "有些", "雨", "元", "早", "这边", "这个", "这儿", "中午", "中学", "中学生", "字"];
+    expect(words.map((hanzi) => wordOf(hanzi)?.lesson)).toEqual(words.map(() => "9"));
+    const hsk1 = new Set(hsk.words.filter((w) => w[2] === 1).map((w) => w[0]));
+    expect(words.filter((hanzi) => !hsk1.has(hanzi))).toEqual([]);
+    const meanings = (hanzi: string) => splitMeanings(wordOf(hanzi)!.es).map(normalizeLatin);
+    // Synonyms share a meaning, so that neither is offered as a wrong answer for the other.
+    expect(meanings("分钟")).toEqual(meanings("分"));
+    expect(meanings("天")).toEqual(meanings("日"));
+    expect(meanings("哪儿")).toEqual(meanings("哪里"));
+    expect(meanings("这儿")).toEqual(meanings("这里"));
+    expect(meanings("那儿")).toEqual(meanings("那里"));
+    expect(meanings("事")).toEqual(expect.arrayContaining(meanings("事情")));
+    expect(meanings("哪个")).toEqual(["cual", ...meanings("谁")]);
+    expect(wordOf("一些")?.pinyin).toBe("yìxiē");
+    // The erhua forms are words of their own, but every other sentence says 这里, 那里, 哪里.
+    const erhua = ["zher", "nar", "nar-donde"];
+    const others = Object.entries(realExercises.file.words)
+      .filter(([id]) => !erhua.includes(id))
+      .map(([, set]) => [set.examples, set.exercises]);
+    expect(JSON.stringify(others)).not.toMatch(/这儿|那儿|哪儿/);
   });
 
   it("lesson 1 has the nationalities, told apart from the languages", () => {

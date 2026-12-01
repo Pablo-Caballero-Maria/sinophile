@@ -9,6 +9,13 @@ repositorio.
 
 ### Añadido
 
+- **Lección 9**: 65 palabras de la lista del HSK 1 (爱, 吧, 白天, 半, 包子, 边, 不要, 唱, 点, 分, 分钟, 歌, 公司,
+  还, 汉字, 好吃, 好看, 回, 今年, 今天, 开车, 来, 冷, 零, 卖, 没事, 们, 明年, 哪个, 哪里, 哪儿, 哪些, 那边, 那个,
+  那儿, 那些, 女士, 少, 事, 水果, 她们, 太, 天, 问, 下, 些, 写, 星期天, 一半, 一下, 一些, 有的, 有些, 雨, 元,
+  早, 这边, 这个, 这儿, 中午, 字, 大学(生), 小学(生), 中学(生) y 它(们)), con notas, frases de ejemplo y
+  ejercicios. Las cuatro últimas son dos palabras cada una (大学 y 大学生…), así que la lección tiene 69.
+  星期天 entra como sinónimo de 星期日, que sigue siendo el «domingo» de las demás frases; 这儿, 那儿 y 哪儿
+  solo aparecen en sus propias frases (las demás dicen 这里, 那里, 哪里).
 - **Lección 8**: 51 palabras nuevas de la clase (los países 法国, 英国, 日本, 德国, 意大利 y sus
   nacionalidades, 美国人, 马德里 y 马德里本地人; 认识, 但, 家人, 明天, 可以, 用, 要, 冰水, 这些, 贵, 米饭,
   可乐, 学, 汉语, 和, 逛街, 去看电影, 去, 看, 电影, 客人, 员工, 杂志, 纸, 照片, 事情, 裤子, 鱼, 路, 伞,

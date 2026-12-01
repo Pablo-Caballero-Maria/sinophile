@@ -24,3 +24,94 @@
 去他们的。  # insulto («Que se jodan»)
 去我的？  # malsonante («Fuck me?»)
 时间去。  # incorrecta («Time to go» es 该走了)
+爱你们的同学！爱你们的父母！爱你们的国家！  # 国家 («país») no es 国 + 家
+把钱包还我。  # 还 se lee huán («devolver»), no hái («todavía»)
+不是吧。  # mal traducida («No.»: es «¡no puede ser!»)
+不是有一点小吗？  # 点 es «un poco» (一点, 有点), no «hora»
+但是，我不要。  # 但是 («pero») no es 但 + 是 (ser)
+大学四月开学。  # 开学 («empezar las clases») no es 开 + 学
+还回去。  # 还 se lee huán («devolver»), no hái («todavía»)
+回来的路上买点牛奶。  # 点 es «un poco» (一点, 有点), no «hora»
+今天不用上学。  # 不用 («no hace falta») no es 不 + 用 (usar)
+今天你不是要上学吗？  # 上学 («ir a la escuela») no es 上 (encima) + 学
+今天有点冷。  # 点 es «un poco» (一点, 有点), no «hora»
+今天早上很冷，不是吗？  # 早上 («la mañana») no es 早 + 上 (encima)
+今天早上很冷。  # 早上 («la mañana») no es 早 + 上 (encima)
+今天早上冷。  # 早上 («la mañana») no es 早 + 上 (encima)
+看天上。  # 天上 («en el cielo»): 天 no es «día»
+明天你几点要上学？  # 上学 («ir a la escuela») no es 上 (encima) + 学
+那是你姐姐还是妹妹？  # 还是 («o») no es 还 (todavía) + 是
+哪一个你喜欢一点？  # 点 es «un poco» (一点, 有点), no «hora»
+你还在上学吗？  # 上学 («ir a la escuela») no es 上 (encima) + 学
+你好！我叫小雨。  # 小雨 (Xiǎoyǔ) es un nombre, no 小 + 雨
+你家还是我家？  # 还是 («o») no es 还 (todavía) + 是
+你今天不用工作。  # 不用 («no hace falta») no es 不 + 用 (usar)
+你去年住在哪儿？  # 去年 («el año pasado») no es 去 + 年
+你是美国人还是法国人？  # 还是 («o») no es 还 (todavía) + 是
+你是学生还是老师？  # 还是 («o») no es 还 (todavía) + 是
+你是中国人还是日本人？  # 还是 («o») no es 还 (todavía) + 是
+你喜欢蓝色的还是红色的？  # 还是 («o») no es 还 (todavía) + 是
+你喜欢哪一块？这块还是那块？  # 还是 («o») no es 还 (todavía) + 是
+你喜欢牛奶还是咖啡？  # 还是 («o») no es 还 (todavía) + 是
+你有点时间吗？  # 点 es «un poco» (一点, 有点), no «hora»
+您是老师，还是学生？  # 还是 («o») no es 还 (todavía) + 是
+您想吃点什么吗？  # 点 es «un poco» (一点, 有点), no «hora»
+人要爱他人。  # 他人 («los demás») no es 他 + 人
+肉还是鱼？  # 还是 («o») no es 还 (todavía) + 是
+什么事？  # mal traducida («¿Sí?»)
+是的，我是小雨，你呢？  # 小雨 (Xiǎoyǔ) es un nombre, no 小 + 雨
+是儿子还是女儿？  # 还是 («o») no es 还 (todavía) + 是
+她没有还我钱。  # 还 se lee huán («devolver»), no hái («todavía»)
+他是个日本少年。  # 少年 («chico, joven») no es 少 + 年
+他想回家，但是他不可以。  # 但是 («pero») no es 但 + 是 (ser)
+他一边唱歌一边工作。  # 一边…一边 («mientras») no es 一 + 边
+他在哪家公司工作？  # 家 es aquí el clasificador de las empresas, no «casa»
+她早上在那儿。  # 早上 («la mañana») no es 早 + 上 (encima)
+她自己来那儿。  # rara y mal traducida («She went there by herself»)
+他们是分不开的。  # 分 es aquí «separar», no «minuto»
+天哪！  # 天哪 («¡Dios mío!»): 哪 se lee na, no nǎ
+问一下不要钱。  # 不要钱 («es gratis»): 不要 no es una orden
+我还是很喜欢你。  # 还是 («aun así, todavía») no es 还 + 是 (ser)
+我还是没有手机。  # 还是 («aun así, todavía») no es 还 + 是 (ser)
+我和我自己来。  # sin sentido («I come with myself»)
+我很爱她但是她不爱我。  # 但是 («pero») no es 但 + 是 (ser)
+我叫小雨。  # 小雨 (Xiǎoyǔ) es un nombre, no 小 + 雨
+我今天要早点回家。  # 点 es «un poco» (一点, 有点), no «hora»
+我没有零钱。  # 零钱 («el suelto») no es 零 + 钱
+我去上大学。  # 上大学 («ir a la universidad») no es 上 (encima) + 大学
+我是小雨。  # 小雨 (Xiǎoyǔ) es un nombre, no 小 + 雨
+我是在日本上的中学。  # 上中学 («ir al instituto») no es 上 (encima) + 中学
+我想吃点好吃的。  # 点 es «un poco» (一点, 有点), no «hora»
+我想吃点鱼。  # 点 es «un poco» (一点, 有点), no «hora»
+我想要点钱。  # 点 es «un poco» (一点, 有点), no «hora»
+我想要你睡在它上边。  # mal traducida («I want you to sleep on it»)
+我也在这儿上学。  # 上学 («ir a la escuela») no es 上 (encima) + 学
+我有点喜欢他。  # 点 es «un poco» (一点, 有点), no «hora»
+我有些钱。  # es 有 + 些 («tengo algo de…»), no 有些 («algo»)
+我有些事。  # es 有 + 些 («tengo algo de…»), no 有些 («algo»)
+我在学汉字。  # mal traducida («kanji»)
+下周一开学。  # 开学 («empezar las clases») no es 开 + 学
+想要点什么？  # 点 es «un poco» (一点, 有点), no «hora»
+星期天不是我的工作日。  # 工作日 («día laborable») no es 工作 + 日
+要来点牛奶吗？  # 点 es «un poco» (一点, 有点), no «hora»
+有零钱吗？  # 零钱 («el suelto») no es 零 + 钱
+有一点。  # 点 es «un poco» (一点, 有点), no «hora»
+在我看来很有意思！  # 在我看来 («en mi opinión») no es 看 + 来
+在这儿您是老师还是学生？  # 还是 («o») no es 还 (todavía) + 是
+这把雨伞是你的吗？  # 雨伞 («paraguas») no es 雨 + 伞
+这里有点冷。  # 点 es «un poco» (一点, 有点), no «hora»
+这些苹果你们三个人分。  # 分 es aquí «repartir», no «minuto»
+都没有。  # mal traducida («No.»)
+没有自己的名字。  # mal traducida («Sin nombre, identidad ni lecho»)
+是一家。  # mal traducida («Family»)
+不，你不可以。  # mal traducida («No, you're not»)
+但是你呢？  # 但是 («pero») no es 但 + 是 (ser)
+你要去那里？  # mal traducida («¿Adónde vas?»: es «¿vas a ir allí?»)
+你要上哪去？  # 上 es aquí «ir a», no «encima»
+在这里，我们去。  # mal traducida («Aquí vamos»)
+我不上学。  # 上学 («ir a la escuela») no es 上 (encima) + 学
+今天早上。  # 早上 («la mañana») no es 早 + 上 (encima)
+我的天哪。  # 天哪 («¡Dios mío!»): 哪 se lee na, no nǎ
+一点也不。  # 点 es «un poco» (一点, 有点), no «hora»
+有事吗？  # mal traducida («¿Sí?»)
+一分钱。  # 分 es aquí «céntimo», no «minuto» (y mal traducida: «Penny»)
