@@ -2,6 +2,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import hsk from "../../../data/hsk2.json";
 import { readDataDir } from "../../../scripts/data-files";
+import { hskSummary } from "../hsk";
 import { normalizeLatin, splitMeanings } from "../text";
 import { suggestId, vocabLine } from "./format";
 import { lessonNumber, sanitizeAllExercises, sanitizeAllPhrases, sanitizeExercises, sanitizeLessons, type LessonBundle } from "./validate";
@@ -168,6 +169,35 @@ describe("words the learner asked to fix", () => {
       .filter(([id]) => !erhua.includes(id))
       .map(([, set]) => [set.examples, set.exercises]);
     expect(JSON.stringify(others)).not.toMatch(/这儿|那儿|哪儿/);
+  });
+
+  it("lesson 10: the class list, with the paper's 万 and 听 read wàn and tīng, and 过 told apart from 了", () => {
+    const words = ["时", "手", "头", "万", "爷爷", "意思", "有时", "右", "这么", "过", "了", "过年", "过去", "间", "进", "进去", "考", "快", "快乐", "快要", "没意思", "门口", "奶奶", "男孩儿", "女孩儿", "上去", "去年", "上午", "上学", "听", "外", "玩", "下午", "下雨", "小时", "啊", "爱好", "本子", "长", "出", "出国", "出门", "飞"];
+    expect(words.map((hanzi) => wordOf(hanzi)?.lesson)).toEqual(words.map(() => "10"));
+    // Every word is a word of the HSK 2 list, and turns its own square green on the home page.
+    const inHsk = new Set(hsk.words.map((w) => w[0]));
+    expect(words.filter((hanzi) => !inHsk.has(hanzi))).toEqual([]);
+    const { known } = hskSummary(real.entries);
+    expect(words.filter((hanzi) => known.get(hanzi)?.hanzi !== hanzi)).toEqual([]);
+    expect(wordOf("万")).toMatchObject({ pinyin: "wàn" });
+    expect(wordOf("听")).toMatchObject({ pinyin: "tīng" });
+    // The particles are unstressed, as in the HSK list: 过 guo (guò is the verb, in 过年 and 过去), 啊 a.
+    expect([wordOf("过")?.pinyin, wordOf("了")?.pinyin, wordOf("啊")?.pinyin]).toEqual(["guo", "le", "a"]);
+    const meanings = (hanzi: string) => splitMeanings(wordOf(hanzi)!.es).map(normalizeLatin);
+    expect(meanings("过")).not.toEqual(expect.arrayContaining(meanings("了")));
+    // Synonyms share a meaning, so that neither is offered as a wrong answer for the other.
+    expect(meanings("男孩儿")).toEqual(meanings("男孩"));
+    expect(meanings("女孩儿")).toEqual(meanings("女孩"));
+    expect(meanings("进")).toEqual(expect.arrayContaining(meanings("进去")));
+    expect(meanings("时")).toEqual(meanings("时间"));
+    expect(meanings("小时")).toEqual(meanings("点"));
+    expect(meanings("爱好")).toEqual(expect.arrayContaining(meanings("喜欢")));
+    // 男孩儿 and 女孩儿, like 这儿, 那儿 and 哪儿, only appear in the erhua words' own sets.
+    const erhua = ["zher", "nar", "nar-donde", "nanhaier", "nvhaier"];
+    const others = Object.entries(realExercises.file.words)
+      .filter(([id]) => !erhua.includes(id))
+      .map(([, set]) => [set.examples, set.exercises]);
+    expect(JSON.stringify(others)).not.toMatch(/男孩儿|女孩儿/);
   });
 
   it("lesson 1 has the nationalities, told apart from the languages", () => {

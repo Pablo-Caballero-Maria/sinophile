@@ -1,0 +1,3455 @@
+{
+  "version": 1,
+  "words": {
+    "shi-tiempo": {
+      "note": "«Tiempo, momento». Suelto se usa poco: está en 时间 (tiempo), 小时 (hora) y 有时 (a veces). Detrás de lo que pasa significa «cuando…»: 我在中国时 (cuando estaba en China); 那时 es «entonces, en aquella época».",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "是",
+            "学生",
+            "时",
+            "，",
+            "住",
+            "在",
+            "伦敦",
+            "。"
+          ],
+          "pinyin": "Wǒ shì xuéshēng shí, zhù zài Lúndūn.",
+          "es": "Cuando era estudiante, vivía en Londres."
+        },
+        {
+          "zh": [
+            "那",
+            "时",
+            "我",
+            "没有",
+            "钱",
+            "。"
+          ],
+          "pinyin": "Nà shí wǒ méiyǒu qián.",
+          "es": "Entonces yo no tenía dinero."
+        },
+        {
+          "zh": [
+            "我",
+            "在",
+            "中国",
+            "时",
+            "，",
+            "常常",
+            "吃",
+            "包子",
+            "。"
+          ],
+          "pinyin": "Wǒ zài Zhōngguó shí, chángcháng chī bāozi.",
+          "es": "Cuando estaba en China, comía bollos a menudo."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 2,
+          "distractors": [
+            "点",
+            "天"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "tengo",
+            "mucho"
+          ],
+          "accept": [
+            "Yo entonces no tenía dinero.",
+            "Entonces no tenía dinero."
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "点",
+            "去"
+          ],
+          "accept": [
+            "我是学生时，在伦敦住。"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "«Cuando estaba en China» se dice…",
+          "options": [
+            "我在中国时",
+            "时我在中国",
+            "我时在中国"
+          ],
+          "answer": "我在中国时",
+          "explanation": "时 va al final de lo que ocurre: «yo estar en China + 时» = cuando estaba en China."
+        }
+      ]
+    },
+    "shou": {
+      "note": "«Mano». Está en 手机 (móvil: «máquina de mano»). 右手 es la mano derecha.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "的",
+            "手",
+            "很",
+            "冷",
+            "。"
+          ],
+          "pinyin": "Wǒ de shǒu hěn lěng.",
+          "es": "Tengo las manos muy frías."
+        },
+        {
+          "zh": [
+            "我",
+            "用",
+            "右",
+            "手",
+            "写",
+            "字",
+            "。"
+          ],
+          "pinyin": "Wǒ yòng yòu shǒu xiě zì.",
+          "es": "Escribo con la mano derecha."
+        },
+        {
+          "zh": [
+            "你",
+            "的",
+            "手",
+            "这么",
+            "小",
+            "！"
+          ],
+          "pinyin": "Nǐ de shǒu zhème xiǎo!",
+          "es": "¡Qué manos tan pequeñas tienes!"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "头",
+            "门"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "头",
+            "听"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "zh-es",
+          "distractors": [
+            "grandes",
+            "pies"
+          ]
+        }
+      ]
+    },
+    "tou": {
+      "note": "«Cabeza». El carácter también está en 头发 (pelo) y, como terminación, en 外头 (fuera, como 外边).",
+      "examples": [
+        {
+          "zh": [
+            "他",
+            "的",
+            "头",
+            "很",
+            "小",
+            "。"
+          ],
+          "pinyin": "Tā de tóu hěn xiǎo.",
+          "es": "Tiene la cabeza muy pequeña."
+        },
+        {
+          "zh": [
+            "我",
+            "的",
+            "头",
+            "很",
+            "冷",
+            "，",
+            "我",
+            "想",
+            "买",
+            "一",
+            "顶",
+            "帽子",
+            "。"
+          ],
+          "pinyin": "Wǒ de tóu hěn lěng, wǒ xiǎng mǎi yì dǐng màozi.",
+          "es": "Tengo la cabeza fría: quiero comprarme un sombrero."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "手",
+            "家"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "grande",
+            "mano"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "¿Qué se lleva en la cabeza (头)?",
+          "options": [
+            "帽子",
+            "裤子",
+            "筷子"
+          ],
+          "answer": "帽子",
+          "explanation": "帽子 es el sombrero; 裤子 son unos pantalones y 筷子, palillos."
+        }
+      ]
+    },
+    "wan-10000": {
+      "note": "«Diez mil». El chino cuenta por decenas de millar: 10 000 = 一万, 100 000 = 十万, un millón = 一百万. Por eso 20 000 es 两万 (y no «veinte mil»).",
+      "examples": [
+        {
+          "zh": [
+            "我们",
+            "公司",
+            "有",
+            "一",
+            "万",
+            "名",
+            "员工",
+            "。"
+          ],
+          "pinyin": "Wǒmen gōngsī yǒu yíwàn míng yuángōng.",
+          "es": "Nuestra empresa tiene diez mil empleados."
+        },
+        {
+          "zh": [
+            "一",
+            "万",
+            "元",
+            "太",
+            "贵",
+            "了",
+            "！"
+          ],
+          "pinyin": "Yíwàn yuán tài guì le!",
+          "es": "¡Diez mil yuanes es demasiado caro!"
+        },
+        {
+          "zh": [
+            "伦敦",
+            "有",
+            "九",
+            "百",
+            "万",
+            "人",
+            "。"
+          ],
+          "pinyin": "Lúndūn yǒu jiǔbǎi wàn rén.",
+          "es": "Londres tiene nueve millones de habitantes."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "千",
+            "百"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "千",
+            "很"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "¿Cómo se dice 20 000?",
+          "options": [
+            "两万",
+            "二十千",
+            "两千"
+          ],
+          "answer": "两万",
+          "explanation": "Se cuenta por 万 (10 000): 20 000 son «dos diez-miles», 两万."
+        }
+      ]
+    },
+    "yeye": {
+      "note": "«Abuelo» (el padre del padre). Como 爸爸 o 哥哥, repite el carácter y la segunda sílaba es átona: yéye. Al abuelo materno se le suele llamar 外公 (con 外, «fuera»).",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "爷爷",
+            "八",
+            "十",
+            "岁",
+            "了",
+            "。"
+          ],
+          "pinyin": "Wǒ yéye bāshí suì le.",
+          "es": "Mi abuelo tiene ochenta años."
+        },
+        {
+          "zh": [
+            "我",
+            "爷爷",
+            "和",
+            "奶奶",
+            "住",
+            "在",
+            "乡村",
+            "。"
+          ],
+          "pinyin": "Wǒ yéye hé nǎinai zhù zài xiāngcūn.",
+          "es": "Mi abuelo y mi abuela viven en el campo."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "奶奶",
+            "妹妹"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "爸爸",
+            "去"
+          ],
+          "accept": [
+            "我爷爷奶奶住在乡村。",
+            "我奶奶和爷爷住在乡村。"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "你",
+              "爷爷",
+              "多大",
+              "年纪",
+              "了",
+              "？"
+            ],
+            "pinyin": "Nǐ yéye duō dà niánjì le?",
+            "es": "¿Cuántos años tiene tu abuelo?"
+          },
+          "answer": {
+            "zh": [
+              "他",
+              "八",
+              "十",
+              "岁",
+              "了",
+              "。"
+            ],
+            "pinyin": "Tā bāshí suì le.",
+            "es": "Tiene ochenta años."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "他",
+                "住",
+                "在",
+                "伦敦",
+                "。"
+              ],
+              "pinyin": "Tā zhù zài Lúndūn.",
+              "es": "Vive en Londres."
+            },
+            {
+              "zh": [
+                "他",
+                "是",
+                "老师",
+                "。"
+              ],
+              "pinyin": "Tā shì lǎoshī.",
+              "es": "Es profesor."
+            }
+          ]
+        }
+      ]
+    },
+    "yisi": {
+      "note": "«Significado, idea». 这个字是什么意思？ = ¿qué significa este carácter? Con él se forman 有意思 (interesante) y 没意思 (aburrido).",
+      "examples": [
+        {
+          "zh": [
+            "这个",
+            "字",
+            "是",
+            "什么",
+            "意思",
+            "？"
+          ],
+          "pinyin": "Zhège zì shì shénme yìsi?",
+          "es": "¿Qué significa este carácter?"
+        },
+        {
+          "zh": [
+            "我",
+            "不",
+            "认识",
+            "这个",
+            "汉字",
+            "，",
+            "它",
+            "是",
+            "什么",
+            "意思",
+            "？"
+          ],
+          "pinyin": "Wǒ bú rènshi zhège Hànzì, tā shì shénme yìsi?",
+          "es": "No conozco este carácter chino: ¿qué significa?"
+        },
+        {
+          "zh": [
+            "你",
+            "是",
+            "什么",
+            "意思",
+            "？"
+          ],
+          "pinyin": "Nǐ shì shénme yìsi?",
+          "es": "¿Qué quieres decir?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "名字",
+            "时间"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "zh-es",
+          "distractors": [
+            "dices",
+            "eres"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "名字",
+            "没有"
+          ]
+        }
+      ]
+    },
+    "youshi": {
+      "note": "«A veces». Va delante del verbo o al principio de la frase: 我有时在家工作. Repetido, 有时…有时… es «unas veces…, otras…».",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "有时",
+            "在",
+            "家",
+            "工作",
+            "。"
+          ],
+          "pinyin": "Wǒ yǒushí zài jiā gōngzuò.",
+          "es": "A veces trabajo en casa."
+        },
+        {
+          "zh": [
+            "他",
+            "有时",
+            "开车",
+            "去",
+            "公司",
+            "。"
+          ],
+          "pinyin": "Tā yǒushí kāichē qù gōngsī.",
+          "es": "A veces va a la empresa en coche."
+        },
+        {
+          "zh": [
+            "有时",
+            "我",
+            "不",
+            "想",
+            "上学",
+            "。"
+          ],
+          "pinyin": "Yǒushí wǒ bù xiǎng shàngxué.",
+          "es": "A veces no quiero ir al colegio."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "常常",
+            "还"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "常常",
+            "回"
+          ],
+          "accept": [
+            "有时他开车去公司。"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "zh-es",
+          "distractors": [
+            "siempre",
+            "quieres"
+          ]
+        }
+      ]
+    },
+    "you-derecha": {
+      "note": "«Derecha». Con 边 forma 右边 (a la derecha, el lado derecho), y 右手 es la mano derecha. La izquierda es 左 (zuǒ).",
+      "examples": [
+        {
+          "zh": [
+            "厕所",
+            "在",
+            "右",
+            "边",
+            "。"
+          ],
+          "pinyin": "Cèsuǒ zài yòubian.",
+          "es": "El baño está a la derecha."
+        },
+        {
+          "zh": [
+            "右",
+            "边",
+            "的",
+            "椅子",
+            "是",
+            "我",
+            "的",
+            "。"
+          ],
+          "pinyin": "Yòubian de yǐzi shì wǒ de.",
+          "es": "La silla de la derecha es mía."
+        },
+        {
+          "zh": [
+            "我",
+            "用",
+            "右",
+            "手",
+            "开",
+            "门",
+            "。"
+          ],
+          "pinyin": "Wǒ yòng yòu shǒu kāi mén.",
+          "es": "Abro la puerta con la mano derecha."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "blank": "右",
+          "distractors": [
+            "外",
+            "上"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "mesa",
+            "izquierda"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "头",
+            "进"
+          ]
+        }
+      ]
+    },
+    "zheme": {
+      "note": "«Tan, así». Delante de un adjetivo: 这么冷 (tan frío); delante de un verbo, «así, de esta manera». Su pareja es 那么 (tan, de esa manera).",
+      "examples": [
+        {
+          "zh": [
+            "今天",
+            "这么",
+            "冷",
+            "！"
+          ],
+          "pinyin": "Jīntiān zhème lěng!",
+          "es": "¡Hoy hace tanto frío!"
+        },
+        {
+          "zh": [
+            "这个",
+            "包子",
+            "这么",
+            "好吃",
+            "！"
+          ],
+          "pinyin": "Zhège bāozi zhème hǎochī!",
+          "es": "¡Este bollo está tan rico!"
+        },
+        {
+          "zh": [
+            "你",
+            "的",
+            "电脑",
+            "这么",
+            "贵",
+            "！"
+          ],
+          "pinyin": "Nǐ de diànnǎo zhème guì!",
+          "es": "¡Tu ordenador es tan caro!"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "这里",
+            "这个"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "poco",
+            "caro"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "那",
+            "很"
+          ]
+        }
+      ]
+    },
+    "guo-particula": {
+      "note": "Detrás del verbo dice que algo se ha hecho alguna vez (una experiencia): 我去过中国 (he estado en China). Se niega con 没有, nunca con 不: 我没有去过日本. No es lo mismo que 了, que cuenta que una acción concreta ya ha terminado. Como verbo, «pasar», se lee guò (过年, 过去).",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "去",
+            "过",
+            "中国",
+            "。"
+          ],
+          "pinyin": "Wǒ qù guo Zhōngguó.",
+          "es": "He estado en China."
+        },
+        {
+          "zh": [
+            "你",
+            "吃",
+            "过",
+            "包子",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Nǐ chī guo bāozi ma?",
+          "es": "¿Has comido bollos alguna vez?"
+        },
+        {
+          "zh": [
+            "我",
+            "没有",
+            "看",
+            "过",
+            "这个",
+            "电影",
+            "。"
+          ],
+          "pinyin": "Wǒ méiyǒu kàn guo zhège diànyǐng.",
+          "es": "No he visto esta película."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "吗",
+            "也"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "了",
+            "不"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "«No he ido nunca a Japón» se dice…",
+          "options": [
+            "我没有去过日本。",
+            "我不去过日本。",
+            "我没有去了日本。"
+          ],
+          "answer": "我没有去过日本。",
+          "explanation": "过 se niega con 没有 (no con 不) y no lleva 了."
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "你",
+              "去",
+              "过",
+              "美国",
+              "吗",
+              "？"
+            ],
+            "pinyin": "Nǐ qù guo Měiguó ma?",
+            "es": "¿Has estado en Estados Unidos?"
+          },
+          "answer": {
+            "zh": [
+              "去",
+              "过",
+              "，",
+              "我",
+              "去年",
+              "去",
+              "了",
+              "。"
+            ],
+            "pinyin": "Qù guo, wǒ qùnián qù le.",
+            "es": "Sí, fui el año pasado."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "不",
+                "喜欢",
+                "咖啡",
+                "。"
+              ],
+              "pinyin": "Wǒ bù xǐhuan kāfēi.",
+              "es": "No me gusta el café."
+            },
+            {
+              "zh": [
+                "他",
+                "叫",
+                "什么",
+                "名字",
+                "？"
+              ],
+              "pinyin": "Tā jiào shénme míngzi?",
+              "es": "¿Cómo se llama?"
+            }
+          ]
+        }
+      ]
+    },
+    "le": {
+      "note": "Detrás del verbo, la acción ya está hecha: 我买了一本书 (he comprado un libro). Al final de la frase anuncia un cambio: 下雨了 (ya llueve), 我爷爷八十岁了. 太…了 = «demasiado…, ¡qué…!». Lo que no ha pasado se niega con 没有 + verbo, sin 了.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "买",
+            "了",
+            "一",
+            "本书",
+            "。"
+          ],
+          "pinyin": "Wǒ mǎi le yì běn shū.",
+          "es": "He comprado un libro."
+        },
+        {
+          "zh": [
+            "他",
+            "回",
+            "家",
+            "了",
+            "。"
+          ],
+          "pinyin": "Tā huí jiā le.",
+          "es": "Ha vuelto a casa."
+        },
+        {
+          "zh": [
+            "太",
+            "好吃",
+            "了",
+            "！"
+          ],
+          "pinyin": "Tài hǎochī le!",
+          "es": "¡Está riquísimo!"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "吗",
+            "过"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "dos",
+            "comprar"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "好看",
+            "吗"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "«No he comprado ese libro» se dice…",
+          "options": [
+            "我没有买那本书。",
+            "我没有买了那本书。",
+            "我不买了那本书。"
+          ],
+          "answer": "我没有买那本书。",
+          "explanation": "Lo que no ha pasado se niega con 没有 + verbo, y entonces 了 desaparece."
+        }
+      ]
+    },
+    "guonian": {
+      "note": "«Pasar el año»: celebrar el Año Nuevo chino (la Fiesta de la Primavera, 春节), cuando toda la familia se reúne. 你在哪里过年？ = ¿dónde pasas el Año Nuevo?",
+      "examples": [
+        {
+          "zh": [
+            "我们",
+            "在",
+            "爷爷",
+            "家",
+            "过年",
+            "。"
+          ],
+          "pinyin": "Wǒmen zài yéye jiā guònián.",
+          "es": "Celebramos el Año Nuevo en casa del abuelo."
+        },
+        {
+          "zh": [
+            "你",
+            "在",
+            "哪里",
+            "过年",
+            "？"
+          ],
+          "pinyin": "Nǐ zài nǎlǐ guònián?",
+          "es": "¿Dónde celebras el Año Nuevo?"
+        },
+        {
+          "zh": [
+            "今年",
+            "我",
+            "不",
+            "回",
+            "家",
+            "过年",
+            "。"
+          ],
+          "pinyin": "Jīnnián wǒ bù huí jiā guònián.",
+          "es": "Este año no vuelvo a casa para el Año Nuevo."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "过去",
+            "上学"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "什么",
+            "谁"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "zh-es",
+          "distractors": [
+            "voy",
+            "pasado"
+          ],
+          "accept": [
+            "No vuelvo a casa para el Año Nuevo este año."
+          ]
+        }
+      ]
+    },
+    "guoqu": {
+      "note": "«El pasado, antes» (过 «pasar» + 去 «ir»: lo que ya se fue). 过去我住在伦敦 = antes vivía en Londres. Como verbo también es «pasar (hacia allí)».",
+      "examples": [
+        {
+          "zh": [
+            "过去",
+            "我",
+            "住",
+            "在",
+            "伦敦",
+            "。"
+          ],
+          "pinyin": "Guòqù wǒ zhù zài Lúndūn.",
+          "es": "Antes vivía en Londres."
+        },
+        {
+          "zh": [
+            "过去",
+            "这里",
+            "没有",
+            "公司",
+            "。"
+          ],
+          "pinyin": "Guòqù zhèlǐ méiyǒu gōngsī.",
+          "es": "Antes aquí no había empresas."
+        },
+        {
+          "zh": [
+            "我",
+            "过去",
+            "常常",
+            "唱",
+            "歌",
+            "。"
+          ],
+          "pinyin": "Wǒ guòqù chángcháng chàng gē.",
+          "es": "Antes cantaba a menudo."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "明天",
+            "明年"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "有",
+            "那里"
+          ],
+          "accept": [
+            "这里过去没有公司。"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "zh-es",
+          "distractors": [
+            "ahora",
+            "canto"
+          ],
+          "accept": [
+            "Antes a menudo cantaba."
+          ]
+        }
+      ]
+    },
+    "jian": {
+      "note": "«Entre, el espacio entre dos cosas»: está en 时间 (el tiempo) y en 中间 (en medio). Suelto se usa sobre todo como clasificador de las habitaciones: 一间教室, 两间办公室.",
+      "examples": [
+        {
+          "zh": [
+            "这",
+            "间",
+            "教室",
+            "很",
+            "小",
+            "。"
+          ],
+          "pinyin": "Zhè jiān jiàoshì hěn xiǎo.",
+          "es": "Esta aula es muy pequeña."
+        },
+        {
+          "zh": [
+            "我们",
+            "公司",
+            "有",
+            "三",
+            "间",
+            "办公室",
+            "。"
+          ],
+          "pinyin": "Wǒmen gōngsī yǒu sān jiān bàngōngshì.",
+          "es": "Nuestra empresa tiene tres oficinas."
+        },
+        {
+          "zh": [
+            "那",
+            "间",
+            "厕所",
+            "没有",
+            "灯",
+            "。"
+          ],
+          "pinyin": "Nà jiān cèsuǒ méiyǒu dēng.",
+          "es": "Ese baño no tiene luz."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "条",
+            "把"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "grande",
+            "casa"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "¿Qué clasificador va con 教室 (aula)?",
+          "options": [
+            "间",
+            "条",
+            "支"
+          ],
+          "answer": "间",
+          "explanation": "间 es el clasificador de las habitaciones: 一间教室, 一间办公室."
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "这",
+            "顶"
+          ]
+        }
+      ]
+    },
+    "jin": {
+      "note": "«Entrar»: 进 + lugar (进教室). Con 来 o 去 indica hacia dónde: 进来 (entrar hacia aquí), 进去 (entrar hacia allí). Lo contrario es 出 (salir).",
+      "examples": [
+        {
+          "zh": [
+            "老师",
+            "进",
+            "教室",
+            "了",
+            "。"
+          ],
+          "pinyin": "Lǎoshī jìn jiàoshì le.",
+          "es": "El profesor ha entrado en el aula."
+        },
+        {
+          "zh": [
+            "你",
+            "进",
+            "来",
+            "吧",
+            "！"
+          ],
+          "pinyin": "Nǐ jìn lái ba!",
+          "es": "¡Entra!"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "出",
+            "上"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "出",
+            "回"
+          ],
+          "accept": [
+            "进来吧！"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "sale",
+            "alumno"
+          ]
+        }
+      ]
+    },
+    "jinqu": {
+      "note": "«Entrar (hacia allí)»: 进 + 去, alejándose de quien habla. Si quien habla ya está dentro, se dice 进来.",
+      "examples": [
+        {
+          "zh": [
+            "我们",
+            "进去",
+            "看",
+            "一下",
+            "吧",
+            "。"
+          ],
+          "pinyin": "Wǒmen jìnqù kàn yíxià ba.",
+          "es": "Entremos a echar un vistazo."
+        },
+        {
+          "zh": [
+            "下雨",
+            "了",
+            "，",
+            "你们",
+            "进去",
+            "吧",
+            "！"
+          ],
+          "pinyin": "Xiàyǔ le, nǐmen jìnqù ba!",
+          "es": "Está lloviendo, ¡entrad!"
+        },
+        {
+          "zh": [
+            "我",
+            "可以",
+            "进去",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Wǒ kěyǐ jìnqù ma?",
+          "es": "¿Puedo entrar?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 2,
+          "distractors": [
+            "出门",
+            "上学"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "我们",
+            "出"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "salgamos",
+            "comer"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "我",
+              "可以",
+              "进去",
+              "吗",
+              "？"
+            ],
+            "pinyin": "Wǒ kěyǐ jìnqù ma?",
+            "es": "¿Puedo entrar?"
+          },
+          "answer": {
+            "zh": [
+              "可以",
+              "，",
+              "进去",
+              "吧",
+              "。"
+            ],
+            "pinyin": "Kěyǐ, jìnqù ba.",
+            "es": "Sí, entra."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "也",
+                "是",
+                "学生",
+                "。"
+              ],
+              "pinyin": "Wǒ yě shì xuéshēng.",
+              "es": "Yo también soy estudiante."
+            },
+            {
+              "zh": [
+                "他",
+                "去",
+                "过",
+                "中国",
+                "。"
+              ],
+              "pinyin": "Tā qù guo Zhōngguó.",
+              "es": "Él ha estado en China."
+            }
+          ]
+        }
+      ]
+    },
+    "kao": {
+      "note": "«Examinarse, hacer un examen (de algo)»: 考汉语 (examinarse de chino). 考试 (lección 3) es el examen.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "明天",
+            "考",
+            "汉语",
+            "。"
+          ],
+          "pinyin": "Wǒ míngtiān kǎo Hànyǔ.",
+          "es": "Mañana me examino de chino."
+        },
+        {
+          "zh": [
+            "你们",
+            "星期五",
+            "考",
+            "什么",
+            "？"
+          ],
+          "pinyin": "Nǐmen xīngqīwǔ kǎo shénme?",
+          "es": "¿De qué os examináis el viernes?"
+        },
+        {
+          "zh": [
+            "我",
+            "考",
+            "了",
+            "两",
+            "个",
+            "小时",
+            "。"
+          ],
+          "pinyin": "Wǒ kǎo le liǎng gè xiǎoshí.",
+          "es": "He estado dos horas examinándome."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "学",
+            "看"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "考试",
+            "今天"
+          ],
+          "accept": [
+            "明天我考汉语。"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "sábado",
+            "estudiáis"
+          ],
+          "accept": [
+            "¿El viernes de qué os examináis?"
+          ]
+        }
+      ]
+    },
+    "kuai-rapido": {
+      "note": "«Rápido». Como adjetivo: 我的电脑很快. Delante de un verbo, «deprisa»: 快来！ (¡ven rápido!). 快…了 y 快要…了 son «estar a punto de…».",
+      "examples": [
+        {
+          "zh": [
+            "你",
+            "快",
+            "来",
+            "！"
+          ],
+          "pinyin": "Nǐ kuài lái!",
+          "es": "¡Ven rápido!"
+        },
+        {
+          "zh": [
+            "我",
+            "的",
+            "电脑",
+            "很",
+            "快",
+            "。"
+          ],
+          "pinyin": "Wǒ de diànnǎo hěn kuài.",
+          "es": "Mi ordenador es muy rápido."
+        },
+        {
+          "zh": [
+            "他",
+            "开车",
+            "太",
+            "快",
+            "了",
+            "。"
+          ],
+          "pinyin": "Tā kāichē tài kuài le.",
+          "es": "Conduce demasiado rápido."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "长",
+            "冷"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "很",
+            "开"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "«¡Ven rápido!» se dice…",
+          "options": [
+            "你快来！",
+            "你来快！",
+            "快你来！"
+          ],
+          "answer": "你快来！",
+          "explanation": "Con el sentido de «deprisa», 快 va delante del verbo."
+        }
+      ]
+    },
+    "kuaile": {
+      "note": "«Feliz, alegre». Es la palabra de las felicitaciones: 生日快乐 (¡feliz cumpleaños!), 新年快乐 (¡feliz Año Nuevo!). Aquí 快 no es «rápido»: 快乐 es una sola palabra.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "今天",
+            "很",
+            "快乐",
+            "。"
+          ],
+          "pinyin": "Wǒ jīntiān hěn kuàilè.",
+          "es": "Hoy estoy muy feliz."
+        },
+        {
+          "zh": [
+            "我",
+            "的",
+            "孩子",
+            "们",
+            "很",
+            "快乐",
+            "。"
+          ],
+          "pinyin": "Wǒ de háizimen hěn kuàilè.",
+          "es": "Mis hijos son muy felices."
+        },
+        {
+          "zh": [
+            "你",
+            "快乐",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Nǐ kuàilè ma?",
+          "es": "¿Eres feliz?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "快",
+            "冷"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "padres",
+            "poco"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "快",
+            "吧"
+          ]
+        }
+      ]
+    },
+    "kuaiyao": {
+      "note": "«Estar a punto de…». Lleva 了 al final: 快要下雨了 (está a punto de llover). 快…了 dice lo mismo.",
+      "examples": [
+        {
+          "zh": [
+            "快要",
+            "下雨",
+            "了",
+            "。"
+          ],
+          "pinyin": "Kuàiyào xiàyǔ le.",
+          "es": "Está a punto de llover."
+        },
+        {
+          "zh": [
+            "我",
+            "快要",
+            "回",
+            "家",
+            "了",
+            "。"
+          ],
+          "pinyin": "Wǒ kuàiyào huí jiā le.",
+          "es": "Estoy a punto de volver a casa."
+        },
+        {
+          "zh": [
+            "我",
+            "爷爷",
+            "快要",
+            "九",
+            "十",
+            "岁",
+            "了",
+            "。"
+          ],
+          "pinyin": "Wǒ yéye kuàiyào jiǔshí suì le.",
+          "es": "Mi abuelo está a punto de cumplir noventa años."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "快乐",
+            "有时"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "去",
+            "吗"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "zh-es",
+          "distractors": [
+            "tiene",
+            "ochenta"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "¿Qué falta? 快要下雨＿。",
+          "options": [
+            "了",
+            "过",
+            "吗"
+          ],
+          "answer": "了",
+          "explanation": "快要…了: el 了 del final es obligatorio."
+        }
+      ]
+    },
+    "meiyisi": {
+      "note": "«Aburrido, sin interés»: lo contrario de 有意思. Se dice de las cosas y de lo que se hace: 这个电影没意思.",
+      "examples": [
+        {
+          "zh": [
+            "这个",
+            "电影",
+            "没意思",
+            "。"
+          ],
+          "pinyin": "Zhège diànyǐng méiyìsi.",
+          "es": "Esta película es aburrida."
+        },
+        {
+          "zh": [
+            "这",
+            "本书",
+            "太",
+            "没意思",
+            "了",
+            "。"
+          ],
+          "pinyin": "Zhè běn shū tài méiyìsi le.",
+          "es": "Este libro es aburridísimo."
+        },
+        {
+          "zh": [
+            "一",
+            "个",
+            "人",
+            "逛街",
+            "没意思",
+            "。"
+          ],
+          "pinyin": "Yí gè rén guàngjiē méiyìsi.",
+          "es": "Ir de compras solo es aburrido."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "有意思",
+            "有名"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "有意思",
+            "两"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "interesante",
+            "revista"
+          ]
+        }
+      ]
+    },
+    "menkou": {
+      "note": "«La entrada, la puerta» (el sitio, no la hoja de la puerta): 门 (puerta) + 口 (boca). 在门口 = en la puerta. Aquí 口 no es el clasificador de la familia.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "在",
+            "门口",
+            "。"
+          ],
+          "pinyin": "Wǒ zài ménkǒu.",
+          "es": "Estoy en la puerta."
+        },
+        {
+          "zh": [
+            "门口",
+            "有",
+            "一",
+            "只狗",
+            "。"
+          ],
+          "pinyin": "Ménkǒu yǒu yì zhī gǒu.",
+          "es": "Hay un perro en la entrada."
+        },
+        {
+          "zh": [
+            "我",
+            "的",
+            "自行车",
+            "在",
+            "公司",
+            "门口",
+            "。"
+          ],
+          "pinyin": "Wǒ de zìxíngchē zài gōngsī ménkǒu.",
+          "es": "Mi bicicleta está en la entrada de la empresa."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "门",
+            "窗户"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "家",
+            "门"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "ventana",
+            "casa"
+          ]
+        }
+      ]
+    },
+    "nainai": {
+      "note": "«Abuela» (la madre del padre). Como 爷爷, sílaba repetida y la segunda átona: nǎinai. 奶 es «leche», como en 牛奶.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "奶奶",
+            "很",
+            "爱",
+            "我",
+            "。"
+          ],
+          "pinyin": "Wǒ nǎinai hěn ài wǒ.",
+          "es": "Mi abuela me quiere mucho."
+        },
+        {
+          "zh": [
+            "奶奶",
+            "，",
+            "您",
+            "吃",
+            "苹果",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Nǎinai, nín chī píngguǒ ma?",
+          "es": "Abuela, ¿quieres una manzana?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "爷爷",
+            "姐姐"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "abuelo",
+            "pera"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "你",
+              "奶奶",
+              "住",
+              "在",
+              "哪里",
+              "？"
+            ],
+            "pinyin": "Nǐ nǎinai zhù zài nǎlǐ?",
+            "es": "¿Dónde vive tu abuela?"
+          },
+          "answer": {
+            "zh": [
+              "她",
+              "住",
+              "在",
+              "乡村",
+              "。"
+            ],
+            "pinyin": "Tā zhù zài xiāngcūn.",
+            "es": "Vive en el campo."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "她",
+                "很",
+                "爱",
+                "我",
+                "。"
+              ],
+              "pinyin": "Tā hěn ài wǒ.",
+              "es": "Me quiere mucho."
+            },
+            {
+              "zh": [
+                "我",
+                "有",
+                "两",
+                "个",
+                "妹妹",
+                "。"
+              ],
+              "pinyin": "Wǒ yǒu liǎng gè mèimei.",
+              "es": "Tengo dos hermanas pequeñas."
+            }
+          ]
+        }
+      ]
+    },
+    "nanhaier": {
+      "note": "Es 男孩 (lección 1) con la terminación 儿 (-r) del norte de China y de Pekín: nánháir. Significa lo mismo que 男孩 y 男孩子.",
+      "examples": [
+        {
+          "zh": [
+            "那个",
+            "男孩儿",
+            "是",
+            "我",
+            "弟弟",
+            "。"
+          ],
+          "pinyin": "Nàge nánháir shì wǒ dìdi.",
+          "es": "Ese chico es mi hermano pequeño."
+        },
+        {
+          "zh": [
+            "我",
+            "有",
+            "一",
+            "个",
+            "男孩儿",
+            "和",
+            "一",
+            "个",
+            "女孩儿",
+            "。"
+          ],
+          "pinyin": "Wǒ yǒu yí gè nánháir hé yí gè nǚháir.",
+          "es": "Tengo un niño y una niña."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "女孩儿",
+            "女人"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "两",
+            "女人"
+          ]
+        }
+      ]
+    },
+    "nvhaier": {
+      "note": "Es 女孩 (lección 1) con la terminación 儿 (-r) del norte de China y de Pekín: nǚháir. Significa lo mismo que 女孩 y 女孩子.",
+      "examples": [
+        {
+          "zh": [
+            "这个",
+            "女孩儿",
+            "叫",
+            "什么",
+            "名字",
+            "？"
+          ],
+          "pinyin": "Zhège nǚháir jiào shénme míngzi?",
+          "es": "¿Cómo se llama esta chica?"
+        },
+        {
+          "zh": [
+            "那些",
+            "女孩儿",
+            "都",
+            "是",
+            "我",
+            "的",
+            "同学",
+            "。"
+          ],
+          "pinyin": "Nàxiē nǚháir dōu shì wǒ de tóngxué.",
+          "es": "Todas esas chicas son compañeras mías."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "男孩儿",
+            "老师"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "chicos",
+            "amigas"
+          ],
+          "accept": [
+            "Esas chicas son todas compañeras mías."
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "那个",
+              "女孩儿",
+              "是",
+              "谁",
+              "？"
+            ],
+            "pinyin": "Nàge nǚháir shì shéi?",
+            "es": "¿Quién es esa chica?"
+          },
+          "answer": {
+            "zh": [
+              "她",
+              "是",
+              "我",
+              "妹妹",
+              "。"
+            ],
+            "pinyin": "Tā shì wǒ mèimei.",
+            "es": "Es mi hermana pequeña."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "他",
+                "是",
+                "我",
+                "哥哥",
+                "。"
+              ],
+              "pinyin": "Tā shì wǒ gēge.",
+              "es": "Es mi hermano mayor."
+            },
+            {
+              "zh": [
+                "我",
+                "住",
+                "在",
+                "马德里",
+                "。"
+              ],
+              "pinyin": "Wǒ zhù zài Mǎdélǐ.",
+              "es": "Vivo en Madrid."
+            }
+          ]
+        }
+      ]
+    },
+    "shangqu": {
+      "note": "«Subir (hacia allí)»: 上 (arriba) + 去 (ir), alejándose de quien habla. Si quien habla está arriba, se dice 上来.",
+      "examples": [
+        {
+          "zh": [
+            "我们",
+            "上去",
+            "吧",
+            "。"
+          ],
+          "pinyin": "Wǒmen shàngqù ba.",
+          "es": "Subamos."
+        },
+        {
+          "zh": [
+            "你",
+            "上去",
+            "看",
+            "一下",
+            "。"
+          ],
+          "pinyin": "Nǐ shàngqù kàn yíxià.",
+          "es": "Sube a echar un vistazo."
+        },
+        {
+          "zh": [
+            "我",
+            "的",
+            "办公室",
+            "在",
+            "上",
+            "边",
+            "，",
+            "你",
+            "可以",
+            "上去",
+            "。"
+          ],
+          "pinyin": "Wǒ de bàngōngshì zài shàngbian, nǐ kěyǐ shàngqù.",
+          "es": "Mi oficina está arriba: puedes subir."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "进去",
+            "出门"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "下",
+            "不"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "baja",
+            "come"
+          ]
+        }
+      ]
+    },
+    "qunian": {
+      "note": "«El año pasado». Con 今年 (este año) y 明年 (el año que viene) completa la serie. Como toda palabra de tiempo, va delante o detrás del sujeto: 去年我去了中国 / 我去年去了中国.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "去年",
+            "去",
+            "了",
+            "中国",
+            "。"
+          ],
+          "pinyin": "Wǒ qùnián qù le Zhōngguó.",
+          "es": "El año pasado fui a China."
+        },
+        {
+          "zh": [
+            "去年",
+            "我",
+            "住",
+            "在",
+            "马德里",
+            "。"
+          ],
+          "pinyin": "Qùnián wǒ zhù zài Mǎdélǐ.",
+          "es": "El año pasado vivía en Madrid."
+        },
+        {
+          "zh": [
+            "他",
+            "去年",
+            "还",
+            "是",
+            "学生",
+            "。"
+          ],
+          "pinyin": "Tā qùnián hái shì xuéshēng.",
+          "es": "El año pasado todavía era estudiante."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "明年",
+            "今年"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "明年",
+            "去"
+          ],
+          "accept": [
+            "我去年住在马德里。"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "zh-es",
+          "distractors": [
+            "próximo",
+            "profesor"
+          ],
+          "accept": [
+            "Todavía era estudiante el año pasado."
+          ]
+        }
+      ]
+    },
+    "shangwu": {
+      "note": "«La mañana» (hasta el mediodía): 上 (antes) + 午 (mediodía). Después vienen 中午 (mediodía) y 下午 (la tarde). No es 明天 (mañana, el día siguiente).",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "上午",
+            "工作",
+            "，",
+            "下午",
+            "学",
+            "汉语",
+            "。"
+          ],
+          "pinyin": "Wǒ shàngwǔ gōngzuò, xiàwǔ xué Hànyǔ.",
+          "es": "Por la mañana trabajo y por la tarde estudio chino."
+        },
+        {
+          "zh": [
+            "明天",
+            "上午",
+            "你",
+            "有",
+            "时间",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Míngtiān shàngwǔ nǐ yǒu shíjiān ma?",
+          "es": "¿Tienes tiempo mañana por la mañana?"
+        },
+        {
+          "zh": [
+            "上午",
+            "十",
+            "点",
+            "我",
+            "有",
+            "考试",
+            "。"
+          ],
+          "pinyin": "Shàngwǔ shí diǎn wǒ yǒu kǎoshì.",
+          "es": "A las diez de la mañana tengo un examen."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "下午",
+            "中午"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "下午",
+            "分"
+          ],
+          "accept": [
+            "我上午十点有考试。"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "noche",
+            "estudias"
+          ],
+          "accept": [
+            "Trabajo por la mañana y estudio chino por la tarde."
+          ]
+        }
+      ]
+    },
+    "shangxue": {
+      "note": "«Ir al colegio, estar escolarizado»: aquí 上 es «ir a», no «encima». 她还在上学 = todavía va al colegio (todavía estudia).",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "妹妹",
+            "还",
+            "在",
+            "上学",
+            "。"
+          ],
+          "pinyin": "Wǒ mèimei hái zài shàngxué.",
+          "es": "Mi hermana pequeña todavía va al colegio."
+        },
+        {
+          "zh": [
+            "孩子",
+            "们",
+            "几",
+            "点",
+            "上学",
+            "？"
+          ],
+          "pinyin": "Háizimen jǐ diǎn shàngxué?",
+          "es": "¿A qué hora van los niños al colegio?"
+        },
+        {
+          "zh": [
+            "今天",
+            "星期六",
+            "，",
+            "我",
+            "不",
+            "上学",
+            "。"
+          ],
+          "pinyin": "Jīntiān xīngqīliù, wǒ bú shàngxué.",
+          "es": "Hoy es sábado: no voy al colegio."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 2,
+          "distractors": [
+            "上去",
+            "工作"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "vuelven",
+            "día"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "没有",
+            "星期日"
+          ]
+        }
+      ]
+    },
+    "ting": {
+      "note": "«Escuchar, oír»: 听歌 (escuchar canciones). Con 一下: 你听一下 (escucha un momento). Tiene 口 (boca) a la izquierda.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "喜欢",
+            "听",
+            "歌",
+            "。"
+          ],
+          "pinyin": "Wǒ xǐhuan tīng gē.",
+          "es": "Me gusta escuchar canciones."
+        },
+        {
+          "zh": [
+            "你",
+            "听",
+            "！",
+            "下雨",
+            "了",
+            "。"
+          ],
+          "pinyin": "Nǐ tīng! Xiàyǔ le.",
+          "es": "¡Escucha! Está lloviendo."
+        },
+        {
+          "zh": [
+            "老师",
+            "，",
+            "我",
+            "没有",
+            "听",
+            "过",
+            "这个",
+            "字",
+            "。"
+          ],
+          "pinyin": "Lǎoshī, wǒ méiyǒu tīng guo zhège zì.",
+          "es": "Profesor, no he oído nunca esta palabra."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "唱",
+            "看"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "看",
+            "吧"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "zh-es",
+          "distractors": [
+            "visto",
+            "escrito"
+          ],
+          "accept": [
+            "Profesor, nunca he oído esta palabra."
+          ]
+        }
+      ]
+    },
+    "wai": {
+      "note": "«Fuera, exterior». Con 边 forma 外边 (fuera). También está en 外国 (el extranjero: «país de fuera») y 外国人 (extranjero).",
+      "examples": [
+        {
+          "zh": [
+            "外",
+            "边",
+            "很",
+            "冷",
+            "。"
+          ],
+          "pinyin": "Wàibian hěn lěng.",
+          "es": "Fuera hace mucho frío."
+        },
+        {
+          "zh": [
+            "孩子",
+            "们",
+            "在",
+            "外",
+            "边",
+            "玩",
+            "。"
+          ],
+          "pinyin": "Háizimen zài wàibian wán.",
+          "es": "Los niños juegan fuera."
+        },
+        {
+          "zh": [
+            "他",
+            "是",
+            "外",
+            "国",
+            "人",
+            "。"
+          ],
+          "pinyin": "Tā shì wàiguórén.",
+          "es": "Es extranjero."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "blank": "外",
+          "distractors": [
+            "右",
+            "上"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "家",
+            "睡"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "dentro",
+            "hoy"
+          ],
+          "accept": [
+            "Hace mucho frío fuera."
+          ]
+        }
+      ]
+    },
+    "wan": {
+      "note": "«Jugar», y también «divertirse, pasarlo bien»: 出去玩 (salir a divertirse), 来我家玩 (ven a mi casa a pasar el rato).",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "弟弟",
+            "喜欢",
+            "和",
+            "猫",
+            "玩",
+            "。"
+          ],
+          "pinyin": "Wǒ dìdi xǐhuan hé māo wán.",
+          "es": "A mi hermano pequeño le gusta jugar con el gato."
+        },
+        {
+          "zh": [
+            "明天",
+            "你",
+            "来",
+            "我",
+            "家",
+            "玩",
+            "吧",
+            "！"
+          ],
+          "pinyin": "Míngtiān nǐ lái wǒ jiā wán ba!",
+          "es": "¡Ven mañana a jugar a mi casa!"
+        },
+        {
+          "zh": [
+            "下雨",
+            "了",
+            "，",
+            "我们",
+            "不",
+            "可以",
+            "出",
+            "去",
+            "玩",
+            "。"
+          ],
+          "pinyin": "Xiàyǔ le, wǒmen bù kěyǐ chū qù wán.",
+          "es": "Está lloviendo, no podemos salir a jugar."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "睡",
+            "工作"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "回",
+            "他"
+          ],
+          "accept": [
+            "你明天来我家玩吧！"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "zh-es",
+          "distractors": [
+            "comer",
+            "queremos"
+          ],
+          "accept": [
+            "No podemos salir a jugar, está lloviendo."
+          ]
+        }
+      ]
+    },
+    "xiawu": {
+      "note": "«La tarde» (después del mediodía): 下 (después) + 午 (mediodía). Lo contrario de 上午. 下午三点 = las tres de la tarde.",
+      "examples": [
+        {
+          "zh": [
+            "下午",
+            "我们",
+            "去看电影",
+            "吧",
+            "。"
+          ],
+          "pinyin": "Xiàwǔ wǒmen qù kàn diànyǐng ba.",
+          "es": "Esta tarde vamos a ver una película."
+        },
+        {
+          "zh": [
+            "我",
+            "下午",
+            "三",
+            "点",
+            "回",
+            "家",
+            "。"
+          ],
+          "pinyin": "Wǒ xiàwǔ sān diǎn huí jiā.",
+          "es": "Vuelvo a casa a las tres de la tarde."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "上午",
+            "中午"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "上午",
+            "去"
+          ],
+          "accept": [
+            "下午三点我回家。"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "mañana",
+            "leer"
+          ],
+          "accept": [
+            "Vamos a ver una película esta tarde."
+          ]
+        }
+      ]
+    },
+    "xiayu": {
+      "note": "«Llover»: literalmente «cae (下) lluvia (雨)». 下雨了 = está lloviendo, ya llueve.",
+      "examples": [
+        {
+          "zh": [
+            "外",
+            "边",
+            "下雨",
+            "了",
+            "。"
+          ],
+          "pinyin": "Wàibian xiàyǔ le.",
+          "es": "Fuera está lloviendo."
+        },
+        {
+          "zh": [
+            "明天",
+            "下雨",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Míngtiān xiàyǔ ma?",
+          "es": "¿Mañana llueve?"
+        },
+        {
+          "zh": [
+            "伦敦",
+            "常常",
+            "下雨",
+            "。"
+          ],
+          "pinyin": "Lúndūn chángcháng xiàyǔ.",
+          "es": "En Londres llueve a menudo."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 2,
+          "distractors": [
+            "下午",
+            "冷"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "zh-es",
+          "distractors": [
+            "Madrid",
+            "nunca"
+          ],
+          "accept": [
+            "Llueve a menudo en Londres.",
+            "En Londres a menudo llueve."
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "明天",
+              "下雨",
+              "吗",
+              "？"
+            ],
+            "pinyin": "Míngtiān xiàyǔ ma?",
+            "es": "¿Mañana llueve?"
+          },
+          "answer": {
+            "zh": [
+              "不",
+              "下雨",
+              "。"
+            ],
+            "pinyin": "Bú xiàyǔ.",
+            "es": "No, no llueve."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "去年",
+                "去",
+                "了",
+                "伦敦",
+                "。"
+              ],
+              "pinyin": "Wǒ qùnián qù le Lúndūn.",
+              "es": "El año pasado fui a Londres."
+            },
+            {
+              "zh": [
+                "这",
+                "是",
+                "我",
+                "的",
+                "伞",
+                "。"
+              ],
+              "pinyin": "Zhè shì wǒ de sǎn.",
+              "es": "Este es mi paraguas."
+            }
+          ]
+        }
+      ]
+    },
+    "xiaoshi": {
+      "note": "«Hora» como duración: 两个小时 (dos horas), con el clasificador 个. Para la hora del reloj se usa 点: 两点 (las dos). 一个半小时 = hora y media.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "工作",
+            "了",
+            "八",
+            "个",
+            "小时",
+            "。"
+          ],
+          "pinyin": "Wǒ gōngzuò le bā gè xiǎoshí.",
+          "es": "He trabajado ocho horas."
+        },
+        {
+          "zh": [
+            "一",
+            "个",
+            "小时",
+            "有",
+            "六",
+            "十",
+            "分钟",
+            "。"
+          ],
+          "pinyin": "Yí gè xiǎoshí yǒu liùshí fēnzhōng.",
+          "es": "Una hora tiene sesenta minutos."
+        },
+        {
+          "zh": [
+            "我",
+            "学",
+            "了",
+            "一",
+            "个",
+            "半",
+            "小时",
+            "汉语",
+            "。"
+          ],
+          "pinyin": "Wǒ xué le yí gè bàn xiǎoshí Hànyǔ.",
+          "es": "He estudiado chino una hora y media."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "点",
+            "分"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "días",
+            "segundos"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "点",
+            "两"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "«Dos horas» (de duración) se dice…",
+          "options": [
+            "两个小时",
+            "两点",
+            "二小时"
+          ],
+          "answer": "两个小时",
+          "explanation": "Para la duración: 两 + 个 + 小时. 两点 es «las dos» (la hora del reloj)."
+        }
+      ]
+    },
+    "a": {
+      "note": "Partícula de final de frase que añade emoción o énfasis: 是啊！ (¡pues sí!), 你的猫这么小啊！ Es átona (a); sola, como exclamación de sorpresa («¡ah!»), se dice ā.",
+      "examples": [
+        {
+          "zh": [
+            "你",
+            "的",
+            "猫",
+            "这么",
+            "小",
+            "啊",
+            "！"
+          ],
+          "pinyin": "Nǐ de māo zhème xiǎo a!",
+          "es": "¡Qué pequeño es tu gato!"
+        },
+        {
+          "zh": [
+            "你",
+            "的",
+            "本子",
+            "好看",
+            "啊",
+            "！"
+          ],
+          "pinyin": "Nǐ de běnzi hǎokàn a!",
+          "es": "¡Qué bonito es tu cuaderno!"
+        },
+        {
+          "zh": [
+            "你",
+            "去",
+            "哪里",
+            "啊",
+            "？"
+          ],
+          "pinyin": "Nǐ qù nǎlǐ a?",
+          "es": "¿Adónde vas?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "吗",
+            "过"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "libro",
+            "grande"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "今天",
+              "很",
+              "冷",
+              "，",
+              "是吗",
+              "？"
+            ],
+            "pinyin": "Jīntiān hěn lěng, shì ma?",
+            "es": "Hoy hace mucho frío, ¿verdad?"
+          },
+          "answer": {
+            "zh": [
+              "是",
+              "啊",
+              "！"
+            ],
+            "pinyin": "Shì a!",
+            "es": "¡Pues sí!"
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "不",
+                "认识",
+                "她",
+                "。"
+              ],
+              "pinyin": "Wǒ bú rènshi tā.",
+              "es": "No la conozco."
+            },
+            {
+              "zh": [
+                "我",
+                "有",
+                "两",
+                "个",
+                "本子",
+                "。"
+              ],
+              "pinyin": "Wǒ yǒu liǎng gè běnzi.",
+              "es": "Tengo dos cuadernos."
+            }
+          ]
+        }
+      ]
+    },
+    "aihao": {
+      "note": "«Afición, hobby» (y como verbo, «ser aficionado a»). Lo más corriente: 你的爱好是什么？ (¿cuáles son tus aficiones?). Para decir «me gusta» se usa más 喜欢.",
+      "examples": [
+        {
+          "zh": [
+            "你",
+            "的",
+            "爱好",
+            "是",
+            "什么",
+            "？"
+          ],
+          "pinyin": "Nǐ de àihào shì shénme?",
+          "es": "¿Cuáles son tus aficiones?"
+        },
+        {
+          "zh": [
+            "我",
+            "的",
+            "爱好",
+            "是",
+            "听",
+            "歌",
+            "和",
+            "看",
+            "电影",
+            "。"
+          ],
+          "pinyin": "Wǒ de àihào shì tīng gē hé kàn diànyǐng.",
+          "es": "Mis aficiones son escuchar canciones y ver películas."
+        },
+        {
+          "zh": [
+            "我",
+            "爸爸",
+            "的",
+            "爱好",
+            "是",
+            "修",
+            "汽车",
+            "。"
+          ],
+          "pinyin": "Wǒ bàba de àihào shì xiū qìchē.",
+          "es": "La afición de mi padre es arreglar coches."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "名字",
+            "问题"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "leer",
+            "gustan"
+          ],
+          "accept": [
+            "Mis aficiones son ver películas y escuchar canciones."
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "开",
+            "妈妈"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "你",
+              "的",
+              "爱好",
+              "是",
+              "什么",
+              "？"
+            ],
+            "pinyin": "Nǐ de àihào shì shénme?",
+            "es": "¿Cuáles son tus aficiones?"
+          },
+          "answer": {
+            "zh": [
+              "我",
+              "喜欢",
+              "唱",
+              "歌",
+              "。"
+            ],
+            "pinyin": "Wǒ xǐhuan chàng gē.",
+            "es": "Me gusta cantar."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "二",
+                "十",
+                "岁",
+                "。"
+              ],
+              "pinyin": "Wǒ èrshí suì.",
+              "es": "Tengo veinte años."
+            },
+            {
+              "zh": [
+                "我",
+                "住",
+                "在",
+                "马德里",
+                "。"
+              ],
+              "pinyin": "Wǒ zhù zài Mǎdélǐ.",
+              "es": "Vivo en Madrid."
+            }
+          ]
+        }
+      ]
+    },
+    "benzi": {
+      "note": "«Cuaderno, libreta»: 本 (el clasificador de los libros, como en 本书) + 子. Se cuenta con 个 o con 本: 一个本子.",
+      "examples": [
+        {
+          "zh": [
+            "这",
+            "是",
+            "我",
+            "的",
+            "本子",
+            "。"
+          ],
+          "pinyin": "Zhè shì wǒ de běnzi.",
+          "es": "Este es mi cuaderno."
+        },
+        {
+          "zh": [
+            "我",
+            "想",
+            "买",
+            "两",
+            "个",
+            "本子",
+            "。"
+          ],
+          "pinyin": "Wǒ xiǎng mǎi liǎng gè běnzi.",
+          "es": "Quiero comprar dos cuadernos."
+        },
+        {
+          "zh": [
+            "你",
+            "的",
+            "本子",
+            "是什么颜色的",
+            "？"
+          ],
+          "pinyin": "Nǐ de běnzi shì shénme yánsè de?",
+          "es": "¿De qué color es tu cuaderno?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "本书",
+            "铅笔盒"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "书包",
+            "吗"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "libro",
+            "tu"
+          ]
+        }
+      ]
+    },
+    "chang-largo": {
+      "note": "«Largo»: 这条路很长. El mismo carácter se lee zhǎng cuando significa «crecer» o «jefe».",
+      "examples": [
+        {
+          "zh": [
+            "这",
+            "条",
+            "路",
+            "很",
+            "长",
+            "。"
+          ],
+          "pinyin": "Zhè tiáo lù hěn cháng.",
+          "es": "Esta carretera es muy larga."
+        },
+        {
+          "zh": [
+            "这",
+            "条",
+            "裤子",
+            "太",
+            "长",
+            "了",
+            "。"
+          ],
+          "pinyin": "Zhè tiáo kùzi tài cháng le.",
+          "es": "Estos pantalones son demasiado largos."
+        },
+        {
+          "zh": [
+            "那",
+            "根",
+            "绳子",
+            "不",
+            "长",
+            "。"
+          ],
+          "pinyin": "Nà gēn shéngzi bù cháng.",
+          "es": "Esa cuerda no es larga."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "小",
+            "快"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "cortos",
+            "caros"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "这",
+            "很"
+          ]
+        }
+      ]
+    },
+    "chu": {
+      "note": "«Salir». Con 去 o 来 indica hacia dónde: 出去 (salir hacia fuera), 出来 (salir hacia aquí). Lo contrario es 进 (entrar). Con él se forman 出门 y 出国.",
+      "examples": [
+        {
+          "zh": [
+            "我们",
+            "出",
+            "去",
+            "玩",
+            "吧",
+            "！"
+          ],
+          "pinyin": "Wǒmen chū qù wán ba!",
+          "es": "¡Salgamos a jugar!"
+        },
+        {
+          "zh": [
+            "他",
+            "出",
+            "去",
+            "了",
+            "。"
+          ],
+          "pinyin": "Tā chū qù le.",
+          "es": "Ha salido."
+        },
+        {
+          "zh": [
+            "你",
+            "出",
+            "来",
+            "一下",
+            "。"
+          ],
+          "pinyin": "Nǐ chū lái yíxià.",
+          "es": "Sal un momento."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "blank": "出",
+          "distractors": [
+            "进",
+            "上"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "进",
+            "不"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "zh-es",
+          "distractors": [
+            "entra",
+            "mucho"
+          ]
+        }
+      ]
+    },
+    "chuguo": {
+      "note": "«Salir al extranjero, irse a otro país»: 出 (salir) + 国 (país). 出国工作 = irse a trabajar al extranjero.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "明年",
+            "想",
+            "出国",
+            "。"
+          ],
+          "pinyin": "Wǒ míngnián xiǎng chūguó.",
+          "es": "El año que viene quiero irme al extranjero."
+        },
+        {
+          "zh": [
+            "我",
+            "奶奶",
+            "去年",
+            "出国",
+            "了",
+            "。"
+          ],
+          "pinyin": "Wǒ nǎinai qùnián chūguó le.",
+          "es": "Mi abuela se fue al extranjero el año pasado."
+        },
+        {
+          "zh": [
+            "他",
+            "出国",
+            "工作",
+            "了",
+            "。"
+          ],
+          "pinyin": "Tā chūguó gōngzuò le.",
+          "es": "Se ha ido a trabajar al extranjero."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "出门",
+            "回"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "去年",
+            "不"
+          ],
+          "accept": [
+            "明年我想出国。"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "zh-es",
+          "distractors": [
+            "vuelto",
+            "estudiar"
+          ]
+        }
+      ]
+    },
+    "chumen": {
+      "note": "«Salir de casa» (literalmente, «salir por la puerta»): 下雨了，不要出门. Para salir de un sitio concreto se dice 出 + lugar: 出教室.",
+      "examples": [
+        {
+          "zh": [
+            "下雨",
+            "了",
+            "，",
+            "不要",
+            "出门",
+            "。"
+          ],
+          "pinyin": "Xiàyǔ le, búyào chūmén.",
+          "es": "Está lloviendo: no salgas de casa."
+        },
+        {
+          "zh": [
+            "我",
+            "上午",
+            "九",
+            "点",
+            "出门",
+            "。"
+          ],
+          "pinyin": "Wǒ shàngwǔ jiǔ diǎn chūmén.",
+          "es": "Salgo de casa a las nueve de la mañana."
+        },
+        {
+          "zh": [
+            "我",
+            "奶奶",
+            "很",
+            "少",
+            "出门",
+            "。"
+          ],
+          "pinyin": "Wǒ nǎinai hěn shǎo chūmén.",
+          "es": "Mi abuela sale muy poco de casa."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "出国",
+            "上学"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "下午",
+            "回"
+          ],
+          "accept": [
+            "上午九点我出门。"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "zh-es",
+          "distractors": [
+            "abuelo",
+            "mucho"
+          ]
+        }
+      ]
+    },
+    "fei": {
+      "note": "«Volar». Hablando de viajes, también «ir en avión»: 我明天飞伦敦 (mañana vuelo a Londres). Está en 飞机 (avión: «máquina que vuela»).",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "明天",
+            "飞",
+            "伦敦",
+            "。"
+          ],
+          "pinyin": "Wǒ míngtiān fēi Lúndūn.",
+          "es": "Mañana vuelo a Londres."
+        },
+        {
+          "zh": [
+            "你",
+            "几",
+            "点",
+            "飞",
+            "？"
+          ],
+          "pinyin": "Nǐ jǐ diǎn fēi?",
+          "es": "¿A qué hora vuelas?"
+        },
+        {
+          "zh": [
+            "我们",
+            "星期六",
+            "飞",
+            "日本",
+            "。"
+          ],
+          "pinyin": "Wǒmen xīngqīliù fēi Rìběn.",
+          "es": "Volamos a Japón el sábado."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "开",
+            "卖"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "去",
+            "星期日"
+          ],
+          "accept": [
+            "星期六我们飞日本。"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "你",
+              "几",
+              "点",
+              "飞",
+              "？"
+            ],
+            "pinyin": "Nǐ jǐ diǎn fēi?",
+            "es": "¿A qué hora vuelas?"
+          },
+          "answer": {
+            "zh": [
+              "我",
+              "下午",
+              "三",
+              "点",
+              "飞",
+              "。"
+            ],
+            "pinyin": "Wǒ xiàwǔ sān diǎn fēi.",
+            "es": "Vuelo a las tres de la tarde."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "是",
+                "学生",
+                "。"
+              ],
+              "pinyin": "Wǒ shì xuéshēng.",
+              "es": "Soy estudiante."
+            },
+            {
+              "zh": [
+                "我",
+                "有",
+                "两",
+                "个",
+                "本子",
+                "。"
+              ],
+              "pinyin": "Wǒ yǒu liǎng gè běnzi.",
+              "es": "Tengo dos cuadernos."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

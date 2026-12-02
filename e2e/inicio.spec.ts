@@ -8,10 +8,10 @@ test.describe("inicio como invitado", () => {
       "href",
       "/cuenta",
     );
-    await expect(page.getByText("9 lecciones")).toBeVisible();
-    await expect(page.getByRole("link", { name: "Lección 9", exact: true })).toHaveAttribute(
+    await expect(page.getByText("10 lecciones")).toBeVisible();
+    await expect(page.getByRole("link", { name: "Lección 10", exact: true })).toHaveAttribute(
       "href",
-      "/leccion?id=9",
+      "/leccion?id=10",
     );
   });
 

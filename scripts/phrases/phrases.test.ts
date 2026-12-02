@@ -65,6 +65,24 @@ describe("which sentences only use known words (lexicon.ts)", () => {
     expect(segment("我是老师。", lexicon)).toBeNull();
   });
 
+  it("breaks a tie with the longest last word (reverse maximum matching)", () => {
+    const words = [
+      ["你", "nǐ"],
+      ["有", "yǒu"],
+      ["有时", "yǒushí"],
+      ["时间", "shíjiān"],
+      ["间", "jiān"],
+      ["你好", "nǐ hǎo"],
+      ["好看", "hǎokàn"],
+      ["看", "kàn"],
+      ["吗", "ma"],
+    ];
+    const tied = buildLexicon(words.map(([hanzi, pinyin]) => word(hanzi!, pinyin!)));
+    expect(segment("你有时间吗？", tied)).toEqual(["你", "有", "时间", "吗", "？"]);
+    expect(segment("你好看。", tied)).toEqual(["你", "好看", "。"]);
+    expect(segment("你好。你有时。", tied)).toEqual(["你好", "。", "你", "有时", "。"]);
+  });
+
   it("keeps sentences of two words or more and not too long", () => {
     expect(phraseTokens("我是学生", lexicon)).toEqual(["我", "是", "学生", "。"]);
     expect(phraseTokens("中国人。", lexicon)).toBeNull();

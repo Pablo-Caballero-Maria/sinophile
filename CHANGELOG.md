@@ -9,6 +9,14 @@ repositorio.
 
 ### Añadido
 
+- **Lección 10**: 43 palabras nuevas de la clase, todas de la lista del HSK 2 (时, 手, 头, 万, 爷爷, 奶奶, 意思, 有时, 右, 这么, 过, 了, 过年,
+  过去, 间, 进, 进去, 考, 快, 快乐, 快要, 没意思, 门口, 男孩儿, 女孩儿, 上去, 去年, 上午, 上学, 听, 外, 玩,
+  下午, 下雨, 小时, 啊, 爱好, 本子, 长, 出, 出国, 出门 y 飞), con notas, frases de ejemplo y ejercicios. 万 es
+  wàn y 听 es tīng (el papel decía «mà» y «yǐn»); las partículas 过 y 啊 son átonas (guo, a), como en el HSK,
+  y 过 se traduce «partícula de experiencia (haber hecho algo alguna vez)» para no confundirla con 了. 男孩儿 y
+  女孩儿 solo aparecen en sus propias frases. Las frases reales con palabras nuevas (下雨, 门口, 去年, 上学…)
+  pasan a la lección 10, que llena sus 400; la lista de bloqueo quita 100 más (歌手, 出名, 分手, 爱上, 上周,
+  快点, 过来 —que es el verbo guò—, 去不了 —con 了 liǎo—…) y deja volver las 11 que ya se parten bien.
 - **Lección 9**: 65 palabras de la lista del HSK 1 (爱, 吧, 白天, 半, 包子, 边, 不要, 唱, 点, 分, 分钟, 歌, 公司,
   还, 汉字, 好吃, 好看, 回, 今年, 今天, 开车, 来, 冷, 零, 卖, 没事, 们, 明年, 哪个, 哪里, 哪儿, 哪些, 那边, 那个,
   那儿, 那些, 女士, 少, 事, 水果, 她们, 太, 天, 问, 下, 些, 写, 星期天, 一半, 一下, 一些, 有的, 有些, 雨, 元,
@@ -92,6 +100,9 @@ repositorio.
 
 ### Corregido
 
+- Las frases reales se parten en palabras con el emparejamiento máximo inverso cuando dos particiones
+  tienen las mismas palabras: 有时间 es 有 + 时间 (no 有时 + 间), 有名字 es 有 + 名字 (no 有名 + 字) y 你好看,
+  你 + 好看.
 - El _service worker_ sirve los scripts de los Web Workers con la URL con la que se piden: Turbopack lleva
   en ella (`#params=…`) la configuración del worker, que se perdía al servirlo desde la caché.
 

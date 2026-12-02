@@ -2,14 +2,9 @@
 # Sirve para quitar una frase de un phrases.json: si solo se borra allí, vuelve en el siguiente push.
 # Lo que va detrás de una almohadilla es un comentario.
 
-门口有个人。  # 门口 («la puerta, la entrada») no es 门 + 口 (el clasificador)
 你是哪国家？  # se dice 你是哪国人？
-你好看。  # 好看 («guapo») no es 你好 + 看
-我是去年认识他的。  # 去年 («el año pasado») no es 去 + 年
 他小看女人。  # 小看 («menospreciar») no es 小 + 看
 工作日是：周一，周二，周三，周四，和周五。  # 工作日 («día laborable») no es 工作 + 日
-你的姐姐在这里上学吗？  # 上学 («ir a la escuela») no es 上 (encima) + 学
-我不喜欢上学。  # 上学 («ir a la escuela») no es 上 (encima) + 学
 在你们国家吃米饭吗？  # 国家 («país») no es 国 + 家
 法国鱼！  # subtítulo sin sentido («¡Boca de pescado!»)
 我要在你这星期五。  # frase rota («Espero verte este viernes»)
@@ -33,20 +28,16 @@
 还回去。  # 还 se lee huán («devolver»), no hái («todavía»)
 回来的路上买点牛奶。  # 点 es «un poco» (一点, 有点), no «hora»
 今天不用上学。  # 不用 («no hace falta») no es 不 + 用 (usar)
-今天你不是要上学吗？  # 上学 («ir a la escuela») no es 上 (encima) + 学
 今天有点冷。  # 点 es «un poco» (一点, 有点), no «hora»
 今天早上很冷，不是吗？  # 早上 («la mañana») no es 早 + 上 (encima)
 今天早上很冷。  # 早上 («la mañana») no es 早 + 上 (encima)
 今天早上冷。  # 早上 («la mañana») no es 早 + 上 (encima)
 看天上。  # 天上 («en el cielo»): 天 no es «día»
-明天你几点要上学？  # 上学 («ir a la escuela») no es 上 (encima) + 学
 那是你姐姐还是妹妹？  # 还是 («o») no es 还 (todavía) + 是
 哪一个你喜欢一点？  # 点 es «un poco» (一点, 有点), no «hora»
-你还在上学吗？  # 上学 («ir a la escuela») no es 上 (encima) + 学
 你好！我叫小雨。  # 小雨 (Xiǎoyǔ) es un nombre, no 小 + 雨
 你家还是我家？  # 还是 («o») no es 还 (todavía) + 是
 你今天不用工作。  # 不用 («no hace falta») no es 不 + 用 (usar)
-你去年住在哪儿？  # 去年 («el año pasado») no es 去 + 年
 你是美国人还是法国人？  # 还是 («o») no es 还 (todavía) + 是
 你是学生还是老师？  # 还是 («o») no es 还 (todavía) + 是
 你是中国人还是日本人？  # 还是 («o») no es 还 (todavía) + 是
@@ -85,7 +76,6 @@
 我想吃点鱼。  # 点 es «un poco» (一点, 有点), no «hora»
 我想要点钱。  # 点 es «un poco» (一点, 有点), no «hora»
 我想要你睡在它上边。  # mal traducida («I want you to sleep on it»)
-我也在这儿上学。  # 上学 («ir a la escuela») no es 上 (encima) + 学
 我有点喜欢他。  # 点 es «un poco» (一点, 有点), no «hora»
 我有些钱。  # es 有 + 些 («tengo algo de…»), no 有些 («algo»)
 我有些事。  # es 有 + 些 («tengo algo de…»), no 有些 («algo»)
@@ -109,9 +99,108 @@
 你要去那里？  # mal traducida («¿Adónde vas?»: es «¿vas a ir allí?»)
 你要上哪去？  # 上 es aquí «ir a», no «encima»
 在这里，我们去。  # mal traducida («Aquí vamos»)
-我不上学。  # 上学 («ir a la escuela») no es 上 (encima) + 学
 今天早上。  # 早上 («la mañana») no es 早 + 上 (encima)
 我的天哪。  # 天哪 («¡Dios mío!»): 哪 se lee na, no nǎ
 一点也不。  # 点 es «un poco» (一点, 有点), no «hora»
 有事吗？  # mal traducida («¿Sí?»)
 一分钱。  # 分 es aquí «céntimo», no «minuto» (y mal traducida: «Penny»)
+五条同学？  # 五条 (Gojō) es un nombre, y la traducción («Gojo?») no dice nada
+明天早上。  # 早上 («la mañana») no es 早 + 上 (encima)
+你今天早上吃了什么？  # 早上 («la mañana») no es 早 + 上 (encima)
+你早上吃了什么？  # 早上 («la mañana») no es 早 + 上 (encima)
+我今天早上睡过了。  # 早上 no es 早 + 上, y 睡过 («quedarse dormido») es el verbo guò
+我们睡过头了。  # 睡过头 («quedarse dormido») no es 睡 + 过 + 头
+爱听？  # sin contexto y mal traducida («Love listening?»)
+不用了。  # 不用 («no hace falta») no es 不 + 用 (usar)
+不，是二手的。  # 二手 («de segunda mano») no es 二 + 手
+出来吧。  # mal traducida («Vamos»: es «sal»)
+出来了！  # mal traducida («¡Fuera!»)
+歌手你喜欢谁？  # 歌手 («cantante») no es 歌 + 手
+你不是歌手。  # 歌手 («cantante») no es 歌 + 手
+你喜欢的歌手是谁？  # 歌手 («cantante») no es 歌 + 手
+她的朋友是歌手。  # 歌手 («cantante») no es 歌 + 手
+她是位歌手。  # 歌手 («cantante») no es 歌 + 手
+我喜欢这位歌手。  # 歌手 («cantante») no es 歌 + 手
+过来吧。  # 过来 («venir aquí») es el verbo guò, no la partícula 过
+过来一下。  # 过来 («venir aquí») es el verbo guò, no la partícula 过
+过来这里。  # 过来 («venir aquí») es el verbo guò, no la partícula 过
+可以过来吗？  # 过来 («venir aquí») es el verbo guò, no la partícula 过
+快过来。  # 过来 («venir aquí») es el verbo guò, no la partícula 过
+你过来。  # 过来 («venir aquí») es el verbo guò, no la partícula 过
+我周六过来。  # 过来 («venir») es el verbo guò, no la partícula 过
+那太过分了。  # 过分 («pasarse de la raya») no es 过 + 分
+他不过是个孩子。  # 不过 («solo, pero») no es 不 + 过
+快点啊。  # 快点 («date prisa»): 点 es «un poco», no «hora»
+快点回家。  # 快点 («date prisa»): 点 es «un poco», no «hora»
+快点回来吧。  # 快点 («date prisa»): 点 es «un poco», no «hora»
+快点！  # 快点 («date prisa»): 点 es «un poco», no «hora»
+快一点！  # 一点 («un poco»): 点 no es «hora»
+来吧，快一点。  # 一点 («un poco»): 点 no es «hora»
+他的这本书一点意思也没有。  # 一点 («un poco»): 点 no es «hora»
+这是一点小意思。  # 一点小意思 («un detallito») es una frase hecha: 点 no es «hora»
+我的车出了点事。  # 点 es «un poco» (一点, 有点), no «hora»
+我们玩点什么吧。  # 点 es «un poco» (一点, 有点), no «hora»
+明天我来不了。  # 来不了: 了 se lee liǎo («poder»), no le
+我去不了，也不想去。  # 去不了: 了 se lee liǎo («poder»), no le
+我去不了。  # 去不了: 了 se lee liǎo («poder»), no le
+那你是来还是不来啊？  # 还是 («o») no es 还 (todavía) + 是
+你的孩子多大了？  # mal traducida («vuestros hijos»)
+你二了。  # jerga («You're stupid»)
+你去过哪些国家？  # 国家 («país») no es 国 + 家
+你去了几回？  # 回 es aquí «vez», no «volver»
+你去在那里了。  # frase rota («There you go»)
+你上周日去了哪儿？  # 上周 («la semana pasada»): 上 no es «encima»
+上周日你去哪儿了？  # 上周 («la semana pasada»): 上 no es «encima»
+上周日您去哪儿了？  # 上周 («la semana pasada»): 上 no es «encima»
+上周日我没有出去。  # 上周 («la semana pasada»): 上 no es «encima»
+我上星期在这里玩。  # 上星期 («la semana pasada»): 上 no es «encima»
+我儿子下周要去法国了。  # 下周 («la semana que viene»): 下 no es «abajo»
+你这么来的？  # mal traducida («¿Cómo viniste?» es 你怎么来的)
+汽车在外头。  # 外头 («fuera»): 头 no es «cabeza»
+少来了。  # mal traducida («Por favor»: es «¡venga ya!»)
+是啊，什么的。  # mal traducida («Yeah, whatever»)
+她爱上了她朋友的弟弟。  # 爱上 («enamorarse») no es 爱 + 上 (encima)
+他爱上了她。  # 爱上 («enamorarse») no es 爱 + 上 (encima)
+我爱上了你。  # 爱上 («enamorarse») no es 爱 + 上 (encima)
+我爱上了她。  # 爱上 («enamorarse») no es 爱 + 上 (encima)
+他把苹果吃了。  # 把 es aquí la construcción con 把, no el clasificador
+他把我叫进他的办公室。  # 把 es aquí la construcción con 把, no el clasificador
+他不是出卖我们的人。  # 出卖 («traicionar») no es 出 + 卖
+他出卖了我。  # 出卖 («traicionar») no es 出 + 卖
+他出名了。  # 出名 («hacerse famoso») no es 出 + 名 (el clasificador)
+她想出名。  # 出名 («hacerse famoso») no es 出 + 名 (el clasificador)
+我不出名。  # 出名 («ser famoso») no es 出 + 名 (el clasificador)
+他开口了。  # 开口 («empezar a hablar») no es 开 + 口 (el clasificador)
+他是我的手下。  # 手下 («subordinado») no es 手 + 下
+我在她手下工作。  # 手下 («a las órdenes de») no es 手 + 下
+他要上进了。  # 上进 («progresar») no es 上 + 进
+天啊！  # 天 es aquí «cielo» (¡Dios mío!), no «día»
+我的天啊。  # 天 es aquí «cielo» (¡Dios mío!), no «día»
+天快要下雨了。  # 天 es aquí «cielo», no «día»
+我看了日出。  # 日出 («amanecer»): 日 es «sol», no «día»
+我用两千日元买了这本书。  # 日元 («yen»): 日 no es «día» (y mal traducida)
+我上路了！  # 上路 («ponerse en camino») no es 上 (encima) + 路
+我想和她分手。  # 分手 («romper una relación») no es 分 + 手
+我们分手了。  # 分手 («romper una relación») no es 分 + 手
+我有了吗？  # mal traducida («Am I pregnant?»)
+我有两个出去上大学的孩子。  # 上大学 («ir a la universidad») no es 上 (encima) + 大学
+我们的来了。  # sin sentido («Ours has come»)
+小朋友都是外国人。  # rara y mal traducida («Children are all foreigners»)
+这钱你和我分了吧。  # 分 es aquí «repartir», no «minuto»
+这些孩子有家长吗？  # 家长 («padres, tutores») no es 家 + 长
+住手！  # 住手 («¡para!») no es 住 + 手
+不，不用了。  # 不用 («no hace falta») no es 不 + 用 (usar)
+吃过了。  # mal traducida («Sí»)
+出去吧。  # mal traducida («Vamos»: es «sal»)
+过来这边。  # 过来 («venir aquí») es el verbo guò, no la partícula 过
+过来这儿。  # 过来 («venir aquí») es el verbo guò, no la partícula 过
+快点吧。  # 快点 («date prisa»): 点 es «un poco», no «hora»
+快住手。  # 住手 («¡para!») no es 住 + 手
+住手吧！  # 住手 («¡para!») no es 住 + 手
+你上哪儿去了？  # 上 es aquí «ir a», no «encima»
+是啊，男人。  # mal traducida («Sí, hombre»)
+我爱上你了。  # 爱上 («enamorarse») no es 爱 + 上 (encima)
+在我头顶上。  # 头顶 («la coronilla») no es 头 + 顶 (el clasificador)
+不在了。  # mal traducida («No»: es «ya no está, ha muerto»)
+过来啊。  # 过来 («venir aquí») es el verbo guò, no la partícula 过
+过来这。  # 过来 («venir aquí») es el verbo guò, no la partícula 过

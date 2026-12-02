@@ -84,29 +84,31 @@ export function cleanChinese(text: string): string | null {
 }
 
 /**
- * Splits a clean sentence into vocabulary words and punctuation marks, with the fewest words (and
- * the longest first word when two splits tie); null when some part isn't a known word.
+ * Splits a clean sentence into vocabulary words and punctuation marks, with the fewest words; null
+ * when some part isn't a known word. When two splits tie, the longest last word wins, as in reverse
+ * maximum matching, which goes wrong less often in Chinese: 有时间 is 有 + 时间 (not 有时 + 间) and
+ * 你好看 is 你 + 好看 (not 你好 + 看).
  */
 export function segment(text: string, lexicon: Lexicon): string[] | null {
   const chars = [...text];
-  // best[i]: the best split of chars[i…], computed from the end.
+  // best[j]: the best split of chars[…j), computed from the start.
   const best: (string[] | null)[] = Array.from({ length: chars.length + 1 }, () => null);
   const words = (tokens: string[]) => tokens.filter((t) => !PUNCTUATION.has(t)).length;
-  best[chars.length] = [];
-  for (let i = chars.length - 1; i >= 0; i--) {
-    if (PUNCTUATION.has(chars[i]!)) {
-      best[i] = best[i + 1] && [chars[i]!, ...best[i + 1]!];
+  best[0] = [];
+  for (let j = 1; j <= chars.length; j++) {
+    if (PUNCTUATION.has(chars[j - 1]!)) {
+      best[j] = best[j - 1] && [...best[j - 1]!, chars[j - 1]!];
       continue;
     }
-    for (let length = Math.min(lexicon.maxLength, chars.length - i); length >= 1; length--) {
-      const word = chars.slice(i, i + length).join("");
-      const rest = best[i + length];
-      if (!rest || !lexicon.words.has(word)) continue;
-      const split = [word, ...rest];
-      if (!best[i] || words(split) < words(best[i]!)) best[i] = split;
+    for (let length = Math.min(lexicon.maxLength, j); length >= 1; length--) {
+      const word = chars.slice(j - length, j).join("");
+      const before = best[j - length];
+      if (!before || !lexicon.words.has(word)) continue;
+      const split = [...before, word];
+      if (!best[j] || words(split) < words(best[j]!)) best[j] = split;
     }
   }
-  return best[0];
+  return best[chars.length];
 }
 
 /**
