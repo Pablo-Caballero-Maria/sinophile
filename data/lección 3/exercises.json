@@ -2,20 +2,20 @@
   "version": 1,
   "words": {
     "benshu": {
-      "note": "Libro, con su clasificador: 本 (běn) es el clasificador de libros y cuadernos, y 书 (shū) es «libro». Para contarlos: número + 本书 (一本书, 三本书). Con «dos» se dice 两 (liǎng): 两本书.",
+      "note": "«Libro». Para contar libros, entre el número y 书 va el clasificador 本 (běn): 一本书, 三本书; con «dos», 两本书. 书 también está en 书包 (mochila: «bolsa de libros»).",
       "examples": [
         {
-          "zh": ["我", "有", "一", "本书", "。"],
+          "zh": ["我", "有", "一", "本", "书", "。"],
           "pinyin": "Wǒ yǒu yì běn shū.",
           "es": "Tengo un libro."
         },
         {
-          "zh": ["老师", "有", "四", "十", "本书", "。"],
+          "zh": ["老师", "有", "四", "十", "本", "书", "。"],
           "pinyin": "Lǎoshī yǒu sìshí běn shū.",
           "es": "El profesor tiene cuarenta libros."
         },
         {
-          "zh": ["我", "买", "三", "本书", "。"],
+          "zh": ["我", "买", "三", "本", "书", "。"],
           "pinyin": "Wǒ mǎi sān běn shū.",
           "es": "Compro tres libros."
         }
@@ -24,13 +24,13 @@
         {
           "type": "fill",
           "example": 0,
-          "distractors": ["件衣服", "栋楼"]
+          "distractors": ["衣服", "楼"]
         },
         {
           "type": "translate",
           "example": 1,
           "direction": "es-zh",
-          "distractors": ["件衣服", "三"]
+          "distractors": ["件", "三"]
         },
         {
           "type": "choice",
@@ -47,16 +47,51 @@
         }
       ]
     },
-    "jianyifu": {
-      "note": "Una prenda de ropa: 件 (jiàn) es el clasificador de las prendas y 衣服 (yīfu, con la 2.ª sílaba átona) es «ropa». En chino no se puede decir «tres ropas»: entre el número y el sustantivo siempre va un clasificador (三件衣服). Con 一 cambia el tono: 一件 yí jiàn.",
+    "ben": {
+      "note": "Clasificador de libros, cuadernos y revistas: va entre el número y el sustantivo (一本书, 三本书). En chino no se puede decir «tres libros» sin él. Con 一 delante: yì běn.",
       "examples": [
         {
-          "zh": ["她", "买", "一", "件衣服", "。"],
+          "zh": ["她", "有", "五", "本", "书", "。"],
+          "pinyin": "Tā yǒu wǔ běn shū.",
+          "es": "Ella tiene cinco libros."
+        },
+        {
+          "zh": ["老师", "买", "十", "本", "书", "。"],
+          "pinyin": "Lǎoshī mǎi shí běn shū.",
+          "es": "El profesor compra diez libros."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": ["件", "栋"]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": ["compramos", "nueve"]
+        },
+        {
+          "type": "choice",
+          "question": "¿Qué clasificador va con 书?",
+          "options": ["本", "件", "栋"],
+          "answer": "本",
+          "explanation": "本 es para libros y cuadernos; 件, para las prendas de ropa, y 栋, para los edificios."
+        }
+      ]
+    },
+    "jianyifu": {
+      "note": "«Ropa». La 2.ª sílaba es átona: yīfu. Para contar prendas va el clasificador 件 (jiàn): 一件衣服 es «una prenda de ropa», 三件衣服, «tres prendas». En chino no se puede decir «tres ropas»: entre el número y el sustantivo siempre va un clasificador.",
+      "examples": [
+        {
+          "zh": ["她", "买", "一", "件", "衣服", "。"],
           "pinyin": "Tā mǎi yí jiàn yīfu.",
           "es": "Ella compra una prenda de ropa."
         },
         {
-          "zh": ["我", "女儿", "有", "十", "件衣服", "。"],
+          "zh": ["我", "女儿", "有", "十", "件", "衣服", "。"],
           "pinyin": "Wǒ nǚ'ér yǒu shí jiàn yīfu.",
           "es": "Mi hija tiene diez prendas de ropa."
         }
@@ -65,7 +100,7 @@
         {
           "type": "fill",
           "example": 0,
-          "distractors": ["本书", "栋楼"]
+          "distractors": ["书", "楼"]
         },
         {
           "type": "choice",
@@ -78,20 +113,49 @@
           "type": "translate",
           "example": 1,
           "direction": "es-zh",
-          "distractors": ["儿子", "本书"]
+          "distractors": ["儿子", "本"]
+        }
+      ]
+    },
+    "jian-ropa": {
+      "note": "Clasificador de las prendas de ropa (一件衣服, una prenda) y también de los asuntos (一件事, un asunto). Con 一 delante cambia el tono: yí jiàn.",
+      "examples": [
+        {
+          "zh": ["我", "妈妈", "买", "四", "件", "衣服", "。"],
+          "pinyin": "Wǒ māma mǎi sì jiàn yīfu.",
+          "es": "Mi madre compra cuatro prendas de ropa."
+        },
+        {
+          "zh": ["我", "买", "一", "件", "衣服", "，", "她", "买", "三", "本", "书", "。"],
+          "pinyin": "Wǒ mǎi yí jiàn yīfu, tā mǎi sān běn shū.",
+          "es": "Yo compro una prenda de ropa y ella compra tres libros."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "blank": "件",
+          "distractors": ["栋", "杯"]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": ["本", "爸爸"]
         }
       ]
     },
     "donglou": {
-      "note": "Un edificio: 栋 (dòng) es el clasificador de edificios y 楼 (lóu), «edificio de varias plantas». Los dos llevan el radical de la madera, 木. Con 一 cambia el tono: 一栋楼 yí dòng lóu.",
+      "note": "«Edificio» de varias plantas (también es «planta»: 三楼, el tercer piso). Se cuenta con el clasificador 栋 (dòng): 一栋楼, con 一 en yí. 楼 lleva a la izquierda 木, el radical de la madera.",
       "examples": [
         {
-          "zh": ["我", "朋友", "有", "一", "栋楼", "。"],
+          "zh": ["我", "朋友", "有", "一", "栋", "楼", "。"],
           "pinyin": "Wǒ péngyou yǒu yí dòng lóu.",
           "es": "Mi amigo tiene un edificio."
         },
         {
-          "zh": ["那里", "有", "三", "栋楼", "。"],
+          "zh": ["那里", "有", "三", "栋", "楼", "。"],
           "pinyin": "Nàlǐ yǒu sān dòng lóu.",
           "es": "Allí hay tres edificios."
         }
@@ -100,13 +164,13 @@
         {
           "type": "fill",
           "example": 1,
-          "distractors": ["本书", "件衣服"]
+          "distractors": ["书", "衣服"]
         },
         {
           "type": "translate",
           "example": 0,
           "direction": "es-zh",
-          "distractors": ["本书", "他"]
+          "distractors": ["本", "他"]
         },
         {
           "type": "translate",
@@ -114,6 +178,41 @@
           "direction": "zh-es",
           "distractors": ["aquí", "casas"],
           "accept": ["Hay tres edificios allí."]
+        }
+      ]
+    },
+    "dong": {
+      "note": "Clasificador de edificios: 一栋楼, 三栋楼. Como 楼, lleva a la izquierda 木, el radical de la madera.",
+      "examples": [
+        {
+          "zh": ["这里", "有", "八", "栋", "楼", "。"],
+          "pinyin": "Zhèlǐ yǒu bā dòng lóu.",
+          "es": "Aquí hay ocho edificios."
+        },
+        {
+          "zh": ["他们", "有", "七", "栋", "楼", "。"],
+          "pinyin": "Tāmen yǒu qī dòng lóu.",
+          "es": "Tienen siete edificios."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": ["本", "件"]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": ["casas", "seis"]
+        },
+        {
+          "type": "choice",
+          "question": "¿Qué radical llevan a la izquierda 栋 y 楼?",
+          "options": ["木 (madera)", "口 (boca)", "女 (mujer)"],
+          "answer": "木 (madera)",
+          "explanation": "栋 y 楼 llevan 木, el radical de la madera, como muchas palabras de construcciones y muebles."
         }
       ]
     },
@@ -140,7 +239,7 @@
         {
           "type": "fill",
           "example": 2,
-          "distractors": ["件衣服", "块"]
+          "distractors": ["件", "块"]
         },
         {
           "type": "translate",
@@ -175,13 +274,13 @@
         {
           "type": "fill",
           "example": 0,
-          "distractors": ["件衣服", "杯"]
+          "distractors": ["件", "杯"]
         },
         {
           "type": "translate",
           "example": 1,
           "direction": "es-zh",
-          "distractors": ["本书", "杯"]
+          "distractors": ["本", "杯"]
         },
         {
           "type": "choice",
@@ -919,7 +1018,7 @@
           "type": "translate",
           "example": 0,
           "direction": "es-zh",
-          "distractors": ["块", "本书"]
+          "distractors": ["块", "书"]
         }
       ]
     }

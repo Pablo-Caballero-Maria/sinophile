@@ -81,7 +81,7 @@ describe("words the learner asked to fix", () => {
 
   it("«domingo» is 星期日; 星期天 (lesson 9, from the HSK 1 list) only appears in its own word set", () => {
     expect(wordOf("星期日")).toMatchObject({ id: "xingqitian", pinyin: "xīngqīrì", es: "domingo", lesson: "2" });
-    expect(wordOf("星期天")).toMatchObject({ id: "xingqitian-coloquial", pinyin: "xīngqītiān", es: "domingo", lesson: "9" });
+    expect(wordOf("星期天")).toMatchObject({ id: "xingqitian-coloquial", pinyin: "xīngqītiān", es: "domingo (coloquial)", lesson: "9" });
     const { note, ...exercises } = realExercises.file.words.xingqitian;
     expect(note).toContain("星期天");
     const others = Object.entries(realExercises.file.words).filter(([id]) => id !== "xingqitian" && id !== "xingqitian-coloquial");
@@ -115,11 +115,9 @@ describe("words the learner asked to fix", () => {
     expect(meanings("二")).toEqual(expect.arrayContaining(["dos"]));
   });
 
-  it("lesson 6: the class list, with 张桌子/桌子 sharing «mesa» and the colour question", () => {
-    const words = ["早上好", "只狗", "张桌子", "想", "苹果", "书包", "是什么颜色的", "米色", "金色", "银色", "青色", "浅蓝色", "深蓝色", "浅绿色", "深绿色", "暗红色", "紫红色", "奶油色", "彩色"];
+  it("lesson 6: the class list and the colour question", () => {
+    const words = ["早上好", "狗", "只", "张", "想", "苹果", "书包", "是什么颜色的", "米色", "金色", "银色", "青色", "浅蓝色", "深蓝色", "浅绿色", "深绿色", "暗红色", "紫红色", "奶油色", "彩色"];
     expect(words.map((hanzi) => wordOf(hanzi)?.lesson)).toEqual(words.map(() => "6"));
-    const meanings = (hanzi: string) => splitMeanings(wordOf(hanzi)!.es).map(normalizeLatin);
-    expect(meanings("张桌子")).toEqual(expect.arrayContaining(meanings("桌子")));
     expect(wordOf("早上好")).toMatchObject({ pinyin: "zǎoshang hǎo", es: "buenos días" });
     const sentences = (id: string) => realExercises.file.words[id].examples.map((s) => s.zh.join(""));
     expect(sentences("shishenmeyansede")).toContain("你的书包是什么颜色的？");
@@ -189,7 +187,7 @@ describe("words the learner asked to fix", () => {
     expect(meanings("男孩儿")).toEqual(meanings("男孩"));
     expect(meanings("女孩儿")).toEqual(meanings("女孩"));
     expect(meanings("进")).toEqual(expect.arrayContaining(meanings("进去")));
-    expect(meanings("时")).toEqual(meanings("时间"));
+    expect(meanings("时")).toEqual(expect.arrayContaining(meanings("时间")));
     expect(meanings("小时")).toEqual(meanings("点"));
     expect(meanings("爱好")).toEqual(expect.arrayContaining(meanings("喜欢")));
     // 男孩儿 and 女孩儿, like 这儿, 那儿 and 哪儿, only appear in the erhua words' own sets.
@@ -200,11 +198,63 @@ describe("words the learner asked to fix", () => {
     expect(JSON.stringify(others)).not.toMatch(/男孩儿|女孩儿/);
   });
 
+  it("lesson 11: the family, without repeating the words of lessons 1, 2 and 10", () => {
+    const words = ["家庭", "姥爷", "姥姥", "伯伯", "叔叔", "姑姑", "爸", "妈", "舅舅", "阿姨", "堂姐妹", "堂兄弟", "表兄弟", "表姐妹", "侄子", "侄女", "孙子", "孙女", "外甥女", "外甥", "祖先", "亲戚", "姻亲", "长辈", "血统", "结婚", "婚姻", "关系"];
+    expect(words.map((hanzi) => wordOf(hanzi)?.lesson)).toEqual(words.map(() => "11"));
+    const repeated = ["我", "哥哥", "弟弟", "姐姐", "妹妹", "儿子", "女儿", "爷爷", "奶奶"];
+    expect(repeated.map((hanzi) => real.entries.filter((w) => w.hanzi === hanzi).map((w) => w.lesson))).toEqual([["1"], ["2"], ["2"], ["2"], ["2"], ["2"], ["2"], ["10"], ["10"]]);
+    const meanings = (hanzi: string) => splitMeanings(wordOf(hanzi)!.es).map(normalizeLatin);
+    // The grandparents of each side are told apart, and so are the uncles, aunts and cousins.
+    expect(wordOf("爷爷")).toMatchObject({ id: "yeye", es: "abuelo paterno" });
+    expect(wordOf("奶奶")).toMatchObject({ id: "nainai", es: "abuela paterna" });
+    const family = ["爷爷", "姥爷", "奶奶", "姥姥", "伯伯", "叔叔", "舅舅", "姑姑", "阿姨", "堂兄弟", "表兄弟", "堂姐妹", "表姐妹", "侄子", "外甥", "侄女", "外甥女"];
+    const all = family.flatMap(meanings);
+    expect(new Set(all).size).toBe(all.length);
+    // Synonyms share a meaning, so that neither is offered as a wrong answer for the other.
+    expect(meanings("爸")).toEqual(expect.arrayContaining([...meanings("父亲"), ...meanings("爸爸")]));
+    expect(meanings("妈")).toEqual(expect.arrayContaining([...meanings("母亲"), ...meanings("妈妈")]));
+    expect(meanings("家庭")).toEqual(meanings("家人"));
+    expect(meanings("家")).toEqual(expect.arrayContaining(meanings("家庭")));
+    expect(wordOf("长辈")?.pinyin).toBe("zhǎngbèi");
+  });
+
+  it("classifiers are words of their own, as in the HSK list (the nouns keep their ids)", () => {
+    const pairs = [
+      ["benshu", "书", "ben", "本", "3"],
+      ["jianyifu", "衣服", "jian-ropa", "件", "3"],
+      ["donglou", "楼", "dong", "栋", "3"],
+      ["zhigou", "狗", "zhi-animal", "只", "6"],
+    ];
+    for (const [nounId, noun, classifierId, classifier, lesson] of pairs) {
+      expect(wordOf(noun)).toMatchObject({ id: nounId, lesson });
+      expect(wordOf(classifier)).toMatchObject({ id: classifierId, lesson });
+      expect(wordOf(classifier)!.es).toMatch(/^clasificador para /);
+    }
+    // 张桌子 repeated 桌子 (lesson 3): its id is now the classifier.
+    expect(wordOf("张")).toMatchObject({ id: "zhangzhuozi", lesson: "6" });
+    const glued = /本书|件衣服|栋楼|只狗|张桌子/;
+    expect(real.entries.filter((w) => glued.test(w.hanzi))).toEqual([]);
+    const tokens = Object.values(realExercises.file.words).flatMap((set) => [
+      ...set.examples,
+      ...set.exercises.flatMap((e) => (e.type === "dialogue" ? [e.prompt, e.answer, ...e.wrong] : [])),
+    ]);
+    expect(tokens.flatMap((s) => s.zh).filter((t) => glued.test(t))).toEqual([]);
+  });
+
+  it("glosses: «;» between meanings, «/» only before the digits (uno / 1), no «,» inside parentheses", () => {
+    for (const w of real.entries) {
+      expect(w.es.replace(/ \/ \d+$/, ""), w.hanzi).not.toContain("/");
+      expect(w.es, w.hanzi).toBe(w.es.trim());
+      // splitMeanings cuts at every «,» «;» «/» before it drops the parentheses: none may be inside them.
+      for (const m of splitMeanings(w.es)) expect(m, `${w.hanzi}: «${w.es}»`).toMatch(/^[^()]+$/);
+    }
+  });
+
   it("lesson 1 has the nationalities, told apart from the languages", () => {
     expect(wordOf("中国人")).toMatchObject({ pinyin: "Zhōngguórén", es: "chino (nacionalidad)", lesson: "1" });
     expect(wordOf("西班牙人")).toMatchObject({ pinyin: "Xībānyárén", es: "español (nacionalidad)", lesson: "1" });
-    expect(wordOf("中文")?.es).toBe("chino");
-    expect(wordOf("西班牙语")?.es).toBe("español");
+    expect(wordOf("中文")?.es).toBe("chino (idioma)");
+    expect(wordOf("西班牙语")?.es).toBe("español (idioma)");
   });
 });
 

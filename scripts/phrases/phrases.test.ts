@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import type { Lesson, VocabEntry } from "../../src/lib/types";
-import { buildLexicon, cleanChinese, isStammer, mayMatch, phraseTokens, segment } from "./lexicon";
+import {
+  buildLexicon,
+  cleanChinese,
+  hasMisreadClassifier,
+  isStammer,
+  mayMatch,
+  phraseTokens,
+  segment,
+} from "./lexicon";
 import { phrasePinyin } from "./pinyin";
 import { selectPhrases } from "./select";
 import { cleanTranslation } from "./translation";
@@ -96,6 +104,66 @@ describe("which sentences only use known words (lexicon.ts)", () => {
     expect(isStammer(["不", "，", "不", "是", "。"])).toBe(false);
     expect(isStammer(["“", "是", "谁", "？", "”", "“", "是", "我", "。", "”"])).toBe(false);
     expect(phraseTokens("朋友朋友。", lexicon)).toBeNull();
+  });
+
+  it("leaves out a classifier that can't be one there: 只 «solo», the name 本, the surname 张", () => {
+    const counted = buildLexicon([
+      ...lesson1,
+      { ...word("只", "zhī"), es: "clasificador para animales" },
+      { ...word("本", "běn"), es: "clasificador para libros y cuadernos" },
+      { ...word("张", "zhāng"), es: "clasificador para cosas planas (mesas o fotos)" },
+      word("猫", "māo"),
+      word("书", "shū"),
+      word("老师", "lǎoshī"),
+      word("这", "zhè"),
+      word("哪", "nǎ"),
+      word("叫", "jiào"),
+      word("的", "de"),
+      word("有", "yǒu"),
+      { ...word("个", "gè"), es: "clasificador general (personas y cosas)" },
+    ]);
+    const tokens = (text: string) => segment(text, counted)!;
+    for (const ok of [
+      "我有一只猫。",
+      "这本书是我的。",
+      "这张吗？",
+      "哪一只？",
+      "我有个朋友。",
+      "我是个学生。",
+    ]) {
+      expect(hasMisreadClassifier(tokens(ok), counted), ok).toBe(false);
+    }
+    for (const misread of ["我只是学生。", "这只是我。", "我叫本。", "张老师。"]) {
+      expect(hasMisreadClassifier(tokens(misread), counted), misread).toBe(true);
+      expect(phraseTokens(misread, counted), misread).toBeNull();
+    }
+  });
+
+  it("leaves out the swearing made of 妈 (他妈的, 去你妈的, 我的妈), but not mum herself", () => {
+    const family = buildLexicon([
+      ...lesson1,
+      word("他", "tā"),
+      word("老师", "lǎoshī"),
+      word("妈", "mā"),
+      word("妈妈", "māma"),
+      word("的", "de"),
+      word("去", "qù"),
+      word("在", "zài"),
+    ]);
+    for (const swearing of ["他妈的！", "你他妈的是谁？", "去你妈的。", "他妈是谁？", "我的妈。"]) {
+      expect(phraseTokens(swearing, family), swearing).toBeNull();
+    }
+    expect(phraseTokens("你妈在中国。", family)).toEqual(["你", "妈", "在", "中国", "。"]);
+    expect(phraseTokens("他妈妈是老师。", family)).toEqual(["他", "妈妈", "是", "老师", "。"]);
+    expect(phraseTokens("我是你妈妈的学生。", family)).toEqual([
+      "我",
+      "是",
+      "你",
+      "妈妈",
+      "的",
+      "学生",
+      "。",
+    ]);
   });
 });
 

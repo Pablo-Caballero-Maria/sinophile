@@ -126,14 +126,40 @@ export function isStammer(tokens: readonly string[]): boolean {
 }
 
 /**
+ * The swearing made of vocabulary words, which subtitles have by the hundred: 他妈的 and 去你妈的
+ * («joder», «que te jodan»), 他妈 alone («¿quién coño…?»), 我的妈 («¡joder!») and 狗日的 («hijo de
+ * puta»). 妈妈的 (mum's) and 他妈妈 (his mum) are left alone.
+ */
+const SWEARING = /他妈(?!妈)|(?<!妈)妈的|我的妈(?!妈)|狗日/;
+
+/** What a classifier follows: a number, 几, 这, 那, 哪, 半 (半个) or 下 (下个星期, next week). */
+const BEFORE_CLASSIFIER: ReadonlySet<string> = new Set("一二三四五六七八九十两百千万几这那哪半下");
+
+/**
+ * A word that is a classifier in the vocabulary («clasificador para…») but can't be one where it
+ * stands, so the sentence means something else: 只 «solo» (我只吃肉, 这只是我), the name 本 (我叫本,
+ * 我本人), the surname 张 (张老师), 口 «boca» (住口), 把 putting the object first (把钱包还我). A
+ * classifier comes after a number or a demonstrative (这张吗？, 哪一只？), and 只 before 是 or 有 is
+ * zhǐ even then (这只是时间问题). 个 is left alone: 有个问题 and 是个学生 just leave out the 一.
+ */
+export function hasMisreadClassifier(tokens: readonly string[], lexicon: Lexicon): boolean {
+  return tokens.some((token, i) => {
+    if (token === "个" || !lexicon.words.get(token)?.es.startsWith("clasificador")) return false;
+    const before = tokens[i - 1];
+    if (!before || !BEFORE_CLASSIFIER.has(before)) return true;
+    return token === "只" && (tokens[i + 1] === "是" || tokens[i + 1] === "有");
+  });
+}
+
+/**
  * The words of a sentence if it is a phrase (known words only, MIN_WORDS to MAX_CHARS, not a
- * stammer), else null.
+ * stammer, no swearing, every classifier used as one), else null.
  */
 export function phraseTokens(text: string, lexicon: Lexicon): string[] | null {
   if (!mayMatch(text, lexicon)) return null; // first, as it rules out almost every line of a corpus
   const clean = cleanChinese(text);
-  if (!clean) return null;
+  if (!clean || SWEARING.test(clean)) return null;
   if ([...clean].filter((c) => HAN.test(c)).length > MAX_CHARS) return null;
   const tokens = segment(clean, lexicon);
-  return tokens && !isStammer(tokens) ? tokens : null;
+  return tokens && !isStammer(tokens) && !hasMisreadClassifier(tokens, lexicon) ? tokens : null;
 }

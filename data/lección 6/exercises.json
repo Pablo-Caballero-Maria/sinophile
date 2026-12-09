@@ -35,11 +35,27 @@
         },
         {
           "type": "dialogue",
-          "prompt": { "zh": ["早上好", "！"], "pinyin": "Zǎoshang hǎo!", "es": "¡Buenos días!" },
-          "answer": { "zh": ["早上好", "，", "老师", "！"], "pinyin": "Zǎoshang hǎo, lǎoshī!", "es": "¡Buenos días, profesor!" },
+          "prompt": {
+            "zh": ["早上好", "！"],
+            "pinyin": "Zǎoshang hǎo!",
+            "es": "¡Buenos días!"
+          },
+          "answer": {
+            "zh": ["早上好", "，", "老师", "！"],
+            "pinyin": "Zǎoshang hǎo, lǎoshī!",
+            "es": "¡Buenos días, profesor!"
+          },
           "wrong": [
-            { "zh": ["我", "二", "十", "岁", "。"], "pinyin": "Wǒ èrshí suì.", "es": "Tengo veinte años." },
-            { "zh": ["是", "，", "我", "是", "学生", "。"], "pinyin": "Shì, wǒ shì xuéshēng.", "es": "Sí, soy estudiante." }
+            {
+              "zh": ["我", "二", "十", "岁", "。"],
+              "pinyin": "Wǒ èrshí suì.",
+              "es": "Tengo veinte años."
+            },
+            {
+              "zh": ["是", "，", "我", "是", "学生", "。"],
+              "pinyin": "Shì, wǒ shì xuéshēng.",
+              "es": "Sí, soy estudiante."
+            }
           ]
         },
         {
@@ -52,20 +68,20 @@
       ]
     },
     "zhigou": {
-      "note": "«Perro» con su clasificador: 只 (zhī) es el clasificador de casi todos los animales (también 一只猫). Va entre el número (o 这, 那, 几) y 狗: 一只狗, 两只狗, 这只狗. 狗 lleva a la izquierda 犭, el radical de los animales, como 猫.",
+      "note": "«Perro». Lleva a la izquierda 犭, el radical de los animales, como 猫. Para contarlos va el clasificador 只 (zhī): 一只狗, 两只狗, 这只狗.",
       "examples": [
         {
-          "zh": ["我", "有", "一", "只狗", "。"],
+          "zh": ["我", "有", "一", "只", "狗", "。"],
           "pinyin": "Wǒ yǒu yì zhī gǒu.",
           "es": "Tengo un perro."
         },
         {
-          "zh": ["我", "的", "邻居", "有", "三", "只狗", "。"],
+          "zh": ["我", "的", "邻居", "有", "三", "只", "狗", "。"],
           "pinyin": "Wǒ de línjū yǒu sān zhī gǒu.",
           "es": "Mi vecino tiene tres perros."
         },
         {
-          "zh": ["这", "只狗", "是", "黑色", "的", "。"],
+          "zh": ["这", "只", "狗", "是", "黑色", "的", "。"],
           "pinyin": "Zhè zhī gǒu shì hēisè de.",
           "es": "Este perro es negro."
         }
@@ -74,7 +90,7 @@
         {
           "type": "fill",
           "example": 0,
-          "distractors": ["本书", "件衣服"]
+          "distractors": ["猫", "书"]
         },
         {
           "type": "translate",
@@ -98,21 +114,56 @@
         }
       ]
     },
-    "zhangzhuozi": {
-      "note": "«Mesa» con su clasificador: 张 (zhāng) se usa con cosas planas, de superficie lisa: mesas, camas, papeles, fotos. 一张桌子 = una mesa. Sin número ni 这/那 basta con 桌子 (lección 3): 我的桌子是白色的.",
+    "zhi-animal": {
+      "note": "Clasificador de casi todos los animales: 一只狗, 两只猫, 这只狗. Ojo: leído zhǐ (3.er tono), 只 es otra palabra, «solo» (我只有一个, solo tengo uno).",
       "examples": [
         {
-          "zh": ["我", "想", "买", "一", "张桌子", "。"],
+          "zh": ["我", "家", "有", "两", "只", "猫", "。"],
+          "pinyin": "Wǒ jiā yǒu liǎng zhī māo.",
+          "es": "En mi casa hay dos gatos."
+        },
+        {
+          "zh": ["那", "只", "猫", "是", "白色", "的", "。"],
+          "pinyin": "Nà zhī māo shì báisè de.",
+          "es": "Ese gato es blanco."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": ["本", "张"]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": ["negro", "perro"]
+        },
+        {
+          "type": "choice",
+          "question": "¿Qué clasificador va con 猫 y con 狗?",
+          "options": ["只", "本", "张"],
+          "answer": "只",
+          "explanation": "只 es para los animales; 本, para los libros, y 张, para las cosas planas, como las mesas."
+        }
+      ]
+    },
+    "zhangzhuozi": {
+      "note": "Clasificador de cosas planas, de superficie lisa: mesas, camas, papeles, fotos (一张桌子 = una mesa). Sin número ni 这/那 basta con 桌子: 我的桌子是白色的. 张 (Zhāng) es también uno de los apellidos más comunes.",
+      "examples": [
+        {
+          "zh": ["我", "想", "买", "一", "张", "桌子", "。"],
           "pinyin": "Wǒ xiǎng mǎi yì zhāng zhuōzi.",
           "es": "Quiero comprar una mesa."
         },
         {
-          "zh": ["我们", "的", "教室", "有", "十", "张桌子", "。"],
+          "zh": ["我们", "的", "教室", "有", "十", "张", "桌子", "。"],
           "pinyin": "Wǒmen de jiàoshì yǒu shí zhāng zhuōzi.",
           "es": "Nuestra aula tiene diez mesas."
         },
         {
-          "zh": ["那", "张桌子", "是", "米色", "的", "。"],
+          "zh": ["那", "张", "桌子", "是", "米色", "的", "。"],
           "pinyin": "Nà zhāng zhuōzi shì mǐsè de.",
           "es": "Esa mesa es beige."
         }
@@ -121,7 +172,7 @@
         {
           "type": "fill",
           "example": 1,
-          "distractors": ["只狗", "栋楼"]
+          "distractors": ["只", "栋"]
         },
         {
           "type": "translate",
@@ -183,11 +234,27 @@
         },
         {
           "type": "dialogue",
-          "prompt": { "zh": ["你", "想", "吃", "什么", "？"], "pinyin": "Nǐ xiǎng chī shénme?", "es": "¿Qué quieres comer?" },
-          "answer": { "zh": ["我", "想", "吃", "肉", "。"], "pinyin": "Wǒ xiǎng chī ròu.", "es": "Quiero comer carne." },
+          "prompt": {
+            "zh": ["你", "想", "吃", "什么", "？"],
+            "pinyin": "Nǐ xiǎng chī shénme?",
+            "es": "¿Qué quieres comer?"
+          },
+          "answer": {
+            "zh": ["我", "想", "吃", "肉", "。"],
+            "pinyin": "Wǒ xiǎng chī ròu.",
+            "es": "Quiero comer carne."
+          },
           "wrong": [
-            { "zh": ["我", "住", "在", "伦敦", "。"], "pinyin": "Wǒ zhù zài Lúndūn.", "es": "Vivo en Londres." },
-            { "zh": ["我", "想", "买", "自行车", "。"], "pinyin": "Wǒ xiǎng mǎi zìxíngchē.", "es": "Quiero comprar una bicicleta." }
+            {
+              "zh": ["我", "住", "在", "伦敦", "。"],
+              "pinyin": "Wǒ zhù zài Lúndūn.",
+              "es": "Vivo en Londres."
+            },
+            {
+              "zh": ["我", "想", "买", "自行车", "。"],
+              "pinyin": "Wǒ xiǎng mǎi zìxíngchē.",
+              "es": "Quiero comprar una bicicleta."
+            }
           ]
         }
       ]
@@ -286,7 +353,7 @@
           "es": "¿De qué color es tu mochila?"
         },
         {
-          "zh": ["那", "只狗", "是什么颜色的", "？"],
+          "zh": ["那", "只", "狗", "是什么颜色的", "？"],
           "pinyin": "Nà zhī gǒu shì shénme yánsè de?",
           "es": "¿De qué color es ese perro?"
         },
@@ -310,11 +377,27 @@
         },
         {
           "type": "dialogue",
-          "prompt": { "zh": ["你", "的", "手机", "是什么颜色的", "？"], "pinyin": "Nǐ de shǒujī shì shénme yánsè de?", "es": "¿De qué color es tu móvil?" },
-          "answer": { "zh": ["我", "的", "手机", "是", "银色", "的", "。"], "pinyin": "Wǒ de shǒujī shì yínsè de.", "es": "Mi móvil es plateado." },
+          "prompt": {
+            "zh": ["你", "的", "手机", "是什么颜色的", "？"],
+            "pinyin": "Nǐ de shǒujī shì shénme yánsè de?",
+            "es": "¿De qué color es tu móvil?"
+          },
+          "answer": {
+            "zh": ["我", "的", "手机", "是", "银色", "的", "。"],
+            "pinyin": "Wǒ de shǒujī shì yínsè de.",
+            "es": "Mi móvil es plateado."
+          },
           "wrong": [
-            { "zh": ["我", "有", "两", "个", "手机", "。"], "pinyin": "Wǒ yǒu liǎng gè shǒujī.", "es": "Tengo dos móviles." },
-            { "zh": ["是", "，", "我", "有", "手机", "。"], "pinyin": "Shì, wǒ yǒu shǒujī.", "es": "Sí, tengo móvil." }
+            {
+              "zh": ["我", "有", "两", "个", "手机", "。"],
+              "pinyin": "Wǒ yǒu liǎng gè shǒujī.",
+              "es": "Tengo dos móviles."
+            },
+            {
+              "zh": ["是", "，", "我", "有", "手机", "。"],
+              "pinyin": "Shì, wǒ yǒu shǒujī.",
+              "es": "Sí, tengo móvil."
+            }
           ]
         },
         {
@@ -680,7 +763,7 @@
           "es": "Nuestra casa es de color crema."
         },
         {
-          "zh": ["那", "张桌子", "是", "奶油色", "的", "吗", "？"],
+          "zh": ["那", "张", "桌子", "是", "奶油色", "的", "吗", "？"],
           "pinyin": "Nà zhāng zhuōzi shì nǎiyóusè de ma?",
           "es": "¿Esa mesa es de color crema?"
         }

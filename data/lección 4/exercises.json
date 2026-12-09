@@ -327,7 +327,7 @@
           "es": "¿Cuántos años tienes? (a un niño)"
         },
         {
-          "zh": ["你", "有", "几", "本书", "？"],
+          "zh": ["你", "有", "几", "本", "书", "？"],
           "pinyin": "Nǐ yǒu jǐ běn shū?",
           "es": "¿Cuántos libros tienes?"
         },
@@ -630,7 +630,7 @@
           "answer": { "zh": ["十二月", "三", "号", "。"], "pinyin": "Shí'èryuè sān hào.", "es": "El 3 de diciembre." },
           "wrong": [
             { "zh": ["我", "三", "岁", "。"], "pinyin": "Wǒ sān suì.", "es": "Tengo tres años." },
-            { "zh": ["我", "有", "三", "本书", "。"], "pinyin": "Wǒ yǒu sān běn shū.", "es": "Tengo tres libros." }
+            { "zh": ["我", "有", "三", "本", "书", "。"], "pinyin": "Wǒ yǒu sān běn shū.", "es": "Tengo tres libros." }
           ]
         }
       ]

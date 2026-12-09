@@ -19,6 +19,15 @@ vocabulario está organizado en una carpeta por clase dentro de data/, llamada
   • vocab.json → lo escribe el usuario: no lo modifiques, salvo en los casos de
     «Cambios en lecciones anteriores» (más abajo). Es una lista de
     { id, hanzi, pinyin, es }. Los ids son únicos en todas las clases.
+    Cómo se escriben las traducciones ("es"), para que todas sigan el mismo criterio:
+      - «;» separa significados distintos (casa; familia); «,» solo une las formas de
+        una misma palabra (francés, francesa); « / » solo va delante de la cifra (uno / 1).
+      - Los paréntesis aclaran sin contar como significado, y no llevan ni «,» ni «;»
+        dentro: la app corta en esos signos antes de quitar los paréntesis.
+      - Si dos palabras comparten un significado, el paréntesis dice cuál es cuál:
+        明天 «mañana (el día siguiente)», 上午 «mañana (antes de mediodía)».
+      - Los clasificadores son palabras aparte, como en la lista del HSK: 本 «clasificador
+        para libros y cuadernos» y 书 «libro», no 本书.
   • exercises.json → por cada palabra de ESA clase, una nota, frases de ejemplo y
     ejercicios "curados".
   • phrases.json → NO lo escribas ni lo edites: en cada push a GitHub, npm run phrases

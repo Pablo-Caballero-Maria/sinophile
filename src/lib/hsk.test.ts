@@ -70,10 +70,20 @@ describe("HSK coverage", () => {
     for (const hanzi of ["出租车", "医生"]) expect(known.has(hanzi), hanzi).toBe(false);
     const ids = hskWords.map((w) => w.id);
     expect(ids).toEqual(
-      expect.arrayContaining(["benshu", "xingqiyi", "yiyue", "bei", "pengyou", "nanpengyou", "jianyifu"]),
+      expect.arrayContaining([
+        "benshu",
+        "ben",
+        "xingqiyi",
+        "yiyue",
+        "bei",
+        "pengyou",
+        "nanpengyou",
+        "jianyifu",
+        "donglou",
+      ]),
     );
-    // 西班牙, the shades of colour and 栋 aren't in the list.
-    for (const id of ["xibanya", "qianlanse", "donglou"]) expect(ids).not.toContain(id);
+    // 西班牙, the shades of colour and the classifier 栋 aren't in the list.
+    for (const id of ["xibanya", "qianlanse", "dong"]) expect(ids).not.toContain(id);
     expect(known.get("朋友")?.id).toBe("pengyou");
   });
 });

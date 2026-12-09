@@ -306,7 +306,7 @@
       ]
     },
     "yeye": {
-      "note": "«Abuelo» (el padre del padre). Como 爸爸 o 哥哥, repite el carácter y la segunda sílaba es átona: yéye. Al abuelo materno se le suele llamar 外公 (con 外, «fuera»).",
+      "note": "«Abuelo» (el padre del padre). Como 爸爸 o 哥哥, repite el carácter y la segunda sílaba es átona: yéye. Al abuelo materno se le llama 姥爷 (lǎoye) o, en el sur, 外公 (con 外, «fuera»).",
       "examples": [
         {
           "zh": [
@@ -826,7 +826,8 @@
             "买",
             "了",
             "一",
-            "本书",
+            "本",
+            "书",
             "。"
           ],
           "pinyin": "Wǒ mǎi le yì běn shū.",
@@ -1603,7 +1604,8 @@
         {
           "zh": [
             "这",
-            "本书",
+            "本",
+            "书",
             "太",
             "没意思",
             "了",
@@ -1672,7 +1674,8 @@
             "门口",
             "有",
             "一",
-            "只狗",
+            "只",
+            "狗",
             "。"
           ],
           "pinyin": "Ménkǒu yǒu yì zhī gǒu.",
@@ -1722,7 +1725,7 @@
       ]
     },
     "nainai": {
-      "note": "«Abuela» (la madre del padre). Como 爷爷, sílaba repetida y la segunda átona: nǎinai. 奶 es «leche», como en 牛奶.",
+      "note": "«Abuela» (la madre del padre). Como 爷爷, sílaba repetida y la segunda átona: nǎinai. 奶 es «leche», como en 牛奶. La abuela materna es 姥姥 (lǎolao) o, en el sur, 外婆.",
       "examples": [
         {
           "zh": [
@@ -3037,7 +3040,7 @@
           "type": "fill",
           "example": 1,
           "distractors": [
-            "本书",
+            "书",
             "铅笔盒"
           ]
         },

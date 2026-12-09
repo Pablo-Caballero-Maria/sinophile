@@ -1,7 +1,7 @@
 [
   { "id": "shei", "hanzi": "谁", "pinyin": "shéi", "es": "quién" },
   { "id": "ni-ne", "hanzi": "你呢", "pinyin": "nǐ ne", "es": "¿y tú?" },
-  { "id": "yingyu", "hanzi": "英语", "pinyin": "Yīngyǔ", "es": "inglés" },
+  { "id": "yingyu", "hanzi": "英语", "pinyin": "Yīngyǔ", "es": "inglés (idioma)" },
   { "id": "hen", "hanzi": "很", "pinyin": "hěn", "es": "muy" },
   { "id": "bai-100", "hanzi": "百", "pinyin": "bǎi", "es": "cien / 100" },
   { "id": "qian-1000", "hanzi": "千", "pinyin": "qiān", "es": "mil / 1000" },
@@ -16,7 +16,7 @@
   { "id": "chouti", "hanzi": "抽屉", "pinyin": "chōuti", "es": "cajón" },
   { "id": "guizi", "hanzi": "柜子", "pinyin": "guìzi", "es": "armario" },
   { "id": "yigui", "hanzi": "衣柜", "pinyin": "yīguì", "es": "armario (ropero)" },
-  { "id": "deng", "hanzi": "灯", "pinyin": "dēng", "es": "luz / lámpara" },
+  { "id": "deng", "hanzi": "灯", "pinyin": "dēng", "es": "luz; lámpara" },
   { "id": "beibao", "hanzi": "背包", "pinyin": "bēibāo", "es": "mochila (a la espalda)" },
   { "id": "qianbao", "hanzi": "钱包", "pinyin": "qiánbāo", "es": "cartera" },
   { "id": "baoguo", "hanzi": "包裹", "pinyin": "bāoguǒ", "es": "paquete" },

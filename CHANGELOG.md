@@ -9,6 +9,13 @@ repositorio.
 
 ### Añadido
 
+- **Lección 11**: la familia, 28 palabras nuevas (家庭, 姥爷, 姥姥, 伯伯, 叔叔, 姑姑, 爸, 妈, 舅舅, 阿姨, 堂姐妹,
+  堂兄弟, 表兄弟, 表姐妹, 侄子, 侄女, 孙子, 孙女, 外甥女, 外甥, 祖先, 亲戚, 姻亲, 长辈, 血统, 结婚, 婚姻 y 关系),
+  con notas, frases de ejemplo y ejercicios; 我, 哥哥, 弟弟, 姐姐, 妹妹, 儿子, 女儿, 爷爷 y 奶奶 ya estaban en las
+  lecciones 1, 2 y 10. 爷爷 y 奶奶 pasan a ser «abuelo paterno» y «abuela paterna», para distinguirlos de 姥爷 y
+  姥姥; 爸 y 妈 son «padre; papá» y «madre; mamá», como 父亲/爸爸 y 母亲/妈妈. Las frases reales ya no recogen los
+  tacos hechos con 妈 (他妈的, 去你妈的, 我的妈), y la lista de bloqueo quita 16 frases más mal traducidas o mal
+  partidas (结婚周年, 上个星期…).
 - **Lección 10**: 43 palabras nuevas de la clase, todas de la lista del HSK 2 (时, 手, 头, 万, 爷爷, 奶奶, 意思, 有时, 右, 这么, 过, 了, 过年,
   过去, 间, 进, 进去, 考, 快, 快乐, 快要, 没意思, 门口, 男孩儿, 女孩儿, 上去, 去年, 上午, 上学, 听, 外, 玩,
   下午, 下雨, 小时, 啊, 爱好, 本子, 长, 出, 出国, 出门 y 飞), con notas, frases de ejemplo y ejercicios. 万 es
@@ -65,6 +72,18 @@ repositorio.
 
 ### Cambiado
 
+- **Los clasificadores son palabras aparte, como en la lista del HSK**: 本书, 件衣服 y 栋楼 (lección 3) pasan a
+  ser 书 + 本, 衣服 + 件 y 楼 + 栋, y 只狗 (lección 6), 狗 + 只. Los sustantivos conservan su id y su progreso;
+  张桌子 repetía 桌子, así que su id es ahora el clasificador 张. Los clasificadores nuevos tienen sus notas,
+  frases y ejercicios, y las frases de todas las lecciones se escriben con las dos palabras.
+- **Traducciones con un mismo criterio**: «;» entre significados, «,» solo entre las formas de una palabra
+  (francés, francesa) y paréntesis para distinguir las que comparten significado: 明天 «mañana (el día
+  siguiente)», 上午 «mañana (antes de mediodía)», 点 «hora (del reloj: las tres)», 小时 «hora (de duración)»,
+  中文 «chino (idioma)». Se corrigen las que no decían lo que dicen las frases: 早 «¡buenos días!; temprano»,
+  意思 «significado; sentido», 过去 «antes; el pasado», 爱 «amar; querer (a alguien); encantar», 认识
+  «conocer», 边 «lado», 们 «sufijo de plural (para personas)»… data/instructions.txt explica el criterio.
+- **Frases reales**: un clasificador solo cuenta si va detrás de un número o de 这, 那, 哪, 几, así que no
+  entran 只 «solo» (我只是…), 本 como nombre ni 张 como apellido; 个 queda fuera de la regla (有个问题).
 - **Lección 7**: 原子笔 (la palabra de Taiwán) pasa a ser 圆珠笔 (yuánzhūbǐ), y 橡皮擦, 橡皮 (xiàngpí), las
   de China continental, en el vocabulario, las frases y los ejercicios; las notas mencionan las de
   Taiwán. Conservan sus ids, así que no se pierde el progreso.

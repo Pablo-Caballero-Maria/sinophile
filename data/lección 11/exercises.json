@@ -1,0 +1,2128 @@
+{
+  "version": 1,
+  "words": {
+    "jiating": {
+      "note": "«Familia» como unidad: el hogar y quienes viven en él. Es más formal que 家 (casa, familia), que es lo que se dice en la conversación (我家有四口人); los miembros de la familia son 家人.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "的",
+            "家庭",
+            "很",
+            "小",
+            "。"
+          ],
+          "pinyin": "Wǒ de jiātíng hěn xiǎo.",
+          "es": "Mi familia es muy pequeña."
+        },
+        {
+          "zh": [
+            "这",
+            "是",
+            "我",
+            "的",
+            "家庭",
+            "照片",
+            "。"
+          ],
+          "pinyin": "Zhè shì wǒ de jiātíng zhàopiàn.",
+          "es": "Esta es una foto de mi familia."
+        },
+        {
+          "zh": [
+            "他们",
+            "是",
+            "一",
+            "个",
+            "快乐",
+            "的",
+            "家庭",
+            "。"
+          ],
+          "pinyin": "Tāmen shì yí gè kuàilè de jiātíng.",
+          "es": "Son una familia feliz."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 2,
+          "distractors": [
+            "婚姻",
+            "祖先"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "他",
+            "电影"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "grande",
+            "casa"
+          ]
+        }
+      ]
+    },
+    "laoye": {
+      "note": "«Abuelo materno»: el padre de la madre. Es la palabra del norte de China; en el sur se dice 外公. El abuelo paterno es 爷爷. Como 爷爷, sílaba repetida y la segunda átona: lǎoye.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "姥爷",
+            "是",
+            "我",
+            "妈妈",
+            "的",
+            "爸爸",
+            "。"
+          ],
+          "pinyin": "Wǒ lǎoye shì wǒ māma de bàba.",
+          "es": "Mi abuelo materno es el padre de mi madre."
+        },
+        {
+          "zh": [
+            "姥爷",
+            "常常",
+            "开车",
+            "来",
+            "我",
+            "家",
+            "。"
+          ],
+          "pinyin": "Lǎoye chángcháng kāichē lái wǒ jiā.",
+          "es": "El abuelo materno viene a menudo en coche a mi casa."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "爷爷",
+            "叔叔"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "去",
+            "爷爷"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "¿Quién es tu 姥爷?",
+          "options": [
+            "El padre de tu madre",
+            "El padre de tu padre",
+            "El hermano de tu madre"
+          ],
+          "answer": "El padre de tu madre",
+          "explanation": "姥爷 es el abuelo materno; el padre del padre es 爷爷 y el hermano de la madre, 舅舅."
+        }
+      ]
+    },
+    "laolao": {
+      "note": "«Abuela materna»: la madre de la madre (en el sur, 外婆). La abuela paterna es 奶奶. 姥 lleva el radical 女 (mujer) y 老 (mayor). La segunda sílaba es átona: lǎolao.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "姥姥",
+            "很",
+            "喜欢",
+            "吃",
+            "包子",
+            "。"
+          ],
+          "pinyin": "Wǒ lǎolao hěn xǐhuan chī bāozi.",
+          "es": "A mi abuela materna le gustan mucho los bollos."
+        },
+        {
+          "zh": [
+            "姥姥",
+            "，",
+            "您",
+            "去",
+            "哪里",
+            "？"
+          ],
+          "pinyin": "Lǎolao, nín qù nǎlǐ?",
+          "es": "Abuela, ¿adónde vas?"
+        },
+        {
+          "zh": [
+            "我",
+            "姥姥",
+            "和",
+            "姥爷",
+            "住",
+            "在",
+            "马德里",
+            "。"
+          ],
+          "pinyin": "Wǒ lǎolao hé lǎoye zhù zài Mǎdélǐ.",
+          "es": "Mis abuelos maternos viven en Madrid."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 2,
+          "distractors": [
+            "奶奶",
+            "姑姑"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "abuelo",
+            "paterna"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "姥姥",
+              "，",
+              "您",
+              "去",
+              "哪里",
+              "？"
+            ],
+            "pinyin": "Lǎolao, nín qù nǎlǐ?",
+            "es": "Abuela, ¿adónde vas?"
+          },
+          "answer": {
+            "zh": [
+              "我",
+              "去",
+              "买",
+              "水果",
+              "。"
+            ],
+            "pinyin": "Wǒ qù mǎi shuǐguǒ.",
+            "es": "Voy a comprar fruta."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "八",
+                "十",
+                "岁",
+                "了",
+                "。"
+              ],
+              "pinyin": "Wǒ bāshí suì le.",
+              "es": "Tengo ochenta años."
+            },
+            {
+              "zh": [
+                "她",
+                "是",
+                "我",
+                "妈妈",
+                "。"
+              ],
+              "pinyin": "Tā shì wǒ māma.",
+              "es": "Es mi madre."
+            }
+          ]
+        }
+      ]
+    },
+    "bobo": {
+      "note": "«Tío»: el hermano MAYOR del padre (伯 es «el mayor de los hermanos»). El hermano menor del padre es 叔叔 y el de la madre, 舅舅. También se llama 伯伯, con respeto, a un hombre mayor que tu padre. La segunda sílaba es átona: bóbo.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "爸爸",
+            "的",
+            "哥哥",
+            "是",
+            "我",
+            "伯伯",
+            "。"
+          ],
+          "pinyin": "Wǒ bàba de gēge shì wǒ bóbo.",
+          "es": "El hermano mayor de mi padre es mi tío."
+        },
+        {
+          "zh": [
+            "我",
+            "伯伯",
+            "六",
+            "十",
+            "岁",
+            "了",
+            "，",
+            "还",
+            "在",
+            "工作",
+            "。"
+          ],
+          "pinyin": "Wǒ bóbo liùshí suì le, hái zài gōngzuò.",
+          "es": "Mi tío tiene sesenta años y todavía trabaja."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "叔叔",
+            "舅舅"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "setenta",
+            "ya"
+          ],
+          "accept": [
+            "Mi tío tiene sesenta años y trabaja todavía."
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "¿Quién es tu 伯伯?",
+          "options": [
+            "El hermano mayor de tu padre",
+            "El hermano menor de tu padre",
+            "El hermano de tu madre"
+          ],
+          "answer": "El hermano mayor de tu padre",
+          "explanation": "伯伯 es el hermano mayor del padre; el menor es 叔叔 y el hermano de la madre, 舅舅."
+        }
+      ]
+    },
+    "shushu": {
+      "note": "«Tío»: el hermano MENOR del padre (el mayor es 伯伯). Los niños llaman 叔叔 a cualquier hombre de la edad de sus padres, como «señor», y 阿姨 a cualquier mujer. La segunda sílaba es átona: shūshu.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "叔叔",
+            "是",
+            "我",
+            "爸爸",
+            "的",
+            "弟弟",
+            "。"
+          ],
+          "pinyin": "Wǒ shūshu shì wǒ bàba de dìdi.",
+          "es": "Mi tío es el hermano menor de mi padre."
+        },
+        {
+          "zh": [
+            "叔叔",
+            "，",
+            "您",
+            "叫",
+            "什么",
+            "名字",
+            "？"
+          ],
+          "pinyin": "Shūshu, nín jiào shénme míngzi?",
+          "es": "Señor, ¿cómo se llama usted?"
+        },
+        {
+          "zh": [
+            "我",
+            "叔叔",
+            "有",
+            "一",
+            "只",
+            "狗",
+            "。"
+          ],
+          "pinyin": "Wǒ shūshu yǒu yì zhī gǒu.",
+          "es": "Mi tío tiene un perro."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "伯伯",
+            "姑姑"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "猫",
+            "两"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "叔叔",
+              "，",
+              "您",
+              "叫",
+              "什么",
+              "名字",
+              "？"
+            ],
+            "pinyin": "Shūshu, nín jiào shénme míngzi?",
+            "es": "Señor, ¿cómo se llama usted?"
+          },
+          "answer": {
+            "zh": [
+              "我",
+              "叫",
+              "Luis",
+              "。"
+            ],
+            "pinyin": "Wǒ jiào Luis.",
+            "es": "Me llamo Luis."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "有",
+                "一",
+                "只",
+                "狗",
+                "。"
+              ],
+              "pinyin": "Wǒ yǒu yì zhī gǒu.",
+              "es": "Tengo un perro."
+            },
+            {
+              "zh": [
+                "我",
+                "六",
+                "十",
+                "岁",
+                "。"
+              ],
+              "pinyin": "Wǒ liùshí suì.",
+              "es": "Tengo sesenta años."
+            }
+          ]
+        }
+      ]
+    },
+    "gugu": {
+      "note": "«Tía»: la hermana del padre, mayor o menor. La hermana de la madre es 阿姨. Sílaba repetida y la segunda átona: gūgu.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "姑姑",
+            "住",
+            "在",
+            "法国",
+            "。"
+          ],
+          "pinyin": "Wǒ gūgu zhù zài Fǎguó.",
+          "es": "Mi tía paterna vive en Francia."
+        },
+        {
+          "zh": [
+            "我",
+            "爸爸",
+            "有",
+            "两",
+            "个",
+            "姐妹",
+            "，",
+            "她们",
+            "是",
+            "我",
+            "的",
+            "姑姑",
+            "。"
+          ],
+          "pinyin": "Wǒ bàba yǒu liǎng gè jiěmèi, tāmen shì wǒ de gūgu.",
+          "es": "Mi padre tiene dos hermanas: son mis tías."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "阿姨",
+            "叔叔"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "法国人",
+            "去"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "¿Quién es tu 姑姑?",
+          "options": [
+            "La hermana de tu padre",
+            "La hermana de tu madre",
+            "La madre de tu madre"
+          ],
+          "answer": "La hermana de tu padre",
+          "explanation": "姑姑 es la tía paterna; la hermana de la madre es 阿姨 y la madre de la madre, 姥姥."
+        }
+      ]
+    },
+    "ba-padre": {
+      "note": "Forma corta y coloquial de 爸爸: es como se llama al padre en casa (爸！) y como se habla de él (我爸). Con 妈 forma 爸妈, «papá y mamá».",
+      "examples": [
+        {
+          "zh": [
+            "爸",
+            "，",
+            "你",
+            "去",
+            "哪里",
+            "？"
+          ],
+          "pinyin": "Bà, nǐ qù nǎlǐ?",
+          "es": "Papá, ¿adónde vas?"
+        },
+        {
+          "zh": [
+            "我",
+            "爸",
+            "今年",
+            "五",
+            "十",
+            "岁",
+            "。"
+          ],
+          "pinyin": "Wǒ bà jīnnián wǔshí suì.",
+          "es": "Mi padre cumple cincuenta años este año."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "妈",
+            "哥哥"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "mamá",
+            "vienes"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "爸",
+              "，",
+              "你",
+              "去",
+              "哪里",
+              "？"
+            ],
+            "pinyin": "Bà, nǐ qù nǎlǐ?",
+            "es": "Papá, ¿adónde vas?"
+          },
+          "answer": {
+            "zh": [
+              "我",
+              "去",
+              "公司",
+              "。"
+            ],
+            "pinyin": "Wǒ qù gōngsī.",
+            "es": "Voy a la empresa."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "爸",
+                "是",
+                "老师",
+                "。"
+              ],
+              "pinyin": "Wǒ bà shì lǎoshī.",
+              "es": "Mi padre es profesor."
+            },
+            {
+              "zh": [
+                "我",
+                "有",
+                "两",
+                "个",
+                "孩子",
+                "。"
+              ],
+              "pinyin": "Wǒ yǒu liǎng gè háizi.",
+              "es": "Tengo dos hijos."
+            }
+          ]
+        }
+      ]
+    },
+    "ma-madre": {
+      "note": "Forma corta y coloquial de 妈妈 (mā, primer tono). No la confundas con la partícula de pregunta 吗 (ma, átona): las dos llevan 马 (caballo), que da el sonido, pero 妈 tiene el radical 女 (mujer) y 吗, 口 (boca).",
+      "examples": [
+        {
+          "zh": [
+            "妈",
+            "，",
+            "我",
+            "想",
+            "吃",
+            "巧克力",
+            "！"
+          ],
+          "pinyin": "Mā, wǒ xiǎng chī qiǎokèlì!",
+          "es": "¡Mamá, quiero chocolate!"
+        },
+        {
+          "zh": [
+            "我",
+            "妈",
+            "很",
+            "喜欢",
+            "看",
+            "电影",
+            "。"
+          ],
+          "pinyin": "Wǒ mā hěn xǐhuan kàn diànyǐng.",
+          "es": "A mi madre le gusta mucho ver películas."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "吗",
+            "爸"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "吗",
+            "书包"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "¿Cuál es «mamá»?",
+          "options": [
+            "妈",
+            "吗",
+            "爸"
+          ],
+          "answer": "妈",
+          "explanation": "妈 (mā) lleva el radical 女, «mujer»; 吗 (ma) lleva 口, «boca», y es la partícula de pregunta; 爸 es «papá»."
+        }
+      ]
+    },
+    "jiujiu": {
+      "note": "«Tío»: el hermano de la madre, mayor o menor (los hermanos del padre son 伯伯 y 叔叔). La segunda sílaba es átona: jiùjiu.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "妈妈",
+            "有",
+            "一",
+            "个",
+            "弟弟",
+            "，",
+            "他",
+            "是",
+            "我",
+            "舅舅",
+            "。"
+          ],
+          "pinyin": "Wǒ māma yǒu yí gè dìdi, tā shì wǒ jiùjiu.",
+          "es": "Mi madre tiene un hermano menor: es mi tío."
+        },
+        {
+          "zh": [
+            "我",
+            "舅舅",
+            "在",
+            "英国",
+            "工作",
+            "。"
+          ],
+          "pinyin": "Wǒ jiùjiu zài Yīngguó gōngzuò.",
+          "es": "Mi tío trabaja en Inglaterra."
+        },
+        {
+          "zh": [
+            "明天",
+            "我",
+            "去",
+            "舅舅",
+            "家",
+            "玩",
+            "。"
+          ],
+          "pinyin": "Míngtiān wǒ qù jiùjiu jiā wán.",
+          "es": "Mañana voy a jugar a casa de mi tío."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "叔叔",
+            "伯伯"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "来",
+            "姑姑"
+          ],
+          "accept": [
+            "我明天去舅舅家玩。"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "Francia",
+            "tía"
+          ]
+        }
+      ]
+    },
+    "ayi": {
+      "note": "«Tía»: la hermana de la madre. Como 叔叔, los niños llaman 阿姨 a cualquier mujer de la edad de sus padres (como «señora»), y también se llama así a la niñera o a la asistenta. 阿 (ā) es un prefijo cariñoso.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "阿姨",
+            "是",
+            "我",
+            "妈妈",
+            "的",
+            "姐姐",
+            "。"
+          ],
+          "pinyin": "Wǒ āyí shì wǒ māma de jiějie.",
+          "es": "Mi tía es la hermana mayor de mi madre."
+        },
+        {
+          "zh": [
+            "阿姨",
+            "，",
+            "您",
+            "卖",
+            "包子",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Āyí, nín mài bāozi ma?",
+          "es": "Señora, ¿vende bollos?"
+        },
+        {
+          "zh": [
+            "我",
+            "阿姨",
+            "没有",
+            "孩子",
+            "。"
+          ],
+          "pinyin": "Wǒ āyí méiyǒu háizi.",
+          "es": "Mi tía no tiene hijos."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "姑姑",
+            "舅舅"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "阿姨",
+              "，",
+              "您",
+              "卖",
+              "包子",
+              "吗",
+              "？"
+            ],
+            "pinyin": "Āyí, nín mài bāozi ma?",
+            "es": "Señora, ¿vende bollos?"
+          },
+          "answer": {
+            "zh": [
+              "卖",
+              "，",
+              "你",
+              "要",
+              "几",
+              "个",
+              "？"
+            ],
+            "pinyin": "Mài, nǐ yào jǐ gè?",
+            "es": "Sí, ¿cuántos quieres?"
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "是",
+                "老师",
+                "。"
+              ],
+              "pinyin": "Wǒ shì lǎoshī.",
+              "es": "Soy profesora."
+            },
+            {
+              "zh": [
+                "我",
+                "叫",
+                "Ana",
+                "。"
+              ],
+              "pinyin": "Wǒ jiào Ana.",
+              "es": "Me llamo Ana."
+            }
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "zh-es",
+          "distractors": [
+            "hijas",
+            "tío"
+          ]
+        }
+      ]
+    },
+    "tangjiemei": {
+      "note": "Primas por parte de padre: las hijas de 伯伯 o 叔叔, que llevan tu apellido (堂 es «salón», el de los antepasados de tu apellido). Para una sola se dice 堂姐 (mayor que tú) o 堂妹 (menor). Las demás primas son 表姐妹.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "有",
+            "三",
+            "个",
+            "堂姐妹",
+            "。"
+          ],
+          "pinyin": "Wǒ yǒu sān gè tángjiěmèi.",
+          "es": "Tengo tres primas por parte de padre."
+        },
+        {
+          "zh": [
+            "叔叔",
+            "的",
+            "两",
+            "个",
+            "女儿",
+            "是",
+            "我",
+            "的",
+            "堂姐妹",
+            "。"
+          ],
+          "pinyin": "Shūshu de liǎng gè nǚ'ér shì wǒ de tángjiěmèi.",
+          "es": "Las dos hijas de mi tío son mis primas."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "表姐妹",
+            "姐妹"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "表姐妹",
+            "两"
+          ]
+        }
+      ]
+    },
+    "tangxiongdi": {
+      "note": "Primos por parte de padre: los hijos de 伯伯 o 叔叔, que llevan tu apellido. Para uno solo se dice 堂哥 (mayor que tú) o 堂弟 (menor). Los demás primos son 表兄弟.",
+      "examples": [
+        {
+          "zh": [
+            "他们",
+            "是",
+            "堂兄弟",
+            "。"
+          ],
+          "pinyin": "Tāmen shì tángxiōngdì.",
+          "es": "Son primos por parte de padre."
+        },
+        {
+          "zh": [
+            "伯伯",
+            "的",
+            "儿子",
+            "是",
+            "我",
+            "的",
+            "堂兄弟",
+            "。"
+          ],
+          "pinyin": "Bóbo de érzi shì wǒ de tángxiōngdì.",
+          "es": "El hijo de mi tío es mi primo."
+        },
+        {
+          "zh": [
+            "我",
+            "的",
+            "堂兄弟",
+            "都",
+            "住",
+            "在",
+            "中国",
+            "。"
+          ],
+          "pinyin": "Wǒ de tángxiōngdì dōu zhù zài Zhōngguó.",
+          "es": "Todos mis primos por parte de padre viven en China."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "表兄弟",
+            "兄弟"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "zh-es",
+          "distractors": [
+            "madre",
+            "España"
+          ],
+          "accept": [
+            "Mis primos por parte de padre viven todos en China."
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "表兄弟",
+            "我们"
+          ]
+        }
+      ]
+    },
+    "biaoxiongdi": {
+      "note": "Primos por parte de madre: los hijos de 舅舅 o 阿姨. Ojo: los hijos de 姑姑, la hermana del padre, también son 表, porque no llevan tu apellido; 堂 es solo para los hijos de los hermanos varones del padre. Para uno solo, 表哥 (mayor que tú) o 表弟 (menor).",
+      "examples": [
+        {
+          "zh": [
+            "舅舅",
+            "的",
+            "儿子",
+            "是",
+            "我",
+            "的",
+            "表兄弟",
+            "。"
+          ],
+          "pinyin": "Jiùjiu de érzi shì wǒ de biǎoxiōngdì.",
+          "es": "El hijo de mi tío es mi primo."
+        },
+        {
+          "zh": [
+            "我",
+            "常常",
+            "和",
+            "表兄弟",
+            "去看电影",
+            "。"
+          ],
+          "pinyin": "Wǒ chángcháng hé biǎoxiōngdì qù kàn diànyǐng.",
+          "es": "Voy a menudo al cine con mis primos por parte de madre."
+        },
+        {
+          "zh": [
+            "你",
+            "有",
+            "几",
+            "个",
+            "表兄弟",
+            "？"
+          ],
+          "pinyin": "Nǐ yǒu jǐ gè biǎoxiōngdì?",
+          "es": "¿Cuántos primos tienes por parte de madre?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "堂兄弟",
+            "兄弟"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "堂兄弟",
+            "不"
+          ],
+          "accept": [
+            "我和表兄弟常常去看电影。"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "你",
+              "有",
+              "几",
+              "个",
+              "表兄弟",
+              "？"
+            ],
+            "pinyin": "Nǐ yǒu jǐ gè biǎoxiōngdì?",
+            "es": "¿Cuántos primos tienes por parte de madre?"
+          },
+          "answer": {
+            "zh": [
+              "我",
+              "有",
+              "两",
+              "个",
+              "。"
+            ],
+            "pinyin": "Wǒ yǒu liǎng gè.",
+            "es": "Tengo dos."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "是",
+                "你",
+                "的",
+                "表兄弟",
+                "。"
+              ],
+              "pinyin": "Wǒ shì nǐ de biǎoxiōngdì.",
+              "es": "Soy tu primo."
+            },
+            {
+              "zh": [
+                "他",
+                "十",
+                "岁",
+                "。"
+              ],
+              "pinyin": "Tā shí suì.",
+              "es": "Tiene diez años."
+            }
+          ]
+        }
+      ]
+    },
+    "biaojiemei": {
+      "note": "Primas por parte de madre: las hijas de 舅舅 o 阿姨 (y también las de 姑姑, que no llevan tu apellido). Para una sola, 表姐 (mayor que tú) o 表妹 (menor). Las hijas de 伯伯 y 叔叔 son 堂姐妹.",
+      "examples": [
+        {
+          "zh": [
+            "阿姨",
+            "的",
+            "女儿",
+            "是",
+            "我",
+            "的",
+            "表姐妹",
+            "。"
+          ],
+          "pinyin": "Āyí de nǚ'ér shì wǒ de biǎojiěmèi.",
+          "es": "La hija de mi tía es mi prima."
+        },
+        {
+          "zh": [
+            "我",
+            "的",
+            "两",
+            "个",
+            "表姐妹",
+            "都",
+            "是",
+            "大学生",
+            "。"
+          ],
+          "pinyin": "Wǒ de liǎng gè biǎojiěmèi dōu shì dàxuéshēng.",
+          "es": "Mis dos primas por parte de madre son estudiantes universitarias."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "堂姐妹",
+            "姐妹"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "padre",
+            "tres"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "Las hijas de tu 姑姑 (la hermana de tu padre) son tus…",
+          "options": [
+            "表姐妹",
+            "堂姐妹",
+            "姐妹"
+          ],
+          "answer": "表姐妹",
+          "explanation": "堂 es solo para los hijos de los hermanos varones del padre (伯伯 y 叔叔), que llevan tu apellido; los demás primos, también los hijos de 姑姑, son 表."
+        }
+      ]
+    },
+    "zhizi": {
+      "note": "«Sobrino»: el hijo de tu hermano (el de tu hermana es 外甥). 侄 lleva el radical 亻 (persona). La segunda sílaba es átona: zhízi.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "哥哥",
+            "的",
+            "儿子",
+            "是",
+            "我",
+            "的",
+            "侄子",
+            "。"
+          ],
+          "pinyin": "Wǒ gēge de érzi shì wǒ de zhízi.",
+          "es": "El hijo de mi hermano mayor es mi sobrino."
+        },
+        {
+          "zh": [
+            "我",
+            "侄子",
+            "六",
+            "岁",
+            "了",
+            "，",
+            "是",
+            "小学生",
+            "。"
+          ],
+          "pinyin": "Wǒ zhízi liù suì le, shì xiǎoxuéshēng.",
+          "es": "Mi sobrino ya tiene seis años y va a primaria."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "外甥",
+            "孙子"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "七",
+            "大学生"
+          ]
+        }
+      ]
+    },
+    "zhinv": {
+      "note": "«Sobrina»: la hija de tu hermano (la de tu hermana es 外甥女). Es 侄 + 女 (mujer), como 女儿.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "弟弟",
+            "有",
+            "一",
+            "个",
+            "女儿",
+            "，",
+            "她",
+            "是",
+            "我",
+            "的",
+            "侄女",
+            "。"
+          ],
+          "pinyin": "Wǒ dìdi yǒu yí gè nǚ'ér, tā shì wǒ de zhínǚ.",
+          "es": "Mi hermano menor tiene una hija: es mi sobrina."
+        },
+        {
+          "zh": [
+            "我",
+            "的",
+            "侄女",
+            "很",
+            "喜欢",
+            "唱",
+            "歌",
+            "。"
+          ],
+          "pinyin": "Wǒ de zhínǚ hěn xǐhuan chàng gē.",
+          "es": "A mi sobrina le gusta mucho cantar."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "外甥女",
+            "孙女"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "sobrino",
+            "escribir"
+          ]
+        }
+      ]
+    },
+    "sunzi": {
+      "note": "«Nieto»: el hijo de tu hijo. 孙 es 子 (niño) + 小 (pequeño). La segunda sílaba es átona: sūnzi (con tercer tono, Sūnzǐ, es Sun Tzu, el autor de «El arte de la guerra»).",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "爷爷",
+            "有",
+            "五",
+            "个",
+            "孙子",
+            "。"
+          ],
+          "pinyin": "Wǒ yéye yǒu wǔ gè sūnzi.",
+          "es": "Mi abuelo tiene cinco nietos."
+        },
+        {
+          "zh": [
+            "奶奶",
+            "很",
+            "爱",
+            "她",
+            "的",
+            "孙子",
+            "。"
+          ],
+          "pinyin": "Nǎinai hěn ài tā de sūnzi.",
+          "es": "La abuela quiere mucho a su nieto."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "儿子",
+            "侄子"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "孙女",
+            "四"
+          ]
+        }
+      ]
+    },
+    "sunnv": {
+      "note": "«Nieta»: 孙 + 女 (mujer). El nieto es 孙子.",
+      "examples": [
+        {
+          "zh": [
+            "他",
+            "有",
+            "一",
+            "个",
+            "孙女",
+            "和",
+            "两",
+            "个",
+            "孙子",
+            "。"
+          ],
+          "pinyin": "Tā yǒu yí gè sūnnǚ hé liǎng gè sūnzi.",
+          "es": "Tiene una nieta y dos nietos."
+        },
+        {
+          "zh": [
+            "您",
+            "的",
+            "孙女",
+            "几",
+            "岁",
+            "了",
+            "？"
+          ],
+          "pinyin": "Nín de sūnnǚ jǐ suì le?",
+          "es": "¿Cuántos años tiene su nieta?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "女儿",
+            "侄女"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "您",
+              "的",
+              "孙女",
+              "几",
+              "岁",
+              "了",
+              "？"
+            ],
+            "pinyin": "Nín de sūnnǚ jǐ suì le?",
+            "es": "¿Cuántos años tiene su nieta?"
+          },
+          "answer": {
+            "zh": [
+              "她",
+              "三",
+              "岁",
+              "了",
+              "。"
+            ],
+            "pinyin": "Tā sān suì le.",
+            "es": "Tiene tres años."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "她",
+                "是",
+                "我",
+                "的",
+                "孙女",
+                "。"
+              ],
+              "pinyin": "Tā shì wǒ de sūnnǚ.",
+              "es": "Es mi nieta."
+            },
+            {
+              "zh": [
+                "我",
+                "七",
+                "十",
+                "岁",
+                "了",
+                "。"
+              ],
+              "pinyin": "Wǒ qīshí suì le.",
+              "es": "Tengo setenta años."
+            }
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "hijos",
+            "tres"
+          ]
+        }
+      ]
+    },
+    "waishengnv": {
+      "note": "«Sobrina»: la hija de tu hermana (la de tu hermano es 侄女). Lleva 外 (fuera) porque es de la familia de su padre, «de fuera»: lo mismo pasa con 外甥.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "姐姐",
+            "的",
+            "女儿",
+            "是",
+            "我",
+            "的",
+            "外甥女",
+            "。"
+          ],
+          "pinyin": "Wǒ jiějie de nǚ'ér shì wǒ de wàishēngnǚ.",
+          "es": "La hija de mi hermana mayor es mi sobrina."
+        },
+        {
+          "zh": [
+            "我",
+            "外甥女",
+            "在",
+            "马德里",
+            "上学",
+            "。"
+          ],
+          "pinyin": "Wǒ wàishēngnǚ zài Mǎdélǐ shàngxué.",
+          "es": "Mi sobrina va al colegio en Madrid."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "侄女",
+            "孙女"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "外甥",
+            "工作"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "La hija de tu hermana es tu…",
+          "options": [
+            "外甥女",
+            "侄女",
+            "孙女"
+          ],
+          "answer": "外甥女",
+          "explanation": "La hija de una hermana es 外甥女; la de un hermano, 侄女; 孙女 es la nieta."
+        }
+      ]
+    },
+    "waisheng": {
+      "note": "«Sobrino»: el hijo de tu hermana (el de tu hermano es 侄子). Con 女 detrás, 外甥女, es la sobrina.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "妹妹",
+            "有",
+            "一",
+            "个",
+            "儿子",
+            "，",
+            "他",
+            "是",
+            "我",
+            "的",
+            "外甥",
+            "。"
+          ],
+          "pinyin": "Wǒ mèimei yǒu yí gè érzi, tā shì wǒ de wàishēng.",
+          "es": "Mi hermana menor tiene un hijo: es mi sobrino."
+        },
+        {
+          "zh": [
+            "我",
+            "外甥",
+            "很",
+            "喜欢",
+            "玩",
+            "手机",
+            "。"
+          ],
+          "pinyin": "Wǒ wàishēng hěn xǐhuan wán shǒujī.",
+          "es": "A mi sobrino le gusta mucho jugar con el móvil."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "侄子",
+            "儿子"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "ordenador",
+            "sobrina"
+          ]
+        }
+      ]
+    },
+    "zuxian": {
+      "note": "«Antepasados» de una familia o un pueblo. 祖 está en 祖父 y 祖母 (abuelo y abuela, formales); 先 es «antes». En China se honra a los antepasados en fiestas como Qingming (清明节).",
+      "examples": [
+        {
+          "zh": [
+            "我们",
+            "的",
+            "祖先",
+            "是",
+            "中国人",
+            "。"
+          ],
+          "pinyin": "Wǒmen de zǔxiān shì Zhōngguórén.",
+          "es": "Nuestros antepasados eran chinos."
+        },
+        {
+          "zh": [
+            "他",
+            "的",
+            "祖先",
+            "住",
+            "在",
+            "意大利",
+            "。"
+          ],
+          "pinyin": "Tā de zǔxiān zhù zài Yìdàlì.",
+          "es": "Sus antepasados vivían en Italia."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "孙子",
+            "邻居"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "法国",
+            "去"
+          ]
+        }
+      ]
+    },
+    "qinqi": {
+      "note": "«Pariente»: cualquier familiar que no vive contigo (tíos, primos…). Por Año Nuevo se visita a los parientes (走亲戚). La segunda sílaba es átona: qīnqi.",
+      "examples": [
+        {
+          "zh": [
+            "过年",
+            "时",
+            "，",
+            "我",
+            "去",
+            "看",
+            "亲戚",
+            "。"
+          ],
+          "pinyin": "Guònián shí, wǒ qù kàn qīnqi.",
+          "es": "En Año Nuevo voy a ver a mis parientes."
+        },
+        {
+          "zh": [
+            "我",
+            "在",
+            "美国",
+            "有",
+            "亲戚",
+            "。"
+          ],
+          "pinyin": "Wǒ zài Měiguó yǒu qīnqi.",
+          "es": "Tengo parientes en Estados Unidos."
+        },
+        {
+          "zh": [
+            "他",
+            "不",
+            "是",
+            "我",
+            "的",
+            "亲戚",
+            "，",
+            "是",
+            "我",
+            "的",
+            "邻居",
+            "。"
+          ],
+          "pinyin": "Tā bú shì wǒ de qīnqi, shì wǒ de línjū.",
+          "es": "No es pariente mío: es mi vecino."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 2,
+          "distractors": [
+            "同学",
+            "老师"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "China",
+            "amigos"
+          ],
+          "accept": [
+            "En Estados Unidos tengo parientes."
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "来",
+            "邻居"
+          ],
+          "accept": [
+            "我过年时去看亲戚。"
+          ]
+        }
+      ]
+    },
+    "yinqin": {
+      "note": "«Parientes políticos»: la familia que se tiene por un matrimonio (婚姻, que comparte el 姻), como los padres del marido o de la mujer. Los parientes de sangre (血统) son otra cosa.",
+      "examples": [
+        {
+          "zh": [
+            "姻亲",
+            "也",
+            "是",
+            "亲戚",
+            "。"
+          ],
+          "pinyin": "Yīnqīn yě shì qīnqi.",
+          "es": "Los parientes políticos también son parientes."
+        },
+        {
+          "zh": [
+            "我",
+            "的",
+            "姻亲",
+            "都",
+            "住",
+            "在",
+            "德国",
+            "。"
+          ],
+          "pinyin": "Wǒ de yīnqīn dōu zhù zài Déguó.",
+          "es": "Todos mis parientes políticos viven en Alemania."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "祖先",
+            "长辈"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "Francia",
+            "padres"
+          ],
+          "accept": [
+            "Mis parientes políticos viven todos en Alemania."
+          ]
+        }
+      ]
+    },
+    "zhangbei": {
+      "note": "«Los mayores» de la familia: las generaciones de por encima (padres, tíos, abuelos). Aquí 长 se lee zhǎng («mayor»), no cháng («largo»); 辈 es «generación». A los 长辈 se les habla de 您.",
+      "examples": [
+        {
+          "zh": [
+            "过年",
+            "时",
+            "，",
+            "孩子",
+            "们",
+            "去",
+            "看",
+            "长辈",
+            "。"
+          ],
+          "pinyin": "Guònián shí, háizimen qù kàn zhǎngbèi.",
+          "es": "En Año Nuevo, los niños van a ver a los mayores."
+        },
+        {
+          "zh": [
+            "我",
+            "家",
+            "的",
+            "长辈",
+            "都",
+            "住",
+            "在",
+            "乡村",
+            "。"
+          ],
+          "pinyin": "Wǒ jiā de zhǎngbèi dōu zhù zài xiāngcūn.",
+          "es": "Los mayores de mi familia viven todos en el campo."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "孩子",
+            "孙子"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "长",
+            "来"
+          ],
+          "accept": [
+            "孩子们过年时去看长辈。"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "En 长辈, 长 se lee…",
+          "options": [
+            "zhǎng",
+            "cháng",
+            "zhàng"
+          ],
+          "answer": "zhǎng",
+          "explanation": "长 tiene dos lecturas: cháng, «largo», y zhǎng, «mayor; crecer», como en 长辈."
+        }
+      ]
+    },
+    "xuetong": {
+      "note": "«Sangre, linaje»: el parentesco de sangre (血 es «sangre»). Se usa mucho para el origen: 她有中国血统 (tiene ascendencia china). Los parientes por matrimonio son 姻亲.",
+      "examples": [
+        {
+          "zh": [
+            "她",
+            "有",
+            "中国",
+            "血统",
+            "。"
+          ],
+          "pinyin": "Tā yǒu Zhōngguó xuètǒng.",
+          "es": "Tiene ascendencia china."
+        },
+        {
+          "zh": [
+            "他",
+            "爸爸",
+            "是",
+            "日本人",
+            "，",
+            "他",
+            "有",
+            "日本",
+            "血统",
+            "。"
+          ],
+          "pinyin": "Tā bàba shì Rìběnrén, tā yǒu Rìběn xuètǒng.",
+          "es": "Su padre es japonés: tiene ascendencia japonesa."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "关系",
+            "名字"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "中国",
+            "没有"
+          ]
+        }
+      ]
+    },
+    "jiehun": {
+      "note": "«Casarse». No lleva complemento detrás: «casarse con alguien» es 和 (o 跟) + persona + 结婚 (我和她结婚了), nunca 结婚她. Con 了, 结婚了 es «estar casado»; el matrimonio (el sustantivo) es 婚姻.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "姐姐",
+            "结婚",
+            "了",
+            "。"
+          ],
+          "pinyin": "Wǒ jiějie jiéhūn le.",
+          "es": "Mi hermana mayor se ha casado."
+        },
+        {
+          "zh": [
+            "你",
+            "结婚",
+            "了",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Nǐ jiéhūn le ma?",
+          "es": "¿Estás casado?"
+        },
+        {
+          "zh": [
+            "他们",
+            "明年",
+            "结婚",
+            "。"
+          ],
+          "pinyin": "Tāmen míngnián jiéhūn.",
+          "es": "Se casan el año que viene."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "婚姻",
+            "关系"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "你",
+              "结婚",
+              "了",
+              "吗",
+              "？"
+            ],
+            "pinyin": "Nǐ jiéhūn le ma?",
+            "es": "¿Estás casado?"
+          },
+          "answer": {
+            "zh": [
+              "还",
+              "没有",
+              "。"
+            ],
+            "pinyin": "Hái méiyǒu.",
+            "es": "Todavía no."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "叫",
+                "Pedro",
+                "。"
+              ],
+              "pinyin": "Wǒ jiào Pedro.",
+              "es": "Me llamo Pedro."
+            },
+            {
+              "zh": [
+                "我",
+                "住",
+                "在",
+                "伦敦",
+                "。"
+              ],
+              "pinyin": "Wǒ zhù zài Lúndūn.",
+              "es": "Vivo en Londres."
+            }
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "去年",
+            "婚姻"
+          ],
+          "accept": [
+            "明年他们结婚。"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "«Me he casado con ella» se dice…",
+          "options": [
+            "我和她结婚了。",
+            "我结婚她了。",
+            "我结婚了和她。"
+          ],
+          "answer": "我和她结婚了。",
+          "explanation": "结婚 no lleva complemento: la persona con quien te casas va delante, con 和 (o 跟)."
+        }
+      ]
+    },
+    "hunyin": {
+      "note": "«Matrimonio» (el sustantivo: la unión o la institución). El verbo «casarse» es 结婚: los dos llevan 婚 (boda).",
+      "examples": [
+        {
+          "zh": [
+            "他们",
+            "有",
+            "三",
+            "十",
+            "年",
+            "的",
+            "婚姻",
+            "。"
+          ],
+          "pinyin": "Tāmen yǒu sānshí nián de hūnyīn.",
+          "es": "Llevan treinta años de matrimonio."
+        },
+        {
+          "zh": [
+            "婚姻",
+            "是",
+            "两",
+            "个",
+            "家庭",
+            "的",
+            "事",
+            "。"
+          ],
+          "pinyin": "Hūnyīn shì liǎng gè jiātíng de shì.",
+          "es": "El matrimonio es cosa de dos familias."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "结婚",
+            "家庭"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "tres",
+            "amigos"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "«El matrimonio» y «casarse» son…",
+          "options": [
+            "婚姻 y 结婚",
+            "结婚 y 婚姻",
+            "婚姻 y 关系"
+          ],
+          "answer": "婚姻 y 结婚",
+          "explanation": "婚姻 es el sustantivo (el matrimonio) y 结婚, el verbo (casarse); 关系 es «relación»."
+        }
+      ]
+    },
+    "guanxi": {
+      "note": "«Relación» entre personas o cosas: 你和他是什么关系？ (¿qué relación tienes con él?). 和…没有关系 es «no tener nada que ver con…», y 没关系, «no pasa nada» (como 没事). Los 关系 son también los contactos que abren puertas en China.",
+      "examples": [
+        {
+          "zh": [
+            "你",
+            "和",
+            "他",
+            "是",
+            "什么",
+            "关系",
+            "？"
+          ],
+          "pinyin": "Nǐ hé tā shì shénme guānxì?",
+          "es": "¿Qué relación tienes con él?"
+        },
+        {
+          "zh": [
+            "这个",
+            "问题",
+            "和",
+            "你",
+            "没有",
+            "关系",
+            "。"
+          ],
+          "pinyin": "Zhège wèntí hé nǐ méiyǒu guānxì.",
+          "es": "Esta pregunta no tiene nada que ver contigo."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "你",
+              "和",
+              "他",
+              "是",
+              "什么",
+              "关系",
+              "？"
+            ],
+            "pinyin": "Nǐ hé tā shì shénme guānxì?",
+            "es": "¿Qué relación tienes con él?"
+          },
+          "answer": {
+            "zh": [
+              "他",
+              "是",
+              "我",
+              "的",
+              "表兄弟",
+              "。"
+            ],
+            "pinyin": "Tā shì wǒ de biǎoxiōngdì.",
+            "es": "Es mi primo."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "他",
+                "叫",
+                "Luis",
+                "。"
+              ],
+              "pinyin": "Tā jiào Luis.",
+              "es": "Se llama Luis."
+            },
+            {
+              "zh": [
+                "他",
+                "二",
+                "十",
+                "岁",
+                "。"
+              ],
+              "pinyin": "Tā èrshí suì.",
+              "es": "Tiene veinte años."
+            }
+          ]
+        },
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "婚姻",
+            "意思"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "conmigo",
+            "libro"
+          ]
+        }
+      ]
+    }
+  }
+}

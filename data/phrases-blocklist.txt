@@ -204,3 +204,28 @@
 不在了。  # mal traducida («No»: es «ya no está, ha muerto»)
 过来啊。  # 过来 («venir aquí») es el verbo guò, no la partícula 过
 过来这。  # 过来 («venir aquí») es el verbo guò, no la partícula 过
+爸，爸爸。  # repetición («¡Papá!»)
+爸，老师。  # mal traducida («¡Papá! ¡Dan-dan!»)
+孩子妈。  # mal traducida («Yangqin»)
+千姑姑！  # un nombre («Chii!»)
+小姑姑。  # mal traducida («Tía Lianxing»)
+有关系。  # mal traducida («No.»: es «sí importa»)
+不，有关系。  # mal traducida («No, no está bien»: es «no, sí importa»)
+它不有关系。  # incorrecta (不有: se dice 没有关系)
+我没有关系。  # mal traducida («Estoy bien»)
+不要结婚。  # mal traducida («No lo hagas»)
+你结婚。  # incompleta («You're married» es 你结婚了)
+他快结婚了。  # mal traducida («He got married quickly»: es «se va a casar pronto»)
+结婚周年快乐。  # 周年 («aniversario») no es 周 + 年
+上个星期我们在我阿姨的家。  # 上个星期 es «la semana pasada» (上 no es «encima»)
+你的家庭有多大？  # 多大 aquí es «qué tamaño», no «qué edad»
+天啊，妈。  # 天 es aquí «cielo» (¡Dios mío!), no «día»
+上楼。  # 上 es aquí «subir» (subir la escalera), no «encima»
+几只苹果？  # las manzanas se cuentan con 个, no con 只
+这只铅笔是你的吗？  # los lápices se cuentan con 支, no con 只
+狗在叫。  # 叫 es aquí «ladrar», no «llamarse»
+狗叫了吗？  # 叫 es aquí «ladrar», no «llamarse»
+我叫了你。  # 叫 es aquí «llamar (a alguien)», no «llamarse»
+我狗是白色的。  # incorrecta («mis perros» es 我的狗)
+你的书是这本还是那本？  # 还是 («o») no es 还 (todavía) + 是
+这是猫还是狗？  # 还是 («o») no es 还 (todavía) + 是
