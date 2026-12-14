@@ -33,6 +33,8 @@ import type { Candidate, CollectContext, PhraseCollector } from "./phrases/types
 const COLLECTORS: readonly PhraseCollector[] = [tatoeba, wiktionary, mnemosyne, opensubtitles];
 /** Most phrases per lesson: enough to practise, small enough to download with the app. */
 const MAX_PER_LESSON = 400;
+/** Most phrases per word of a lesson, so that the phrases of a lesson are varied. */
+const MAX_PER_WORD = 20;
 
 const path = (p: string) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 const DATA = path("data");
@@ -91,6 +93,7 @@ candidates.push(...asCandidates(previous));
 const selection = selectPhrases(candidates, lessons, {
   blocklist: readBlocklist(DATA),
   maxPerLesson: MAX_PER_LESSON,
+  maxPerWord: MAX_PER_WORD,
 });
 const written = writePhraseFiles(DATA, selection);
 

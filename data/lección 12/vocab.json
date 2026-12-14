@@ -1,0 +1,17 @@
+[
+  { "id": "he-rio", "hanzi": "河", "pinyin": "hé", "es": "río" },
+  { "id": "hai-mar", "hanzi": "海", "pinyin": "hǎi", "es": "mar" },
+  { "id": "yang", "hanzi": "洋", "pinyin": "yáng", "es": "océano" },
+  { "id": "ren-humanidad", "hanzi": "仁", "pinyin": "rén", "es": "humanidad" },
+  { "id": "ming-brillante", "hanzi": "明", "pinyin": "míng", "es": "brillante; claro" },
+  { "id": "qing", "hanzi": "情", "pinyin": "qíng", "es": "sentimientos" },
+  { "id": "xing", "hanzi": "行", "pinyin": "xíng", "es": "caminar; vale (está bien)" },
+  { "id": "wang", "hanzi": "往", "pinyin": "wǎng", "es": "hacia" },
+  { "id": "tu", "hanzi": "徒", "pinyin": "tú", "es": "discípulo" },
+  { "id": "an", "hanzi": "安", "pinyin": "ān", "es": "paz" },
+  { "id": "shi-habitacion", "hanzi": "室", "pinyin": "shì", "es": "habitación" },
+  { "id": "shuo", "hanzi": "说", "pinyin": "shuō", "es": "decir" },
+  { "id": "ci", "hanzi": "词", "pinyin": "cí", "es": "palabra" },
+  { "id": "yu-idioma", "hanzi": "语", "pinyin": "yǔ", "es": "idioma" },
+  { "id": "xin", "hanzi": "心", "pinyin": "xīn", "es": "corazón" }
+]

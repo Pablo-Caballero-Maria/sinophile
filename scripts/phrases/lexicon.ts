@@ -38,8 +38,12 @@ const FULL_WIDTH: Record<string, string> = {
   "『": "“",
   "』": "”",
 };
-/** Fewer words is not a sentence (你好。 is just a word). */
-export const MIN_WORDS = 2;
+/**
+ * Fewer different words, or fewer characters, is a reply rather than a sentence worth practising:
+ * subtitles have thousands of 是的，行。, 我是。 and 是我。, which would fill the practice.
+ */
+export const MIN_WORDS = 3;
+export const MIN_CHARS = 6;
 /** More characters makes a flashcard hard to read. */
 export const MAX_CHARS = 24;
 
@@ -111,12 +115,18 @@ export function segment(text: string, lexicon: Lexicon): string[] | null {
   return best[chars.length];
 }
 
+/** Shorter than a sentence worth practising: fewer than MIN_WORDS different words or MIN_CHARS characters. */
+export function isTooShort(tokens: readonly string[]): boolean {
+  const words = tokens.filter((t) => !PUNCTUATION.has(t));
+  return new Set(words).size < MIN_WORDS || [...words.join("")].length < MIN_CHARS;
+}
+
 /**
- * A stammer rather than a sentence (subtitles have many): fewer than MIN_WORDS different words
- * (不，不，不), a word said twice in a row (朋友朋友) or a clause repeated (我不。我不。).
+ * A stammer rather than a sentence (subtitles have many): one word over and over (不，不，不), a
+ * word said twice in a row (朋友朋友) or a clause repeated (我不。我不。).
  */
 export function isStammer(tokens: readonly string[]): boolean {
-  if (new Set(tokens.filter((t) => !PUNCTUATION.has(t))).size < MIN_WORDS) return true;
+  if (new Set(tokens.filter((t) => !PUNCTUATION.has(t))).size < 2) return true;
   if (tokens.some((t, i) => !PUNCTUATION.has(t) && t === tokens[i + 1])) return true;
   const clauses = tokens
     .join(" ")
@@ -152,8 +162,44 @@ export function hasMisreadClassifier(tokens: readonly string[], lexicon: Lexicon
 }
 
 /**
- * The words of a sentence if it is a phrase (known words only, MIN_WORDS to MAX_CHARS, not a
- * stammer, no swearing, every classifier used as one), else null.
+ * Words that aren't the sum of the vocabulary words they are made of, so a sentence with them is
+ * split wrong: 国家 «país» (not 国 + 家), 上海, 但是 and 不过 «pero», 分手 «romper», 回事
+ * «asunto», 小说 «novela», 出卖 «traicionar», 天下 «el mundo», and 过来, with the verb guò. They are
+ * looked for in the words of the sentence, not in its text: 中国家庭 is 中国 + 家庭 and 今天下雨 is
+ * 今天 + 下雨.
+ */
+const FALSE_COMPOUNDS: ReadonlySet<string> = new Set([
+  "国家",
+  "上海",
+  "但是",
+  "不过",
+  "分手",
+  "回事",
+  "小说",
+  "出卖",
+  "天下",
+  "过来",
+]);
+
+export function hasFalseCompound(tokens: readonly string[]): boolean {
+  return tokens.some((token, i) => FALSE_COMPOUNDS.has(token + (tokens[i + 1] ?? "")));
+}
+
+/** What 点 «hora» follows: a number or 几 (三点, 几点). */
+const BEFORE_HOUR: ReadonlySet<string> = new Set("一二三四五六七八九十两几");
+
+/**
+ * 点 read as the hour where it is «un poco» (快点, 有点, 吃点什么, 来点咖啡): the hour comes after a
+ * number or 几. (一点 is both «la una» and «un poco»: those are in the blocklist.)
+ */
+export function hasMisreadHour(tokens: readonly string[]): boolean {
+  return tokens.some((token, i) => token === "点" && !BEFORE_HOUR.has(tokens[i - 1] ?? ""));
+}
+
+/**
+ * The words of a sentence if it is a phrase (known words only, not too short, MAX_CHARS at most,
+ * not a stammer, no swearing, no false compound, every classifier used as one and 点 as the hour),
+ * else null.
  */
 export function phraseTokens(text: string, lexicon: Lexicon): string[] | null {
   if (!mayMatch(text, lexicon)) return null; // first, as it rules out almost every line of a corpus
@@ -161,5 +207,7 @@ export function phraseTokens(text: string, lexicon: Lexicon): string[] | null {
   if (!clean || SWEARING.test(clean)) return null;
   if ([...clean].filter((c) => HAN.test(c)).length > MAX_CHARS) return null;
   const tokens = segment(clean, lexicon);
-  return tokens && !isStammer(tokens) && !hasMisreadClassifier(tokens, lexicon) ? tokens : null;
+  if (!tokens || isTooShort(tokens) || isStammer(tokens)) return null;
+  if (hasFalseCompound(tokens) || hasMisreadHour(tokens)) return null;
+  return hasMisreadClassifier(tokens, lexicon) ? null : tokens;
 }

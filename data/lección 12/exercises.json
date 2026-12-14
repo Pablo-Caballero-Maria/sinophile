@@ -1,0 +1,1445 @@
+{
+  "version": 1,
+  "words": {
+    "he-rio": {
+      "note": "«Río». A la izquierda, 氵: el agua (水) puesta de lado, en tres gotas; a la derecha, 可 (el de 可以), que da el sonido. Se cuenta con 条, como las cosas largas: 一条河. La orilla del río es 河边.",
+      "examples": [
+        {
+          "zh": [
+            "这",
+            "条",
+            "河",
+            "很",
+            "长",
+            "。"
+          ],
+          "pinyin": "Zhè tiáo hé hěn cháng.",
+          "es": "Este río es muy largo."
+        },
+        {
+          "zh": [
+            "我",
+            "家",
+            "门口",
+            "有",
+            "一",
+            "条",
+            "小",
+            "河",
+            "。"
+          ],
+          "pinyin": "Wǒ jiā ménkǒu yǒu yì tiáo xiǎo hé.",
+          "es": "Delante de mi casa hay un río pequeño."
+        },
+        {
+          "zh": [
+            "我们",
+            "常常",
+            "去",
+            "河",
+            "边",
+            "玩",
+            "。"
+          ],
+          "pinyin": "Wǒmen chángcháng qù hébiān wán.",
+          "es": "A menudo vamos a jugar a la orilla del río."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "海",
+            "洋"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "海",
+            "在"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "zh-es",
+          "distractors": [
+            "mar",
+            "nunca"
+          ],
+          "accept": [
+            "Vamos a menudo a jugar a la orilla del río.",
+            "A menudo vamos a la orilla del río a jugar.",
+            "Vamos a menudo a la orilla del río a jugar."
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "河, 海 y 洋 llevan a la izquierda 氵. ¿Qué significa?",
+          "options": [
+            "agua",
+            "persona",
+            "corazón"
+          ],
+          "answer": "agua",
+          "explanation": "氵 es 水 «agua» cuando va a la izquierda: tres gotas. Lo llevan muchas palabras de agua, como 河 «río», 海 «mar» y 洋 «océano»."
+        }
+      ]
+    },
+    "hai-mar": {
+      "note": "«Mar». Otra vez 氵 (agua), con 每 (měi) a la derecha, que da el sonido. 海边 es la orilla del mar: la costa o la playa, así que 去海边 es «ir a la playa». Con 洋, 海洋 es «el océano».",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "很",
+            "喜欢",
+            "海",
+            "。"
+          ],
+          "pinyin": "Wǒ hěn xǐhuan hǎi.",
+          "es": "Me gusta mucho el mar."
+        },
+        {
+          "zh": [
+            "马德里",
+            "没有",
+            "海",
+            "。"
+          ],
+          "pinyin": "Mǎdélǐ méiyǒu hǎi.",
+          "es": "Madrid no tiene mar."
+        },
+        {
+          "zh": [
+            "我们",
+            "明天",
+            "去",
+            "海",
+            "边",
+            "吧",
+            "！"
+          ],
+          "pinyin": "Wǒmen míngtiān qù hǎibiān ba!",
+          "es": "¡Mañana vamos a la playa!"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "河",
+            "洋"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "河",
+            "去年"
+          ],
+          "accept": [
+            "明天我们去海边吧！"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "río",
+            "poco"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "你",
+              "喜欢",
+              "海",
+              "吗",
+              "？"
+            ],
+            "pinyin": "Nǐ xǐhuan hǎi ma?",
+            "es": "¿Te gusta el mar?"
+          },
+          "answer": {
+            "zh": [
+              "喜欢",
+              "，",
+              "我",
+              "常常",
+              "去",
+              "海",
+              "边",
+              "。"
+            ],
+            "pinyin": "Xǐhuan, wǒ chángcháng qù hǎibiān.",
+            "es": "Sí, voy a menudo a la playa."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "家",
+                "有",
+                "五",
+                "口",
+                "人",
+                "。"
+              ],
+              "pinyin": "Wǒ jiā yǒu wǔ kǒu rén.",
+              "es": "En mi familia somos cinco."
+            },
+            {
+              "zh": [
+                "他",
+                "是",
+                "我",
+                "的",
+                "同学",
+                "。"
+              ],
+              "pinyin": "Tā shì wǒ de tóngxué.",
+              "es": "Es mi compañero de clase."
+            }
+          ]
+        }
+      ]
+    },
+    "yang": {
+      "note": "«Océano». 氵 (agua) + 羊 (yáng, «oveja»), que da el sonido. Es el mar abierto y lejano: 太平洋 es el Pacífico y 大西洋, el Atlántico. Solo casi no se usa: se dice 海洋, «el océano». Como lo que llegaba del otro lado del océano era extranjero, 洋 también es «extranjero» (洋人).",
+      "examples": [
+        {
+          "zh": [
+            "海",
+            "洋",
+            "是",
+            "蓝色",
+            "的",
+            "。"
+          ],
+          "pinyin": "Hǎiyáng shì lánsè de.",
+          "es": "El océano es azul."
+        },
+        {
+          "zh": [
+            "我",
+            "喜欢",
+            "看",
+            "海",
+            "洋",
+            "的",
+            "照片",
+            "。"
+          ],
+          "pinyin": "Wǒ xǐhuan kàn hǎiyáng de zhàopiàn.",
+          "es": "Me gusta ver fotos del océano."
+        },
+        {
+          "zh": [
+            "这",
+            "本",
+            "书",
+            "是",
+            "写",
+            "海",
+            "洋",
+            "的",
+            "。"
+          ],
+          "pinyin": "Zhè běn shū shì xiě hǎiyáng de.",
+          "es": "Este libro habla del océano."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "边",
+            "情"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "河",
+            "听"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "zh-es",
+          "distractors": [
+            "río",
+            "escribe"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "Río, mar y océano: ¿cuál es el océano?",
+          "options": [
+            "洋",
+            "海",
+            "河"
+          ],
+          "answer": "洋",
+          "explanation": "洋 es el océano, el mar abierto (太平洋, el Pacífico); 海 es el mar, más cerca de la costa, y 河, el río. Juntos, 海洋 es «el océano»."
+        }
+      ]
+    },
+    "ren-humanidad": {
+      "note": "«Humanidad» como virtud: la bondad con los demás (la humanidad como «todas las personas» es 人类). Es la idea central de Confucio: 亻 (persona) + 二 (dos), lo que debe haber entre dos personas. Cuando le preguntaron qué era 仁, respondió: 爱人, «amar a los demás». Suena igual que 人: rén.",
+      "examples": [
+        {
+          "zh": [
+            "仁",
+            "是",
+            "爱",
+            "人",
+            "。"
+          ],
+          "pinyin": "Rén shì ài rén.",
+          "es": "La humanidad es amar a los demás."
+        },
+        {
+          "zh": [
+            "老师",
+            "问",
+            "我们",
+            "什么",
+            "是",
+            "仁",
+            "。"
+          ],
+          "pinyin": "Lǎoshī wèn wǒmen shénme shì rén.",
+          "es": "El profesor nos pregunta qué es la humanidad."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "人",
+            "安"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "他们",
+            "说"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "什么",
+              "是",
+              "仁",
+              "？"
+            ],
+            "pinyin": "Shénme shì rén?",
+            "es": "¿Qué es la humanidad?"
+          },
+          "answer": {
+            "zh": [
+              "仁",
+              "是",
+              "爱",
+              "人",
+              "。"
+            ],
+            "pinyin": "Rén shì ài rén.",
+            "es": "La humanidad es amar a los demás."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "是",
+                "学生",
+                "。"
+              ],
+              "pinyin": "Wǒ shì xuéshēng.",
+              "es": "Soy estudiante."
+            },
+            {
+              "zh": [
+                "他",
+                "是",
+                "我",
+                "的",
+                "老师",
+                "。"
+              ],
+              "pinyin": "Tā shì wǒ de lǎoshī.",
+              "es": "Es mi profesor."
+            }
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "仁 se escribe con 亻 y 二 (dos). ¿Qué es 亻?",
+          "options": [
+            "persona (人)",
+            "agua (水)",
+            "corazón (心)"
+          ],
+          "answer": "persona (人)",
+          "explanation": "亻 es 人 cuando va a la izquierda. 仁 es lo que une a dos (二) personas: la bondad, la humanidad."
+        }
+      ]
+    },
+    "ming-brillante": {
+      "note": "«Brillante; claro». El sol (日) y la luna (月) juntos: lo que más brilla. De «claro» vienen 明说 «decirlo claro» y 说明 «explicar»; de la luz del día que llega, 明天 «mañana» y 明年 «el año que viene». Es muy común en los nombres: 小明 es el «Juanito» de los libros de chino.",
+      "examples": [
+        {
+          "zh": [
+            "有",
+            "什么",
+            "事",
+            "，",
+            "你",
+            "明",
+            "说",
+            "吧",
+            "。"
+          ],
+          "pinyin": "Yǒu shénme shì, nǐ míngshuō ba.",
+          "es": "Si pasa algo, dilo claramente."
+        },
+        {
+          "zh": [
+            "老师",
+            "说",
+            "明",
+            "了",
+            "这个",
+            "词",
+            "的",
+            "意思",
+            "。"
+          ],
+          "pinyin": "Lǎoshī shuōmíng le zhège cí de yìsi.",
+          "es": "El profesor ha explicado el significado de esta palabra."
+        },
+        {
+          "zh": [
+            "小",
+            "明",
+            "是",
+            "我",
+            "的",
+            "同学",
+            "。"
+          ],
+          "pinyin": "Xiǎomíng shì wǒ de tóngxué.",
+          "es": "Xiaoming es mi compañero de clase."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "不",
+            "也"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "dice",
+            "frase"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "老师",
+            "他"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "明 junta dos caracteres. ¿Cuáles?",
+          "options": [
+            "日 (sol) y 月 (luna)",
+            "日 (sol) y 日 (sol)",
+            "月 (luna) y 目 (ojo)"
+          ],
+          "answer": "日 (sol) y 月 (luna)",
+          "explanation": "日 + 月: el sol y la luna juntos, lo más brillante."
+        }
+      ]
+    },
+    "qing": {
+      "note": "«Sentimientos». A la izquierda, 忄: el corazón (心) cuando va de lado; a la derecha, 青 (el de 青色), que da el sonido. Casi siempre va en palabras: 爱情 «el amor (de pareja)», 心情 «el estado de ánimo», 情歌 «canción de amor». También está en 事情 «asunto».",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "喜欢",
+            "看",
+            "爱",
+            "情",
+            "电影",
+            "。"
+          ],
+          "pinyin": "Wǒ xǐhuan kàn àiqíng diànyǐng.",
+          "es": "Me gusta ver películas de amor."
+        },
+        {
+          "zh": [
+            "今天",
+            "下雨",
+            "，",
+            "我",
+            "没有",
+            "心",
+            "情",
+            "出门",
+            "。"
+          ],
+          "pinyin": "Jīntiān xiàyǔ, wǒ méiyǒu xīnqíng chūmén.",
+          "es": "Hoy llueve y no tengo ganas de salir."
+        },
+        {
+          "zh": [
+            "她",
+            "常常",
+            "唱",
+            "情",
+            "歌",
+            "。"
+          ],
+          "pinyin": "Tā chángcháng chàng qínggē.",
+          "es": "A menudo canta canciones de amor."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "心",
+            "人"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "有",
+            "安"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "zh-es",
+          "distractors": [
+            "película",
+            "nunca"
+          ],
+          "accept": [
+            "Canta a menudo canciones de amor."
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "La parte izquierda de 情, 忄, es…",
+          "options": [
+            "心 (corazón) de lado",
+            "人 (persona) de lado",
+            "水 (agua) de lado"
+          ],
+          "answer": "心 (corazón) de lado",
+          "explanation": "忄 es 心 cuando va a la izquierda: los sentimientos están en el corazón."
+        }
+      ]
+    },
+    "xing": {
+      "note": "«Caminar»: 彳 es la mitad de 行, un paso, y lo llevan palabras de ir y andar (往, 徒). Ya estaba en 自行车, el vehículo que «camina solo»; 行人 es el peatón. Pero solo, en la conversación, 行 es sobre todo «vale, está bien»: 行吗？ «¿vale?», 行！ «¡vale!», 不行 «no puede ser». En 银行 «banco» se lee háng.",
+      "examples": [
+        {
+          "zh": [
+            "这",
+            "条",
+            "路",
+            "上",
+            "没有",
+            "行",
+            "人",
+            "。"
+          ],
+          "pinyin": "Zhè tiáo lù shàng méiyǒu xíngrén.",
+          "es": "En esta carretera no hay peatones."
+        },
+        {
+          "zh": [
+            "我们",
+            "明天",
+            "去",
+            "，",
+            "行",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Wǒmen míngtiān qù, xíng ma?",
+          "es": "Vamos mañana, ¿vale?"
+        },
+        {
+          "zh": [
+            "今天",
+            "不",
+            "行",
+            "，",
+            "明天",
+            "行",
+            "。"
+          ],
+          "pinyin": "Jīntiān bù xíng, míngtiān xíng.",
+          "es": "Hoy no puede ser; mañana, sí."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "人",
+            "说"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "coches",
+            "hoy"
+          ],
+          "accept": [
+            "No hay peatones en esta carretera."
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "是",
+            "去"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "我们",
+              "明天",
+              "去看电影",
+              "，",
+              "行",
+              "吗",
+              "？"
+            ],
+            "pinyin": "Wǒmen míngtiān qù kàn diànyǐng, xíng ma?",
+            "es": "Mañana vamos a ver una película, ¿vale?"
+          },
+          "answer": {
+            "zh": [
+              "行",
+              "，",
+              "明天",
+              "去",
+              "吧",
+              "！"
+            ],
+            "pinyin": "Xíng, míngtiān qù ba!",
+            "es": "¡Vale, vamos mañana!"
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "是",
+                "西班牙人",
+                "。"
+              ],
+              "pinyin": "Wǒ shì Xībānyárén.",
+              "es": "Soy español."
+            },
+            {
+              "zh": [
+                "他",
+                "家",
+                "有",
+                "三",
+                "口",
+                "人",
+                "。"
+              ],
+              "pinyin": "Tā jiā yǒu sān kǒu rén.",
+              "es": "En su familia son tres."
+            }
+          ]
+        }
+      ]
+    },
+    "wang": {
+      "note": "«Hacia». 往 + el lugar va delante del verbo: 往外看 «mirar hacia fuera», 往上看 «mirar hacia arriba», 往右开 «ir hacia la derecha (conduciendo)». Lleva 彳 (caminar), como 行 y 徒.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "的",
+            "猫",
+            "常常",
+            "往",
+            "外",
+            "看",
+            "。"
+          ],
+          "pinyin": "Wǒ de māo chángcháng wǎng wài kàn.",
+          "es": "Mi gato mira a menudo hacia fuera."
+        },
+        {
+          "zh": [
+            "往",
+            "右",
+            "开",
+            "，",
+            "那里",
+            "是",
+            "我",
+            "家",
+            "。"
+          ],
+          "pinyin": "Wǎng yòu kāi, nàlǐ shì wǒ jiā.",
+          "es": "Ve hacia la derecha: allí está mi casa."
+        },
+        {
+          "zh": [
+            "往",
+            "上",
+            "看",
+            "！"
+          ],
+          "pinyin": "Wǎng shàng kàn!",
+          "es": "¡Mira hacia arriba!"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 2,
+          "distractors": [
+            "在",
+            "去"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "在",
+            "狗"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "izquierda",
+            "coche"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "«Mira hacia fuera» se dice…",
+          "options": [
+            "往外看。",
+            "看往外。",
+            "外看往。"
+          ],
+          "answer": "往外看。",
+          "explanation": "往 + el lugar va delante del verbo: 往外看, 往右开."
+        }
+      ]
+    },
+    "tu": {
+      "note": "«Discípulo»: el que sigue a un maestro. Lleva 彳 (caminar, como 行 y 往) porque al principio era «ir a pie» detrás de alguien; aún se dice 徒步 «a pie». Solo casi no se usa: el discípulo de un maestro (de kung-fu, por ejemplo) es 徒弟, y el aprendiz de un oficio, 学徒.",
+      "examples": [
+        {
+          "zh": [
+            "他",
+            "是",
+            "修",
+            "车",
+            "的",
+            "学",
+            "徒",
+            "。"
+          ],
+          "pinyin": "Tā shì xiū chē de xuétú.",
+          "es": "Es aprendiz de mecánico."
+        },
+        {
+          "zh": [
+            "那个",
+            "学",
+            "徒",
+            "今年",
+            "十",
+            "六",
+            "岁",
+            "。"
+          ],
+          "pinyin": "Nàge xuétú jīnnián shíliù suì.",
+          "es": "Ese aprendiz tiene dieciséis años."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "人",
+            "语"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "这个",
+            "年"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "coche",
+            "profesor"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "行, 往 y 徒 llevan a la izquierda 彳. ¿Qué idea da?",
+          "options": [
+            "caminar",
+            "agua",
+            "hablar"
+          ],
+          "answer": "caminar",
+          "explanation": "彳 es la mitad izquierda de 行 «caminar»: un paso. Por eso lo llevan 往 «hacia» y 徒, que al principio era «ir a pie»."
+        }
+      ]
+    },
+    "an": {
+      "note": "«Paz». Una mujer (女) bajo un techo (宀): la casa en calma. 宀 está también en 家 y en 室. Solo casi no se usa: 安心 «estar tranquilo», 不安 «intranquilo», y 天安门, la Puerta de la Paz Celestial, en Pekín.",
+      "examples": [
+        {
+          "zh": [
+            "你",
+            "在",
+            "家",
+            "，",
+            "我",
+            "很",
+            "安",
+            "心",
+            "。"
+          ],
+          "pinyin": "Nǐ zài jiā, wǒ hěn ānxīn.",
+          "es": "Si estás en casa, estoy tranquilo."
+        },
+        {
+          "zh": [
+            "他",
+            "今天",
+            "很",
+            "不",
+            "安",
+            "。"
+          ],
+          "pinyin": "Tā jīntiān hěn bù'ān.",
+          "es": "Hoy está muy intranquilo."
+        },
+        {
+          "zh": [
+            "我",
+            "想",
+            "去",
+            "天",
+            "安",
+            "门",
+            "。"
+          ],
+          "pinyin": "Wǒ xiǎng qù Tiān'ānmén.",
+          "es": "Quiero ir a Tiananmén."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "小",
+            "开"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "contento",
+            "mañana"
+          ],
+          "accept": [
+            "Está muy intranquilo hoy."
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "来",
+            "他"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "安 es una mujer (女) bajo un techo (宀). ¿Qué significa?",
+          "options": [
+            "paz",
+            "casa",
+            "madre"
+          ],
+          "answer": "paz",
+          "explanation": "Una mujer en casa: la calma. 安心 es «estar tranquilo»; la casa es 家, que lleva el mismo techo."
+        }
+      ]
+    },
+    "shi-habitacion": {
+      "note": "«Habitación». Debajo de 宀 (techo), 至 (zhì, «llegar»): el sitio bajo techo al que se llega. Solo casi no se usa, pero ya lo conoces de 教室 «aula», la habitación donde se enseña, y de 办公室 «oficina». 室外 es «fuera, al aire libre».",
+      "examples": [
+        {
+          "zh": [
+            "今天",
+            "室",
+            "外",
+            "很",
+            "冷",
+            "。"
+          ],
+          "pinyin": "Jīntiān shìwài hěn lěng.",
+          "es": "Hoy fuera hace mucho frío."
+        },
+        {
+          "zh": [
+            "我们",
+            "去",
+            "室",
+            "外",
+            "玩",
+            "吧",
+            "！"
+          ],
+          "pinyin": "Wǒmen qù shìwài wán ba!",
+          "es": "¡Vamos a jugar fuera!"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "词",
+            "安"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "calor",
+            "dentro"
+          ],
+          "accept": [
+            "Hoy hace mucho frío fuera.",
+            "Fuera hace mucho frío hoy."
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "心",
+            "说"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "¿Qué radical tienen 家, 安 y 室?",
+          "options": [
+            "宀 (techo)",
+            "女 (mujer)",
+            "氵 (agua)"
+          ],
+          "answer": "宀 (techo)",
+          "explanation": "宀 es un techo y lo llevan las cosas de la casa: 家 «casa», 室 «habitación» y 安 «paz» (una mujer bajo techo)."
+        }
+      ]
+    },
+    "shuo": {
+      "note": "«Decir». A la izquierda, 讠: 言 «palabra, hablar» en pequeño, como en 词 y 语. 说 + frase es «decir que…» (老师说明天有考试), y 说 + idioma, «hablar un idioma» (说中文).",
+      "examples": [
+        {
+          "zh": [
+            "他",
+            "说",
+            "什么",
+            "？"
+          ],
+          "pinyin": "Tā shuō shénme?",
+          "es": "¿Qué dice?"
+        },
+        {
+          "zh": [
+            "老师",
+            "说",
+            "明天",
+            "有",
+            "考试",
+            "。"
+          ],
+          "pinyin": "Lǎoshī shuō míngtiān yǒu kǎoshì.",
+          "es": "El profesor dice que mañana hay examen."
+        },
+        {
+          "zh": [
+            "我",
+            "妈妈",
+            "说",
+            "我",
+            "太",
+            "小",
+            "了",
+            "。"
+          ],
+          "pinyin": "Wǒ māma shuō wǒ tài xiǎo le.",
+          "es": "Mi madre dice que soy demasiado pequeño."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "问",
+            "叫"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "他",
+            "很"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "explica",
+            "hoy"
+          ],
+          "accept": [
+            "El profesor dice que hay examen mañana."
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "老师",
+              "说",
+              "什么",
+              "？"
+            ],
+            "pinyin": "Lǎoshī shuō shénme?",
+            "es": "¿Qué dice el profesor?"
+          },
+          "answer": {
+            "zh": [
+              "他",
+              "说",
+              "明天",
+              "有",
+              "考试",
+              "。"
+            ],
+            "pinyin": "Tā shuō míngtiān yǒu kǎoshì.",
+            "es": "Dice que mañana hay examen."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "他",
+                "是",
+                "中国人",
+                "。"
+              ],
+              "pinyin": "Tā shì Zhōngguórén.",
+              "es": "Es chino."
+            },
+            {
+              "zh": [
+                "他",
+                "四",
+                "十",
+                "岁",
+                "。"
+              ],
+              "pinyin": "Tā sìshí suì.",
+              "es": "Tiene cuarenta años."
+            }
+          ]
+        }
+      ]
+    },
+    "ci": {
+      "note": "«Palabra». 讠 (hablar) + 司 (el de 公司), que da el sonido. 字 es un carácter; 词 es una palabra, de uno o más caracteres: 朋友 es un 词 de dos 字. 词语 son «palabras, expresiones».",
+      "examples": [
+        {
+          "zh": [
+            "这个",
+            "词",
+            "是",
+            "什么",
+            "意思",
+            "？"
+          ],
+          "pinyin": "Zhège cí shì shénme yìsi?",
+          "es": "¿Qué significa esta palabra?"
+        },
+        {
+          "zh": [
+            "我",
+            "今天",
+            "学",
+            "了",
+            "十",
+            "个",
+            "词",
+            "。"
+          ],
+          "pinyin": "Wǒ jīntiān xué le shí gè cí.",
+          "es": "Hoy he aprendido diez palabras."
+        },
+        {
+          "zh": [
+            "朋友",
+            "这个",
+            "词",
+            "有",
+            "两",
+            "个",
+            "字",
+            "。"
+          ],
+          "pinyin": "Péngyou zhège cí yǒu liǎng gè zì.",
+          "es": "La palabra «amigo» tiene dos caracteres."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "字",
+            "书"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "字",
+            "两"
+          ],
+          "accept": [
+            "今天我学了十个词。"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "zh-es",
+          "distractors": [
+            "letras",
+            "tres"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "¿Qué diferencia hay entre 字 y 词?",
+          "options": [
+            "字 es un carácter; 词, una palabra de uno o más caracteres",
+            "字 es una palabra; 词, un carácter",
+            "Ninguna: significan lo mismo"
+          ],
+          "answer": "字 es un carácter; 词, una palabra de uno o más caracteres",
+          "explanation": "汉字 son los caracteres. 朋友 es un solo 词 hecho con dos 字."
+        }
+      ]
+    },
+    "yu-idioma": {
+      "note": "«Idioma». 讠 (hablar) + 吾 (wú), que da el sonido. Solo no se usa: va al final de los idiomas, como en 汉语, 英语 y 西班牙语 (y 日语, 法语, 德语…). 外语 es «idioma extranjero» y 词语, «palabras, expresiones».",
+      "examples": [
+        {
+          "zh": [
+            "你",
+            "学",
+            "什么",
+            "外",
+            "语",
+            "？"
+          ],
+          "pinyin": "Nǐ xué shénme wàiyǔ?",
+          "es": "¿Qué idioma extranjero estudias?"
+        },
+        {
+          "zh": [
+            "外",
+            "语",
+            "很",
+            "有用",
+            "。"
+          ],
+          "pinyin": "Wàiyǔ hěn yǒuyòng.",
+          "es": "Los idiomas extranjeros son muy útiles."
+        },
+        {
+          "zh": [
+            "这些",
+            "词",
+            "语",
+            "我",
+            "都",
+            "认识",
+            "。"
+          ],
+          "pinyin": "Zhèxiē cíyǔ wǒ dōu rènshi.",
+          "es": "Conozco todas estas palabras."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "国",
+            "边"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "哪",
+            "说"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "你",
+              "学",
+              "什么",
+              "外",
+              "语",
+              "？"
+            ],
+            "pinyin": "Nǐ xué shénme wàiyǔ?",
+            "es": "¿Qué idioma extranjero estudias?"
+          },
+          "answer": {
+            "zh": [
+              "我",
+              "学",
+              "英语",
+              "和",
+              "汉语",
+              "。"
+            ],
+            "pinyin": "Wǒ xué Yīngyǔ hé Hànyǔ.",
+            "es": "Estudio inglés y chino."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "二",
+                "十",
+                "岁",
+                "。"
+              ],
+              "pinyin": "Wǒ èrshí suì.",
+              "es": "Tengo veinte años."
+            },
+            {
+              "zh": [
+                "我",
+                "住",
+                "在",
+                "马德里",
+                "。"
+              ],
+              "pinyin": "Wǒ zhù zài Mǎdélǐ.",
+              "es": "Vivo en Madrid."
+            }
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "说, 词 y 语 llevan a la izquierda 讠. ¿Qué significa?",
+          "options": [
+            "hablar (言)",
+            "agua (水)",
+            "corazón (心)"
+          ],
+          "answer": "hablar (言)",
+          "explanation": "讠 es 言 «palabra, hablar» en pequeño: lo llevan las palabras del habla y de la lengua."
+        }
+      ]
+    },
+    "xin": {
+      "note": "«Corazón», y también la mente y los sentimientos. A la izquierda se escribe 忄 (情). Forma palabras muy comunes: 小心 «¡cuidado!» (el corazón pequeño, atento), 开心 «contento» (el corazón abierto), 安心 «tranquilo» y 心情 «el estado de ánimo».",
+      "examples": [
+        {
+          "zh": [
+            "下雨",
+            "了",
+            "，",
+            "开车",
+            "小",
+            "心",
+            "。"
+          ],
+          "pinyin": "Xiàyǔ le, kāichē xiǎoxīn.",
+          "es": "Está lloviendo: conduce con cuidado."
+        },
+        {
+          "zh": [
+            "我",
+            "今天",
+            "很",
+            "开",
+            "心",
+            "。"
+          ],
+          "pinyin": "Wǒ jīntiān hěn kāixīn.",
+          "es": "Hoy estoy muy contento."
+        },
+        {
+          "zh": [
+            "小",
+            "心",
+            "！",
+            "那里",
+            "有",
+            "一",
+            "只",
+            "狗",
+            "。"
+          ],
+          "pinyin": "Xiǎoxīn! Nàlǐ yǒu yì zhī gǒu.",
+          "es": "¡Cuidado! Allí hay un perro."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "情",
+            "安"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "despacio",
+            "nieva"
+          ],
+          "accept": [
+            "Conduce con cuidado: está lloviendo."
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "猫",
+            "这里"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "¿Qué significa 小心！?",
+          "options": [
+            "¡Cuidado!",
+            "¡Qué pequeño!",
+            "¡Qué contento estoy!"
+          ],
+          "answer": "¡Cuidado!",
+          "explanation": "小心 es «corazón pequeño»: atento. «Contento» es 开心, el corazón abierto."
+        }
+      ]
+    }
+  }
+}

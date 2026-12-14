@@ -249,11 +249,17 @@ hace Vercel. Más detalle en la wiki:
 [`scripts/build-phrases.ts`](scripts/build-phrases.ts) descarga cada fuente
 ([`scripts/phrases/sources/`](scripts/phrases/sources)), limpia cada frase (puntuación china, punto
 final…) y la parte en palabras del vocabulario con las menos piezas posibles (中国人 es una palabra, no
-中国 + 人): se queda con las que se pueden partir del todo, de 2 palabras y 24 caracteres como mucho.
+中国 + 人): se queda con las que se pueden partir del todo y son frases enteras, no respuestas como
+«是，我。»: al menos 3 palabras distintas y 6 caracteres (24 como mucho), sin 点 «un poco» leído como la
+hora ni palabras que no son la suma de sus partes (国家 no es 国 + 家, ni 但是, 但 + 是).
 Escribe el pinyin con el de cada `vocab.json` (y los cambios de tono de 一 y 不), guarda una sola copia de
 cada frase (con la traducción española si la hay, o la de la fuente más fiable: Tatoeba, Wiktionary,
 Mnemosyne y, al final, los subtítulos: de cada línea, su traducción más repetida, si aparece al menos 3
-veces, y nunca líneas de menos de 3 caracteres, cortadas o con acotaciones), hasta 400 por lección, y las ordena por pinyin para que cada frase nueva sea una línea nueva en el _diff_.
+veces, y nunca líneas cortadas o con acotaciones, ni traducciones de una sola palabra como «Sí.»). Para
+que sean variadas, de las que solo cambian en las personas o las partículas (你在说什么？, 他在说什么啊？)
+guarda una, y como mucho 20 por cada palabra de la lección (si no, 说 llenaría la lección 12), hasta 400
+por lección; prefiere las de unos 10 caracteres. Las ordena por pinyin para que cada frase nueva sea una
+línea nueva en el _diff_.
 
 | Fuente                                                                                                                | Qué se descarga                                               | Traducción       | Licencia               |
 | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | ---------------- | ---------------------- |

@@ -6,7 +6,7 @@ import { afterAll, describe, expect, it, vi } from "vitest";
 import type { VocabEntry } from "../../src/lib/types";
 import { cachePath, makeDownloader, NotFoundError } from "./download";
 import { asCandidates, phrasesFileText, readBlocklist, recordsOf, writePhraseFiles } from "./files";
-import { buildLexicon, phraseTokens } from "./lexicon";
+import { buildLexicon, cleanChinese, segment } from "./lexicon";
 import { bz2Lines, zipEntries, zipLines } from "./lines";
 import { mnemosyne, parseMnemosyne } from "./sources/mnemosyne";
 import {
@@ -43,7 +43,12 @@ const vocab: VocabEntry[] = ["我", "你", "是", "学生", "吗"].map((hanzi) =
   lesson: "1",
 }));
 const lexicon = buildLexicon(vocab);
-const accept = (zh: string) => phraseTokens(zh, lexicon)?.join("") ?? null;
+// Sentences of known words, whatever their length: how long a phrase must be is lexicon.ts's
+// business (phrases.test.ts), and these fixtures are made of short ones (我是学生。).
+const accept = (zh: string) => {
+  const clean = cleanChinese(zh);
+  return (clean && segment(clean, lexicon)?.join("")) || null;
+};
 
 describe("reading corpus files line by line (lines.ts)", () => {
   it("reads a .bz2 file", async () => {

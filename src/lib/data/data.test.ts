@@ -2,6 +2,8 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import hsk from "../../../data/hsk2.json";
 import { readDataDir } from "../../../scripts/data-files";
+import { hasFalseCompound, hasMisreadHour, isTooShort } from "../../../scripts/phrases/lexicon";
+import { similarityKey } from "../../../scripts/phrases/select";
 import { hskSummary } from "../hsk";
 import { normalizeLatin, splitMeanings } from "../text";
 import { suggestId, vocabLine } from "./format";
@@ -68,11 +70,24 @@ describe("data/ folder: the real phrases (npm run phrases)", () => {
     expect(new Set(texts).size).toBe(texts.length);
     for (const p of realPhrases.phrases) {
       expect(p.words.length, p.zh.join("")).toBeGreaterThanOrEqual(1);
-      expect(p.zh.filter((t) => !/^[，。！？、：；“”‘’《》（）…]$/.test(t)).length, p.zh.join("")).toBeGreaterThanOrEqual(2);
+      // Whole sentences, not replies like 是，我。: three different words and six characters or more.
+      expect(isTooShort(p.zh), p.zh.join("")).toBe(false);
+      expect(hasFalseCompound(p.zh) || hasMisreadHour(p.zh), p.zh.join("")).toBe(false);
+      expect(p.translation.match(/\p{L}+/gu)!.length, p.translation).toBeGreaterThanOrEqual(2);
       expect(p.translation).not.toMatch(/\p{Script=Han}/u);
       expect(p.source).toMatch(/^(tatoeba:\d+|wiktionary:.+|mnemosyne|opensubtitles)$/);
     }
     expect(realPhrases.phrases.filter((p) => p.lang === "es").length).toBeGreaterThan(0);
+  });
+
+  it("each lesson's phrases are varied: none is the same as another but for the persons or the particles", () => {
+    for (const lesson of real.lessons) {
+      const own = new Set(lesson.words.map((w) => w.hanzi));
+      const keys = realPhrases.phrases
+        .filter((p) => p.lesson === lesson.id)
+        .map((p) => similarityKey(p.zh.filter((t) => !/^[，。！？、：；“”‘’《》（）…]$/.test(t)), own));
+      expect(keys.length - new Set(keys).size, lesson.folder).toBe(0);
+    }
   });
 });
 
@@ -216,6 +231,26 @@ describe("words the learner asked to fix", () => {
     expect(meanings("家庭")).toEqual(meanings("家人"));
     expect(meanings("家")).toEqual(expect.arrayContaining(meanings("家庭")));
     expect(wordOf("长辈")?.pinyin).toBe("zhǎngbèi");
+  });
+
+  it("lesson 12: characters grouped by their radical, new as words, with 行 «vale» and 明 «claro»", () => {
+    const words = ["河", "海", "洋", "仁", "明", "情", "行", "往", "徒", "安", "室", "说", "词", "语", "心"];
+    expect(words.map((hanzi) => wordOf(hanzi)?.lesson)).toEqual(words.map(() => "12"));
+    // The compounds of earlier lessons (明天, 事情, 自行车, 教室, 汉语…) stay one word each.
+    expect(["明天", "事情", "自行车", "教室", "办公室", "汉语"].map((hanzi) => wordOf(hanzi)?.lesson)).toEqual(["8", "8", "5", "5", "7", "8"]);
+    const meanings = (hanzi: string) => splitMeanings(wordOf(hanzi)!.es).map(normalizeLatin);
+    // The sentences use 行 as «vale» (行吗？) and 明 as «claro» (明说), so the glosses say it too.
+    expect(meanings("行")).toEqual(["caminar", "vale"]);
+    expect(meanings("明")).toEqual(["brillante", "claro"]);
+    // 室 is not the classifier 间, and 语 is not one of the languages (中文 «chino (idioma)»).
+    const all = words.flatMap(meanings);
+    expect(new Set(all).size).toBe(all.length);
+    const others = real.entries.filter((w) => w.lesson !== "12").flatMap((w) => splitMeanings(w.es).map(normalizeLatin));
+    expect(all.filter((m) => others.includes(m))).toEqual([]);
+    // Bound characters appear inside compounds made of known words: 海 + 洋, 心 + 情, 外 + 语, 小 + 心…
+    const sentences = (id: string) => realExercises.file.words[id].examples.map((s) => s.zh.join(""));
+    expect(sentences("yang")).toContain("海洋是蓝色的。");
+    expect(sentences("xin")).toContain("我今天很开心。");
   });
 
   it("classifiers are words of their own, as in the HSK list (the nouns keep their ids)", () => {

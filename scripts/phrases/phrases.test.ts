@@ -3,14 +3,17 @@ import type { Lesson, VocabEntry } from "../../src/lib/types";
 import {
   buildLexicon,
   cleanChinese,
+  hasFalseCompound,
   hasMisreadClassifier,
+  hasMisreadHour,
   isStammer,
+  isTooShort,
   mayMatch,
   phraseTokens,
   segment,
 } from "./lexicon";
 import { phrasePinyin } from "./pinyin";
-import { selectPhrases } from "./select";
+import { selectPhrases, similarityKey } from "./select";
 import { cleanTranslation } from "./translation";
 
 const word = (hanzi: string, pinyin: string, lesson = "1", id = pinyin.replace(/\W/g, "")): VocabEntry => ({
@@ -91,8 +94,12 @@ describe("which sentences only use known words (lexicon.ts)", () => {
     expect(segment("你好。你有时。", tied)).toEqual(["你好", "。", "你", "有时", "。"]);
   });
 
-  it("keeps sentences of two words or more and not too long", () => {
-    expect(phraseTokens("我是学生", lexicon)).toEqual(["我", "是", "学生", "。"]);
+  it("keeps whole sentences: three different words and six characters or more, and not too long", () => {
+    expect(phraseTokens("我朋友是中国人", lexicon)).toEqual(["我", "朋友", "是", "中国人", "。"]);
+    // Replies are not sentences to practise: 是，我。, 我是学生。
+    expect(isTooShort(["是", "，", "我", "。"])).toBe(true);
+    expect(phraseTokens("我是学生。", lexicon)).toBeNull();
+    expect(phraseTokens("中国人，中国人，中国人。", lexicon)).toBeNull();
     expect(phraseTokens("中国人。", lexicon)).toBeNull();
     expect(phraseTokens("我是" + "学生".repeat(12), lexicon)).toBeNull();
   });
@@ -153,7 +160,7 @@ describe("which sentences only use known words (lexicon.ts)", () => {
     for (const swearing of ["他妈的！", "你他妈的是谁？", "去你妈的。", "他妈是谁？", "我的妈。"]) {
       expect(phraseTokens(swearing, family), swearing).toBeNull();
     }
-    expect(phraseTokens("你妈在中国。", family)).toEqual(["你", "妈", "在", "中国", "。"]);
+    expect(phraseTokens("你妈是中国人。", family)).toEqual(["你", "妈", "是", "中国人", "。"]);
     expect(phraseTokens("他妈妈是老师。", family)).toEqual(["他", "妈妈", "是", "老师", "。"]);
     expect(phraseTokens("我是你妈妈的学生。", family)).toEqual([
       "我",
@@ -164,6 +171,20 @@ describe("which sentences only use known words (lexicon.ts)", () => {
       "学生",
       "。",
     ]);
+  });
+
+  it("leaves out 点 «un poco» (吃点什么, 快点): the hour comes after a number or 几", () => {
+    expect(hasMisreadHour(["现在", "三", "点", "了", "。"])).toBe(false);
+    expect(hasMisreadHour(["几", "点", "了", "？"])).toBe(false);
+    expect(hasMisreadHour(["你", "想", "吃", "点", "什么", "？"])).toBe(true);
+    expect(hasMisreadHour(["快", "点", "。"])).toBe(true);
+  });
+
+  it("leaves out words that aren't the sum of their parts (国家 is not 国 + 家), looking at the words", () => {
+    expect(hasFalseCompound(["这", "是", "我", "的", "国", "家", "。"])).toBe(true);
+    expect(hasFalseCompound(["但", "是", "我", "喜欢", "她", "。"])).toBe(true);
+    expect(hasFalseCompound(["我", "是", "中国", "家庭", "的", "孩子", "。"])).toBe(false);
+    expect(hasFalseCompound(["今天", "下雨", "了", "。"])).toBe(false);
   });
 });
 
@@ -190,7 +211,7 @@ describe("the pinyin of a phrase (pinyin.ts)", () => {
 describe("translations as the sources write them (translation.ts)", () => {
   it("removes subtitle markup, a speaker's dash and stray spaces", () => {
     expect(cleanTranslation("<i>- Soy  estudiante .</i>")).toBe("Soy estudiante.");
-    expect(cleanTranslation("{\\an8}Hola")).toBe("Hola");
+    expect(cleanTranslation("{\\an8}Hola, amigo")).toBe("Hola, amigo");
     expect(cleanTranslation("`Abracadabra,' said he")).toBe("'Abracadabra,' said he");
   });
 
@@ -200,6 +221,16 @@ describe("translations as the sources write them (translation.ts)", () => {
     expect(cleanTranslation("Soy 学生")).toBeNull();
     expect(cleanTranslation(" ... ")).toBeNull();
     expect(cleanTranslation("a".repeat(200))).toBeNull();
+  });
+
+  it("rejects one-word replies (a loose subtitle), titles in capitals and garbled text", () => {
+    expect(cleanTranslation("Sí.")).toBeNull();
+    expect(cleanTranslation("¿Qué?")).toBeNull();
+    expect(cleanTranslation("Hoy no.")).toBe("Hoy no.");
+    expect(cleanTranslation("YEAH,SHEWASMYSISTER.")).toBeNull();
+    expect(cleanTranslation("Â¿DÃ³nde estÃ¡ vuestra hermana?")).toBeNull();
+    expect(cleanTranslation("¿Dónde está vuestra hermana?")).toBe("¿Dónde está vuestra hermana?");
+    expect(cleanTranslation("I'm from the USA.")).toBe("I'm from the USA.");
   });
 });
 
@@ -211,17 +242,20 @@ describe("selecting the phrases of each lesson (select.ts)", () => {
 
   it("files each phrase in the lesson of its newest word, sorted by pinyin", () => {
     const result = pick([
-      { zh: "我是学生。", en: "I'm a student.", source: "tatoeba:2" },
-      { zh: "我有一个朋友", es: "Tengo un amigo.", source: "tatoeba:3" },
-      { zh: "你是学生吗？", es: "¿Eres estudiante?", source: "tatoeba:1" },
-      { zh: "我是老师。", es: "Soy profesor.", source: "tatoeba:4" },
+      { zh: "我朋友是中国人。", en: "My friend is Chinese.", source: "tatoeba:2" },
+      { zh: "我有一个中国朋友", es: "Tengo un amigo chino.", source: "tatoeba:3" },
+      { zh: "你是中国学生吗？", es: "¿Eres estudiante chino?", source: "tatoeba:1" },
+      { zh: "我是老师的朋友。", es: "Soy amigo del profesor.", source: "tatoeba:4" },
     ]);
-    expect(result.get("lección 1")!.map((p) => p.zh.join(""))).toEqual(["你是学生吗？", "我是学生。"]);
+    expect(result.get("lección 1")!.map((p) => p.zh.join(""))).toEqual([
+      "你是中国学生吗？",
+      "我朋友是中国人。",
+    ]);
     expect(result.get("lección 2")).toEqual([
       {
-        zh: ["我", "有", "一", "个", "朋友", "。"],
-        pinyin: "Wǒ yǒu yí gè péngyou.",
-        es: "Tengo un amigo.",
+        zh: ["我", "有", "一", "个", "中国", "朋友", "。"],
+        pinyin: "Wǒ yǒu yí gè Zhōngguó péngyou.",
+        es: "Tengo un amigo chino.",
         source: "tatoeba:3",
       },
     ]);
@@ -229,19 +263,19 @@ describe("selecting the phrases of each lesson (select.ts)", () => {
 
   it("keeps one copy of a sentence: the Spanish translation, else the most trusted source's", () => {
     const [phrase] = pick([
-      { zh: "我是学生！", en: "I'm a student!", source: "tatoeba:1" },
-      { zh: "我是学生。", es: "Soy estudiante.", source: "opensubtitles" },
-      { zh: "我是学生。", en: "I am a student.", source: "wiktionary:学生" },
+      { zh: "我是中国学生！", en: "I'm a Chinese student!", source: "tatoeba:1" },
+      { zh: "我是中国学生。", es: "Soy estudiante chino.", source: "opensubtitles" },
+      { zh: "我是中国学生。", en: "I am a Chinese student.", source: "wiktionary:学生" },
     ]).get("lección 1")!;
-    expect(phrase).toMatchObject({ es: "Soy estudiante.", source: "opensubtitles" });
+    expect(phrase).toMatchObject({ es: "Soy estudiante chino.", source: "opensubtitles" });
     const [english] = pick([
-      { zh: "我是学生。", en: "I am a student.", source: "opensubtitles" },
-      { zh: "我是学生。", en: "I'm a student.", source: "tatoeba:1" },
+      { zh: "我是中国学生。", en: "I am a Chinese student.", source: "opensubtitles" },
+      { zh: "我是中国学生。", en: "I'm a Chinese student.", source: "tatoeba:1" },
     ]).get("lección 1")!;
     expect(english).toEqual({
-      zh: ["我", "是", "学生", "。"],
-      pinyin: "Wǒ shì xuéshēng.",
-      en: "I'm a student.",
+      zh: ["我", "是", "中国", "学生", "。"],
+      pinyin: "Wǒ shì Zhōngguó xuéshēng.",
+      en: "I'm a Chinese student.",
       source: "tatoeba:1",
     });
   });
@@ -249,25 +283,58 @@ describe("selecting the phrases of each lesson (select.ts)", () => {
   it("past the limit, keeps the surest pairs of a source first", () => {
     const result = pick(
       [
-        { zh: "我是学生。", es: "Soy estudiante.", source: "opensubtitles", score: 2 },
-        { zh: "你是学生。", es: "Eres estudiante.", source: "opensubtitles", score: 9 },
+        { zh: "我是中国学生。", es: "Soy estudiante chino.", source: "opensubtitles", score: 2 },
+        { zh: "你不是中国人。", es: "No eres chino.", source: "opensubtitles", score: 9 },
       ],
       { maxPerLesson: 1 },
     );
-    expect(result.get("lección 1")!.map((p) => p.es)).toEqual(["Eres estudiante."]);
+    expect(result.get("lección 1")!.map((p) => p.es)).toEqual(["No eres chino."]);
   });
 
   it("leaves out the blocklist, sentences without a usable translation and, past the limit, the least trusted", () => {
     const result = pick(
       [
-        { zh: "我是学生。", es: "Soy estudiante.", source: "opensubtitles" },
-        { zh: "你是学生。", es: "Eres estudiante.", source: "tatoeba:1" },
-        { zh: "你是中国人。", es: "Eres chino.", source: "tatoeba:2" },
-        { zh: "我是中国人。", en: "我是中国人", source: "tatoeba:3" },
+        { zh: "我是中国学生。", es: "Soy estudiante chino.", source: "opensubtitles" },
+        { zh: "你不是中国学生。", es: "No eres estudiante chino.", source: "tatoeba:1" },
+        { zh: "你朋友是中国人。", es: "Tu amigo es chino.", source: "tatoeba:2" },
+        { zh: "我朋友是中国人。", en: "我朋友是中国人", source: "tatoeba:3" },
+        { zh: "我朋友有一个。", es: "Sí.", source: "tatoeba:4" },
       ],
-      { blocklist: new Set(["你是中国人"]), maxPerLesson: 1 },
+      { blocklist: new Set(["你朋友是中国人"]), maxPerLesson: 1 },
     );
-    expect(result.get("lección 1")!.map((p) => p.es)).toEqual(["Eres estudiante."]);
+    expect(result.get("lección 1")!.map((p) => p.es)).toEqual(["No eres estudiante chino."]);
     expect(result.get("lección 2")).toEqual([]);
+  });
+
+  it("keeps one phrase of each kind: the persons and the particles of other lessons don't make it different", () => {
+    const lesson2 = new Set(["个", "有", "谁", "一月"]);
+    expect(similarityKey(["我", "有", "一", "个", "中国", "朋友"], lesson2)).toBe(
+      similarityKey(["你", "有", "一", "个", "中国", "朋友", "吗"], new Set([...lesson2, "是"])),
+    );
+    // A word of the phrase's own lesson always counts (吗 in a lesson that teaches it).
+    expect(similarityKey(["你", "有", "朋友", "吗"], new Set(["吗"]))).not.toBe(
+      similarityKey(["你", "有", "朋友"], new Set(["吗"])),
+    );
+    const result = pick([
+      { zh: "我有一个中国朋友。", es: "Tengo un amigo chino.", source: "tatoeba:1" },
+      { zh: "你有一个中国朋友吗？", es: "¿Tienes un amigo chino?", source: "tatoeba:2" },
+    ]);
+    expect(result.get("lección 2")!.map((p) => p.es)).toHaveLength(1);
+  });
+
+  it("keeps a few phrases per word of the lesson, so that one word doesn't fill it", () => {
+    const result = pick(
+      [
+        { zh: "我有一个中国朋友。", es: "Tengo un amigo chino.", source: "tatoeba:1" },
+        { zh: "你有中国朋友吗？", es: "¿Tienes amigos chinos?", source: "tatoeba:2" },
+        { zh: "谁是中国学生？", es: "¿Quién es estudiante chino?", source: "tatoeba:3" },
+      ],
+      { maxPerWord: 1 },
+    );
+    // 有 already has its phrase; 谁 doesn't.
+    expect(result.get("lección 2")!.map((p) => p.zh.join(""))).toEqual([
+      "谁是中国学生？",
+      "我有一个中国朋友。",
+    ]);
   });
 });

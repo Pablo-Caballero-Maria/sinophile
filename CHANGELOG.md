@@ -7,8 +7,25 @@ repositorio.
 
 ## [Sin publicar]
 
+### Cambiado
+
+- **Frases reales más largas y variadas**: ya no se recogen respuestas como «是，我。» o «是的，行。»: una frase
+  necesita al menos 3 palabras distintas y 6 caracteres, y una traducción de más de una palabra (fuera «Sí.»,
+  «Nada.»). De las que solo cambian en las personas o las partículas (你在说什么？, 他在说什么啊？,
+  他们说什么了？) cada lección guarda una, y como mucho 20 por cada una de sus palabras, para que 说 no llene
+  la lección 12. Se prefieren las de unos 10 caracteres. Quedan unas 1 040 frases en lugar de 3 450.
+- Las frases reales tampoco recogen 点 «un poco» leído como la hora (吃点什么, 快点), las palabras que no son la
+  suma de sus partes (国家, 上海, 但是, 不过, 分手, 回事, 小说…), ni las traducciones en mayúsculas o con la
+  codificación rota; la lista de bloqueo quita 70 más.
+
 ### Añadido
 
+- **Lección 12**: 15 caracteres agrupados por su radical (氵 河, 海, 洋; 亻 仁; 日 + 月 明; 忄 情; 彳 行, 往,
+  徒; 宀 安, 室; 讠 说, 词, 语; y 心), con notas sobre el radical, frases de ejemplo y ejercicios. Los que casi
+  nunca van solos se practican en palabras hechas con otras conocidas (海洋, 心情, 爱情, 安心, 不安, 小心, 开心,
+  室外, 外语, 词语, 学徒, 行人). 行 es «caminar; vale (está bien)» y 明 «brillante; claro», porque las frases
+  dicen 行吗？ y 明说. En sus frases reales, la lista de bloqueo quita 81 mal partidas o mal traducidas (日语,
+  外行, 不用, 说不上来…).
 - **Lección 11**: la familia, 28 palabras nuevas (家庭, 姥爷, 姥姥, 伯伯, 叔叔, 姑姑, 爸, 妈, 舅舅, 阿姨, 堂姐妹,
   堂兄弟, 表兄弟, 表姐妹, 侄子, 侄女, 孙子, 孙女, 外甥女, 外甥, 祖先, 亲戚, 姻亲, 长辈, 血统, 结婚, 婚姻 y 关系),
   con notas, frases de ejemplo y ejercicios; 我, 哥哥, 弟弟, 姐姐, 妹妹, 儿子, 女儿, 爷爷 y 奶奶 ya estaban en las

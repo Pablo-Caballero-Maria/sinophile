@@ -382,9 +382,9 @@ describe("answer checking", () => {
         if (ex.type !== "tiles") throw new Error("not tiles");
         const tokens = ex.lang === "zh" ? [ex.solution] : ex.solution.split(" ");
         expect(checkTiles(ex, tokens).correct, ex.solution).toBe(true);
-        expect(checkTiles(ex, ex.lang === "zh" ? [ex.solution.slice(1)] : tokens.slice(0, -1)).correct).toBe(
-          false,
-        );
+        // Without its first hanzi (not its first character: a phrase may open with “).
+        const short = ex.lang === "zh" ? [ex.solution.replace(/\p{Script=Han}/u, "")] : tokens.slice(0, -1);
+        expect(checkTiles(ex, short).correct, ex.solution).toBe(false);
       }
   });
 

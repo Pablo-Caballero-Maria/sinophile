@@ -2,7 +2,9 @@
  * From the sentence pairs of every source to the phrases.json of each lesson: only sentences made
  * of vocabulary words (lexicon.ts), each once (a sentence several sources have keeps one
  * translation: the Spanish one if any, else the English one, from the most trusted source), in the
- * lesson of its newest word, sorted by pinyin so that a new phrase is one new line in the diff.
+ * lesson of its newest word, varied (one of the phrases that only differ in the persons or the
+ * particles, and a few for each word), sorted by pinyin so that a new phrase is one new line in the
+ * diff.
  */
 import { parseSource, type PhraseSourceId } from "../../src/lib/phrases/sources.ts";
 import { normalizeZh } from "../../src/lib/text.ts";
@@ -35,7 +37,43 @@ export interface SelectOptions {
   blocklist?: ReadonlySet<string>;
   /** Most phrases a lesson keeps (the most trusted sources first). */
   maxPerLesson?: number;
+  /**
+   * Most phrases for each word of a lesson: a phrase is only kept if one of the lesson's words in it
+   * has fewer, so that one word (说 in 你说什么？, 他说什么？…) doesn't fill the lesson.
+   */
+  maxPerWord?: number;
 }
+
+/**
+ * Words that alone don't make two phrases different to practise. 你在说什么？, 他在说什么啊？ and
+ * 他们说什么了？ are the same phrase for the practice (说 + 什么), and so are 他不是我朋友。 and
+ * 我们不是朋友。: a lesson keeps one of them. The persons never count; 这, 那 and the particles count
+ * in their own lesson (了 and 过 in lesson 10).
+ */
+const PERSONS: ReadonlySet<string> = new Set([
+  "我",
+  "你",
+  "您",
+  "他",
+  "她",
+  "它",
+  "我们",
+  "你们",
+  "他们",
+  "她们",
+  "它们",
+]);
+const FILLERS: ReadonlySet<string> = new Set([
+  ...["这", "那", "这个", "那个", "这些", "那些"],
+  ...["的", "了", "过", "吗", "吧", "啊", "呢", "是", "在", "也", "都", "还", "很"],
+]);
+
+/** What tells a phrase apart from the others of its lesson: its other words, in any order. */
+export const similarityKey = (words: readonly string[], own: ReadonlySet<string>): string =>
+  [...new Set(words.filter((w) => !PERSONS.has(w) && (own.has(w) || !FILLERS.has(w))))].sort().join(" ");
+
+/** The length the selection prefers, in characters: a whole sentence that still fits a flashcard. */
+const IDEAL_LENGTH = 10;
 
 interface Option {
   tokens: string[];
@@ -68,7 +106,7 @@ const sortKey = (r: PhraseRecord) => `${stripTones(r.pinyin).toLowerCase()}\u000
 export function selectPhrases(
   candidates: Iterable<Candidate>,
   lessons: readonly Lesson[],
-  { blocklist = new Set(), maxPerLesson = Infinity }: SelectOptions = {},
+  { blocklist = new Set(), maxPerLesson = Infinity, maxPerWord = Infinity }: SelectOptions = {},
 ): Map<string, PhraseRecord[]> {
   const lexicon = buildLexicon(lessons.flatMap((l) => l.words));
   const lessonNumber = new Map(lessons.map((l) => [l.id, l.number]));
@@ -112,19 +150,32 @@ export function selectPhrases(
 
   return new Map(
     lessons.map((lesson) => {
-      const kept = byLesson
+      const own = new Set(lesson.words.map((w) => w.hanzi));
+      const kept: PhraseRecord[] = [];
+      const keys = new Set<string>();
+      const uses = new Map<string, number>();
+      // The most trusted sources first, then sentences of about IDEAL_LENGTH characters and, within
+      // a source, the surest pairs. A phrase like one already kept, or whose words of the lesson
+      // have all reached maxPerWord, is left out.
+      const candidates = byLesson
         .get(lesson.number)!
-        // When there are too many: the most trusted sources (and, within one, the surest pairs),
-        // then sentences of about 8 characters.
         .sort(
           (a, b) =>
             a.rank - b.rank ||
+            Math.abs(a.length - IDEAL_LENGTH) - Math.abs(b.length - IDEAL_LENGTH) ||
             b.score - a.score ||
-            Math.abs(a.length - 8) - Math.abs(b.length - 8) ||
             compare(sortKey(a.record), sortKey(b.record)),
-        )
-        .slice(0, maxPerLesson)
-        .map((p) => p.record);
+        );
+      for (const { record } of candidates) {
+        if (kept.length >= maxPerLesson) break;
+        const words = record.zh.filter((t) => !PUNCTUATION.has(t));
+        const mine = [...new Set(words.filter((w) => own.has(w)))];
+        const key = similarityKey(words, own);
+        if (keys.has(key) || mine.every((w) => (uses.get(w) ?? 0) >= maxPerWord)) continue;
+        keys.add(key);
+        for (const w of mine) uses.set(w, (uses.get(w) ?? 0) + 1);
+        kept.push(record);
+      }
       return [lesson.folder, kept.sort((a, b) => compare(sortKey(a), sortKey(b)))];
     }),
   );

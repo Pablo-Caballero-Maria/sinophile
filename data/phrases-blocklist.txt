@@ -229,3 +229,154 @@
 我狗是白色的。  # incorrecta («mis perros» es 我的狗)
 你的书是这本还是那本？  # 还是 («o») no es 还 (todavía) + 是
 这是猫还是狗？  # 还是 («o») no es 还 (todavía) + 是
+你去过上海吗？  # 上海 (Shanghái) no es 上 (encima) + 海 (mar)
+我明天要去上海。  # 上海 (Shanghái) no es 上 (encima) + 海 (mar)
+我是上海人。  # 上海 (Shanghái) no es 上 (encima) + 海 (mar)
+我们在上海认识的。  # 上海 (Shanghái) no es 上 (encima) + 海 (mar)
+不要说日语。  # 日语 («japonés») no es 日 (día) + 语
+你是日语学生吗？  # 日语 («japonés») no es 日 (día) + 语
+你说日语吗？  # 日语 («japonés») no es 日 (día) + 语
+我不说日语。  # 日语 («japonés») no es 日 (día) + 语
+我想学汉语和日语。  # 日语 («japonés») no es 日 (día) + 语
+这儿有人说日语吗？  # 日语 («japonés») no es 日 (día) + 语
+他们是外行。  # 外行 («profano») se lee wàiháng y no es 外 + 行 (caminar)
+一行同学。  # mal traducida («Ichigyou-san»)
+有家室的男人。  # 家室 («familia») y mal traducida (un título de película)
+你我太分心。  # 分心 («distraerse») no es 分 (minuto) + 心
+我在学两门外语。  # 门 es aquí el clasificador de los idiomas, no «puerta»
+我们说的是两回事。  # 两回事 («dos cosas distintas»): 回 no es «volver»
+这个还头一回听说。  # 头一回 («la primera vez») no es 头 (cabeza) + 一 + 回
+这什么都说明不了！  # 不了 se lee bù liǎo, no es la partícula 了
+说你呢？  # 你呢 aquí no es «¿y tú?» («Hablo de ti»)
+你说什么哪？  # 哪 es aquí la partícula na, no «cuál»
+但是听我说。  # 但是 («pero») no es 但 + 是 (ser)
+还是不行。  # mal traducida («O no»: 还是 es aquí «sigue sin»)
+不用你说。  # 不用 («no hace falta») no es 不 + 用 (usar)
+不用说了。  # 不用 («no hace falta») no es 不 + 用 (usar)
+还用你说。  # 用 es aquí «hacer falta», no «usar»
+还用说吗？  # 用 es aquí «hacer falta», no «usar»
+那还用说。  # 用 es aquí «hacer falta», no «usar»
+这还用说吗？  # 用 es aquí «hacer falta», no «usar»
+开心点。  # 点 es «un poco», no «hora»
+开车小心点。  # 点 es «un poco», no «hora»
+你小心点啊。  # 点 es «un poco», no «hora»
+你小心点。  # 点 es «un poco», no «hora»
+你要小心点。  # 点 es «un poco», no «hora»
+你们小心点。  # 点 es «un poco», no «hora»
+小心点啊。  # 点 es «un poco», no «hora»
+小心点。  # 点 es «un poco», no «hora»
+小心一点。  # 一点 es «un poco», no «la una»
+玩的开心点。  # 点 es «un poco», no «hora»
+说点什么吧。  # 点 es «un poco», no «hora»
+说点什么。  # 点 es «un poco», no «hora»
+他说一点英语。  # 一点 es «un poco», no «la una»
+他今天有点不开心。  # 有点 («un poco»): 点 no es «hora»
+说不上来。  # 上来 es aquí un complemento («no sabría decir»), no «encima» + «venir»
+我说不上来。  # 上来 es aquí un complemento («no sabría decir»), no «encima» + «venir»
+我也说不上来。  # 上来 es aquí un complemento («no sabría decir»), no «encima» + «venir»
+说下去。  # 下去 es aquí «seguir», no «abajo» + «ir»
+你是什么，说什么？  # frase rota
+什么是你说什么？  # frase rota
+什么是，你在说什么？  # frase rota
+这不是我在说什么。  # incorrecta (calco del inglés «that's not what I'm saying»)
+这是我在说什么。  # incorrecta (calco del inglés «that's what I'm saying»)
+要小心在那里。  # incorrecta (calco del inglés «be careful out there»)
+不行，我。  # incompleta («No, I...»)
+你听说过他。  # mal traducida («You heard him»: es «has oído hablar de él»)
+你听说过她。  # mal traducida («You heard her»: es «has oído hablar de ella»)
+说我不在。  # mal traducida («I'm not here»: es «di que no estoy»)
+我说出来了。  # mal traducida («There»)
+说英语。  # mal traducida («En inglés»: es «habla en inglés»)
+进来说。  # mal traducida («Entra»: es «entra y habla»)
+这么说吧。  # mal traducida («¿Sabes qué?»)
+不说吗？  # mal traducida («¿No?»)
+不行吗？  # mal traducida («¿No?»)
+什么都不说。  # mal traducida («Nada»)
+我说的。  # mal traducida («Yo»)
+我不说。  # mal traducida («No lo haré»)
+他说了。  # mal traducida («Sí»)
+我说了。  # mal traducida («Sí»)
+我说过。  # mal traducida («Sí»)
+听说过。  # mal traducida («Sí»)
+听说了。  # mal traducida («Sí»)
+他是什么人说什么？  # frase rota
+你在说什么哪？  # 哪 es aquí la partícula na, no «cuál»
+你的意思是说。  # incompleta («You mean»)
+你这么说自己。  # mal traducida («You said so yourself»: es «hablas así de ti»)
+在那里，我说了出来。  # calco del inglés («There, I said it»)
+我们是四个情人。  # un nombre («the Four Lovers»)
+但是要小心。  # 但是 («pero») no es 但 + 是 (ser)
+过来，听我说。  # 过来 («venir aquí») es el verbo guò, no la partícula 过
+那还用说吗？  # 用 es aquí «hacer falta», no «usar»
+你出你的心？  # frase rota («¿Estás loca?»)
+你说的那个。  # mal traducida («You said that»: es «el que has dicho»)
+她喜欢看小说。  # 小说 («novela») no es 小 + 说
+我爱看小说。  # 小说 («novela») no es 小 + 说
+那有喜欢的人吗？  # frase rota («¿No te gusta nadie?»)
+你是你自己的。  # calco del inglés («You're on your own»)
+你自己喜欢吗？  # mal traducida («¿A usted le gustó?»)
+我是我自己的男人！  # calco del inglés («I'm my own man»)
+我有你们两个。  # calco del inglés («I have you two»)
+有没有人在家吗？  # incorrecta (有没有 ya pregunta: sobra 吗)
+你的明天，我的明天。  # mal traducida (una letra de canción)
+去我喜欢的女人家。  # incompleta («Donde la chica que me gusta»)
+我们都是一家人。  # mal traducida («Verdaderos hermanos iguales»)
+这是不是要去工作。  # mal traducida («It's not gonna work»)
+我们没有要看电影。  # incorrecta («We are not watching any movies»)
+你这是要去哪？  # 哪 es aquí «dónde» (哪儿), no «cuál»
+我们这是去哪？  # 哪 es aquí «dónde» (哪儿), no «cuál»
+我们哪也不去。  # 哪 es aquí «dónde» (哪儿), no «cuál»
+但是我喜欢她。  # 但是 («pero») no es 但 + 是 (ser)
+你们的妹妹在哪里？  # traducción con la codificación rota
+什么是它叫什么名字？  # frase rota
+什么是兄弟的歌。  # frase rota
+它是它是什么。  # frase rota
+是她和她，还有你和我。  # mal traducida (una letra de canción)
+在路灯下，人们。  # 路灯 («farola») y frase incompleta
+我在回家的路上。  # mal traducida («Voy a ver a la familia»)
+这是我的天下。  # 天下 («el mundo») no es 天 + 下
+这个国家的女人。  # 国家 («país») no es 国 + 家
+那个是谁那个是谁？  # repetición
+不要问我在哪里，我想去。  # mal traducida
+你可以有我的帽子和我的雨伞。  # traducción incompleta («Puedes tener mi sombrero»)
+我们是唱歌的孩子。  # calco del inglés (una letra de canción)
+还我们的钱来！  # 还 se lee huán («devolver»), no hái («todavía»)
+还我的爷爷来！  # 还 se lee huán («devolver»), no hái («todavía»)
+你想吃一点吗？  # 一点 es «un poco», no «la una»
+你要来一点吗？  # 一点 es «un poco», no «la una»
+要不要吃一点？  # 一点 es «un poco», no «la una»
+我喜欢这一点。  # 一点 es aquí «este aspecto», no «la una»
+不，一点都没有。  # 一点 es «un poco», no «la una»
+没有，一点都没有。  # 一点 es «un poco», no «la una»
+一点问题都没有。  # 一点 es «un poco», no «la una»
+你的父母在哪里的？  # incorrecta (sobra 的)
+我和我的爱人。  # 爱人 («cónyuge») no es 爱 + 人, e incompleta
+我是你的爱人。  # 爱人 («cónyuge») no es 爱 + 人
+我写下你的名字。  # 写下 («apuntar»): 下 no es «abajo»
+我们有的是时间。  # 有的是 («de sobra») no es 有的 («algunos») + 是
+你要上哪儿去？  # 上 es aquí «ir a», no «encima»
+我们要上哪儿？  # 上 es aquí «ir a», no «encima»
+你上过大学吗？  # 上大学 («ir a la universidad»): 上 no es «encima»
+不是你想的那回事。  # 回事 («asunto»): 回 no es «volver»
+这不是一回事。  # 回事 («asunto»): 回 no es «volver»
+是这么回事吗？  # 回事 («asunto»): 回 no es «volver»
+不，不是这么回事。  # 回事 («asunto»): 回 no es «volver»
+不过你是哪位？  # 不过 («pero») no es 不 + 过
+不过我们要去哪里？  # 不过 («pero») no es 不 + 过
+没有回头路了。  # 回头路 («vuelta atrás») no es 回 + 头 + 路
+三百两一个人头。  # 两 es aquí «tael» (una moneda), no «dos»
+一百八十一万。  # mal traducida («US$ 1,810 million»)
+一百九十四万。  # mal traducida («US$ 1,940 million»)
+你还看不出来吗？  # 看不出来 («no darse cuenta»): 出来 es un complemento
+我看不出来什么。  # 看不出来 («no darse cuenta»): 出来 es un complemento
+你要和我分手吗？  # 分手 («romper») no es 分 + 手
+你们分手了吗？  # 分手 («romper») no es 分 + 手
+我和他分手了。  # 分手 («romper») no es 分 + 手
+是谁出卖了我们。  # 出卖 («traicionar») no es 出 + 卖
+听上去很有意思。  # 听上去 («sonar»): 上去 no es «subir»
+你可以过来吗？  # 过来 («venir aquí») es el verbo guò, no la partícula 过
+哪里是我的女儿？  # incorrecta (se dice 我的女儿在哪里？)
+我有的是时间。  # 有的是 («de sobra») no es 有的 («algunos») + 是
+我们回家上路。  # mal traducida («Vamos del trabajo a casa»)
+天啊，你没事吧？  # 天 es aquí «cielo» (¡Dios mío!), no «día»
+问题出在哪儿。  # mal traducida («Cual es el problema?»)
