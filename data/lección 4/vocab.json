@@ -10,7 +10,7 @@
   { "id": "sui", "hanzi": "岁", "pinyin": "suì", "es": "años (de edad)" },
   { "id": "duoda", "hanzi": "多大", "pinyin": "duō dà", "es": "qué edad (a jóvenes y adultos)" },
   { "id": "nin", "hanzi": "您", "pinyin": "nín", "es": "usted" },
-  { "id": "nianji", "hanzi": "年纪", "pinyin": "niánjì", "es": "edad (de personas mayores)" },
+  { "id": "nianji", "hanzi": "年纪", "pinyin": "niánjì", "es": "edad" },
   { "id": "zhou", "hanzi": "周", "pinyin": "zhōu", "es": "semana" },
   { "id": "hao", "hanzi": "号", "pinyin": "hào", "es": "día (del mes)" },
   { "id": "huangse", "hanzi": "黄色", "pinyin": "huángsè", "es": "amarillo" },

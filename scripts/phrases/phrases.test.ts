@@ -183,6 +183,7 @@ describe("which sentences only use known words (lexicon.ts)", () => {
   it("leaves out words that aren't the sum of their parts (国家 is not 国 + 家), looking at the words", () => {
     expect(hasFalseCompound(["这", "是", "我", "的", "国", "家", "。"])).toBe(true);
     expect(hasFalseCompound(["但", "是", "我", "喜欢", "她", "。"])).toBe(true);
+    expect(hasFalseCompound(["我", "想", "念", "我", "的", "朋友", "。"])).toBe(true);
     expect(hasFalseCompound(["我", "是", "中国", "家庭", "的", "孩子", "。"])).toBe(false);
     expect(hasFalseCompound(["今天", "下雨", "了", "。"])).toBe(false);
   });

@@ -164,9 +164,9 @@ export function hasMisreadClassifier(tokens: readonly string[], lexicon: Lexicon
 /**
  * Words that aren't the sum of the vocabulary words they are made of, so a sentence with them is
  * split wrong: 国家 «país» (not 国 + 家), 上海, 但是 and 不过 «pero», 分手 «romper», 回事
- * «asunto», 小说 «novela», 出卖 «traicionar», 天下 «el mundo», and 过来, with the verb guò. They are
- * looked for in the words of the sentence, not in its text: 中国家庭 is 中国 + 家庭 and 今天下雨 is
- * 今天 + 下雨.
+ * «asunto», 小说 «novela», 出卖 «traicionar», 天下 «el mundo», 想念 «echar de menos», and 过来, with
+ * the verb guò. They are looked for in the words of the sentence, not in its text: 中国家庭 is 中国 +
+ * 家庭 and 今天下雨 is 今天 + 下雨.
  */
 const FALSE_COMPOUNDS: ReadonlySet<string> = new Set([
   "国家",
@@ -179,6 +179,7 @@ const FALSE_COMPOUNDS: ReadonlySet<string> = new Set([
   "出卖",
   "天下",
   "过来",
+  "想念",
 ]);
 
 export function hasFalseCompound(tokens: readonly string[]): boolean {

@@ -67,7 +67,7 @@ describe("HSK coverage", () => {
     const { hskWords, known } = hskSummary(vocab);
     for (const hanzi of ["书", "本", "月", "衣服", "杯子", "星期", "朋友", "家", "椅子", "工作"])
       expect(known.has(hanzi), hanzi).toBe(true);
-    for (const hanzi of ["出租车", "医生"]) expect(known.has(hanzi), hanzi).toBe(false);
+    for (const hanzi of ["出租车", "医院"]) expect(known.has(hanzi), hanzi).toBe(false);
     const ids = hskWords.map((w) => w.id);
     expect(ids).toEqual(
       expect.arrayContaining([

@@ -20,6 +20,13 @@ repositorio.
 
 ### Añadido
 
+- **Lección 13**: el trabajo, los estudios y los lugares, 48 palabras nuevas de las fotocopias de clase: las del
+  texto sobre la familia (最, 最小, 每天, 到, 做, 念, 念书, 兄妹, 退休, 希望, 将来, 像, 一样…), las profesiones, con
+  家庭主妇 y 工程师 (医生, 律师, 记者, 厨师…) y los sitios donde se trabaja (学校, 药店, 餐厅, 银行, 火车站…), con
+  notas, frases de ejemplo y ejercicios. 工作, 好吃, 大学, 公司 y 年纪 ya estaban; 年纪 (lección 4) pasa de «edad
+  (de personas mayores)» a «edad», porque también se dice 年纪最小. Las frases reales ya no parten 想念 («echar de
+  menos») en 想 + 念, y la lista de bloqueo quita 28 más, mal partidas o mal traducidas (早上去, 做不了…), y
+  recupera cinco con 歌手, que ya es una palabra.
 - **Lección 12**: 15 caracteres agrupados por su radical (氵 河, 海, 洋; 亻 仁; 日 + 月 明; 忄 情; 彳 行, 往,
   徒; 宀 安, 室; 讠 说, 词, 语; y 心), con notas sobre el radical, frases de ejemplo y ejercicios. Los que casi
   nunca van solos se practican en palabras hechas con otras conocidas (海洋, 心情, 爱情, 安心, 不安, 小心, 开心,

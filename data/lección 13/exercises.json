@@ -1,0 +1,3229 @@
+{
+  "version": 1,
+  "words": {
+    "jiazhong": {
+      "note": "«En casa, en la familia»: 家 + 中 (dentro, en medio). Es más formal que 家; en la conversación se dice más 在家. 我是家中年纪最小的 es «soy el menor de la familia».",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "是",
+            "家中",
+            "最小",
+            "的",
+            "。"
+          ],
+          "pinyin": "Wǒ shì jiāzhōng zuìxiǎo de.",
+          "es": "Soy el menor de la familia."
+        },
+        {
+          "zh": [
+            "爷爷",
+            "常常",
+            "一",
+            "个",
+            "人",
+            "在",
+            "家中",
+            "看",
+            "书",
+            "。"
+          ],
+          "pinyin": "Yéye chángcháng yí gè rén zài jiāzhōng kàn shū.",
+          "es": "El abuelo lee a menudo solo en casa."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "公园",
+            "国外"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "有",
+            "小"
+          ],
+          "accept": [
+            "家中我是最小的。"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "parque",
+            "escribe"
+          ],
+          "accept": [
+            "El abuelo a menudo lee solo en casa."
+          ]
+        }
+      ]
+    },
+    "zui": {
+      "note": "«El más, lo más». Va delante de un adjetivo: 最小 «el más pequeño», 最贵 «el más caro», 最好吃 «el más rico». También delante de verbos como 喜欢: 我最喜欢… es «lo que más me gusta es…». Compáralo con 很 «muy» y 太 «demasiado».",
+      "examples": [
+        {
+          "zh": [
+            "这个",
+            "餐厅",
+            "的",
+            "鱼",
+            "最",
+            "好吃",
+            "。"
+          ],
+          "pinyin": "Zhège cāntīng de yú zuì hǎochī.",
+          "es": "El pescado de este restaurante es el más rico."
+        },
+        {
+          "zh": [
+            "你",
+            "最",
+            "喜欢",
+            "哪个",
+            "歌手",
+            "？"
+          ],
+          "pinyin": "Nǐ zuì xǐhuan nǎge gēshǒu?",
+          "es": "¿Qué cantante te gusta más?"
+        },
+        {
+          "zh": [
+            "这",
+            "三",
+            "本",
+            "书",
+            "，",
+            "哪",
+            "本",
+            "最",
+            "有意思",
+            "？"
+          ],
+          "pinyin": "Zhè sān běn shū, nǎ běn zuì yǒu yìsi?",
+          "es": "De estos tres libros, ¿cuál es el más interesante?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "很",
+            "不"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "很",
+            "谁"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "«El más caro» se dice…",
+          "options": [
+            "最贵",
+            "贵最",
+            "很贵"
+          ],
+          "answer": "最贵",
+          "explanation": "最 va delante del adjetivo: 最贵. 很贵 es «muy caro»."
+        }
+      ]
+    },
+    "zuixiao": {
+      "note": "最 (el más) + 小 (pequeño): «el más pequeño». Hablando de personas, «el menor» o «la menor»: 我是家中年纪最小的, «soy el menor de la familia». «El mayor» es 最大.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "是",
+            "家中",
+            "年纪",
+            "最小",
+            "的",
+            "。"
+          ],
+          "pinyin": "Wǒ shì jiāzhōng niánjì zuìxiǎo de.",
+          "es": "Soy el menor de la familia."
+        },
+        {
+          "zh": [
+            "我",
+            "妹妹",
+            "最小",
+            "，",
+            "今年",
+            "六",
+            "岁",
+            "。"
+          ],
+          "pinyin": "Wǒ mèimei zuìxiǎo, jīnnián liù suì.",
+          "es": "Mi hermana es la menor: tiene seis años."
+        },
+        {
+          "zh": [
+            "这",
+            "三",
+            "个",
+            "苹果",
+            "，",
+            "哪个",
+            "最小",
+            "？"
+          ],
+          "pinyin": "Zhè sān gè píngguǒ, nǎge zuìxiǎo?",
+          "es": "De estas tres manzanas, ¿cuál es la más pequeña?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "一样",
+            "多大"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "那",
+            "太"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "Si 小 es «pequeño», ¿qué añade 最 en 最小?",
+          "options": [
+            "el más",
+            "muy",
+            "demasiado"
+          ],
+          "answer": "el más",
+          "explanation": "最小 es «el más pequeño». «Muy pequeño» es 很小 y «demasiado pequeño», 太小."
+        }
+      ]
+    },
+    "meitian": {
+      "note": "每 (cada) + 天 (día). Va delante del verbo, antes o después del sujeto, y a menudo con 都: 我每天都学汉语. Igual se forma 每年, «todos los años».",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "每天",
+            "都",
+            "学",
+            "汉语",
+            "。"
+          ],
+          "pinyin": "Wǒ měitiān dōu xué Hànyǔ.",
+          "es": "Estudio chino todos los días."
+        },
+        {
+          "zh": [
+            "奶奶",
+            "每天",
+            "去",
+            "公园",
+            "。"
+          ],
+          "pinyin": "Nǎinai měitiān qù gōngyuán.",
+          "es": "La abuela va al parque todos los días."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "明天",
+            "今天"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "今天",
+            "在"
+          ],
+          "accept": [
+            "每天奶奶去公园。"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "«Trabajo todos los días» se dice…",
+          "options": [
+            "我每天都工作。",
+            "我工作每天都。",
+            "我都工作每天。"
+          ],
+          "answer": "我每天都工作。",
+          "explanation": "La expresión de tiempo va delante del verbo, y 都 justo antes de él."
+        }
+      ]
+    },
+    "dao": {
+      "note": "«Llegar» y también «ir a», como 去: 到公园做运动 «ir al parque a hacer deporte». 到了 es «ya hemos llegado». A la derecha lleva 刂 (cuchillo), que se parece a 刀 (dāo) y da el sonido.",
+      "examples": [
+        {
+          "zh": [
+            "我们",
+            "明天",
+            "到",
+            "北京",
+            "。"
+          ],
+          "pinyin": "Wǒmen míngtiān dào Běijīng.",
+          "es": "Llegamos a Pekín mañana."
+        },
+        {
+          "zh": [
+            "爷爷",
+            "每天",
+            "到",
+            "公园",
+            "做",
+            "运动",
+            "。"
+          ],
+          "pinyin": "Yéye měitiān dào gōngyuán zuò yùndòng.",
+          "es": "El abuelo va todos los días al parque a hacer deporte."
+        },
+        {
+          "zh": [
+            "火车站",
+            "到",
+            "了",
+            "。"
+          ],
+          "pinyin": "Huǒchēzhàn dào le.",
+          "es": "Hemos llegado a la estación de tren."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "住",
+            "看"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "看",
+            "公司"
+          ],
+          "accept": [
+            "每天爷爷到公园做运动。"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "vamos",
+            "hoy"
+          ],
+          "accept": [
+            "Mañana llegamos a Pekín."
+          ]
+        }
+      ]
+    },
+    "zuo": {
+      "note": "«Hacer»: 做运动 (hacer deporte), 做饭 (cocinar). Con las profesiones, «trabajar de»: 做服务生. Para preguntar en qué trabaja alguien: 你做什么工作？. Suena igual que el 作 de 工作.",
+      "examples": [
+        {
+          "zh": [
+            "你",
+            "做",
+            "什么",
+            "工作",
+            "？"
+          ],
+          "pinyin": "Nǐ zuò shénme gōngzuò?",
+          "es": "¿En qué trabajas?"
+        },
+        {
+          "zh": [
+            "我",
+            "妈妈",
+            "做",
+            "的",
+            "饭",
+            "很",
+            "好吃",
+            "。"
+          ],
+          "pinyin": "Wǒ māma zuò de fàn hěn hǎochī.",
+          "es": "La comida que hace mi madre está muy rica."
+        },
+        {
+          "zh": [
+            "今天",
+            "你",
+            "想",
+            "做",
+            "什么",
+            "？"
+          ],
+          "pinyin": "Jīntiān nǐ xiǎng zuò shénme?",
+          "es": "¿Qué quieres hacer hoy?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "买",
+            "卖"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "es-zh",
+          "distractors": [
+            "明天",
+            "是"
+          ],
+          "accept": [
+            "你今天想做什么？"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "你",
+              "做",
+              "什么",
+              "工作",
+              "？"
+            ],
+            "pinyin": "Nǐ zuò shénme gōngzuò?",
+            "es": "¿En qué trabajas?"
+          },
+          "answer": {
+            "zh": [
+              "我",
+              "是",
+              "工程师",
+              "。"
+            ],
+            "pinyin": "Wǒ shì gōngchéngshī.",
+            "es": "Soy ingeniero."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "在",
+                "看",
+                "电影",
+                "。"
+              ],
+              "pinyin": "Wǒ zài kàn diànyǐng.",
+              "es": "Estoy viendo una película."
+            },
+            {
+              "zh": [
+                "我",
+                "今年",
+                "二",
+                "十",
+                "岁",
+                "。"
+              ],
+              "pinyin": "Wǒ jīnnián èr shí suì.",
+              "es": "Este año cumplo veinte años."
+            }
+          ]
+        }
+      ]
+    },
+    "nian-estudiar": {
+      "note": "«Estudiar» una carrera o un curso: 念经济学, 念大学, 念高中. También es «leer en voz alta». Arriba 今 (el de 今天) y abajo 心 (corazón). Sin decir qué se estudia, 念书.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "哥哥",
+            "在",
+            "美国",
+            "念",
+            "经济学",
+            "。"
+          ],
+          "pinyin": "Wǒ gēge zài Měiguó niàn jīngjìxué.",
+          "es": "Mi hermano mayor estudia Economía en Estados Unidos."
+        },
+        {
+          "zh": [
+            "我",
+            "还",
+            "在",
+            "念",
+            "高中",
+            "。"
+          ],
+          "pinyin": "Wǒ hái zài niàn gāozhōng.",
+          "es": "Todavía estoy en secundaria."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "买",
+            "唱"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "去",
+            "弟弟"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "universidad",
+            "estudio"
+          ]
+        }
+      ]
+    },
+    "xiongmei": {
+      "note": "Hermano mayor (兄) y hermana menor (妹). 我们三兄妹 es «los tres hermanos» cuando hay chicos y chicas. Solo chicos: 兄弟; solo chicas: 姐妹.",
+      "examples": [
+        {
+          "zh": [
+            "我们",
+            "三",
+            "兄妹",
+            "都",
+            "是",
+            "学生",
+            "。"
+          ],
+          "pinyin": "Wǒmen sān xiōngmèi dōu shì xuéshēng.",
+          "es": "Los tres hermanos somos estudiantes."
+        },
+        {
+          "zh": [
+            "他们",
+            "两",
+            "个",
+            "是",
+            "兄妹",
+            "。"
+          ],
+          "pinyin": "Tāmen liǎng gè shì xiōngmèi.",
+          "es": "Ellos dos son hermanos."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "朋友",
+            "老师"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "姐妹",
+            "都"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "兄妹 son…",
+          "options": [
+            "un hermano y su hermana menor",
+            "dos hermanas",
+            "el padre y el hijo"
+          ],
+          "answer": "un hermano y su hermana menor",
+          "explanation": "兄 es el hermano mayor y 妹, la hermana menor."
+        }
+      ]
+    },
+    "beijing": {
+      "note": "Pekín: 北 (norte) + 京 (capital), «la capital del norte». Nánjīng (南京, Nankín) es «la capital del sur».",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "姐姐",
+            "在",
+            "北京",
+            "念",
+            "大学",
+            "。"
+          ],
+          "pinyin": "Wǒ jiějie zài Běijīng niàn dàxué.",
+          "es": "Mi hermana mayor estudia en la universidad en Pekín."
+        },
+        {
+          "zh": [
+            "你",
+            "去",
+            "过",
+            "北京",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Nǐ qù guo Běijīng ma?",
+          "es": "¿Has estado en Pekín?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "伦敦",
+            "马德里"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "了",
+            "哪里"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "北京 significa…",
+          "options": [
+            "capital del norte",
+            "ciudad grande",
+            "puerta del cielo"
+          ],
+          "answer": "capital del norte",
+          "explanation": "北 es «norte» y 京, «capital»."
+        }
+      ]
+    },
+    "tuixiu": {
+      "note": "«Jubilarse»: 退 (retirarse) + 休 (descansar: una persona, 亻, apoyada en un árbol, 木). 他退休了 es «está jubilado». No lleva objeto detrás.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "爷爷",
+            "和",
+            "奶奶",
+            "都",
+            "退休",
+            "了",
+            "。"
+          ],
+          "pinyin": "Wǒ yéye hé nǎinai dōu tuìxiū le.",
+          "es": "Mis abuelos ya están jubilados."
+        },
+        {
+          "zh": [
+            "我",
+            "爸爸",
+            "明年",
+            "退休",
+            "。"
+          ],
+          "pinyin": "Wǒ bàba míngnián tuìxiū.",
+          "es": "Mi padre se jubila el año que viene."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "结婚",
+            "出门"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "去年",
+            "了"
+          ],
+          "accept": [
+            "明年我爸爸退休。"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "你",
+              "爷爷",
+              "还",
+              "工作",
+              "吗",
+              "？"
+            ],
+            "pinyin": "Nǐ yéye hái gōngzuò ma?",
+            "es": "¿Tu abuelo trabaja todavía?"
+          },
+          "answer": {
+            "zh": [
+              "不",
+              "，",
+              "他",
+              "退休",
+              "了",
+              "。"
+            ],
+            "pinyin": "Bù, tā tuìxiū le.",
+            "es": "No, está jubilado."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "不",
+                "，",
+                "他",
+                "是",
+                "我",
+                "爷爷",
+                "。"
+              ],
+              "pinyin": "Bù, tā shì wǒ yéye.",
+              "es": "No, es mi abuelo."
+            },
+            {
+              "zh": [
+                "我",
+                "爷爷",
+                "有",
+                "一",
+                "只",
+                "狗",
+                "。"
+              ],
+              "pinyin": "Wǒ yéye yǒu yì zhī gǒu.",
+              "es": "Mi abuelo tiene un perro."
+            }
+          ]
+        }
+      ]
+    },
+    "gongyuan": {
+      "note": "«Parque»: 公 (público) + 园 (jardín). 公 es el mismo de 公司 y 办公室. El marco 囗 de 园 es la valla que rodea el jardín.",
+      "examples": [
+        {
+          "zh": [
+            "我们",
+            "下午",
+            "去",
+            "公园",
+            "玩",
+            "吧",
+            "！"
+          ],
+          "pinyin": "Wǒmen xiàwǔ qù gōngyuán wán ba!",
+          "es": "¡Vamos a jugar al parque esta tarde!"
+        },
+        {
+          "zh": [
+            "我",
+            "家",
+            "门口",
+            "有",
+            "一",
+            "个",
+            "小",
+            "公园",
+            "。"
+          ],
+          "pinyin": "Wǒ jiā ménkǒu yǒu yí gè xiǎo gōngyuán.",
+          "es": "Delante de mi casa hay un parque pequeño."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "公司",
+            "银行"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "在",
+            "学校"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "mañana",
+            "banco"
+          ],
+          "accept": [
+            "¡Vamos al parque a jugar esta tarde!",
+            "¡Esta tarde vamos a jugar al parque!",
+            "¡Esta tarde vamos al parque a jugar!"
+          ]
+        }
+      ]
+    },
+    "yundong": {
+      "note": "«Deporte». «Hacer deporte» es 做运动, o 运动 solo, usado como verbo. Los dos caracteres hablan de moverse: 运 lleva 辶 (avanzar) y 动 lleva 力 (fuerza).",
+      "examples": [
+        {
+          "zh": [
+            "你",
+            "喜欢",
+            "做",
+            "什么",
+            "运动",
+            "？"
+          ],
+          "pinyin": "Nǐ xǐhuan zuò shénme yùndòng?",
+          "es": "¿Qué deporte te gusta hacer?"
+        },
+        {
+          "zh": [
+            "我",
+            "每天",
+            "做",
+            "半",
+            "个",
+            "小时",
+            "运动",
+            "。"
+          ],
+          "pinyin": "Wǒ měitiān zuò bàn gè xiǎoshí yùndòng.",
+          "es": "Hago media hora de deporte todos los días."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "工作",
+            "饭"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "哪里",
+            "是"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "una",
+            "trabajo"
+          ],
+          "accept": [
+            "Todos los días hago media hora de deporte."
+          ]
+        }
+      ]
+    },
+    "gongchengshi": {
+      "note": "«Ingeniero»: 工程 (obra, ingeniería) + 师 (maestro, experto). 师 es el de 老师 y cierra muchas profesiones: 律师, 厨师, 美发师.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "爸爸",
+            "是",
+            "工程师",
+            "。"
+          ],
+          "pinyin": "Wǒ bàba shì gōngchéngshī.",
+          "es": "Mi padre es ingeniero."
+        },
+        {
+          "zh": [
+            "那",
+            "位",
+            "工程师",
+            "在",
+            "德国",
+            "工作",
+            "过",
+            "。"
+          ],
+          "pinyin": "Nà wèi gōngchéngshī zài Déguó gōngzuò guo.",
+          "es": "Ese ingeniero ha trabajado en Alemania."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "律师",
+            "医生"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "这",
+            "去"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "¿Qué significa 师 en 工程师, 律师 y 厨师?",
+          "options": [
+            "maestro, experto",
+            "casa",
+            "mano"
+          ],
+          "answer": "maestro, experto",
+          "explanation": "Es el 师 de 老师: el que domina un oficio."
+        }
+      ]
+    },
+    "jiatingzhufu": {
+      "note": "«Ama de casa»: 家庭 (familia, hogar) + 主妇 (señora de la casa). 妇 «mujer» lleva el radical 女.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "妈妈",
+            "是",
+            "家庭主妇",
+            "。"
+          ],
+          "pinyin": "Wǒ māma shì jiātíng zhǔfù.",
+          "es": "Mi madre es ama de casa."
+        },
+        {
+          "zh": [
+            "她",
+            "不",
+            "是",
+            "家庭主妇",
+            "，",
+            "她",
+            "在",
+            "银行",
+            "工作",
+            "。"
+          ],
+          "pinyin": "Tā bú shì jiātíng zhǔfù, tā zài yínháng gōngzuò.",
+          "es": "No es ama de casa: trabaja en un banco."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "护士",
+            "律师"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "有",
+            "公司"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "¿Qué radical llevan 妇, 奶, 妈, 姐 y 妹?",
+          "options": [
+            "女 (mujer)",
+            "宀 (techo)",
+            "饣 (comida)"
+          ],
+          "answer": "女 (mujer)",
+          "explanation": "Todos llevan 女 a la izquierda. 宀 (techo) está en 家."
+        }
+      ]
+    },
+    "fan": {
+      "note": "«Arroz» cocido y, por extensión, «comida». 吃饭 es «comer» y 做饭, «cocinar». Lleva 饣, el radical de la comida, y 反 (fǎn), que da el sonido.",
+      "examples": [
+        {
+          "zh": [
+            "我们",
+            "去",
+            "餐厅",
+            "吃",
+            "饭",
+            "吧",
+            "。"
+          ],
+          "pinyin": "Wǒmen qù cāntīng chī fàn ba.",
+          "es": "Vamos a comer al restaurante."
+        },
+        {
+          "zh": [
+            "今天",
+            "谁",
+            "做",
+            "饭",
+            "？"
+          ],
+          "pinyin": "Jīntiān shéi zuò fàn?",
+          "es": "¿Quién cocina hoy?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "鱼",
+            "水果"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "什么",
+            "吃"
+          ],
+          "accept": [
+            "谁今天做饭？"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "beber",
+            "casa"
+          ],
+          "accept": [
+            "Vamos al restaurante a comer."
+          ]
+        }
+      ]
+    },
+    "jingjixue": {
+      "note": "«Economía», la carrera: 经济 (economía) + 学 (estudio). Con 学 se forman los nombres de muchas ciencias, como «-logía» en español.",
+      "examples": [
+        {
+          "zh": [
+            "她",
+            "在",
+            "大学",
+            "念",
+            "经济学",
+            "。"
+          ],
+          "pinyin": "Tā zài dàxué niàn jīngjìxué.",
+          "es": "Estudia Economía en la universidad."
+        },
+        {
+          "zh": [
+            "经济学",
+            "很",
+            "有意思",
+            "。"
+          ],
+          "pinyin": "Jīngjìxué hěn yǒu yìsi.",
+          "es": "La economía es muy interesante."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "汉语",
+            "英语"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "高中",
+            "他"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "aburrida",
+            "empresa"
+          ]
+        }
+      ]
+    },
+    "zhuxiu": {
+      "note": "«Especializarse en», tener como asignatura principal: 主 (principal) + 修 (estudiar; en 修车, «reparar»). La carrera va justo detrás, sin preposición: 主修国际贸易.",
+      "examples": [
+        {
+          "zh": [
+            "你",
+            "主修",
+            "什么",
+            "？"
+          ],
+          "pinyin": "Nǐ zhǔxiū shénme?",
+          "es": "¿En qué te especializas?"
+        },
+        {
+          "zh": [
+            "我",
+            "姐姐",
+            "主修",
+            "国际贸易",
+            "。"
+          ],
+          "pinyin": "Wǒ jiějie zhǔxiū guójì màoyì.",
+          "es": "Mi hermana mayor se especializa en comercio internacional."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "认识",
+            "希望"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "在",
+            "妹妹"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "你",
+              "在",
+              "大学",
+              "主修",
+              "什么",
+              "？"
+            ],
+            "pinyin": "Nǐ zài dàxué zhǔxiū shénme?",
+            "es": "¿En qué te especializas en la universidad?"
+          },
+          "answer": {
+            "zh": [
+              "我",
+              "主修",
+              "经济学",
+              "。"
+            ],
+            "pinyin": "Wǒ zhǔxiū jīngjìxué.",
+            "es": "Me especializo en Economía."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "在",
+                "修",
+                "自行车",
+                "。"
+              ],
+              "pinyin": "Wǒ zài xiū zìxíngchē.",
+              "es": "Estoy arreglando la bicicleta."
+            },
+            {
+              "zh": [
+                "大学",
+                "在",
+                "那里",
+                "。"
+              ],
+              "pinyin": "Dàxué zài nàlǐ.",
+              "es": "La universidad está allí."
+            }
+          ]
+        }
+      ]
+    },
+    "guojimaoyi": {
+      "note": "«Comercio internacional»: 国际 (internacional, «entre países») + 贸易 (comercio). 贸 lleva abajo 贝, la concha que servía de dinero.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "想",
+            "学",
+            "国际贸易",
+            "。"
+          ],
+          "pinyin": "Wǒ xiǎng xué guójì màoyì.",
+          "es": "Quiero estudiar comercio internacional."
+        },
+        {
+          "zh": [
+            "他们",
+            "公司",
+            "做",
+            "国际贸易",
+            "。"
+          ],
+          "pinyin": "Tāmen gōngsī zuò guójì màoyì.",
+          "es": "Su empresa se dedica al comercio internacional."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "汉语",
+            "经济学"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "经济学",
+            "做"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "trabaja",
+            "universidad"
+          ]
+        }
+      ]
+    },
+    "gaozhong": {
+      "note": "高 (alto) + 中 (de 中学): la segunda etapa de la secundaria, de los 15 a los 18 años; en España, más o menos el bachillerato. 中学 es toda la secundaria. «Estar en secundaria» es 念高中.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "弟弟",
+            "在",
+            "念",
+            "高中",
+            "。"
+          ],
+          "pinyin": "Wǒ dìdi zài niàn gāozhōng.",
+          "es": "Mi hermano menor está en secundaria."
+        },
+        {
+          "zh": [
+            "这",
+            "位",
+            "老师",
+            "在",
+            "高中",
+            "工作",
+            "。"
+          ],
+          "pinyin": "Zhè wèi lǎoshī zài gāozhōng gōngzuò.",
+          "es": "Este profesor trabaja en una escuela secundaria."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "大学",
+            "小学"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "小学",
+            "是"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "¿Dónde se estudia después de 高中?",
+          "options": [
+            "大学",
+            "小学",
+            "中学"
+          ],
+          "answer": "大学",
+          "explanation": "小学 (primaria) → 中学 (secundaria, que termina en 高中) → 大学 (universidad)."
+        }
+      ]
+    },
+    "guowai": {
+      "note": "国 (país) + 外 (fuera). Es un lugar, así que va con 在, 去 o 到: 在国外工作, 到国外念书. «Salir al extranjero» es 出国.",
+      "examples": [
+        {
+          "zh": [
+            "你",
+            "想",
+            "在",
+            "国外",
+            "工作",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Nǐ xiǎng zài guówài gōngzuò ma?",
+          "es": "¿Quieres trabajar en el extranjero?"
+        },
+        {
+          "zh": [
+            "我",
+            "没有",
+            "去",
+            "过",
+            "国外",
+            "。"
+          ],
+          "pinyin": "Wǒ méiyǒu qù guo guówài.",
+          "es": "No he estado en el extranjero."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "家中",
+            "这里"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "在",
+            "出国"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "vivir",
+            "aquí"
+          ]
+        }
+      ]
+    },
+    "nianshu": {
+      "note": "«Estudiar» en general, ir a clase: 念 + 书 (libro). Ya lleva su objeto (书), así que la carrera no va detrás: 念经济学, no 念书经济学.",
+      "examples": [
+        {
+          "zh": [
+            "你",
+            "在",
+            "哪里",
+            "念书",
+            "？"
+          ],
+          "pinyin": "Nǐ zài nǎlǐ niànshū?",
+          "es": "¿Dónde estudias?"
+        },
+        {
+          "zh": [
+            "我",
+            "哥哥",
+            "在",
+            "国外",
+            "念书",
+            "。"
+          ],
+          "pinyin": "Wǒ gēge zài guówài niànshū.",
+          "es": "Mi hermano mayor estudia en el extranjero."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "工作",
+            "运动"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "什么",
+            "去"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "«Estudio Economía» se dice…",
+          "options": [
+            "我念经济学。",
+            "我念书经济学。",
+            "我经济学念书。"
+          ],
+          "answer": "我念经济学。",
+          "explanation": "Si se dice qué se estudia, 念 + la carrera. 念书 va solo."
+        }
+      ]
+    },
+    "xiwang": {
+      "note": "«Esperar, desear»: detrás va la frase entera, sin «que»: 希望明天不下雨. Al principio, sin sujeto, equivale a «ojalá» o «espero que». No es esperar a alguien.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "希望",
+            "明天",
+            "不",
+            "下雨",
+            "。"
+          ],
+          "pinyin": "Wǒ xīwàng míngtiān bú xiàyǔ.",
+          "es": "Espero que mañana no llueva."
+        },
+        {
+          "zh": [
+            "她",
+            "希望",
+            "将来",
+            "在",
+            "国外",
+            "工作",
+            "。"
+          ],
+          "pinyin": "Tā xīwàng jiānglái zài guówài gōngzuò.",
+          "es": "Espera trabajar en el extranjero en el futuro."
+        },
+        {
+          "zh": [
+            "希望",
+            "你们",
+            "都",
+            "快乐",
+            "！"
+          ],
+          "pinyin": "Xīwàng nǐmen dōu kuàilè!",
+          "es": "¡Ojalá seáis todos felices!"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "认识",
+            "听"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "没有",
+            "今天"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 2,
+          "direction": "zh-es",
+          "distractors": [
+            "estamos",
+            "mañana"
+          ]
+        }
+      ]
+    },
+    "jianglai": {
+      "note": "«El futuro» y «en el futuro». Es una expresión de tiempo: va delante del verbo, antes o después del sujeto. 来 es «venir»: lo que está por venir. Su contrario es 过去, «el pasado».",
+      "examples": [
+        {
+          "zh": [
+            "你",
+            "将来",
+            "想",
+            "做",
+            "什么",
+            "工作",
+            "？"
+          ],
+          "pinyin": "Nǐ jiānglái xiǎng zuò shénme gōngzuò?",
+          "es": "¿En qué quieres trabajar en el futuro?"
+        },
+        {
+          "zh": [
+            "将来",
+            "我",
+            "想",
+            "住",
+            "在",
+            "海",
+            "边",
+            "。"
+          ],
+          "pinyin": "Jiānglái wǒ xiǎng zhù zài hǎibiān.",
+          "es": "En el futuro quiero vivir junto al mar."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "去年",
+            "今天"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "去年",
+            "去"
+          ],
+          "accept": [
+            "我将来想住在海边。"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "你",
+              "将来",
+              "想",
+              "做",
+              "什么",
+              "？"
+            ],
+            "pinyin": "Nǐ jiānglái xiǎng zuò shénme?",
+            "es": "¿Qué quieres hacer en el futuro?"
+          },
+          "answer": {
+            "zh": [
+              "我",
+              "想",
+              "到",
+              "国外",
+              "念书",
+              "。"
+            ],
+            "pinyin": "Wǒ xiǎng dào guówài niànshū.",
+            "es": "Quiero ir a estudiar al extranjero."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "去年",
+                "在",
+                "北京",
+                "。"
+              ],
+              "pinyin": "Wǒ qùnián zài Běijīng.",
+              "es": "El año pasado estuve en Pekín."
+            },
+            {
+              "zh": [
+                "我",
+                "妈妈",
+                "是",
+                "医生",
+                "。"
+              ],
+              "pinyin": "Wǒ māma shì yīshēng.",
+              "es": "Mi madre es médica."
+            }
+          ]
+        }
+      ]
+    },
+    "xiang-como": {
+      "note": "«Parecerse a»: 我很像我爸爸. Con 一样, «igual que, como»: 像哥哥一样. Es 亻 (persona) + 象 (xiàng, elefante), que da el sonido. No lo confundas con 想 (xiǎng, «querer»).",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "很",
+            "像",
+            "我",
+            "爸爸",
+            "。"
+          ],
+          "pinyin": "Wǒ hěn xiàng wǒ bàba.",
+          "es": "Me parezco mucho a mi padre."
+        },
+        {
+          "zh": [
+            "我",
+            "也",
+            "想",
+            "像",
+            "哥哥",
+            "一样",
+            "到",
+            "国外",
+            "念书",
+            "。"
+          ],
+          "pinyin": "Wǒ yě xiǎng xiàng gēge yíyàng dào guówài niànshū.",
+          "es": "Yo también quiero ir a estudiar al extranjero, como mi hermano mayor."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "想",
+            "爱"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "是",
+            "妈妈"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "«Como mi hermano mayor» se dice…",
+          "options": [
+            "像哥哥一样",
+            "一样哥哥像",
+            "想哥哥一样"
+          ],
+          "answer": "像哥哥一样",
+          "explanation": "像 + persona + 一样. 想 (xiǎng) es «querer»."
+        }
+      ]
+    },
+    "yiyang": {
+      "note": "«Igual»: 一 (uno) + 样 (forma, tipo). A 和 B 一样 es «A y B son iguales», sin 是; 像…一样 es «como…». «Diferente» es 不一样.",
+      "examples": [
+        {
+          "zh": [
+            "我们",
+            "的",
+            "手机",
+            "一样",
+            "。"
+          ],
+          "pinyin": "Wǒmen de shǒujī yíyàng.",
+          "es": "Nuestros móviles son iguales."
+        },
+        {
+          "zh": [
+            "这",
+            "两",
+            "个",
+            "字",
+            "不",
+            "一样",
+            "。"
+          ],
+          "pinyin": "Zhè liǎng gè zì bù yíyàng.",
+          "es": "Estos dos caracteres no son iguales."
+        },
+        {
+          "zh": [
+            "她",
+            "和",
+            "她",
+            "妈妈",
+            "一样",
+            "，",
+            "都",
+            "是",
+            "医生",
+            "。"
+          ],
+          "pinyin": "Tā hé tā māma yíyàng, dōu shì yīshēng.",
+          "es": "Es médica, igual que su madre."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "好看",
+            "有用"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "没有",
+            "都"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "vuestros",
+            "caros"
+          ]
+        }
+      ]
+    },
+    "yisheng": {
+      "note": "«Médico»: 医 (medicina) + 生, el de 学生. «Ir al médico» es 看医生, literalmente «ver al médico».",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "明天",
+            "去",
+            "看",
+            "医生",
+            "。"
+          ],
+          "pinyin": "Wǒ míngtiān qù kàn yīshēng.",
+          "es": "Mañana voy al médico."
+        },
+        {
+          "zh": [
+            "她",
+            "爸爸",
+            "和",
+            "妈妈",
+            "都",
+            "是",
+            "医生",
+            "。"
+          ],
+          "pinyin": "Tā bàba hé māma dōu shì yīshēng.",
+          "es": "Su padre y su madre son médicos."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "律师",
+            "老师"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "有",
+            "护士"
+          ],
+          "accept": [
+            "她妈妈和爸爸都是医生。"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "hoy",
+            "hospital"
+          ],
+          "accept": [
+            "Voy al médico mañana."
+          ]
+        }
+      ]
+    },
+    "lvshi": {
+      "note": "«Abogado»: 律 (ley) + 师 (experto). 律 lleva 彳, como 行 y 往. Cuidado con la ü: lǜ, no lù.",
+      "examples": [
+        {
+          "zh": [
+            "他",
+            "是",
+            "一",
+            "位",
+            "很",
+            "有名",
+            "的",
+            "律师",
+            "。"
+          ],
+          "pinyin": "Tā shì yí wèi hěn yǒumíng de lǜshī.",
+          "es": "Es un abogado muy famoso."
+        },
+        {
+          "zh": [
+            "你",
+            "认识",
+            "律师",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Nǐ rènshi lǜshī ma?",
+          "es": "¿Conoces a algún abogado?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "老师",
+            "医生"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "是",
+            "医生"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "médico",
+            "rico"
+          ]
+        }
+      ]
+    },
+    "meifashi": {
+      "note": "«Peluquero»: 美 (belleza, el de 美国) + 发 (pelo) + 师 (experto). 发 «pelo» es fà, en cuarto tono; en Taiwán se dice fǎ.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "的",
+            "美发师",
+            "是",
+            "法国人",
+            "。"
+          ],
+          "pinyin": "Wǒ de měifàshī shì Fǎguórén.",
+          "es": "Mi peluquero es francés."
+        },
+        {
+          "zh": [
+            "这",
+            "位",
+            "美发师",
+            "很",
+            "有名",
+            "。"
+          ],
+          "pinyin": "Zhè wèi měifàshī hěn yǒumíng.",
+          "es": "Este peluquero es muy famoso."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "律师",
+            "邻居"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "那",
+            "是"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "tu",
+            "inglés"
+          ]
+        }
+      ]
+    },
+    "jizhe": {
+      "note": "«Periodista»: 记 (anotar, con 讠, hablar) + 者 (el que…): «el que toma nota». 者 forma muchos nombres de persona.",
+      "examples": [
+        {
+          "zh": [
+            "记者",
+            "问",
+            "了",
+            "他",
+            "三",
+            "个",
+            "问题",
+            "。"
+          ],
+          "pinyin": "Jìzhě wèn le tā sān gè wèntí.",
+          "es": "El periodista le ha hecho tres preguntas."
+        },
+        {
+          "zh": [
+            "我",
+            "妹妹",
+            "想",
+            "做",
+            "记者",
+            "。"
+          ],
+          "pinyin": "Wǒ mèimei xiǎng zuò jìzhě.",
+          "es": "Mi hermana menor quiere ser periodista."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "歌手",
+            "画家"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "姐姐",
+            "作家"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "cuatro",
+            "escritor"
+          ]
+        }
+      ]
+    },
+    "yinyuejia": {
+      "note": "«Músico»: 音乐 (música) + 家, que aquí es «especialista», como en 作家 y 画家. Ojo: 乐 se lee yuè en 音乐 y lè en 快乐.",
+      "examples": [
+        {
+          "zh": [
+            "他们",
+            "家",
+            "有",
+            "两",
+            "位",
+            "音乐家",
+            "。"
+          ],
+          "pinyin": "Tāmen jiā yǒu liǎng wèi yīnyuèjiā.",
+          "es": "En su familia hay dos músicos."
+        },
+        {
+          "zh": [
+            "那",
+            "位",
+            "音乐家",
+            "在",
+            "伦敦",
+            "很",
+            "有名",
+            "。"
+          ],
+          "pinyin": "Nà wèi yīnyuèjiā zài Lúndūn hěn yǒumíng.",
+          "es": "Ese músico es muy famoso en Londres."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "厨师",
+            "校长"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "二",
+            "是"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "El carácter 乐 de 音乐家 se lee…",
+          "options": [
+            "yuè",
+            "lè",
+            "lǜ"
+          ],
+          "answer": "yuè",
+          "explanation": "En 音乐 «música» es yuè; en 快乐 «feliz» es lè."
+        }
+      ]
+    },
+    "fuwusheng": {
+      "note": "«Camarero»: 服务 (servir, servicio) + 生. Se usa sobre todo en Taiwán; en la China continental es más común 服务员 (fúwùyuán), con el 员 de 员工.",
+      "examples": [
+        {
+          "zh": [
+            "服务生",
+            "，",
+            "我",
+            "要",
+            "一",
+            "杯",
+            "咖啡",
+            "。"
+          ],
+          "pinyin": "Fúwùshēng, wǒ yào yì bēi kāfēi.",
+          "es": "Camarero, quiero un café."
+        },
+        {
+          "zh": [
+            "她",
+            "在",
+            "这个",
+            "餐厅",
+            "做",
+            "服务生",
+            "。"
+          ],
+          "pinyin": "Tā zài zhège cāntīng zuò fúwùshēng.",
+          "es": "Trabaja de camarera en este restaurante."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "厨师",
+            "歌手"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "两",
+            "啤酒"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "你",
+              "在",
+              "餐厅",
+              "做",
+              "什么",
+              "工作",
+              "？"
+            ],
+            "pinyin": "Nǐ zài cāntīng zuò shénme gōngzuò?",
+            "es": "¿En qué trabajas en el restaurante?"
+          },
+          "answer": {
+            "zh": [
+              "我",
+              "是",
+              "服务生",
+              "。"
+            ],
+            "pinyin": "Wǒ shì fúwùshēng.",
+            "es": "Soy camarero."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "要",
+                "一",
+                "杯",
+                "牛奶",
+                "。"
+              ],
+              "pinyin": "Wǒ yào yì bēi niúnǎi.",
+              "es": "Quiero un vaso de leche."
+            },
+            {
+              "zh": [
+                "餐厅",
+                "在",
+                "那边",
+                "。"
+              ],
+              "pinyin": "Cāntīng zài nàbian.",
+              "es": "El restaurante está allí."
+            }
+          ]
+        }
+      ]
+    },
+    "zuojia": {
+      "note": "«Escritor»: 作 (crear, el de 工作) + 家 (especialista). Es la misma 家 de «casa»: 画家 «pintor», 音乐家 «músico».",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "很",
+            "喜欢",
+            "这",
+            "位",
+            "作家",
+            "的",
+            "书",
+            "。"
+          ],
+          "pinyin": "Wǒ hěn xǐhuan zhè wèi zuòjiā de shū.",
+          "es": "Me gustan mucho los libros de este escritor."
+        },
+        {
+          "zh": [
+            "那",
+            "位",
+            "作家",
+            "每天",
+            "写",
+            "五",
+            "个",
+            "小时",
+            "。"
+          ],
+          "pinyin": "Nà wèi zuòjiā měitiān xiě wǔ gè xiǎoshí.",
+          "es": "Ese escritor escribe cinco horas al día."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "歌手",
+            "护士"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "写",
+            "画家"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "En 作家, 画家 y 音乐家, 家 significa…",
+          "options": [
+            "especialista en algo",
+            "casa",
+            "familia"
+          ],
+          "answer": "especialista en algo",
+          "explanation": "Detrás de una actividad, 家 es la persona que se dedica a ella."
+        }
+      ]
+    },
+    "dongshi": {
+      "note": "«Director» de una empresa; en concreto, el miembro de su consejo de administración, «consejero». 事 es el de 事情, «asunto». El director de un colegio es 校长.",
+      "examples": [
+        {
+          "zh": [
+            "他",
+            "是",
+            "这个",
+            "公司",
+            "的",
+            "董事",
+            "。"
+          ],
+          "pinyin": "Tā shì zhège gōngsī de dǒngshì.",
+          "es": "Es director de esta empresa."
+        },
+        {
+          "zh": [
+            "我们",
+            "公司",
+            "有",
+            "五",
+            "位",
+            "董事",
+            "。"
+          ],
+          "pinyin": "Wǒmen gōngsī yǒu wǔ wèi dǒngshì.",
+          "es": "Nuestra empresa tiene cinco directores."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "客人",
+            "厨师"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "是",
+            "校长"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "¿Dónde trabaja un 董事?",
+          "options": [
+            "在公司",
+            "在小学",
+            "在海滩"
+          ],
+          "answer": "在公司",
+          "explanation": "董事 es el director de una empresa; el de un colegio es 校长."
+        }
+      ]
+    },
+    "xiaozhang": {
+      "note": "«Director» de un colegio o rector de una universidad: 校 (de 学校) + 长 (jefe). Aquí 长 se lee zhǎng, como en 长辈; «largo» es cháng.",
+      "examples": [
+        {
+          "zh": [
+            "校长",
+            "在",
+            "办公室",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Xiàozhǎng zài bàngōngshì ma?",
+          "es": "¿Está el director en la oficina?"
+        },
+        {
+          "zh": [
+            "我们",
+            "学校",
+            "的",
+            "校长",
+            "是",
+            "英国人",
+            "。"
+          ],
+          "pinyin": "Wǒmen xuéxiào de xiàozhǎng shì Yīngguórén.",
+          "es": "El director de nuestro colegio es inglés."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "学生",
+            "护士"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "是",
+            "教室"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "El carácter 长 de 校长 se lee…",
+          "options": [
+            "zhǎng",
+            "cháng",
+            "zhāng"
+          ],
+          "answer": "zhǎng",
+          "explanation": "«Jefe, mayor» es zhǎng (校长, 长辈); «largo» es cháng."
+        }
+      ]
+    },
+    "huajia": {
+      "note": "«Pintor» (artista): 画 (pintar; cuadro) + 家 (especialista). 画 tiene dentro 田, un campo dentro de un marco, como un cuadro.",
+      "examples": [
+        {
+          "zh": [
+            "那",
+            "位",
+            "画家",
+            "住",
+            "在",
+            "乡村",
+            "。"
+          ],
+          "pinyin": "Nà wèi huàjiā zhù zài xiāngcūn.",
+          "es": "Ese pintor vive en el campo."
+        },
+        {
+          "zh": [
+            "我",
+            "爷爷",
+            "是",
+            "画家",
+            "，",
+            "奶奶",
+            "是",
+            "作家",
+            "。"
+          ],
+          "pinyin": "Wǒ yéye shì huàjiā, nǎinai shì zuòjiā.",
+          "es": "Mi abuelo es pintor y mi abuela es escritora."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "医生",
+            "记者"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "这",
+            "去"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "cantante",
+            "padre"
+          ]
+        }
+      ]
+    },
+    "geshou": {
+      "note": "«Cantante»: 歌 (canción) + 手 (mano). 手 es aquí «persona hábil en algo». «Cantar canciones» es 唱歌.",
+      "examples": [
+        {
+          "zh": [
+            "你",
+            "喜欢",
+            "哪个",
+            "歌手",
+            "？"
+          ],
+          "pinyin": "Nǐ xǐhuan nǎge gēshǒu?",
+          "es": "¿Qué cantante te gusta?"
+        },
+        {
+          "zh": [
+            "那个",
+            "歌手",
+            "在",
+            "中国",
+            "很",
+            "有名",
+            "。"
+          ],
+          "pinyin": "Nàge gēshǒu zài Zhōngguó hěn yǒumíng.",
+          "es": "Ese cantante es muy famoso en China."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "医生",
+            "警察"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "谁",
+            "歌"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "canción",
+            "España"
+          ],
+          "accept": [
+            "Ese cantante en China es muy famoso."
+          ]
+        }
+      ]
+    },
+    "hushi": {
+      "note": "«Enfermero, enfermera»: 护 (cuidar, con 扌, la mano) + 士 (persona con un título, como en 女士). También se oye con 士 en tono neutro: hùshi.",
+      "examples": [
+        {
+          "zh": [
+            "这",
+            "位",
+            "护士",
+            "每天",
+            "工作",
+            "八",
+            "个",
+            "小时",
+            "。"
+          ],
+          "pinyin": "Zhè wèi hùshì měitiān gōngzuò bā gè xiǎoshí.",
+          "es": "Esta enfermera trabaja ocho horas al día."
+        },
+        {
+          "zh": [
+            "我",
+            "姐姐",
+            "是",
+            "护士",
+            "，",
+            "她",
+            "很",
+            "喜欢",
+            "她",
+            "的",
+            "工作",
+            "。"
+          ],
+          "pinyin": "Wǒ jiějie shì hùshì, tā hěn xǐhuan tā de gōngzuò.",
+          "es": "Mi hermana mayor es enfermera y le gusta mucho su trabajo."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "作家",
+            "厨师"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "点",
+            "医生"
+          ],
+          "accept": [
+            "每天这位护士工作八个小时。"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "médica",
+            "menor"
+          ]
+        }
+      ]
+    },
+    "chushi": {
+      "note": "«Cocinero»: 厨 (cocina) + 师 (experto). 厨 va bajo 厂, como 厅 (de 餐厅) y 厕 (de 厕所): un techo.",
+      "examples": [
+        {
+          "zh": [
+            "这个",
+            "餐厅",
+            "的",
+            "厨师",
+            "是",
+            "意大利人",
+            "。"
+          ],
+          "pinyin": "Zhège cāntīng de chúshī shì Yìdàlìrén.",
+          "es": "El cocinero de este restaurante es italiano."
+        },
+        {
+          "zh": [
+            "那",
+            "位",
+            "厨师",
+            "做",
+            "的",
+            "鱼",
+            "很",
+            "好吃",
+            "。"
+          ],
+          "pinyin": "Nà wèi chúshī zuò de yú hěn hǎochī.",
+          "es": "El pescado que hace ese cocinero está muy rico."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "服务生",
+            "客人"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "肉",
+            "这"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "camarero",
+            "francés"
+          ]
+        }
+      ]
+    },
+    "jingcha": {
+      "note": "«Policía», tanto el agente como el cuerpo. 警 (alerta) lleva abajo 言, «palabra»: avisar. 察 (observar) va bajo el techo 宀, como 家.",
+      "examples": [
+        {
+          "zh": [
+            "警察",
+            "问",
+            "我",
+            "住",
+            "在",
+            "哪里",
+            "。"
+          ],
+          "pinyin": "Jǐngchá wèn wǒ zhù zài nǎlǐ.",
+          "es": "El policía me pregunta dónde vivo."
+        },
+        {
+          "zh": [
+            "你",
+            "有",
+            "问题",
+            "，",
+            "可以",
+            "问",
+            "警察",
+            "。"
+          ],
+          "pinyin": "Nǐ yǒu wèntí, kěyǐ wèn jǐngchá.",
+          "es": "Si tienes un problema, puedes preguntar a la policía."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "老师",
+            "医生"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "他",
+            "去"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "¿Qué radical tienen arriba 家, 察 y 安?",
+          "options": [
+            "宀 (techo)",
+            "女 (mujer)",
+            "氵 (agua)"
+          ],
+          "answer": "宀 (techo)",
+          "explanation": "宀 (mián) es un techo. 安 lleva debajo 女, pero arriba, 宀."
+        }
+      ]
+    },
+    "xuexiao": {
+      "note": "«Colegio», cualquier centro de enseñanza: 学 (estudiar) + 校 (escuela). 小学, 中学 y 大学 son tipos de 学校. El director es el 校长.",
+      "examples": [
+        {
+          "zh": [
+            "你们",
+            "学校",
+            "在",
+            "哪里",
+            "？"
+          ],
+          "pinyin": "Nǐmen xuéxiào zài nǎlǐ?",
+          "es": "¿Dónde está vuestro colegio?"
+        },
+        {
+          "zh": [
+            "孩子",
+            "们",
+            "都",
+            "去",
+            "学校",
+            "了",
+            "。"
+          ],
+          "pinyin": "Háizimen dōu qù xuéxiào le.",
+          "es": "Todos los niños se han ido al colegio."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "银行",
+            "公司"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "是",
+            "什么"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "parque",
+            "padres"
+          ]
+        }
+      ]
+    },
+    "yaodian": {
+      "note": "«Farmacia»: 药 (medicina, con 艹, las hierbas) + 店 (tienda). 店 forma muchos nombres de tiendas: 书店 es «librería».",
+      "examples": [
+        {
+          "zh": [
+            "药店",
+            "在",
+            "银行",
+            "的",
+            "右",
+            "边",
+            "。"
+          ],
+          "pinyin": "Yàodiàn zài yínháng de yòubian.",
+          "es": "La farmacia está a la derecha del banco."
+        },
+        {
+          "zh": [
+            "我",
+            "妈妈",
+            "在",
+            "药店",
+            "工作",
+            "。"
+          ],
+          "pinyin": "Wǒ māma zài yàodiàn gōngzuò.",
+          "es": "Mi madre trabaja en una farmacia."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "学校",
+            "餐厅"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "是",
+            "上"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "书 es «libro» y 药店, «farmacia». ¿Qué es 书店?",
+          "options": [
+            "una librería",
+            "un estuche",
+            "una biblioteca"
+          ],
+          "answer": "una librería",
+          "explanation": "店 es «tienda»: 书店, la tienda de libros."
+        }
+      ]
+    },
+    "canting": {
+      "note": "«Restaurante» y también «comedor»: 餐 (comida) + 厅 (sala). 餐 lleva abajo 食 «comer», del que viene 饣, el radical de 饭.",
+      "examples": [
+        {
+          "zh": [
+            "这个",
+            "餐厅",
+            "的",
+            "饭",
+            "不",
+            "贵",
+            "。"
+          ],
+          "pinyin": "Zhège cāntīng de fàn bú guì.",
+          "es": "La comida de este restaurante no es cara."
+        },
+        {
+          "zh": [
+            "我们",
+            "在",
+            "哪个",
+            "餐厅",
+            "吃",
+            "饭",
+            "？"
+          ],
+          "pinyin": "Wǒmen zài nǎge cāntīng chī fàn?",
+          "es": "¿En qué restaurante comemos?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "银行",
+            "药店"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "没有",
+            "那个"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "prompt": {
+            "zh": [
+              "你",
+              "在",
+              "哪里",
+              "工作",
+              "？"
+            ],
+            "pinyin": "Nǐ zài nǎlǐ gōngzuò?",
+            "es": "¿Dónde trabajas?"
+          },
+          "answer": {
+            "zh": [
+              "我",
+              "在",
+              "餐厅",
+              "工作",
+              "。"
+            ],
+            "pinyin": "Wǒ zài cāntīng gōngzuò.",
+            "es": "Trabajo en un restaurante."
+          },
+          "wrong": [
+            {
+              "zh": [
+                "我",
+                "是",
+                "西班牙人",
+                "。"
+              ],
+              "pinyin": "Wǒ shì Xībānyárén.",
+              "es": "Soy español."
+            },
+            {
+              "zh": [
+                "我",
+                "喜欢",
+                "吃",
+                "鱼",
+                "。"
+              ],
+              "pinyin": "Wǒ xǐhuan chī yú.",
+              "es": "Me gusta comer pescado."
+            }
+          ]
+        }
+      ]
+    },
+    "yinhang": {
+      "note": "«Banco» (de dinero): 银 (plata, el de 银色) + 行. Aquí 行 se lee háng, «negocio», no xíng.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "爸爸",
+            "在",
+            "银行",
+            "工作",
+            "。"
+          ],
+          "pinyin": "Wǒ bàba zài yínháng gōngzuò.",
+          "es": "Mi padre trabaja en un banco."
+        },
+        {
+          "zh": [
+            "银行",
+            "几",
+            "点",
+            "开",
+            "门",
+            "？"
+          ],
+          "pinyin": "Yínháng jǐ diǎn kāi mén?",
+          "es": "¿A qué hora abre el banco?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "学校",
+            "药店"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "哪里",
+            "小时"
+          ],
+          "accept": [
+            "几点银行开门？"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "El carácter 行 de 银行 se lee…",
+          "options": [
+            "háng",
+            "xíng",
+            "hǎng"
+          ],
+          "answer": "háng",
+          "explanation": "En 银行 es háng; en 行吗？ y 自行车, xíng."
+        }
+      ]
+    },
+    "jiayouzhan": {
+      "note": "«Gasolinera»: 加油 (echar gasolina) + 站 (estación, parada). 加油！ solo es también «¡ánimo!».",
+      "examples": [
+        {
+          "zh": [
+            "加油站",
+            "在",
+            "那",
+            "条",
+            "路",
+            "上",
+            "。"
+          ],
+          "pinyin": "Jiāyóuzhàn zài nà tiáo lù shàng.",
+          "es": "La gasolinera está en esa carretera."
+        },
+        {
+          "zh": [
+            "这里",
+            "有",
+            "加油站",
+            "吗",
+            "？"
+          ],
+          "pinyin": "Zhèlǐ yǒu jiāyóuzhàn ma?",
+          "es": "¿Hay una gasolinera aquí?"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "海滩",
+            "飞机场"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "那里",
+            "是"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "farmacia",
+            "esta"
+          ],
+          "accept": [
+            "En esa carretera está la gasolinera."
+          ]
+        }
+      ]
+    },
+    "haitan": {
+      "note": "«Playa»: 海 (mar) + 滩 (orilla de arena). Los dos caracteres llevan 氵, el agua. 海边 es más amplio: la costa, junto al mar.",
+      "examples": [
+        {
+          "zh": [
+            "我们",
+            "去",
+            "海滩",
+            "玩",
+            "吧",
+            "！"
+          ],
+          "pinyin": "Wǒmen qù hǎitān wán ba!",
+          "es": "¡Vamos a divertirnos a la playa!"
+        },
+        {
+          "zh": [
+            "马德里",
+            "没有",
+            "海滩",
+            "。"
+          ],
+          "pinyin": "Mǎdélǐ méiyǒu hǎitān.",
+          "es": "En Madrid no hay playa."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "银行",
+            "公司"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "不",
+            "海"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "mañana",
+            "parque"
+          ]
+        }
+      ]
+    },
+    "lvguan": {
+      "note": "«Hotel» sencillo, hostal: 旅 (viajar) + 馆 (establecimiento, con 饣). Un hotel más grande suele ser 酒店 o 饭店. Cuidado con la ü: lǚ.",
+      "examples": [
+        {
+          "zh": [
+            "我们",
+            "住",
+            "在",
+            "一",
+            "个",
+            "小",
+            "旅馆",
+            "。"
+          ],
+          "pinyin": "Wǒmen zhù zài yí gè xiǎo lǚguǎn.",
+          "es": "Nos alojamos en un hotel pequeño."
+        },
+        {
+          "zh": [
+            "这个",
+            "旅馆",
+            "太",
+            "贵",
+            "了",
+            "。"
+          ],
+          "pinyin": "Zhège lǚguǎn tài guì le.",
+          "es": "Este hotel es demasiado caro."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "啤酒",
+            "咖啡"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "是",
+            "餐厅"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "zh-es",
+          "distractors": [
+            "restaurante",
+            "poco"
+          ]
+        }
+      ]
+    },
+    "huochezhan": {
+      "note": "«Estación de tren»: 火车 (tren, «coche de fuego») + 站 (estación), el mismo 站 de 加油站.",
+      "examples": [
+        {
+          "zh": [
+            "火车站",
+            "在",
+            "哪里",
+            "？"
+          ],
+          "pinyin": "Huǒchēzhàn zài nǎlǐ?",
+          "es": "¿Dónde está la estación de tren?"
+        },
+        {
+          "zh": [
+            "他",
+            "在",
+            "火车站",
+            "门口",
+            "。"
+          ],
+          "pinyin": "Tā zài huǒchēzhàn ménkǒu.",
+          "es": "Está en la entrada de la estación de tren."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 1,
+          "distractors": [
+            "学校",
+            "银行"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "es-zh",
+          "distractors": [
+            "什么",
+            "去"
+          ]
+        },
+        {
+          "type": "choice",
+          "question": "火 es «fuego» y 车, «vehículo». ¿Qué es 火车?",
+          "options": [
+            "el tren",
+            "la gasolinera",
+            "la bicicleta"
+          ],
+          "answer": "el tren",
+          "explanation": "El «vehículo de fuego» es el tren de vapor, y así se quedó."
+        }
+      ]
+    },
+    "feijichang": {
+      "note": "«Aeropuerto»: 飞机 (avión: 飞 volar + 机 máquina, el de 手机) + 场 (campo, recinto). A menudo se acorta en 机场.",
+      "examples": [
+        {
+          "zh": [
+            "我",
+            "爸爸",
+            "开车",
+            "去",
+            "飞机场",
+            "。"
+          ],
+          "pinyin": "Wǒ bàba kāichē qù fēijīchǎng.",
+          "es": "Mi padre va al aeropuerto en coche."
+        },
+        {
+          "zh": [
+            "我们",
+            "两",
+            "点",
+            "到",
+            "飞机场",
+            "。"
+          ],
+          "pinyin": "Wǒmen liǎng diǎn dào fēijīchǎng.",
+          "es": "Llegamos al aeropuerto a las dos."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "fill",
+          "example": 0,
+          "distractors": [
+            "海滩",
+            "公园"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 1,
+          "direction": "es-zh",
+          "distractors": [
+            "二",
+            "小时"
+          ],
+          "accept": [
+            "两点我们到飞机场。"
+          ]
+        },
+        {
+          "type": "translate",
+          "example": 0,
+          "direction": "zh-es",
+          "distractors": [
+            "madre",
+            "tren"
+          ],
+          "accept": [
+            "Mi padre va en coche al aeropuerto."
+          ]
+        }
+      ]
+    }
+  }
+}

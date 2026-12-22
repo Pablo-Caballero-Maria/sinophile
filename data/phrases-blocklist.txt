@@ -115,12 +115,7 @@
 不，是二手的。  # 二手 («de segunda mano») no es 二 + 手
 出来吧。  # mal traducida («Vamos»: es «sal»)
 出来了！  # mal traducida («¡Fuera!»)
-歌手你喜欢谁？  # 歌手 («cantante») no es 歌 + 手
-你不是歌手。  # 歌手 («cantante») no es 歌 + 手
-你喜欢的歌手是谁？  # 歌手 («cantante») no es 歌 + 手
-她的朋友是歌手。  # 歌手 («cantante») no es 歌 + 手
-她是位歌手。  # 歌手 («cantante») no es 歌 + 手
-我喜欢这位歌手。  # 歌手 («cantante») no es 歌 + 手
+歌手你喜欢谁？  # orden forzado (se dice 你喜欢哪个歌手？)
 过来吧。  # 过来 («venir aquí») es el verbo guò, no la partícula 过
 过来一下。  # 过来 («venir aquí») es el verbo guò, no la partícula 过
 过来这里。  # 过来 («venir aquí») es el verbo guò, no la partícula 过
@@ -380,3 +375,31 @@
 我们回家上路。  # mal traducida («Vamos del trabajo a casa»)
 天啊，你没事吧？  # 天 es aquí «cielo» (¡Dios mío!), no «día»
 问题出在哪儿。  # mal traducida («Cual es el problema?»)
+孩子们早上去学校。  # 早上 + 去, no 早 + 上去
+他每天早上去公园。  # 早上 + 去, no 早 + 上去
+我没有一点退休的念头。  # 念头 («idea») no es 念 + 头
+周年纪念日快乐。  # 周年 + 纪念日, no 年纪 + 念
+你在公园做过爱吗？  # inapropiada
+你什么也做不了。  # 了 se lee aquí liǎo («poder»)
+十二点到不了。  # 了 se lee aquí liǎo («poder»)
+你都像你的爸爸。  # incorrecta (sobra 都)
+你在哪个学校上学？  # mal traducida («You study at that school?»)
+你们两个都一样。  # mal traducida («Both of you.»)
+他是医生来的。  # incorrecta en mandarín estándar (sobra 来的)
+他们都像这一样吗？  # incorrecta (se dice 像这样)
+我是学生，高中。  # frase rota
+像我一样的爱人。  # 爱人 («cónyuge») y traducción incompleta
+这是家中国餐厅。  # 家 es aquí clasificador, no «casa»
+这位警察在做什么？  # mal traducida («What does the police officer do?»)
+他哪像个学生。  # 哪 es aquí «cómo» (哪儿), no «cuál»
+你将来想去哪？  # 哪 es aquí «dónde» (哪儿), no «cuál»
+那你主修什么？  # 那 es aquí «entonces», no «ese»
+你要到那去吗？  # 那 es aquí «allí» (那儿), no «ese»
+雨每天都在下。  # traducción de otra frase
+我边吃饭边看书。  # 边…边… («mientras») se lee biān, no es el sufijo de lugar
+我快看不到你了。  # mal traducida («I can barely see you.»)
+他像自己的母亲。  # mal traducida («She's like her mum.»)
+你的父亲几岁了？  # 几岁 solo se pregunta a los niños
+我什么都不用做。  # 不用 («no hace falta») no es 不 + 用 (usar)
+你最好看看这个。  # 最好 («más vale») + 看看, no 最 + 好看
+他是最年长的儿子。  # 年长 se lee niánzhǎng, no cháng («largo»)

@@ -253,6 +253,28 @@ describe("words the learner asked to fix", () => {
     expect(sentences("xin")).toContain("我今天很开心。");
   });
 
+  it("lesson 13: work, studies and places, without repeating the words of earlier lessons", () => {
+    const words = ["家中", "最", "最小", "每天", "到", "做", "念", "兄妹", "北京", "退休", "公园", "运动", "工程师", "家庭主妇", "饭", "经济学", "主修", "国际贸易", "高中", "国外", "念书", "希望", "将来", "像", "一样", "医生", "律师", "美发师", "记者", "音乐家", "服务生", "作家", "董事", "校长", "画家", "歌手", "护士", "厨师", "警察", "学校", "药店", "餐厅", "银行", "加油站", "海滩", "旅馆", "火车站", "飞机场"];
+    expect(words.map((hanzi) => wordOf(hanzi)?.lesson)).toEqual(words.map(() => "13"));
+    const repeated = ["年纪", "工作", "好吃", "大学", "公司", "哪里"];
+    expect(repeated.map((hanzi) => real.entries.filter((w) => w.hanzi === hanzi).map((w) => w.lesson))).toEqual([["4"], ["5"], ["9"], ["9"], ["9"], ["9"]]);
+    const meanings = (hanzi: string) => splitMeanings(wordOf(hanzi)!.es).map(normalizeLatin);
+    // Synonyms share a meaning, so that neither is offered as a wrong answer for the other.
+    expect(meanings("高中")).toEqual(meanings("中学"));
+    expect(meanings("念书")).toEqual(meanings("学"));
+    expect(meanings("念")).toEqual(expect.arrayContaining(meanings("学")));
+    expect(meanings("到")).toEqual(expect.arrayContaining(meanings("去")));
+    expect(meanings("董事")).toEqual(meanings("校长"));
+    // 最 is a word of its own («el más»), so 最小 is «el más pequeño».
+    expect(meanings("最")).toEqual(["el mas", "lo mas"]);
+    expect(wordOf("最小")?.es).toBe("el más pequeño (el menor)");
+    // Characters with two readings: 行 háng, 长 zhǎng, 乐 yuè.
+    expect(["银行", "校长", "音乐家"].map((hanzi) => wordOf(hanzi)?.pinyin)).toEqual(["yínháng", "xiàozhǎng", "yīnyuèjiā"]);
+    const sentences = (id: string) => realExercises.file.words[id].examples.map((s) => s.zh.join(""));
+    expect(sentences("zuo")).toContain("你做什么工作？");
+    expect(sentences("zuixiao")).toContain("我是家中年纪最小的。");
+  });
+
   it("classifiers are words of their own, as in the HSK list (the nouns keep their ids)", () => {
     const pairs = [
       ["benshu", "书", "ben", "本", "3"],
