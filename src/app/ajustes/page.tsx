@@ -284,7 +284,6 @@ export default function SettingsPage() {
           checked={settings.silentMode}
           onChange={(silentMode) => updateSettings({ silentMode })}
           label="Modo silencioso"
-          description="Sin ejercicios de escucha ni de pronunciación, y sin ningún sonido."
         />
         <Toggle
           checked={settings.sound}

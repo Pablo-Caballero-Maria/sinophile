@@ -2,8 +2,7 @@
  * What a practice session includes, chosen on the practice screen (/practicar): the lessons and
  * one of its two modes. "clase" mixes every kind of exercise (kinds.ts), with the lessons' own
  * (exercises.json) half of the time; "infinito" turns flashcards from the Spanish to the hanzi and
- * the pinyin, of words, sentences or both. A word's page has its own sessions: "clase" with that
- * word alone, and "escritura", its writing exercises.
+ * the pinyin, of words, sentences or both.
  *
  * The lessons and the cards' contents are kept with the account's settings.
  *
@@ -11,8 +10,8 @@
  */
 import { z } from "../zod.ts";
 
-export type Mode = "clase" | "infinito" | "escritura";
-const MODES: readonly Mode[] = ["clase", "infinito", "escritura"];
+export type Mode = "clase" | "infinito";
+const MODES: readonly Mode[] = ["clase", "infinito"];
 
 /** What the flashcards are of: single words, or whole sentences (the lessons' examples and real phrases). */
 export type Content = "words" | "sentences";
@@ -27,11 +26,9 @@ export interface PracticeSettings {
   contents: Content[];
 }
 
-/** A session's: the same, plus its mode and the words of a word's page. */
+/** A session's: the same, plus its mode. */
 export interface PracticeConfig extends PracticeSettings {
   mode: Mode;
-  /** Specific word ids; when there are some, they are practised instead of the lessons. */
-  words: string[];
 }
 
 export const DEFAULT_PRACTICE: PracticeSettings = { lessons: [], contents: [...CONTENTS] };
@@ -88,16 +85,15 @@ export const practiceSettingsSchema = z
   .object({ lessons: ids, contents })
   .catch(() => structuredClone(DEFAULT_PRACTICE)) satisfies z.ZodType<PracticeSettings>;
 
-/* ───────────── URLs: /sesion?modo=…&l=lessons&id=words&contenido=… ───────────── */
+/* ───────────── URLs: /sesion?modo=…&l=lessons&contenido=… ───────────── */
 
-/** The link to a session; without lessons or words it practises every lesson. */
+/** The link to a session; without lessons it practises every one. */
 export function sessionHref(
   mode: Mode,
-  { lessons = [], words = [], contents = [...CONTENTS] }: Partial<Omit<PracticeConfig, "mode">> = {},
+  { lessons = [], contents = [...CONTENTS] }: Partial<PracticeSettings> = {},
 ): string {
   const params = new URLSearchParams({ modo: mode });
   if (lessons.length) params.set("l", lessons.join(","));
-  if (words.length) params.set("id", words.join(","));
   if (mode === "infinito" && contents.length < CONTENTS.length) params.set("contenido", contents.join(","));
   return `/sesion?${params.toString().replaceAll("%2C", ",")}`;
 }
@@ -112,6 +108,5 @@ export function parsePracticeQuery(params: URLSearchParams): PracticeConfig {
       contents: list(params.get("contenido")),
     }),
     mode: MODES.find((mode) => mode === params.get("modo")) ?? "clase",
-    words: ids.parse(list(params.get("id"))),
   };
 }

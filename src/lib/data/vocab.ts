@@ -25,9 +25,3 @@ export const vocabByHanzi = (hanzi: string): VocabEntry[] => VOCAB.filter((w) =>
 /** Words of the given lessons (all words when the list is empty). */
 export const wordsOfLessons = (lessonIds: string[]): VocabEntry[] =>
   lessonIds.length === 0 ? VOCAB : VOCAB.filter((w) => lessonIds.includes(w.lesson));
-
-/** The words a practice is about: the chosen words, or those of the chosen lessons (all when none). */
-export const practiceWords = ({ lessons, words }: { lessons: string[]; words: string[] }): VocabEntry[] =>
-  words.length
-    ? words.map((id) => VOCAB_BY_ID.get(id)).filter((w): w is VocabEntry => !!w)
-    : wordsOfLessons(lessons);

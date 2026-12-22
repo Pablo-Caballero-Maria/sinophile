@@ -1,8 +1,7 @@
 /**
  * What a practice session draws its exercises from (its pool) and the context every exercise is
- * built in. The pool holds the words of the chosen lessons (or the chosen words), the sentences
- * with them (the real phrases of phrases.json and the example sentences of exercises.json) and the
- * lessons' own exercises (fill in the blank, dialogues, questions).
+ * built in. The pool holds the words of the chosen lessons, their sentences (the real phrases of
+ * phrases.json and the example sentences of exercises.json) and the lessons' own exercises (fill in the blank, dialogues, questions).
  */
 import { pick, type Random } from "../random";
 import { normalizeZh, uniqueBy } from "../text";
@@ -93,24 +92,16 @@ export const allSentences = (
     sentenceKey,
   );
 
-/**
- * The pool of a session: `words` and the sentences that practise them (a sentence of the chosen
- * lessons, or with one of the chosen words), and the lessons' exercises of those words.
- */
+/** The pool of a session: `words`, the sentences of `lessons` (all when none) and the lessons' exercises of those words. */
 export function buildPool(
   words: readonly VocabEntry[],
   sentences: readonly SentenceItem[],
   sets: Record<string, WordSet>,
-  scope: { lessons: readonly string[]; words: readonly string[] },
+  lessons: readonly string[],
 ): Pool {
-  const ids = new Set(words.map((w) => w.id));
-  const inScope = (s: SentenceItem) =>
-    scope.words.length
-      ? s.words.some((id) => ids.has(id))
-      : scope.lessons.length === 0 || scope.lessons.includes(s.lesson);
   return {
     words: [...words],
-    sentences: sentences.filter(inScope),
+    sentences: sentences.filter((s) => lessons.length === 0 || lessons.includes(s.lesson)),
     curated: words.flatMap((word) => {
       const set = sets[word.id];
       if (!set) return [];

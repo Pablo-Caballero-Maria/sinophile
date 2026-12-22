@@ -9,7 +9,6 @@ import { useReady } from "@/lib/account/client";
 import { LESSONS, wordsOfLessons } from "@/lib/data/vocab";
 import { CONTENT_LABELS, CONTENTS, sessionHref, type PracticeSettings } from "@/lib/exercises/config";
 import { updateSettings, useSettings } from "@/lib/settings/store";
-import { SilentModeCheckbox } from "@/components/settings/SilentMode";
 import { ButtonLink, Card, Chips, Skeleton } from "@/components/ui/UI";
 
 /** Adds `value` to the list, or takes it out (keeping the canonical order of `all`). */
@@ -58,18 +57,14 @@ export function PracticeSetup({ urlLessons }: { urlLessons: string[] | null }) {
         />
       </Card>
 
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Card className="flex flex-col gap-3">
-          <ButtonLink href={sessionHref("clase", { lessons })} size="lg" full>
-            Modo clase
-          </ButtonLink>
-          <p className="text-center text-sm text-muted">Ejercicios variados de tus clases.</p>
-        </Card>
-        <Card className="flex flex-col gap-3">
+      <div className="grid items-start gap-4 sm:grid-cols-2">
+        <ButtonLink href={sessionHref("clase", { lessons })} size="lg" full>
+          Modo clase
+        </ButtonLink>
+        <div className="flex flex-col gap-3">
           <ButtonLink href={sessionHref("infinito", { lessons, contents })} variant="sky" size="lg" full>
             Modo infinito
           </ButtonLink>
-          <p className="text-center text-sm text-muted">Tarjetas: del español al hanzi y el pinyin.</p>
           <Chips
             label="Tarjetas de"
             className="justify-center"
@@ -80,10 +75,8 @@ export function PracticeSetup({ urlLessons }: { urlLessons: string[] | null }) {
               if (next.length) change({ contents: next }); // there is always one chosen
             }}
           />
-        </Card>
+        </div>
       </div>
-
-      <SilentModeCheckbox />
     </div>
   );
 }

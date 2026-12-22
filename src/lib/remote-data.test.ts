@@ -4,7 +4,7 @@ import { fetchJson } from "./data/fetch-json";
 import { exercisesUnavailable, loadExercises } from "./data/load";
 import { strokesQuery } from "./strokes";
 import { STROKES_CDN } from "./strokes-cdn";
-import { translate } from "./translate";
+import { toSpanish } from "./translate";
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
 
@@ -40,15 +40,15 @@ describe("data loaded with TanStack Query and checked with zod", () => {
   });
 
   it("translates with Google, or MyMemory when Google's answer isn't usable", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(json([[["你好", "hola"]], null, "es"])));
-    expect(await translate("hola", "es", "zh")).toBe("你好");
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(json([[["hola", "你好"]], null, "zh-CN"])));
+    expect(await toSpanish("你好")).toBe("hola");
 
     const fallback = vi
       .fn()
       .mockResolvedValueOnce(json({ unexpected: true }))
-      .mockResolvedValueOnce(json({ responseStatus: 200, responseData: { translatedText: "你好" } }));
+      .mockResolvedValueOnce(json({ responseStatus: 200, responseData: { translatedText: "hola" } }));
     vi.stubGlobal("fetch", fallback);
-    expect(await translate("hola", "es", "zh")).toBe("你好");
+    expect(await toSpanish("你好")).toBe("hola");
     expect(String(fallback.mock.calls[1]![0])).toContain("api.mymemory.translated.net");
   });
 });

@@ -21,8 +21,6 @@ const groupsOf = ({ mode, contents }: Pick<PracticeConfig, "mode" | "contents">)
       return [CLASS_KINDS, OTHER_KINDS];
     case "infinito":
       return contents.map((content) => CARD_KINDS[content]);
-    case "escritura":
-      return [OTHER_KINDS.filter((kind) => kind.method === "write")];
   }
 };
 

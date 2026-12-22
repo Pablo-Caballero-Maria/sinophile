@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { accountStore } from "@/lib/account/client";
-import { LESSONS, VOCAB } from "@/lib/data/vocab";
+import { LESSONS } from "@/lib/data/vocab";
 import type { PracticeConfig } from "@/lib/exercises/config";
 import * as generate from "@/lib/exercises/generate";
 import { OTHER_KINDS } from "@/lib/exercises/kinds";
@@ -71,7 +71,7 @@ describe("the practice screen", () => {
     expect(link("Modo clase")).toHaveAttribute("href", "/sesion?modo=clase");
     expect(link("Modo infinito")).toHaveAttribute("href", "/sesion?modo=infinito");
     expect(lessonsGroup().getAllByRole("button")).toHaveLength(LESSONS.length + 1);
-    expect(screen.getAllByRole("checkbox")).toHaveLength(1); // silent mode
+    expect(screen.queryByRole("checkbox")).toBeNull();
   });
 
   it("chooses words or sentences for the cards of the infinite mode, always one at least", async () => {
@@ -103,13 +103,8 @@ describe("the practice screen", () => {
 });
 
 describe("a practice session", () => {
-  const words = VOCAB.slice(0, 6);
-  const config: PracticeConfig = {
-    mode: "infinito",
-    lessons: [],
-    contents: ["words"],
-    words: words.map((w) => w.id),
-  };
+  const lesson = LESSONS[0]!;
+  const config: PracticeConfig = { mode: "infinito", lessons: [lesson.id], contents: ["words"] };
   const run = (patch: Partial<PracticeConfig> = {}) =>
     renderWithProviders(
       <SessionRunner config={{ ...config, ...patch }} sets={{}} sentences={[]} onRestart={vi.fn()} />,
@@ -124,7 +119,7 @@ describe("a practice session", () => {
     }
     expect(progressStore.get().items).toEqual({});
     await userEvent.click(screen.getByRole("button", { name: "Salir" }));
-    expect(push).toHaveBeenCalledWith("/");
+    expect(push).toHaveBeenCalledWith(`/leccion?id=${lesson.id}`);
     expect(screen.queryByRole("heading", { name: "Sesión terminada" })).toBeNull();
   });
 
@@ -132,12 +127,12 @@ describe("a practice session", () => {
     // Only "Ves el hanzi y eliges qué significa", so that the test can answer it.
     const kind = OTHER_KINDS.find((k) => k.id === "hanzi-meaning")!;
     vi.spyOn(generate, "sessionKinds").mockReturnValueOnce([[kind]]);
-    run({ mode: "clase", words: [], lessons: [LESSONS[0]!.id] });
+    run({ mode: "clase" });
     for (let round = 0; round < 3; round++) {
       expect(screen.getByRole("heading", { name: "¿Qué significa?" })).toBeInTheDocument();
       // The right option is the meaning of the word shown (the longest whose hanzi are on the page).
       const page = screen.getByRole("main").textContent!;
-      const shown = LESSONS[0]!.words
+      const shown = lesson.words
         .filter((w) => page.includes(w.hanzi))
         .sort((a, b) => b.hanzi.length - a.hanzi.length)[0]!;
       await userEvent.click(
@@ -153,11 +148,11 @@ describe("a practice session", () => {
     await userEvent.click(screen.getByRole("button", { name: /Terminar/ }));
     expect(screen.getByRole("heading", { name: "Sesión terminada" })).toBeInTheDocument();
     await waitFor(() => expect(screen.getByText("100%")).toBeInTheDocument());
-    expect(link("Cambiar de modo")).toHaveAttribute("href", `/practicar?l=${LESSONS[0]!.id}`);
+    expect(link("Cambiar de modo")).toHaveAttribute("href", `/practicar?l=${lesson.id}`);
   });
 
   it("says so when there is nothing to practise", () => {
-    run({ contents: ["sentences"], words: [] });
+    run({ contents: ["sentences"], lessons: [] });
     expect(screen.getByText("Nada que practicar con esta selección")).toBeInTheDocument();
     expect(link("Volver")).toHaveAttribute("href", "/practicar");
   });

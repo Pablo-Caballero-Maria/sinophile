@@ -11,6 +11,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import { useAccount } from "@/lib/account/client";
 import { VOCAB } from "@/lib/data/vocab";
 import { HOMOGRAPHS, HSK, hskSummary, percent, posLabel, type HskSummary, type HskWord } from "@/lib/hsk";
+import { wordHref } from "@/lib/links";
 import { isPractised } from "@/lib/progress/model";
 import { useProgress } from "@/lib/progress/store";
 import { Hanzi } from "@/components/hanzi/Hanzi";
@@ -58,11 +59,7 @@ function HskWordLink({ word: w, summary }: { word: HskWord; summary: HskSummary 
   const inside = via && via.hanzi !== w.hanzi;
   return (
     <Link
-      href={
-        via && !inside
-          ? `/palabra?id=${encodeURIComponent(via.id)}`
-          : `/palabra?h=${encodeURIComponent(w.hanzi)}`
-      }
+      href={wordHref(w.hanzi, inside ? undefined : via?.id)}
       title={inside ? `La conoces por ${via.hanzi}` : undefined}
       className={cn(
         "flex min-w-14 flex-col items-center rounded-xl border px-2 py-1 leading-tight transition-colors",

@@ -5,7 +5,6 @@ import { LESSONS, VOCAB_ISSUES } from "@/lib/data/vocab";
 import { lessonTally } from "@/lib/progress/model";
 import { useProgress } from "@/lib/progress/store";
 import { useAccount, useReady, type AccountState } from "@/lib/account/client";
-import { SilentModeCheckbox } from "@/components/settings/SilentMode";
 import { VocabSummary } from "@/components/home/VocabSummary";
 import { ButtonLink, Card, EmptyState, SectionTitle } from "@/components/ui/UI";
 
@@ -17,10 +16,7 @@ function PracticeCard() {
         <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand text-white">
           <Shuffle size={24} />
         </span>
-        <div className="min-w-0 flex-1">
-          <h2 className="text-lg font-extrabold">Practicar</h2>
-          <p className="text-sm text-muted">Elige las lecciones y el modo: clase o infinito.</p>
-        </div>
+        <h2 className="text-lg font-extrabold">Practicar</h2>
       </div>
       <ButtonLink href="/practicar" size="lg" full>
         Empezar
@@ -83,8 +79,6 @@ export default function HomePage() {
       <GuestNotice account={account} />
 
       <PracticeCard />
-
-      <SilentModeCheckbox className="mt-3" />
 
       <SectionTitle>Tu vocabulario</SectionTitle>
       <VocabSummary />

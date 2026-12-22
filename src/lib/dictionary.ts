@@ -98,30 +98,6 @@ export function search(items: DictIndex, query: string, limit = 40): DictEntry[]
     .map((h) => h.entry);
 }
 
-/**
- * Greedy longest-match segmentation of Chinese text into known words
- * (falls back to single characters); non-Han runs are kept as one token.
- */
-export function segmentText(text: string, known: Set<string>, maxLength = 4): string[] {
-  const chars = [...text];
-  const out: string[] = [];
-  let i = 0;
-  while (i < chars.length) {
-    if (!hasHan(chars[i])) {
-      let j = i;
-      while (j < chars.length && !hasHan(chars[j])) j++;
-      out.push(chars.slice(i, j).join(""));
-      i = j;
-      continue;
-    }
-    let len = Math.min(maxLength, chars.length - i);
-    while (len > 1 && !known.has(chars.slice(i, i + len).join(""))) len--;
-    out.push(chars.slice(i, i + len).join(""));
-    i += len;
-  }
-  return out;
-}
-
 /** The entries of each headword, for exact lookups (the word page and its characters). */
 export function byHeadword(items: DictIndex): Map<string, DictEntry[]> {
   const map = new Map<string, DictEntry[]>();

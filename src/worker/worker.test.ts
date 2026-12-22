@@ -1,6 +1,5 @@
 import { expose } from "comlink";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { VOCAB } from "../lib/data/vocab";
 import { createDataApi } from "./api";
 import { connectDataWorker, dataWorker } from "./client";
 
@@ -22,7 +21,7 @@ const serving = (files: Record<string, unknown>) =>
   });
 
 describe("data worker API", () => {
-  it("downloads and indexes CC-CEDICT once, then searches, defines and segments with it", async () => {
+  it("downloads and indexes CC-CEDICT once, then searches and defines with it", async () => {
     const fetchJson = serving({ "/data/cedict.json": CEDICT });
     const api = createDataApi(fetchJson);
     expect((await api.searchDictionary("hello"))[0]).toMatchObject({ hanzi: "你好", source: "cedict" });
@@ -31,14 +30,7 @@ describe("data worker API", () => {
       { hanzi: "电", pinyin: "dian4", meaning: "electric; electricity", source: "cedict" },
     ]);
     expect(await api.define("猫")).toEqual([]);
-    expect(await api.segment("你好电脑")).toEqual(["你好", "电脑"]);
     expect(fetchJson).toHaveBeenCalledTimes(1);
-  });
-
-  it("knows the vocabulary's words when segmenting, besides CC-CEDICT's", async () => {
-    const api = createDataApi(serving({ "/data/cedict.json": { entries: [] } }));
-    const word = VOCAB.find((w) => [...w.hanzi].length === 2)!;
-    expect(await api.segment(`${word.hanzi}。`)).toEqual([word.hanzi, "。"]);
   });
 
   it("rejects a dictionary of another shape, and downloads it again after a failure", async () => {
@@ -77,7 +69,6 @@ describe("data worker through Comlink", () => {
     const close = fakeWorker(serving({ "/data/cedict.json": CEDICT }));
     const results = await dataWorker().searchDictionary("computer", 5);
     expect(results.map((e) => e.hanzi)).toEqual(["电脑"]);
-    expect(await dataWorker().segment("电脑")).toEqual(["电脑"]);
     close();
   });
 

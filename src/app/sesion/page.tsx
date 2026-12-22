@@ -1,8 +1,7 @@
 "use client";
 /**
- * /sesion?modo=clase|infinito|escritura&l=lessons&id=words&contenido=words|sentences — a practice
- * session with the choices of the practice screen (lib/exercises/config.ts: what's missing is the
- * default).
+ * /sesion?modo=clase|infinito&l=lessons&contenido=words|sentences — a practice session with the
+ * choices of the practice screen (lib/exercises/config.ts: what's missing is the default).
  */
 import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";

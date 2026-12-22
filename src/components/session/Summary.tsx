@@ -62,8 +62,8 @@ export function SessionSummary({
 }: {
   state: SessionState;
   exitHref: string;
-  /** The practice screen with the session's lessons (null for a word's session: it had no choices). */
-  setupHref: string | null;
+  /** The practice screen with the session's lessons. */
+  setupHref: string;
   onRestart: () => void;
 }) {
   const account = useAccount();
@@ -136,11 +136,9 @@ export function SessionSummary({
           <Button size="lg" className="flex-1" onClick={onRestart}>
             Seguir practicando
           </Button>
-          {setupHref && (
-            <ButtonLink href={setupHref} variant="secondary" size="lg" className="flex-1">
-              Cambiar de modo
-            </ButtonLink>
-          )}
+          <ButtonLink href={setupHref} variant="secondary" size="lg" className="flex-1">
+            Cambiar de modo
+          </ButtonLink>
           <ButtonLink href={exitHref} variant="ghost" size="lg" className="basis-full">
             Salir
           </ButtonLink>

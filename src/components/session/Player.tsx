@@ -10,7 +10,7 @@ import { AnimatePresence } from "motion/react";
 import { VolumeX, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
-import { practiceWords, VOCAB } from "@/lib/data/vocab";
+import { VOCAB, wordsOfLessons } from "@/lib/data/vocab";
 import type { PracticeConfig } from "@/lib/exercises/config";
 import { nextExercise, sessionKinds } from "@/lib/exercises/generate";
 import { buildPool, type GenContext } from "@/lib/exercises/pool";
@@ -34,12 +34,9 @@ export const MAX_ANSWER_MS = 3 * 60_000;
 const setupHrefFor = ({ lessons }: Pick<PracticeConfig, "lessons">) =>
   lessons.length ? `/practicar?l=${lessons.join(",")}` : "/practicar";
 
-/** Where leaving the session goes: the lesson or word it practised, or the home page. */
-export function exitHrefFor(config: Pick<PracticeConfig, "lessons" | "words">) {
-  if (config.words.length === 1) return `/palabra?id=${encodeURIComponent(config.words[0]!)}`;
-  if (config.lessons.length === 1) return `/leccion?id=${config.lessons[0]}`;
-  return "/";
-}
+/** Where leaving the session goes: the lesson it practised, or the home page. */
+const exitHrefFor = ({ lessons }: Pick<PracticeConfig, "lessons">) =>
+  lessons.length === 1 ? `/leccion?id=${lessons[0]}` : "/";
 
 export function SessionRunner({
   config,
@@ -57,7 +54,7 @@ export function SessionRunner({
   const router = useRouter();
   // Fixed for the whole session: changing a setting mid-session doesn't reshuffle it.
   const [{ kinds, pool, ctx, silent }] = useState(() => {
-    const words = practiceWords(config);
+    const words = wordsOfLessons(config.lessons);
     const env = { silent: settings.silentMode, speechInput: speechInputSupported() };
     const ctx: GenContext = {
       vocab: VOCAB,
@@ -68,7 +65,7 @@ export function SessionRunner({
     };
     return {
       kinds: sessionKinds(config, env),
-      pool: buildPool(words, sentences, sets, config),
+      pool: buildPool(words, sentences, sets, config.lessons),
       ctx,
       silent: env.silent,
     };
@@ -151,7 +148,7 @@ export function SessionRunner({
       <SessionSummary
         state={state}
         exitHref={exitHref}
-        setupHref={config.words.length ? null : setupHrefFor(config)}
+        setupHref={setupHrefFor(config)}
         onRestart={onRestart}
       />
     );

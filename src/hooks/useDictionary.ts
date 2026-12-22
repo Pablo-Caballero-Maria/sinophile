@@ -1,6 +1,6 @@
 "use client";
 /**
- * CC-CEDICT in React: every search, lookup and segmentation is answered by the data worker
+ * CC-CEDICT in React: every search and lookup is answered by the data worker
  * (src/worker/), which downloads and indexes the dictionary the first time, and TanStack Query
  * keeps each answer. Nothing is downloaded until a hook is enabled.
  */
@@ -20,12 +20,6 @@ export const definitionsQuery = (hanzi: string) =>
   queryOptions({
     queryKey: ["cedict", "define", hanzi],
     queryFn: (): Promise<DictEntry[]> => dataWorker().define(hanzi),
-  });
-
-export const segmentationQuery = (text: string) =>
-  queryOptions({
-    queryKey: ["cedict", "segment", text],
-    queryFn: (): Promise<string[]> => dataWorker().segment(text),
   });
 
 export interface DictionaryState<T> {
@@ -56,10 +50,4 @@ export function useDictionarySearch(query: string, limit = 40): DictionaryState<
 export function useDefinitions(hanzi: string): DictionaryState<DictEntry[]> {
   const enabled = hanzi.length > 0;
   return state(useQuery({ ...definitionsQuery(hanzi), enabled }), enabled);
-}
-
-/** Chinese text split into known words (the vocabulary's and CC-CEDICT's). */
-export function useSegmentation(text: string): DictionaryState<string[]> {
-  const enabled = text.length > 0;
-  return state(useQuery({ ...segmentationQuery(text), enabled }), enabled);
 }

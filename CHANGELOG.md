@@ -81,7 +81,7 @@ repositorio.
   pronunciar), y termina con un resumen de respuestas, aciertos, tiempo y fallos. **Modo infinito** enseña
   tarjetas en español, de palabras, de frases o de ambas, y al girarlas, el hanzi y el pinyin, con un solo
   botón, «Siguiente»: no se puntúan. Las lecciones y lo que enseñan las tarjetas se guardan con los ajustes de
-  la cuenta. «Practicar esta palabra», en su ficha, empieza un modo clase solo con ella.
+  la cuenta.
 - **Combinaciones nuevas**: de cada palabra, cualquier cara a partir de cualquier otra (pinyin → hanzi o
   significado, significado → pinyin, sonido → pinyin elegido o tecleado, sonido → significado tecleado,
   significado o pinyin → decirlo en voz alta, repetir lo que oyes, dictado escrito a mano…); de cada frase
@@ -90,8 +90,7 @@ repositorio.
 - Vuelven, como tipos de ejercicio: **escribir de memoria con corrección** (ahora a partir del
   significado, del pinyin o de lo que oyes), **leer frases en voz alta**, el **dictado** de las frases de
   ejemplo y los ejercicios de **tonos** y de **escucha**.
-- **Un Web Worker con Comlink** (`src/worker/`) descarga, valida e indexa CC-CEDICT y busca en él (y parte en
-  palabras las traducciones), y descarga y valida los ejercicios y las frases de las lecciones, fuera del
+- **Un Web Worker con Comlink** (`src/worker/`) descarga, valida e indexa CC-CEDICT y busca en él, y descarga y valida los ejercicios y las frases de las lecciones, fuera del
   hilo de la página: escribir en el diccionario ya no la bloquea.
 - Ajustes → Estado de los datos cuenta las frases de cada lección, y los créditos citan sus fuentes.
 
@@ -133,6 +132,9 @@ repositorio.
 ### Eliminado
 
 - El dibujo de memoria sin corrección y las tarjetas con «Me la sabía / No me la sabía».
+- Los botones **Practicar esta palabra**, **Escribirla** y **Trazar** de la ficha de cada palabra.
+- El **traductor** del diccionario.
+- La casilla del **modo silencioso** en Inicio: ahora solo está en los ajustes.
 - Las **cajas de Leitner** (la repetición espaciada) y la presentación de palabras nuevas de las lecciones.
 - La **gamificación**: XP, niveles, meta diaria, rachas, combos, logros, estrellas por lección, récords, vidas
   y el confeti. De lo que se guardó con versiones anteriores, la cuenta conserva las respuestas y los
@@ -145,6 +147,8 @@ repositorio.
 
 ### Corregido
 
+- **Volver**, en la ficha de una palabra abierta desde el diccionario, vuelve al diccionario (a la búsqueda o a
+  la altura de la palabra en la lista), no a la lección de la palabra.
 - Las frases reales se parten en palabras con el emparejamiento máximo inverso cuando dos particiones
   tienen las mismas palabras: 有时间 es 有 + 时间 (no 有时 + 间), 有名字 es 有 + 名字 (no 有名 + 字) y 你好看,
   你 + 好看.

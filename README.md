@@ -131,8 +131,7 @@ flowchart LR
 - **Pronunciación** con reconocimiento de voz (o grabación + comparación con el modelo, si el navegador no
   lo tiene): a partir del hanzi, del pinyin, del significado o repitiendo lo que oyes. Sale en
   el modo clase cuando hay micrófono.
-- **Modo silencioso**, para practicar rodeado de gente: una casilla en Inicio y en la pantalla de práctica
-  (también en Ajustes → Audio y voz) que quita los ejercicios de escucha y de pronunciación y apaga todos
+- **Modo silencioso**, para practicar rodeado de gente: un interruptor en Ajustes → Audio y voz que quita los ejercicios de escucha y de pronunciación y apaga todos
   los sonidos; se guarda con los ajustes de la cuenta.
 - **Tu vocabulario** (en Inicio): cuántas palabras conoces, cuántas de ellas son del **HSK 2 del HSK
   3.0** y qué parte conoces ya, con la lista de sus 500 palabras (las 300 del nivel 1 y las 200 del nivel
@@ -142,7 +141,7 @@ flowchart LR
 - **Estadísticas** en Progreso, sin puntos, rachas ni logros: respuestas, aciertos, tiempo, días y
   palabras practicadas, la actividad por día y los aciertos por destreza y por lección.
 - **Diccionario** (tu vocabulario + CC-CEDICT) con búsqueda por hanzi, pinyin con o sin tonos, español o
-  inglés; traductor español ⇄ chino; ficha de palabra con trazos animados, ejemplos y aciertos por
+  inglés; ficha de palabra con trazos animados, ejemplos y aciertos por
   destreza. CC-CEDICT (108 563 entradas) se descarga, se indexa y se busca en un **Web Worker**, así que
   escribir en el buscador nunca bloquea la página.
 - **Colores por tono**, voz china (TTS del navegador), tema claro (por defecto) u oscuro (el botón de la
@@ -158,7 +157,7 @@ flowchart LR
 | Ejemplo |   mā    |    má    |     mǎ      |   mà    |   ma    |
 
 <p align="center">
-  <img src="docs/img/palabra.webp" alt="Ficha de la palabra 电脑 (diànnǎo) con los colores por tono, audio, su nota y los botones para practicarla o escribirla" width="49%">
+  <img src="docs/img/palabra.webp" alt="Ficha de la palabra 电脑 (diànnǎo) con los colores por tono, audio, su nota y el orden de los trazos" width="49%">
   <img src="docs/img/sesion.webp" alt="Un ejercicio de la práctica, una de las combinaciones del modo clase: ves el pinyin tāmen y eliges su hanzi, 他们" width="49%">
 </p>
 
@@ -189,7 +188,7 @@ La lógica vive en módulos de TypeScript sin React (el catálogo de ejercicios 
 pinyin con _erhua_, corrección tolerante, corrección de la escritura, voz, búsqueda en el diccionario,
 comparación con el HSK 2) y los componentes solo la presentan. Lo pesado va en segundo plano: un **Web
 Worker** ([`src/worker/`](src/worker)) descarga, valida e indexa CC-CEDICT (7 MB, 108 563 entradas) y busca
-en él a cada tecla, parte en palabras las traducciones y descarga y valida los ejercicios y las frases de
+en él a cada tecla, y descarga y valida los ejercicios y las frases de
 todas las lecciones; [Comlink](https://github.com/GoogleChromeLabs/comlink) convierte sus funciones en
 promesas para la página, y TanStack Query guarda cada respuesta. En producción, **Vercel Web Analytics** (visitas, sin cookies) y **Speed
 Insights** (Core Web Vitals de visitas reales) miden el uso y el rendimiento; solo se incluyen en el build que
@@ -201,7 +200,7 @@ hace Vercel. Más detalle en la wiki:
 | [Comlink](https://github.com/GoogleChromeLabs/comlink)                  | el Web Worker de los datos (`src/worker/`): la página llama a sus funciones como si fueran suyas y recibe promesas                                        |
 | [Zustand](https://zustand.docs.pmnd.rs)                                 | los ajustes, el progreso y el estado de la cuenta; los cambios del alumno se suben solos a su cuenta                                                      |
 | [TanStack Query](https://tanstack.com/query)                            | lo que se descarga (ejercicios, CC-CEDICT, trazos, traducciones) y las acciones de la cuenta                                                              |
-| [React Hook Form](https://react-hook-form.com) + [Zod](https://zod.dev) | los formularios (entrar, crear o borrar la cuenta, el traductor), validados con los mismos esquemas que usa el servidor                                   |
+| [React Hook Form](https://react-hook-form.com) + [Zod](https://zod.dev) | los formularios (entrar, crear o borrar la cuenta), validados con los mismos esquemas que usa el servidor                                                 |
 | Zod                                                                     | también la API (cuerpos de las peticiones), las variables de entorno del servidor y todo lo descargado de fuera                                           |
 | [Motion](https://motion.dev)                                            | pocas animaciones y suaves: la hoja de corrección tras cada respuesta y los errores de los formularios (ninguna si el sistema pide reducir el movimiento) |
 

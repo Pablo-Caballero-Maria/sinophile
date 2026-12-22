@@ -1,24 +1,25 @@
 "use client";
-/** /palabra?id=<vocab id>  or  /palabra?h=<hanzi>  — word details, strokes, examples, answers per skill. */
+/**
+ * /palabra?id=<vocab id>  or  /palabra?h=<hanzi>  — word details, strokes, examples, answers per
+ * skill. "Volver" goes to the dictionary when the word was opened there (`volver`, lib/links.ts),
+ * or else to its lesson.
+ */
 import { useQuery } from "@tanstack/react-query";
-import { Copy, Languages, PenLine, Shuffle } from "lucide-react";
+import { Copy, Languages } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import {
-  HanziQuiz,
   Hanzi,
   Pinyin,
   SentenceView,
   SpeakButton,
   StrokeOrder,
   useStrokeData,
-  wordHref,
 } from "@/components/hanzi/Hanzi";
 import {
   Badge,
   Button,
-  ButtonLink,
   Card,
   cn,
   EmptyState,
@@ -29,42 +30,30 @@ import {
 } from "@/components/ui/UI";
 import { suggestId, vocabLine } from "@/lib/data/format";
 import { useExercises } from "@/lib/data/remote";
-import { sessionHref } from "@/lib/exercises/config";
 import { LESSON_BY_ID, VOCAB, VOCAB_BY_ID, vocabByHanzi } from "@/lib/data/vocab";
+import { dictionaryBack, wordHref } from "@/lib/links";
 import { itemOf } from "@/lib/progress/model";
 import { useProgress } from "@/lib/progress/store";
 import { useReady } from "@/lib/account/client";
 import { hanChars } from "@/lib/text";
-import { translationQuery } from "@/lib/translate";
+import { spanishQuery } from "@/lib/translate";
 import { SKILLS, type Sentence } from "@/lib/types";
 import { useDefinitions } from "@/hooks/useDictionary";
 
-function CharacterCard({ char }: { char: string }) {
+function CharacterCard({ char, back }: { char: string; back: string | null }) {
   const { data } = useStrokeData(char);
   const definition = useDefinitions(char).data?.[0]?.meaning;
-  const [tracing, setTracing] = useState(false);
-  const [done, setDone] = useState<number | null>(null);
   const inVocab = vocabByHanzi(char)[0];
   return (
     <div className="flex flex-col items-center gap-2 rounded-3xl border border-line bg-surface p-3">
-      {tracing ? (
-        <HanziQuiz key={done ?? "quiz"} char={char} size={180} onComplete={(m) => setDone(m)} />
-      ) : (
-        <StrokeOrder char={char} size={140} />
-      )}
-      <Link href={wordHref(char, inVocab?.id)} className="text-center">
+      <StrokeOrder char={char} size={140} />
+      <Link href={wordHref(char, inVocab?.id, back)} className="text-center">
         <Hanzi text={char} className="text-xl" />
       </Link>
       <span className="text-xs text-muted">{data ? `${data.strokes.length} trazos` : "…"}</span>
       {definition && (
         <span className="line-clamp-2 max-w-[11rem] text-center text-xs text-muted">{definition}</span>
       )}
-      {done !== null && tracing && (
-        <span className="text-xs font-bold text-ok">{done === 0 ? "¡Perfecto!" : `${done} error(es)`}</span>
-      )}
-      <Button size="sm" variant="secondary" onClick={() => (setTracing((t) => !t), setDone(null))}>
-        <PenLine size={16} /> {tracing ? "Ver animación" : "Trazar"}
-      </Button>
     </div>
   );
 }
@@ -81,7 +70,7 @@ function WordView() {
   // The Spanish translation of a word that isn't in the course, asked for with a button.
   const [askedFor, setAskedFor] = useState<string | null>(null);
   const translation = useQuery({
-    ...translationQuery(hanzi, "zh", "es"),
+    ...spanishQuery(hanzi),
     enabled: askedFor === hanzi && !!hanzi,
   });
   const spanish = askedFor === hanzi ? (translation.data ?? translation.error?.message ?? null) : null;
@@ -107,11 +96,12 @@ function WordView() {
   if (!hanzi) return <EmptyState icon="🔍" title="Palabra no encontrada" />;
   const pinyin = word?.pinyin ?? definitions[0]?.pinyin ?? "";
   const lesson = word ? LESSON_BY_ID.get(word.lesson) : undefined;
+  const back = dictionaryBack(sp.get("volver"));
 
   return (
     <div className="animate-fade-in">
       <PageHeader
-        back={lesson ? `/leccion?id=${lesson.id}` : "/diccionario"}
+        back={back ?? (lesson ? `/leccion?id=${lesson.id}` : "/diccionario")}
         title={<span className="sr-only">{hanzi}</span>}
       />
       <Card className="flex flex-col items-center gap-2 text-center">
@@ -156,36 +146,20 @@ function WordView() {
         )}
       </Card>
 
-      {word ? (
-        <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-          <ButtonLink href={sessionHref("clase", { words: [word.id] })} full className="sm:flex-1">
-            <Shuffle size={20} /> Practicar esta palabra
-          </ButtonLink>
-          <ButtonLink
-            href={sessionHref("escritura", { words: [word.id] })}
-            variant="ok"
-            full
-            className="sm:flex-1"
-          >
-            <PenLine size={20} /> Escribirla
-          </ButtonLink>
-        </div>
-      ) : (
-        pinyin && (
-          <Button
-            variant="secondary"
-            full
-            className="mt-4"
-            onClick={() => {
-              const line = vocabLine({ id: suggestId(pinyin), hanzi, pinyin, es: translation.data ?? "" });
-              void navigator.clipboard.writeText(line + ",");
-              setCopied(true);
-            }}
-          >
-            <Copy size={18} />{" "}
-            {copied ? "¡Copiado! Pégalo en data/lección N/vocab.json" : "Copiar como entrada de vocab.json"}
-          </Button>
-        )
+      {!word && pinyin && (
+        <Button
+          variant="secondary"
+          full
+          className="mt-4"
+          onClick={() => {
+            const line = vocabLine({ id: suggestId(pinyin), hanzi, pinyin, es: translation.data ?? "" });
+            void navigator.clipboard.writeText(line + ",");
+            setCopied(true);
+          }}
+        >
+          <Copy size={18} />{" "}
+          {copied ? "¡Copiado! Pégalo en data/lección N/vocab.json" : "Copiar como entrada de vocab.json"}
+        </Button>
       )}
 
       {set?.note && <p className="mt-4 rounded-2xl bg-gold-soft p-4">💡 {set.note}</p>}
@@ -193,7 +167,7 @@ function WordView() {
       <SectionTitle>Caracteres y orden de trazos</SectionTitle>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {chars.map((c) => (
-          <CharacterCard key={c} char={c} />
+          <CharacterCard key={c} char={c} back={back} />
         ))}
       </div>
 
@@ -250,7 +224,7 @@ function WordView() {
             {related.map((w) => (
               <Link
                 key={w.id}
-                href={wordHref(w.hanzi, w.id)}
+                href={wordHref(w.hanzi, w.id, back)}
                 className="rounded-2xl border border-line bg-surface px-3 py-2 hover:bg-surface-2"
               >
                 <Hanzi text={w.hanzi} pinyin={w.pinyin} className="text-xl" />{" "}

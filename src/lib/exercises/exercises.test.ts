@@ -51,7 +51,7 @@ const ctx = (seed = 1, recent: Iterable<string> = []): GenContext => ({
   random: seededRandom(seed),
   recent: new Set(recent),
 });
-const everything = (): Pool => buildPool(vocab, sentences, sets, { lessons: [], words: [] });
+const everything = (): Pool => buildPool(vocab, sentences, sets, []);
 const ENV: Environment = { silent: false, speechInput: true };
 const kindsOf = (mode: Mode, env = ENV, contents = DEFAULT_PRACTICE.contents) =>
   sessionKinds({ mode, contents }, env);
@@ -178,16 +178,10 @@ describe("what each mode gives", () => {
       expect(kind).toMatchObject({ prompt: "meaning", answers: ["hanzi", "pinyin"] });
   });
 
-  it("«escritura»: only writing by hand", () => {
-    expect(methods("escritura")).toEqual(new Set(["write"]));
-  });
-
   it("in silent mode there is no listening or speaking, and without a microphone no speaking", () => {
-    for (const mode of ["clase", "escritura"] as const) {
-      const silent = kindsOf(mode, { silent: true, speechInput: true }).flat();
-      expect(silent.length).toBeGreaterThan(0);
-      expect(silent.some((k) => k.prompt === "sound" || k.answers.includes("sound"))).toBe(false);
-    }
+    const silent = kindsOf("clase", { silent: true, speechInput: true }).flat();
+    expect(silent.length).toBeGreaterThan(0);
+    expect(silent.some((k) => k.prompt === "sound" || k.answers.includes("sound"))).toBe(false);
     const noMicrophone = { silent: false, speechInput: false };
     expect(methods("clase", noMicrophone).has("speak")).toBe(false);
     expect(isAvailable(KIND_BY_ID.get("sound-hanzi")!, noMicrophone)).toBe(true);
@@ -223,7 +217,7 @@ describe("the next exercise, at random", () => {
 
   it("draws the words uniformly too, whatever was practised before", () => {
     const words = vocab.slice(0, 4);
-    const pool = buildPool(words, sentences, sets, { lessons: [], words: words.map((w) => w.id) });
+    const pool = buildPool(words, sentences, sets, []);
     const kind = KIND_BY_ID.get("word-card")!;
     const random = seededRandom(5);
     const counts = new Map<string, number>();
@@ -236,7 +230,7 @@ describe("the next exercise, at random", () => {
 
   it("doesn't give the previous exercise's word again when there are others", () => {
     const words = vocab.slice(0, 2);
-    const pool = buildPool(words, [], sets, { lessons: [], words: words.map((w) => w.id) });
+    const pool = buildPool(words, [], sets, []);
     let previous = nextExercise([CARD_KINDS.words], pool, ctx(1))!;
     for (let seed = 2; seed < 40; seed++) {
       const next = nextExercise([CARD_KINDS.words], pool, ctx(seed, previous.items))!;
@@ -247,7 +241,7 @@ describe("the next exercise, at random", () => {
   });
 
   it("draws another kind when the pool can't make one, and gives up when it can make none", () => {
-    const pool = buildPool(vocab.slice(0, 5), [], {}, { lessons: [], words: [] });
+    const pool = buildPool(vocab.slice(0, 5), [], {}, []);
     const meaning = [KIND_BY_ID.get("hanzi-meaning")!];
     for (let seed = 1; seed <= 10; seed++)
       expect(nextExercise([CLASS_KINDS, meaning], pool, ctx(seed))!.kind).toBe("hanzi-meaning");
@@ -330,15 +324,13 @@ describe("sentences", () => {
       expect(english.has(s.zh.join("")) && !own.has(s.zh.join("")), s.zh.join("")).toBe(false);
   });
 
-  it("are those of the chosen lessons, or with one of the chosen words", () => {
+  it("are those of the chosen lessons, and the exercises, of their words", () => {
     const lesson = lessons.lessons[1]!;
-    const pool = buildPool(lesson.words, sentences, sets, { lessons: [lesson.id], words: [] });
+    const pool = buildPool(lesson.words, sentences, sets, [lesson.id]);
     expect(pool.sentences.length).toBeGreaterThan(0);
     expect(pool.sentences.every((s) => s.lesson === lesson.id)).toBe(true);
-    const word = lesson.words[0]!;
-    const ofWord = buildPool([word], sentences, sets, { lessons: [], words: [word.id] });
-    expect(ofWord.sentences.every((s) => s.words.includes(word.id))).toBe(true);
-    expect(ofWord.curated.every((c) => c.word.id === word.id)).toBe(true);
+    expect(pool.curated.length).toBeGreaterThan(0);
+    expect(pool.curated.every((c) => c.word.lesson === lesson.id)).toBe(true);
   });
 
   it("accept the other translations and word orders the lessons give, built with tiles", () => {
@@ -449,15 +441,13 @@ describe("the choices, in URLs and settings", () => {
       mode: "infinito",
       lessons: ["3"],
       contents: ["sentences"],
-      words: [],
     });
-    expect(sessionHref("escritura", { words: ["ni-hao"] })).toBe("/sesion?modo=escritura&id=ni-hao");
   });
 
   it("are a class of every lesson when the link says nothing, or nothing known (links of earlier versions)", () => {
-    const everyLesson = { ...DEFAULT_PRACTICE, mode: "clase", words: [] };
+    const everyLesson = { ...DEFAULT_PRACTICE, mode: "clase" };
     expect(parsePracticeQuery(new URLSearchParams())).toEqual(everyLesson);
-    expect(parsePracticeQuery(new URLSearchParams("modo=examen&ves=sound&forma=choice&contenido=x"))).toEqual(
+    expect(parsePracticeQuery(new URLSearchParams("modo=escritura&id=ni-hao&ves=sound&contenido=x"))).toEqual(
       everyLesson,
     );
   });

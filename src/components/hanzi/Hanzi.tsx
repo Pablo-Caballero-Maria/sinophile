@@ -2,19 +2,12 @@
 /** Components for showing Chinese: tone-coloured hanzi & pinyin, audio, stroke order, sentences. */
 import { useQuery } from "@tanstack/react-query";
 import { Turtle, Volume2 } from "lucide-react";
-import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { vocabByHanzi } from "@/lib/data/vocab";
 import { charTones, segmentPinyin, type Tone } from "@/lib/pinyin";
 import { useSettings } from "@/lib/settings/store";
 import { speak } from "@/lib/speech";
-import {
-  hanziWriterLoader,
-  loadStrokes,
-  STROKE_TRANSFORM,
-  strokesQuery,
-  type StrokeData,
-} from "@/lib/strokes";
+import { hanziWriterLoader, STROKE_TRANSFORM, strokesQuery, type StrokeData } from "@/lib/strokes";
 import { hasHan, isPunctuation } from "@/lib/text";
 import type { Sentence } from "@/lib/types";
 import { cn, Skeleton } from "@/components/ui/UI";
@@ -279,71 +272,6 @@ export function StrokeOrder({
   );
 }
 
-/**
- * Hanzi Writer quiz for one character (guided writing with outline).
- * Reports the number of mistakes when done.
- */
-export function HanziQuiz({
-  char,
-  size,
-  outline = true,
-  onComplete,
-  onStroke,
-}: {
-  char: string;
-  size: number;
-  outline?: boolean;
-  onComplete: (mistakes: number, strokes: number) => void;
-  onStroke?: (ok: boolean) => void;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const writerRef = useRef<Writer | null>(null);
-  const [ready, setReady] = useState(false);
-  const callbacks = useRef({ onComplete, onStroke });
-  useEffect(() => {
-    callbacks.current = { onComplete, onStroke };
-  });
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    let alive = true;
-    createWriter(el, char, size, {
-      showCharacter: false,
-      showOutline: outline,
-      showHintAfterMisses: 2,
-      highlightOnComplete: true,
-      leniency: 1.1,
-      onLoadCharDataSuccess: () => alive && setReady(true),
-    }).then((w) => {
-      if (!alive) return;
-      writerRef.current = w;
-      w.quiz({
-        onMistake: () => callbacks.current.onStroke?.(false),
-        onCorrectStroke: () => callbacks.current.onStroke?.(true),
-        onComplete: (summary: { totalMistakes: number }) => {
-          void loadStrokes(char).then((d) =>
-            callbacks.current.onComplete(summary.totalMistakes, d.strokes.length),
-          );
-        },
-      });
-    });
-    return () => {
-      alive = false;
-      writerRef.current?.cancelQuiz();
-      el.innerHTML = "";
-    };
-  }, [char, size, outline]);
-
-  return (
-    <div className="relative touch-none select-none" style={{ width: size, height: size }}>
-      <RiceGrid />
-      {!ready && <Skeleton className="absolute inset-3" />}
-      <div ref={ref} className="relative" />
-    </div>
-  );
-}
-
 /** Tappable token: shows pinyin + meaning of known words in a small popover. */
 function Token({ token, highlight }: { token: string; highlight?: boolean }) {
   const [open, setOpen] = useState(false);
@@ -421,27 +349,5 @@ export function SentenceView({
         {extra}
       </div>
     </div>
-  );
-}
-
-/** Links a hanzi to its dictionary page. */
-export const wordHref = (hanzi: string, id?: string) =>
-  id ? `/palabra?id=${encodeURIComponent(id)}` : `/palabra?h=${encodeURIComponent(hanzi)}`;
-
-export function WordLink({
-  hanzi,
-  id,
-  children,
-  className,
-}: {
-  hanzi: string;
-  id?: string;
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <Link href={wordHref(hanzi, id)} className={className}>
-      {children}
-    </Link>
   );
 }

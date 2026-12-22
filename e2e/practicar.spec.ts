@@ -68,38 +68,19 @@ test("el modo infinito enseña tarjetas en español y las gira al hanzi y el pin
 test("el modo clase mezcla ejercicios sin fin; en silencio, ninguno de escuchar ni de hablar", async ({
   page,
 }) => {
+  // El modo silencioso solo está en los ajustes.
   await page.goto("/practicar");
-  await page.getByRole("checkbox", { name: /Modo silencioso/ }).check();
+  await expect(page.getByRole("link", { name: "Modo clase" })).toBeVisible();
+  await expect(page.getByText("Modo silencioso")).toHaveCount(0);
+  await page.getByRole("banner").getByRole("link", { name: "Ajustes" }).click();
+  await page.getByRole("switch", { name: "Modo silencioso" }).click();
+  await page.getByRole("complementary").getByRole("link", { name: "Inicio", exact: true }).click();
+  await expect(page.getByRole("link", { name: "Empezar" })).toBeVisible();
+  await expect(page.getByText("Modo silencioso")).toHaveCount(0);
+  await page.getByRole("link", { name: "Empezar" }).click();
   await page.getByRole("link", { name: "Modo clase" }).click();
   await expect(page).toHaveURL(/\/sesion\?modo=clase$/);
   await expect(page.getByRole("img", { name: "Modo silencioso" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2 })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: /Escucha|voz alta/ })).toHaveCount(0);
-});
-
-test("escribir de memoria se corrige por la forma, no por el orden de los trazos", async ({ page }) => {
-  await page.goto("/sesion?modo=escritura&id=shi-10");
-  const main = page.getByRole("main");
-  const comprobar = page.getByRole("button", { name: "Comprobar" });
-  await expect(comprobar).toBeDisabled();
-  const caja = (await page.locator("canvas").first().boundingBox())!;
-  const trazo = async (x1: number, y1: number, x2: number, y2: number) => {
-    await page.mouse.move(caja.x + caja.width * x1, caja.y + caja.height * y1);
-    await page.mouse.down();
-    await page.mouse.move(caja.x + caja.width * x2, caja.y + caja.height * y2, { steps: 8 });
-    await page.mouse.up();
-  };
-  // 十 al revés: primero el trazo vertical, de abajo arriba, y luego el horizontal, hacia la izquierda.
-  await trazo(0.5, 0.9, 0.5, 0.1);
-  await trazo(0.9, 0.45, 0.1, 0.45);
-  await comprobar.click();
-  await expect(main.getByText("La forma está bien")).toBeVisible();
-  await page.getByRole("button", { name: "Continuar" }).click();
-
-  // Una raya en diagonal no es 十.
-  await page.getByRole("button", { name: "Continuar" }).click();
-  await expect(comprobar).toBeDisabled();
-  await trazo(0.1, 0.1, 0.9, 0.9);
-  await comprobar.click();
-  await expect(main.getByText("La forma no se parece lo suficiente")).toBeVisible();
 });
