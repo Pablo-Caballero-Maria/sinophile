@@ -35,8 +35,10 @@ test.describe("sin conexión", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Lección 2");
 
     // The data worker downloads the lessons' exercises through the service worker too.
-    await page.goto("/sesion?l=2&contenido=sentences&forma=choice");
+    await page.goto("/sesion?modo=clase&l=2");
     await expect(page.getByRole("main").getByRole("heading", { level: 2 })).toBeVisible();
+    await page.goto("/sesion?modo=infinito&l=2&contenido=sentences");
+    await expect(page.getByRole("button", { name: "Girar", exact: true })).toBeVisible();
 
     await context.setOffline(false);
   });

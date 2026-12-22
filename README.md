@@ -37,7 +37,7 @@ y Trainchinese.
 [Registro de cambios](CHANGELOG.md) ·
 [Resumen en mi portfolio](https://pablo-caballero.vercel.app/projects/sinophile)
 
-<img src="docs/img/practicar.webp" alt="La pantalla de práctica de sinophile: las lecciones, palabras o frases, lo que ves, lo que respondes y cómo, y los tipos de ejercicio que saldrán" width="820">
+<img src="docs/img/practicar.webp" alt="La pantalla de práctica de sinophile: las lecciones y dos botones, «Modo clase» y «Modo infinito» (tarjetas de palabras o frases)" width="820">
 
 </div>
 
@@ -52,7 +52,7 @@ demás cabeceras de seguridad, y el Firewall de Vercel vigila el tráfico.
 
 | 📚 Lecciones | 🈶 Palabras | ✍️ Tipos de ejercicio |        📖 Diccionario        | ⏱️ De la clase a la web |
 | :----------: | :---------: | :-------------------: | :--------------------------: | :---------------------: |
-|      7       |     205     |          53           | CC-CEDICT (108 563 entradas) |         1-2 min         |
+|      13      |     463     |          44           | CC-CEDICT (108 563 entradas) |         1-2 min         |
 
 ## Índice
 
@@ -106,41 +106,31 @@ flowchart LR
 
 ## Funcionalidades
 
-- **Un solo modo de práctica**, infinito y sin vidas: ejercicios uno tras otro hasta que lo terminas
-  (con la ✕ de arriba o Esc), y entonces un resumen con las respuestas, los aciertos, el tiempo y los
-  fallos para repasar.
-- **La pantalla de práctica** (`/practicar`: **Elegir los ejercicios** en Inicio y el botón de cada
-  lección y de cada palabra) decide qué entra antes de empezar, y se guarda con los ajustes de la cuenta:
-  - las **lecciones** (o la palabra de la ficha) y si practicar **palabras**, **frases** o ambas;
-  - **lo que ves u oyes** en la pregunta: el **hanzi** (leer), el **pinyin**, el **significado** o el
-    **sonido** (escuchar);
-  - **lo que respondes**: el hanzi (escribirlo o reconocerlo), el pinyin y los tonos, el significado
-    (traducir) o la pronunciación (hablar);
-  - **cómo respondes**: eligiendo entre opciones, tecleando, ordenando fichas, emparejando, con una
-    tarjeta (te autoevalúas), trazando el hanzi, escribiéndolo de memoria con corrección o dibujándolo de
-    memoria sin corrección;
-  - y, de los **53 tipos de ejercicio** que salen de esas combinaciones, la lista de los que entran, para
-    quitar los que quieras uno a uno (con el motivo de los que no pueden salir: el modo silencioso, sin
-    micrófono o sin frases en esas lecciones).
-- **Combinaciones de todo con todo**: de cada palabra, cualquier cara a partir de cualquier otra (pinyin →
-  hanzi, sonido → pinyin tecleado, significado → decirlo en chino, dictado escrito a mano…); de cada frase,
-  traducirla con fichas en los dos sentidos, montarla desde su pinyin o desde lo que oyes, elegir qué
-  significa al oírla, leerla en voz alta o repetirla; y los ejercicios de las clases (huecos, diálogos y
-  preguntas).
-- **Aleatoriedad de verdad**, sin repetición espaciada: cada ejercicio es de un tipo al azar entre los
-  elegidos, todos con la misma probabilidad, sobre una palabra o frase al azar; solo se evita repetir la del
-  ejercicio anterior. Los números salen del generador criptográfico del navegador (`crypto.getRandomValues`).
-- **Frases**: las de ejemplo de las clases y las **frases reales** de Tatoeba, Wiktionary, las «20 000
-  frases» de Mnemosyne y los subtítulos de OpenSubtitles que se pueden decir solo con mis palabras (cada una
-  en la lección de su palabra más nueva, con la traducción al español o, si las fuentes solo la tienen en
-  inglés, la inglesa, marcada «EN»). Cada tarjeta de una frase real enlaza a su fuente.
-- **Escritura de hanzi**: **guiada**, con el orden de trazos de Hanzi Writer; **de memoria con
-  corrección**, en una cuadrícula en blanco y corregida trazo a trazo al terminar (a partir del significado,
-  del pinyin o de lo que oyes); y **de memoria sin corrección**, pensada para iPad + Apple Pencil: la dibujas
-  y se revela el hanzi para compararlo, sin contar para los aciertos.
+- **La pantalla de práctica** (`/practicar`: **Empezar** en Inicio y el botón de cada lección): eliges las
+  **lecciones** y uno de los **dos modos**, los dos sin fin y sin vidas, hasta que los terminas (con la ✕ de
+  arriba o Esc). Lo elegido se guarda con los ajustes de la cuenta.
+- **Modo clase**: ejercicios variados, la mitad de ellos de los `exercises.json` de tus clases (huecos,
+  diálogos, preguntas y traducciones con fichas en los dos sentidos). La otra mitad combina todo con todo: de
+  cada palabra, cualquier cara a partir de cualquier otra (pinyin → hanzi, sonido → pinyin tecleado,
+  significado → decirlo en chino, dictado escrito a mano…); de cada frase de tus clases, montarla desde su
+  pinyin o desde lo que oyes, elegir qué significa al oírla, leerla en voz alta o repetirla. Al terminar, un
+  resumen con las respuestas, los aciertos, el tiempo y los fallos para repasar.
+- **Modo infinito**: tarjetas de **palabras**, de **frases** o de ambas, con el significado en español; al
+  girarlas, el hanzi y el pinyin. Solo hay que pasar a la **siguiente**: no se puntúan ni cuentan para los
+  aciertos.
+- **Aleatoriedad de verdad**, sin repetición espaciada: el tipo de ejercicio y la palabra o frase salen al azar;
+  solo se evita repetir la del ejercicio anterior. Los números salen del generador criptográfico del navegador
+  (`crypto.getRandomValues`).
+- **Frases reales** en el modo infinito, junto a las de ejemplo de las clases: las de Tatoeba, Wiktionary, las
+  «20 000 frases» de Mnemosyne y los subtítulos de OpenSubtitles que se pueden decir solo con mis palabras (cada
+  una en la lección de su palabra más nueva). Salen las que tienen traducción al español, y cada tarjeta enlaza a
+  su fuente.
+- **Escritura de hanzi** a mano, pensada para iPad + Apple Pencil: **sobre la plantilla** del carácter o **de
+  memoria**, en una cuadrícula en blanco (a partir del significado, del pinyin o de lo que oyes). Al terminar se
+  corrige solo la **forma**: da igual el orden, el sentido y el número de los trazos.
 - **Pronunciación** con reconocimiento de voz (o grabación + comparación con el modelo, si el navegador no
-  lo tiene): a partir del hanzi, del pinyin, del significado o repitiendo lo que oyes. Está desmarcada por
-  defecto, porque necesita el micrófono.
+  lo tiene): a partir del hanzi, del pinyin, del significado o repitiendo lo que oyes. Sale en
+  el modo clase cuando hay micrófono.
 - **Modo silencioso**, para practicar rodeado de gente: una casilla en Inicio y en la pantalla de práctica
   (también en Ajustes → Audio y voz) que quita los ejercicios de escucha y de pronunciación y apaga todos
   los sonidos; se guarda con los ajustes de la cuenta.
@@ -169,7 +159,7 @@ flowchart LR
 
 <p align="center">
   <img src="docs/img/palabra.webp" alt="Ficha de la palabra 电脑 (diànnǎo) con los colores por tono, audio, su nota y los botones para practicarla o escribirla" width="49%">
-  <img src="docs/img/sesion.webp" alt="Un ejercicio de la práctica, una de las combinaciones nuevas: ves el pinyin tāmen y eliges su hanzi, 他们" width="49%">
+  <img src="docs/img/sesion.webp" alt="Un ejercicio de la práctica, una de las combinaciones del modo clase: ves el pinyin tāmen y eliges su hanzi, 他们" width="49%">
 </p>
 
 ## Cómo está hecha
@@ -410,7 +400,7 @@ src/
   lib/
     account/      sesión en el navegador (invitado / cuenta), cliente de Better Auth, guardado en segundo plano
     data/         carga + validación de las lecciones
-    exercises/    el catálogo de tipos de ejercicio (kinds.ts) y lo que la práctica incluye (config.ts),
+    exercises/    el catálogo de tipos de ejercicio (kinds.ts), los modos de práctica (config.ts, generate.ts),
                   palabras, frases y ejercicios de clase, la generación al azar, corrección y la sesión
     phrases/      las fuentes de las frases reales y cómo se citan
     progress/     modelo de progreso (respuestas y aciertos por palabra, destreza y día; combinación),
@@ -418,7 +408,7 @@ src/
     settings/     ajustes (modelo + store en memoria) y tema claro/oscuro
     pinyin.ts     tonos, comparación tolerante, división en sílabas (con erhua)
     random.ts     el azar (crypto.getRandomValues) y un generador con semilla para los tests
-    drawing.ts    dibujo a mano: trazos a SVG y la corrección de lo escrito de memoria
+    drawing.ts    la corrección de los hanzi escritos a mano, solo por su forma
     speech.ts     voz (TTS) y reconocimiento
     dictionary.ts búsqueda
     hsk.ts        comparación del vocabulario con la lista del HSK 2 (HSK 3.0)

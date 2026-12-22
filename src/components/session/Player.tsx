@@ -1,18 +1,18 @@
 "use client";
 /**
- * Runs a practice session: an endless series of exercises of the kinds chosen on the practice
+ * Runs a practice session: an endless series of exercises of the mode chosen on the practice
  * screen, each drawn at random (lib/exercises/generate.ts). It renders the current exercise,
  * records every answer (with the time it took), shows the feedback and, when the learner ends the
- * session, the summary.
+ * session, the summary. The flashcards of "modo infinito" aren't graded: they just go on, and
+ * leaving has no summary.
  */
 import { AnimatePresence } from "motion/react";
 import { VolumeX, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
-import { VOCAB } from "@/lib/data/vocab";
+import { practiceWords, VOCAB } from "@/lib/data/vocab";
 import type { PracticeConfig } from "@/lib/exercises/config";
 import { nextExercise, sessionKinds } from "@/lib/exercises/generate";
-import { selectWords } from "@/lib/exercises/plan";
 import { buildPool, type GenContext } from "@/lib/exercises/pool";
 import { accuracy, initialSession, sessionReducer } from "@/lib/exercises/session";
 import type { AnswerResult, Exercise, SentenceItem } from "@/lib/exercises/types";
@@ -30,6 +30,10 @@ import { SessionSummary } from "./Summary";
 /** Longer than this between two answers is a break, not practice: the time counted stops there. */
 export const MAX_ANSWER_MS = 3 * 60_000;
 
+/** The practice screen with the session's lessons, to change them or the mode. */
+const setupHrefFor = ({ lessons }: Pick<PracticeConfig, "lessons">) =>
+  lessons.length ? `/practicar?l=${lessons.join(",")}` : "/practicar";
+
 /** Where leaving the session goes: the lesson or word it practised, or the home page. */
 export function exitHrefFor(config: Pick<PracticeConfig, "lessons" | "words">) {
   if (config.words.length === 1) return `/palabra?id=${encodeURIComponent(config.words[0]!)}`;
@@ -41,22 +45,19 @@ export function SessionRunner({
   config,
   sets,
   sentences,
-  setupHref,
   onRestart,
 }: {
   config: PracticeConfig;
   sets: Record<string, WordSet>;
-  /** Every sentence of the course (lib/exercises/pool.ts, allSentences). */
+  /** The sentences it may use, of any lesson (lib/exercises/pool.ts, allSentences). */
   sentences: SentenceItem[];
-  /** The practice screen with these choices. */
-  setupHref: string;
   onRestart: () => void;
 }) {
   const settings = useSettings();
   const router = useRouter();
   // Fixed for the whole session: changing a setting mid-session doesn't reshuffle it.
-  const [{ kinds, pool, ctx, env }] = useState(() => {
-    const words = selectWords(config);
+  const [{ kinds, pool, ctx, silent }] = useState(() => {
+    const words = practiceWords(config);
     const env = { silent: settings.silentMode, speechInput: speechInputSupported() };
     const ctx: GenContext = {
       vocab: VOCAB,
@@ -65,7 +66,12 @@ export function SessionRunner({
       random: secureRandom,
       recent: new Set(),
     };
-    return { kinds: sessionKinds(config, env), pool: buildPool(words, sentences, sets, config), ctx, env };
+    return {
+      kinds: sessionKinds(config, env),
+      pool: buildPool(words, sentences, sets, config),
+      ctx,
+      silent: env.silent,
+    };
   });
   const draw = useCallback(
     (after?: Exercise) => nextExercise(kinds, pool, { ...ctx, recent: new Set(after?.items) }),
@@ -108,10 +114,11 @@ export function SessionRunner({
     [draw, exercise],
   );
 
-  const untouched = state.answered + state.practiced === 0;
+  // Without graded answers (none yet, or flashcards) there is nothing to sum up.
+  const ungraded = state.answered === 0;
   const finish = useCallback(
-    () => (untouched ? router.push(exitHref) : dispatch({ type: "finish" })),
-    [exitHref, router, untouched],
+    () => (ungraded ? router.push(exitHref) : dispatch({ type: "finish" })),
+    [exitHref, router, ungraded],
   );
 
   // Every new exercise starts at the top of the page.
@@ -125,29 +132,29 @@ export function SessionRunner({
     return () => window.removeEventListener("keydown", onKey);
   }, [finish]);
 
-  if (state.phase === "done" && untouched)
+  if (state.phase === "done" && ungraded)
     return (
       <div className="mx-auto max-w-2xl px-4 pt-16">
         <EmptyState icon="🧩" title="Nada que practicar con esta selección">
-          {kinds.length === 0
-            ? "No queda ningún tipo de ejercicio con lo que has marcado (o no se puede hacer ahora, como los de sonido en modo silencioso)."
-            : pool.words.length === 0
-              ? "No hay palabras en esta selección."
-              : "Estas lecciones todavía no tienen frases ni ejercicios de los tipos que has marcado. Prueba a incluir más."}
+          {pool.words.length === 0
+            ? "No hay palabras en esta selección."
+            : "Estas lecciones todavía no tienen frases. Prueba con las palabras o con más lecciones."}
         </EmptyState>
-        <div className="flex flex-col gap-3">
-          <ButtonLink href={setupHref} full>
-            Cambiar los ejercicios
-          </ButtonLink>
-          <ButtonLink href={exitHref} variant="ghost" full>
-            Volver
-          </ButtonLink>
-        </div>
+        <ButtonLink href={setupHrefFor(config)} full>
+          Volver
+        </ButtonLink>
       </div>
     );
 
   if (state.phase === "done")
-    return <SessionSummary state={state} exitHref={exitHref} setupHref={setupHref} onRestart={onRestart} />;
+    return (
+      <SessionSummary
+        state={state}
+        exitHref={exitHref}
+        setupHref={config.words.length ? null : setupHrefFor(config)}
+        onRestart={onRestart}
+      />
+    );
 
   const score = accuracy(state);
   return (
@@ -158,19 +165,21 @@ export function SessionRunner({
           <button
             type="button"
             onClick={finish}
-            aria-label={untouched ? "Salir" : undefined}
-            title={untouched ? undefined : "Terminar y ver el resumen"}
+            aria-label={ungraded ? "Salir" : undefined}
+            title={ungraded ? undefined : "Terminar y ver el resumen"}
             className="flex items-center gap-1 rounded-xl p-1 font-bold text-muted hover:bg-surface-2"
           >
             <X size={28} />
-            {!untouched && <span className="text-sm">Terminar</span>}
+            {!ungraded && <span className="text-sm">Terminar</span>}
           </button>
           <p className="flex-1 text-sm font-semibold text-muted" aria-live="polite">
-            {state.answered === 0
-              ? "Practica todo lo que quieras"
-              : `${state.answered} ${state.answered === 1 ? "respuesta" : "respuestas"} · ${score} % de aciertos`}
+            {state.practiced > 0
+              ? `${state.practiced} ${state.practiced === 1 ? "tarjeta" : "tarjetas"}`
+              : ungraded
+                ? "Practica todo lo que quieras"
+                : `${state.answered} ${state.answered === 1 ? "respuesta" : "respuestas"} · ${score} % de aciertos`}
           </p>
-          {env.silent && (
+          {silent && (
             <VolumeX size={22} role="img" aria-label="Modo silencioso" className="shrink-0 text-muted" />
           )}
         </div>

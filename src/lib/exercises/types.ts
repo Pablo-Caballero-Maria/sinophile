@@ -32,9 +32,8 @@ export interface SentenceItem {
   /** Tokens: words and punctuation. */
   zh: string[];
   pinyin: string;
-  /** Spanish, or English when no source translates it into Spanish. */
+  /** In Spanish. */
   translation: string;
-  lang: "es" | "en";
   /** Vocabulary ids of its words (credited when it is answered). */
   words: string[];
   lesson: string;
@@ -59,39 +58,24 @@ interface Base {
   instruction: string;
 }
 
-/**
- * How a hanzi is written:
- *  - guided: traced over the outline, with the stroke order checked live;
- *  - graded: drawn from memory on a blank grid, then corrected against the real strokes;
- *  - free: drawn from memory with no correction (the hanzi is revealed to compare by eye).
- */
-export type WriteStyle = "guided" | "graded" | "free";
-
-/**
- * The face a flashcard starts on; the back shows the rest (hanzi, pinyin, Spanish and the
- * pronunciation button). Sentence cards use the same faces, "es" being the translation.
- */
-export type CardFront = "es" | "hanzi" | "pinyin" | "audio";
-
 export type Exercise =
   | (Base & { type: "choice"; prompt: Prompt; options: Option[]; answerId: string; explanation?: string })
   | (Base & { type: "match"; pairs: { wordId: string; left: Display; right: Display }[] })
   | (Base & {
       type: "tiles";
       prompt: Prompt;
-      lang: "zh" | "es" | "en";
+      lang: "zh" | "es";
       tiles: string[];
       answers: string[];
       solution: string;
     })
   | (Base & { type: "typing"; prompt: Prompt; mode: "pinyin" | "es"; answers: string[]; solution: string })
-  /** `prompt`: what is shown to write from (the meaning, the pinyin, the sound); none when tracing. */
-  | (Base & { type: "write"; word: VocabEntry; style: WriteStyle; prompt?: Prompt })
+  /** Draw the hanzi of `word`: from memory, shown `prompt`, or over its outline when there is none. */
+  | (Base & { type: "write"; word: VocabEntry; prompt?: Prompt })
   /** Say `hanzi` aloud; `prompt` is what is shown first (the rest is revealed on answering). */
   | (Base & { type: "speak"; prompt: Prompt; hanzi: string; pinyin: string; translation: string })
-  | (Base & { type: "flashcard"; word: VocabEntry; front: CardFront })
-  /** A flashcard of a whole sentence. */
-  | (Base & { type: "phrasecard"; phrase: SentenceItem; front: CardFront });
+  /** Shows the meaning and turns to the hanzi and the pinyin; `source` credits a real phrase. Not graded. */
+  | (Base & { type: "flashcard"; meaning: string; hanzi: string; pinyin: string; source?: string });
 
 export type ExerciseType = Exercise["type"];
 

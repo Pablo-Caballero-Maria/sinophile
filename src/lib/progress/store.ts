@@ -20,5 +20,5 @@ export function useProgress<S>(select?: (progress: Progress) => S): Progress | S
 export const answer = (wordId: string, skill: Skill, correct: boolean, ms: number) =>
   progressStore.set((p) => recordAnswer(p, wordId, skill, correct, ms));
 
-/** Time spent on an ungraded exercise. */
+/** Time spent on a flashcard (they aren't graded). */
 export const addPracticeTime = (ms: number) => progressStore.set((p) => recordTime(p, ms));

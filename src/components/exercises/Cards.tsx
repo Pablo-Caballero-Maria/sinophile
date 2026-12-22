@@ -1,156 +1,22 @@
 "use client";
 /**
- * Self-graded flashcards. A flashcard starts on one face of a word or of a sentence (the Spanish,
- * the hanzi, the pinyin or its sound) and its back shows the rest.
+ * The flashcards of "modo infinito": a word or a sentence in Spanish, and on turning it the hanzi
+ * and the pinyin. Nothing is graded: turn it, look and on to the next one (Enter does both).
  */
-import { ExternalLink, Volume2 } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
-import type { AnswerResult, CardFront, Exercise, SentenceItem } from "@/lib/exercises/types";
+import { ExternalLink } from "lucide-react";
+import { useState } from "react";
+import type { Exercise } from "@/lib/exercises/types";
 import { sourceCredit } from "@/lib/phrases/sources";
-import { speak } from "@/lib/speech";
+import { useSettings } from "@/lib/settings/store";
 import { Hanzi, Pinyin, SpeakButton } from "@/components/hanzi/Hanzi";
-import { Badge, Button } from "@/components/ui/UI";
-import { Footer, Instruction, type ExerciseProps } from "./Common";
+import { cn } from "@/components/ui/UI";
+import { CheckFooter, type ExerciseProps } from "./Common";
 
 type Flashcard = Extract<Exercise, { type: "flashcard" }>;
-type PhraseCard = Extract<Exercise, { type: "phrasecard" }>;
-
-/** The audio face: nothing written until the card turns. */
-function ListenFace({ what }: { what: string }) {
-  return (
-    <span className="flex flex-col items-center gap-3 text-sky">
-      <Volume2 size={72} aria-hidden />
-      <span className="text-lg font-bold text-fg">Escucha {what}</span>
-    </span>
-  );
-}
-
-/**
- * A self-graded card: it shows `face`, turns to `back` and the learner says whether they knew it.
- * `speech` is the Chinese it reads aloud: as the question on the audio face, on turning otherwise.
- * `footnote` goes under the turned card (outside it, as the card is a button).
- */
-function SelfGradedCard({
-  instruction,
-  front,
-  face,
-  back,
-  speech,
-  footnote,
-  answered,
-  onAnswer,
-}: {
-  instruction: string;
-  front: CardFront;
-  face: ReactNode;
-  back: ReactNode;
-  speech: string;
-  footnote?: ReactNode;
-  answered: boolean;
-  onAnswer: (result: AnswerResult) => void;
-}) {
-  const [flipped, setFlipped] = useState(false);
-  const listening = front === "audio";
-  useEffect(() => {
-    if (!listening) return;
-    const timer = setTimeout(() => void speak(speech), 250);
-    return () => clearTimeout(timer);
-  }, [listening, speech]);
-  const flip = () => {
-    setFlipped(true);
-    if (!listening) void speak(speech);
-  };
-  return (
-    <>
-      <Instruction>{instruction}</Instruction>
-      <button
-        type="button"
-        onClick={flip}
-        disabled={flipped}
-        aria-label={flipped ? undefined : "Dar la vuelta a la tarjeta"}
-        className="flex min-h-80 w-full flex-col items-center justify-center gap-3 rounded-3xl border-2 border-b-[6px] border-line bg-surface p-6 text-center"
-      >
-        {!flipped ? face : <span className="flex animate-pop flex-col items-center gap-2">{back}</span>}
-        {!flipped && (
-          <span className="mt-4 text-sm font-semibold text-muted">Toca para ver la respuesta</span>
-        )}
-      </button>
-      {(flipped || listening) && (
-        <div className="mt-3 flex justify-center">
-          <SpeakButton text={speech} size={listening && !flipped ? "lg" : "sm"} />
-        </div>
-      )}
-      {flipped && footnote && <div className="mt-2 text-center">{footnote}</div>}
-      <Footer hidden={answered}>
-        {!flipped ? (
-          <Button variant="sky" size="lg" full onClick={flip}>
-            Mostrar respuesta
-          </Button>
-        ) : (
-          <>
-            <Button variant="bad" size="lg" className="flex-1" onClick={() => onAnswer({ correct: false })}>
-              No me la sabía
-            </Button>
-            <Button variant="ok" size="lg" className="flex-1" onClick={() => onAnswer({ correct: true })}>
-              Me la sabía
-            </Button>
-          </>
-        )}
-      </Footer>
-    </>
-  );
-}
-
-/** The front of a word's flashcard (lib/exercises/types.ts, CardFront). */
-function WordFace({ card }: { card: Flashcard }) {
-  const { word } = card;
-  switch (card.front) {
-    case "es":
-      return <span className="text-3xl font-bold">{word.es}</span>;
-    case "hanzi":
-      return <Hanzi text={word.hanzi} className="text-8xl" colored={false} />;
-    case "pinyin":
-      return <Pinyin text={word.pinyin} className="text-4xl font-semibold" />;
-    case "audio":
-      return <ListenFace what="la palabra" />;
-  }
-}
-
-export function FlashcardExercise({ exercise: ex, answered, onAnswer }: ExerciseProps<Flashcard>) {
-  const { word } = ex;
-  return (
-    <SelfGradedCard
-      instruction={ex.instruction}
-      front={ex.front}
-      face={<WordFace card={ex} />}
-      // The back: the hanzi, its pinyin and (unless the question was the Spanish) what it means.
-      back={
-        <>
-          <Hanzi text={word.hanzi} pinyin={word.pinyin} className="text-7xl" />
-          <Pinyin text={word.pinyin} className="text-2xl font-semibold" />
-          {ex.front !== "es" && <span className="text-xl font-bold">{word.es}</span>}
-        </>
-      }
-      speech={word.hanzi}
-      answered={answered}
-      onAnswer={onAnswer}
-    />
-  );
-}
-
-/** A phrase's translation, marked when it is the English one. */
-export function Translation({ phrase, className }: { phrase: SentenceItem; className?: string }) {
-  return (
-    <span className={className} lang={phrase.lang}>
-      {phrase.lang === "en" && <Badge className="mr-2 bg-sky-soft align-middle text-sky">EN</Badge>}
-      {phrase.translation}
-    </span>
-  );
-}
 
 /** Where a real phrase comes from, linked (the sources' licences ask for it); nothing for the lessons' own. */
-function SourceCredit({ phrase }: { phrase: SentenceItem }) {
-  const credit = sourceCredit(phrase.source);
+function SourceCredit({ source }: { source: string }) {
+  const credit = sourceCredit(source);
   if (!credit) return null;
   return (
     <a
@@ -165,39 +31,58 @@ function SourceCredit({ phrase }: { phrase: SentenceItem }) {
   );
 }
 
-function PhraseFace({ card }: { card: PhraseCard }) {
-  const { phrase } = card;
-  switch (card.front) {
-    case "es":
-      return <Translation phrase={phrase} className="text-2xl font-bold" />;
-    case "hanzi":
-      return <Hanzi text={phrase.zh.join("")} className="text-4xl leading-relaxed" colored={false} />;
-    case "pinyin":
-      return <Pinyin text={phrase.pinyin} className="text-2xl font-semibold" />;
-    case "audio":
-      return <ListenFace what="la frase" />;
-  }
-}
+const FACE =
+  "col-start-1 row-start-1 flex flex-col items-center justify-center gap-4 rounded-3xl border-2 border-b-[6px] border-line bg-surface p-6 backface-hidden";
 
-export function PhraseCardExercise({ exercise: ex, answered, onAnswer }: ExerciseProps<PhraseCard>) {
-  const { phrase } = ex;
-  const text = phrase.zh.join("");
+export function FlashcardExercise({ exercise: ex, onPractice }: ExerciseProps<Flashcard>) {
+  const [flipped, setFlipped] = useState(false);
+  const autoplay = useSettings((s) => s.autoplayAudio);
+  const long = ex.hanzi.length > 4;
   return (
-    <SelfGradedCard
-      instruction={ex.instruction}
-      front={ex.front}
-      face={<PhraseFace card={ex} />}
-      back={
-        <>
-          <Hanzi text={text} pinyin={phrase.pinyin} className="text-4xl leading-relaxed" />
-          <Pinyin text={phrase.pinyin} className="text-lg font-semibold" />
-          {ex.front !== "es" && <Translation phrase={phrase} className="text-xl font-bold" />}
-        </>
-      }
-      speech={text}
-      footnote={<SourceCredit phrase={phrase} />}
-      answered={answered}
-      onAnswer={onAnswer}
-    />
+    <>
+      <button
+        type="button"
+        onClick={() => setFlipped(true)}
+        disabled={flipped}
+        aria-label={flipped ? undefined : `${ex.meaning}. Girar la tarjeta`}
+        className="block w-full perspective-distant"
+      >
+        <span
+          className={cn(
+            "grid min-h-80 transition-transform duration-500 transform-3d motion-reduce:transition-none",
+            flipped && "rotate-y-180",
+          )}
+        >
+          <span aria-hidden={flipped} className={FACE}>
+            <span className={cn("font-bold", long ? "text-2xl" : "text-3xl")}>{ex.meaning}</span>
+          </span>
+          {/* The answer isn't on the page until the card turns. */}
+          <span className={cn(FACE, "rotate-y-180")}>
+            {flipped && (
+              <>
+                <Hanzi
+                  text={ex.hanzi}
+                  pinyin={ex.pinyin}
+                  className={long ? "text-4xl leading-relaxed" : "text-7xl"}
+                />
+                <Pinyin text={ex.pinyin} className={cn("font-semibold", long ? "text-lg" : "text-2xl")} />
+              </>
+            )}
+          </span>
+        </span>
+      </button>
+      {flipped && (
+        <div className="mt-4 flex animate-fade-in flex-col items-center gap-3">
+          <SpeakButton text={ex.hanzi} size="sm" autoPlay={autoplay} />
+          {ex.source && <SourceCredit source={ex.source} />}
+        </div>
+      )}
+      <CheckFooter
+        disabled={false}
+        answered={false}
+        label={flipped ? "Siguiente" : "Girar"}
+        onCheck={flipped ? onPractice : () => setFlipped(true)}
+      />
+    </>
   );
 }

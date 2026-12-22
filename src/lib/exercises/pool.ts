@@ -68,7 +68,6 @@ export function classSentences(sets: Record<string, WordSet>, vocab: readonly Vo
           zh: sentence.zh,
           pinyin: sentence.pinyin,
           translation: sentence.es,
-          lang: sentence.translationLang ?? "es",
           words: [...new Set([wordId, ...others])],
           lesson: word.lesson,
           source: "clase",
@@ -80,12 +79,19 @@ export function classSentences(sets: Record<string, WordSet>, vocab: readonly Vo
   });
 }
 
-/** Every sentence of the course: the lessons' examples first (they have more answers), then the real phrases. */
+/**
+ * The sentences to practise: the lessons' examples first (they have more answers), then the real
+ * phrases that have a Spanish translation (those only in English aren't practised).
+ */
 export const allSentences = (
   sets: Record<string, WordSet>,
   phrases: readonly Phrase[],
   vocab: readonly VocabEntry[],
-): SentenceItem[] => uniqueBy<SentenceItem>([...classSentences(sets, vocab), ...phrases], sentenceKey);
+): SentenceItem[] =>
+  uniqueBy<SentenceItem>(
+    [...classSentences(sets, vocab), ...phrases.filter((p) => p.lang === "es")],
+    sentenceKey,
+  );
 
 /**
  * The pool of a session: `words` and the sentences that practise them (a sentence of the chosen

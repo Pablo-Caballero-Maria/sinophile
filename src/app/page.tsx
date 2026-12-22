@@ -1,22 +1,16 @@
 "use client";
-import { ChevronRight, Shuffle, SlidersHorizontal, TriangleAlert, UserRound } from "lucide-react";
+import { ChevronRight, Shuffle, TriangleAlert, UserRound } from "lucide-react";
 import Link from "next/link";
 import { LESSONS, VOCAB_ISSUES } from "@/lib/data/vocab";
-import { practiceQuery } from "@/lib/exercises/config";
 import { lessonTally } from "@/lib/progress/model";
 import { useProgress } from "@/lib/progress/store";
-import { useSettings } from "@/lib/settings/store";
 import { useAccount, useReady, type AccountState } from "@/lib/account/client";
 import { SilentModeCheckbox } from "@/components/settings/SilentMode";
 import { VocabSummary } from "@/components/home/VocabSummary";
-import { ButtonLink, Card, EmptyState, SectionTitle, Skeleton } from "@/components/ui/UI";
+import { ButtonLink, Card, EmptyState, SectionTitle } from "@/components/ui/UI";
 
-/** The one practice mode: straight in with the last choices, or to the practice screen to change them. */
+/** The way to the practice screen, where the lessons and the mode are chosen. */
 function PracticeCard() {
-  const practice = useSettings((s) => s.practice);
-  const lessons = practice.lessons.length
-    ? `${practice.lessons.length === 1 ? "La lección" : "Las lecciones"} ${practice.lessons.join(", ")}`
-    : "Todas tus lecciones";
   return (
     <Card className="flex flex-col gap-4">
       <div className="flex items-center gap-3">
@@ -25,24 +19,12 @@ function PracticeCard() {
         </span>
         <div className="min-w-0 flex-1">
           <h2 className="text-lg font-extrabold">Practicar</h2>
-          <p className="text-sm text-muted">
-            Ejercicios al azar y sin fin de lo que elijas: palabras o frases, leer, escribir, escuchar,
-            traducir, pinyin… {lessons}.
-          </p>
+          <p className="text-sm text-muted">Elige las lecciones y el modo: clase o infinito.</p>
         </div>
       </div>
-      <div className="flex flex-col gap-2 sm:flex-row">
-        <ButtonLink
-          href={`/sesion?${practiceQuery({ ...practice, words: [] })}`}
-          size="lg"
-          className="flex-1"
-        >
-          Empezar
-        </ButtonLink>
-        <ButtonLink href="/practicar" variant="secondary" size="lg" className="flex-1">
-          <SlidersHorizontal size={20} /> Elegir los ejercicios
-        </ButtonLink>
-      </div>
+      <ButtonLink href="/practicar" size="lg" full>
+        Empezar
+      </ButtonLink>
     </Card>
   );
 }
@@ -100,7 +82,7 @@ export default function HomePage() {
 
       <GuestNotice account={account} />
 
-      {ready ? <PracticeCard /> : <Skeleton className="h-44 rounded-3xl" />}
+      <PracticeCard />
 
       <SilentModeCheckbox className="mt-3" />
 

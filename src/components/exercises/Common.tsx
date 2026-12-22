@@ -13,7 +13,7 @@ export interface ExerciseProps<T> {
   onAnswer: (result: AnswerResult) => void;
   /** Skip without grading ("can't listen now"). */
   onSkip: () => void;
-  /** An ungraded exercise was finished (drawing without correction): counts as practised and moves on. */
+  /** A flashcard was seen: it isn't graded, it counts as practised and moves on. */
   onPractice: () => void;
 }
 

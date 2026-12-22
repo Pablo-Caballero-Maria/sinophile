@@ -39,22 +39,19 @@ test("crear una cuenta, cerrar sesión y volver a entrar", async ({ page }) => {
 test("los ajustes, también lo elegido para practicar, se guardan en la cuenta", async ({ page }) => {
   await crearCuenta(page, usuarioNuevo());
   await page.goto("/practicar");
-  const sonido = page
-    .getByRole("group", { name: "Lo que ves u oyes" })
-    .getByRole("button", { name: "Sonido (escuchar)" });
-  await expect(sonido).toHaveAttribute("aria-pressed", "true");
+  const palabras = page.getByRole("group", { name: "Tarjetas de" }).getByRole("button", { name: "Palabras" });
+  await expect(palabras).toHaveAttribute("aria-pressed", "true");
   const saved = page.waitForResponse(
     (r) => r.url().endsWith("/api/settings") && r.request().method() === "PUT",
   );
-  await sonido.click();
+  await palabras.click();
   expect((await saved).ok()).toBe(true);
 
   await page.reload();
-  await expect(sonido).toHaveAttribute("aria-pressed", "false");
-  await page.goto("/");
-  await expect(page.getByRole("main").getByRole("link", { name: "Empezar" })).toHaveAttribute(
+  await expect(palabras).toHaveAttribute("aria-pressed", "false");
+  await expect(page.getByRole("link", { name: "Modo infinito" })).toHaveAttribute(
     "href",
-    "/sesion?ves=hanzi,pinyin,meaning",
+    "/sesion?modo=infinito&contenido=sentences",
   );
 });
 

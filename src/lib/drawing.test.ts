@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { gradeDrawing, mediansToScreen, strokePath, type Point } from "./drawing";
+import { gradeDrawing, mediansToScreen, type Point } from "./drawing";
 import { indexVocab, search } from "./dictionary";
 import { VOCAB } from "./data/vocab";
 
@@ -15,49 +15,69 @@ const drawLike = (medians: number[][][], scale = 1, dx = 0): Point[][] =>
     stroke.map((p) => ({ x: ((p.x * scale) / 1024) * 300 + dx, y: ((p.y * scale) / 1024) * 300 })),
   );
 
-describe("drawing preview path", () => {
-  it("draws nothing without points and a dot for a single point", () => {
-    expect(strokePath([])).toBe("");
-    expect(strokePath([{ x: 3, y: 4 }])).toBe("M3 4L3 4");
-  });
+describe("the shape of a drawing", () => {
+  const grade = (char: string, drawn: Point[][]) => gradeDrawing(drawn, 300, strokes(char).medians);
+  const draw = (char: string) => drawLike(strokes(char).medians);
 
-  it("smooths through midpoints, like the canvas", () => {
-    expect(
-      strokePath([
-        { x: 0, y: 0 },
-        { x: 10, y: 0 },
-        { x: 10, y: 20 },
-      ]),
-    ).toBe("M0 0Q0 0 5 0Q10 0 10 10");
-  });
-});
-
-describe("free drawing grade", () => {
   it("accepts a faithful drawing, even if small and off-centre", () => {
-    const { medians } = strokes("我");
-    expect(gradeDrawing(drawLike(medians), 300, medians).passed).toBe(true);
-    expect(gradeDrawing(drawLike(medians, 0.6, 40), 300, medians).passed).toBe(true);
+    for (const char of "我一人十餐") {
+      expect(grade(char, draw(char)).passed, char).toBe(true);
+      expect(grade(char, drawLike(strokes(char).medians, 0.6, 40)).passed, char).toBe(true);
+    }
   });
 
-  it("rejects wrong stroke order, reversed strokes and scribbles", () => {
-    const { medians } = strokes("你");
-    const drawn = drawLike(medians);
-    expect(gradeDrawing([...drawn].reverse(), 300, medians).passed).toBe(false);
-    expect(
-      gradeDrawing(
-        drawn.map((s) => [...s].reverse()),
-        300,
-        medians,
-      ).passed,
-    ).toBe(false);
-    const scribble = [
+  it("doesn't mind the order of the strokes, their direction or how many they are", () => {
+    for (const char of "你国爱谢") {
+      const drawn = draw(char);
+      expect(grade(char, [...drawn].reverse()).passed, `${char} in another order`).toBe(true);
+      expect(
+        grade(
+          char,
+          drawn.map((s) => [...s].reverse()),
+        ).passed,
+        `${char} backwards`,
+      ).toBe(true);
+      const split = drawn.flatMap((s) => {
+        const half = Math.ceil(s.length / 2);
+        return s.length > 3 ? [s.slice(0, half), s.slice(half - 1)] : [s];
+      });
+      expect(grade(char, split).passed, `${char} in more strokes`).toBe(true);
+    }
+    // 口 in a single stroke, as it is often written.
+    expect(grade("口", [draw("口").flat()]).passed).toBe(true);
+  });
+
+  it("accepts an unsteady hand", () => {
+    const wavy = draw("家").map((s, i) =>
+      s.map((p, k) => ({ x: p.x + 7 * Math.sin(i * 2 + k), y: p.y + 7 * Math.cos(i * 3 + k) })),
+    );
+    expect(grade("家", wavy).passed).toBe(true);
+  });
+
+  it("rejects another character, a missing stroke, scribbles and an empty box", () => {
+    for (const [asked, drawn] of ["你我", "日目", "大太", "木本", "人十", "三二", "爸妈"].map((p) => [...p]))
+      expect(grade(asked!, draw(drawn!)).passed, `${drawn} for ${asked}`).toBe(false);
+    const incomplete = grade("你", draw("你").slice(0, 5));
+    expect(incomplete.passed).toBe(false);
+    expect(incomplete.strokeOk).toContain(false);
+    const scribble = Array.from({ length: 80 }, (_, i) => ({
+      x: 150 + 140 * Math.sin(i * 2.4),
+      y: 150 + 140 * Math.cos(i * 1.7),
+    }));
+    for (const char of "一你餐") expect(grade(char, [scribble]).passed, char).toBe(false);
+    expect(grade("你", [])).toMatchObject({ score: 0, passed: false });
+  });
+
+  it("says which strokes are out of place", () => {
+    const { drawnOk, passed } = grade("十", [
+      ...draw("十"),
       [
-        { x: 10, y: 10 },
-        { x: 290, y: 290 },
+        { x: 60, y: 60 },
+        { x: 110, y: 110 },
       ],
-    ];
-    expect(gradeDrawing(scribble, 300, medians).passed).toBe(false);
-    expect(gradeDrawing([], 300, medians).score).toBe(0);
+    ]);
+    expect(drawnOk).toEqual([true, true, false]);
+    expect(passed).toBe(false);
   });
 });
 

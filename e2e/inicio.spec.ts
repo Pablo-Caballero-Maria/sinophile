@@ -15,24 +15,12 @@ test.describe("inicio como invitado", () => {
     );
   });
 
-  test("tiene un solo modo de práctica, sin puntos, rachas ni logros", async ({ page }) => {
+  test("lleva a la pantalla de práctica, sin puntos, rachas ni logros", async ({ page }) => {
     await page.goto("/");
     const main = page.getByRole("main");
     await expect(main.getByRole("heading", { name: "Practicar" })).toBeVisible();
-    await expect(main.getByRole("link", { name: "Empezar" })).toHaveAttribute("href", "/sesion?");
-    await expect(main.getByRole("link", { name: "Elegir los ejercicios" })).toHaveAttribute(
-      "href",
-      "/practicar",
-    );
-    for (const quitado of [
-      /Modo infinito/,
-      /Tarjetas/,
-      /Escritura de hanzi/,
-      /\bXP\b/,
-      /racha/i,
-      /Meta diaria/,
-      /Logros/,
-    ])
+    await expect(main.getByRole("link", { name: "Empezar" })).toHaveAttribute("href", "/practicar");
+    for (const quitado of [/\bXP\b/, /racha/i, /Meta diaria/, /Logros/])
       await expect(page.getByText(quitado)).toHaveCount(0);
   });
 

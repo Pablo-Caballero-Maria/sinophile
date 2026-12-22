@@ -159,7 +159,7 @@ export function recordAnswer(
   });
 }
 
-/** Time spent on something ungraded (drawing from memory without correction). */
+/** Time spent on something ungraded (flashcards). */
 export function recordTime(p: Progress, ms: number, today = dayKey()): Progress {
   const day = p.days[today] ?? emptyDay();
   return touch({ ...p, days: { ...p.days, [today]: { ...day, ms: day.ms + ms } } });

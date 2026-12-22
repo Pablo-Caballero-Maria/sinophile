@@ -301,9 +301,6 @@ export default function SettingsPage() {
 
       <SectionTitle>Práctica</SectionTitle>
       <Card>
-        <Link href="/practicar" className="flex items-center justify-between py-2 font-medium">
-          Qué ejercicios salen <span className="text-sm font-semibold text-sky">Elegir →</span>
-        </Link>
         <Toggle
           checked={settings.penOnly}
           onChange={(penOnly) => updateSettings({ penOnly })}

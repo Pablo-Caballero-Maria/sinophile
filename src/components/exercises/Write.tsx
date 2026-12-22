@@ -1,35 +1,54 @@
 "use client";
 /**
- * Writing hanzi, one character at a time:
- *  - guided: Hanzi Writer quiz over the outline, checking stroke order live;
- *  - graded: written from memory on a blank grid (from the meaning, the pinyin or the sound); when
- *    done, the drawing is corrected against the reference strokes and the real character and its
- *    stroke order are shown;
- *  - free: drawn from memory with no correction (FreeDraw.tsx).
+ * Writing hanzi by hand, one character at a time: from memory on a blank grid (from the meaning,
+ * the pinyin or the sound) or over the outline of the character. When done, the drawing is
+ * compared with the real character: only its shape counts, never the order of the strokes
+ * (lib/drawing.ts).
  */
-import { Eraser, Eye, Undo2 } from "lucide-react";
-import { useCallback, useRef, useState } from "react";
+import { Eraser, Undo2 } from "lucide-react";
+import { useRef, useState } from "react";
 import { gradeDrawing, type DrawingGrade } from "@/lib/drawing";
-import { loadStrokes, type StrokeData } from "@/lib/strokes";
+import type { Exercise } from "@/lib/exercises/types";
 import { hanChars } from "@/lib/text";
 import { DrawingCanvas, type DrawingCanvasHandle } from "@/components/hanzi/DrawingCanvas";
 import {
   CharacterSvg,
-  HanziQuiz,
   Pinyin,
+  RiceGrid,
   SpeakButton,
-  StrokeOrder,
   themeColor,
+  useStrokeData,
 } from "@/components/hanzi/Hanzi";
 import { Button, cn } from "@/components/ui/UI";
 import { Footer, Instruction, PromptView, type ExerciseProps } from "./Common";
-import { FreeDraw } from "./FreeDraw";
-import { boxSize, CharDots, type Write } from "./WriteShared";
 
-/** The word being traced: its sound, pinyin and meaning. */
+type Write = Extract<Exercise, { type: "write" }>;
+
+/** Square size that fits phones and iPads. */
+const boxSize = () =>
+  typeof window === "undefined"
+    ? 300
+    : Math.round(Math.min(340, window.innerWidth - 48, window.innerHeight * 0.5));
+
+/** Which character of the word is being written. */
+function CharDots({ total, index }: { total: number; index: number }) {
+  if (total < 2) return null;
+  return (
+    <div className="mb-3 flex justify-center gap-1.5">
+      {Array.from({ length: total }, (_, i) => (
+        <span
+          key={i}
+          className={cn("h-2 w-6 rounded-full", i < index ? "bg-ok" : i === index ? "bg-sky" : "bg-line")}
+        />
+      ))}
+    </div>
+  );
+}
+
+/** The word written over its outline: its sound, pinyin and meaning. */
 function WordHeader({ ex }: { ex: Write }) {
   return (
-    <div className="mb-4 flex items-center justify-center gap-3">
+    <div className="flex items-center justify-center gap-3">
       <SpeakButton text={ex.word.hanzi} size="sm" slow={false} />
       <div className="text-center">
         <Pinyin text={ex.word.pinyin} className="block text-lg font-semibold" />
@@ -39,62 +58,14 @@ function WordHeader({ ex }: { ex: Write }) {
   );
 }
 
-function GuidedWrite({ exercise: ex, answered, onAnswer, onSkip }: ExerciseProps<Write>) {
-  const chars = hanChars(ex.word.hanzi);
-  const [index, setIndex] = useState(0);
-  const [demo, setDemo] = useState(false);
-  const totals = useRef({ mistakes: 0, strokes: 0 });
-  const [size] = useState(boxSize);
-
-  const done = useCallback(
-    (mistakes: number, strokes: number) => {
-      totals.current.mistakes += mistakes;
-      totals.current.strokes += strokes;
-      if (index < chars.length - 1) {
-        setTimeout(() => setIndex((i) => i + 1), 500);
-        return;
-      }
-      const { mistakes: m, strokes: s } = totals.current;
-      onAnswer({
-        correct: m <= Math.max(2, Math.round(s * 0.2)),
-        note: m === 0 ? "¡Sin un solo error de trazo!" : `${m} trazo(s) mal colocados.`,
-      });
-    },
-    [chars.length, index, onAnswer],
-  );
-
-  return (
-    <>
-      <Instruction>{ex.instruction}</Instruction>
-      <WordHeader ex={ex} />
-      <CharDots total={chars.length} index={answered ? chars.length : index} />
-      <div className="flex justify-center">
-        {demo ? (
-          <StrokeOrder key={`demo-${index}`} char={chars[index]} size={size} />
-        ) : (
-          <HanziQuiz key={index} char={chars[index]} size={size} onComplete={done} />
-        )}
-      </div>
-      <Footer hidden={answered}>
-        <Button variant="ghost" onClick={onSkip}>
-          Ahora no puedo
-        </Button>
-        <Button variant="secondary" className="flex-1" onClick={() => setDemo((d) => !d)}>
-          <Eye size={18} /> {demo ? "Volver a escribir" : "Ver orden de trazos"}
-        </Button>
-      </Footer>
-    </>
-  );
-}
-
-/** One character's correction: the drawing, the strokes it got right, the real character. */
+/** One character's correction: how well it matches, and the colours of the drawing and of the real one. */
 interface Correction {
   grade: DrawingGrade;
-  data: StrokeData;
-  colors: string[];
+  drawing: string[];
+  character: string[];
 }
 
-function GradedWrite({ exercise: ex, answered, onAnswer, onSkip }: ExerciseProps<Write>) {
+export function WriteExercise({ exercise: ex, answered, onAnswer, onSkip }: ExerciseProps<Write>) {
   const chars = hanChars(ex.word.hanzi);
   const [index, setIndex] = useState(0);
   const [strokeCount, setStrokeCount] = useState(0);
@@ -102,14 +73,18 @@ function GradedWrite({ exercise: ex, answered, onAnswer, onSkip }: ExerciseProps
   const passed = useRef<boolean[]>([]);
   const canvas = useRef<DrawingCanvasHandle>(null);
   const [size] = useState(boxSize);
+  const { data, error } = useStrokeData(chars[index]);
+  const outline = !ex.prompt;
   const isLast = index === chars.length - 1;
 
-  const check = async () => {
-    const data = await loadStrokes(chars[index]);
-    const drawn = canvas.current?.strokes() ?? [];
-    const grade = gradeDrawing(drawn, size, data.medians);
-    const colors = drawn.map((_, i) => themeColor(grade.strokeOk[i] ? "ok" : "bad"));
-    setCorrection({ grade, data, colors });
+  const check = () => {
+    if (!data) return;
+    const grade = gradeDrawing(canvas.current?.strokes() ?? [], size, data.medians);
+    setCorrection({
+      grade,
+      drawing: grade.drawnOk.map((ok) => themeColor(ok ? "ok" : "bad")),
+      character: grade.strokeOk.map((ok) => themeColor(ok ? "fg" : "bad")),
+    });
     passed.current[index] = grade.passed; // sent from the footer, so "Creo que estaba bien" can change it first
   };
 
@@ -136,7 +111,7 @@ function GradedWrite({ exercise: ex, answered, onAnswer, onSkip }: ExerciseProps
   return (
     <>
       <Instruction>{ex.instruction}</Instruction>
-      {ex.prompt && <PromptView prompt={ex.prompt} revealed={answered} />}
+      {ex.prompt ? <PromptView prompt={ex.prompt} revealed={answered} /> : <WordHeader ex={ex} />}
       <div className="mt-4">
         <CharDots total={chars.length} index={index} />
       </div>
@@ -147,28 +122,29 @@ function GradedWrite({ exercise: ex, answered, onAnswer, onSkip }: ExerciseProps
             ref={canvas}
             size={size}
             disabled={!!correction}
-            strokeColors={correction?.colors}
+            strokeColors={correction?.drawing}
             onChange={setStrokeCount}
           />
-          {correction && (
+          {data && (outline || correction) && (
             <CharacterSvg
-              data={correction.data}
+              data={data}
               className="pointer-events-none absolute inset-0 animate-fade-in text-fg opacity-20"
             />
           )}
         </div>
-        {correction && (
+        {data && correction && (
           <div className="flex animate-fade-in flex-col items-center gap-2">
-            <StrokeOrder char={chars[index]} size={Math.min(160, size / 2)} />
+            <div className="relative h-36 w-36 rounded-2xl bg-surface">
+              <RiceGrid />
+              <CharacterSvg data={data} colors={correction.character} className="relative h-full w-full" />
+            </div>
             <p
               className={cn(
                 "max-w-[12rem] text-center text-sm font-semibold",
                 correction.grade.passed ? "text-ok" : "text-bad",
               )}
             >
-              {correction.grade.strokeOk.filter(Boolean).length}/{correction.grade.expected} trazos correctos
-              {correction.grade.drawn !== correction.grade.expected &&
-                ` (dibujaste ${correction.grade.drawn})`}
+              {correction.grade.passed ? "La forma está bien" : "La forma no se parece lo suficiente"}
             </p>
             {!correction.grade.passed && !answered && (
               <Button size="sm" variant="secondary" onClick={accept}>
@@ -178,24 +154,40 @@ function GradedWrite({ exercise: ex, answered, onAnswer, onSkip }: ExerciseProps
           </div>
         )}
       </div>
+      {error && (
+        <p className="mt-4 text-center text-sm font-semibold text-bad">
+          No se ha podido cargar este carácter para corregirlo.
+        </p>
+      )}
       <Footer hidden={answered}>
         {!correction ? (
           <>
-            <Button variant="ghost" onClick={onSkip}>
+            {/* Four buttons in a row: they need less padding to fit on a phone. */}
+            <Button variant="ghost" className="whitespace-nowrap max-sm:px-1" onClick={onSkip}>
               Ahora no
             </Button>
-            <Button variant="secondary" aria-label="Deshacer" onClick={() => canvas.current?.undo()}>
+            <Button
+              variant="secondary"
+              className="max-sm:px-3"
+              aria-label="Deshacer"
+              onClick={() => canvas.current?.undo()}
+            >
               <Undo2 size={20} />
             </Button>
-            <Button variant="secondary" aria-label="Borrar" onClick={() => canvas.current?.clear()}>
+            <Button
+              variant="secondary"
+              className="max-sm:px-3"
+              aria-label="Borrar"
+              onClick={() => canvas.current?.clear()}
+            >
               <Eraser size={20} />
             </Button>
             <Button
               variant="ok"
               size="lg"
-              className="flex-1"
-              disabled={strokeCount === 0}
-              onClick={() => void check()}
+              className="flex-1 max-sm:px-1"
+              disabled={strokeCount === 0 || !data}
+              onClick={check}
             >
               Comprobar
             </Button>
@@ -213,15 +205,4 @@ function GradedWrite({ exercise: ex, answered, onAnswer, onSkip }: ExerciseProps
       </Footer>
     </>
   );
-}
-
-export function WriteExercise(props: ExerciseProps<Write>) {
-  switch (props.exercise.style) {
-    case "guided":
-      return <GuidedWrite {...props} />;
-    case "graded":
-      return <GradedWrite {...props} />;
-    case "free":
-      return <FreeDraw {...props} />;
-  }
 }

@@ -1,6 +1,6 @@
 "use client";
 /** End-of-session screen: answers, accuracy and time, and the mistakes to go over. */
-import { CircleCheck, Clock, PenLine, Target, UserRound } from "lucide-react";
+import { CircleCheck, Clock, Target, UserRound } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { useAccount } from "@/lib/account/client";
@@ -23,10 +23,8 @@ export function promptLabel(ex: Exercise): string {
       return p.sentence.zh.join("");
     }
     case "write":
-    case "flashcard":
       return ex.word.hanzi;
-    case "phrasecard":
-      return ex.phrase.zh.join("");
+    case "flashcard":
     case "speak":
       return ex.hanzi;
     case "match":
@@ -64,8 +62,8 @@ export function SessionSummary({
 }: {
   state: SessionState;
   exitHref: string;
-  /** The practice screen with the session's choices. */
-  setupHref: string;
+  /** The practice screen with the session's lessons (null for a word's session: it had no choices). */
+  setupHref: string | null;
   onRestart: () => void;
 }) {
   const account = useAccount();
@@ -77,7 +75,7 @@ export function SessionSummary({
     <div className="mx-auto flex min-h-dvh max-w-2xl animate-fade-in flex-col px-4 pt-10 pb-32">
       <h1 className="text-center text-3xl font-black">Sesión terminada</h1>
 
-      <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="mt-8 grid grid-cols-3 gap-3">
         <Tile
           icon={<CircleCheck size={20} />}
           label="Respuestas"
@@ -94,12 +92,6 @@ export function SessionSummary({
           icon={<Clock size={20} />}
           label="Tiempo"
           value={`${minutes} min`}
-          color="border-line text-fg"
-        />
-        <Tile
-          icon={<PenLine size={20} />}
-          label="Dibujos"
-          value={`${state.practiced}`}
           color="border-line text-fg"
         />
       </div>
@@ -144,9 +136,11 @@ export function SessionSummary({
           <Button size="lg" className="flex-1" onClick={onRestart}>
             Seguir practicando
           </Button>
-          <ButtonLink href={setupHref} variant="secondary" size="lg" className="flex-1">
-            Cambiar ejercicios
-          </ButtonLink>
+          {setupHref && (
+            <ButtonLink href={setupHref} variant="secondary" size="lg" className="flex-1">
+              Cambiar de modo
+            </ButtonLink>
+          )}
           <ButtonLink href={exitHref} variant="ghost" size="lg" className="basis-full">
             Salir
           </ButtonLink>

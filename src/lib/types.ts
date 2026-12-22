@@ -19,10 +19,8 @@ export interface VocabEntry {
 export interface Sentence {
   zh: string[];
   pinyin: string;
-  /** The translation, in Spanish (in English when `translationLang` says so). */
+  /** The translation, in Spanish. */
   es: string;
-  /** Only for phrases (phrases.json) whose sources translate them into English alone. */
-  translationLang?: "en";
 }
 
 /**

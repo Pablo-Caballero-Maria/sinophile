@@ -29,7 +29,7 @@ import {
 } from "@/components/ui/UI";
 import { suggestId, vocabLine } from "@/lib/data/format";
 import { useExercises } from "@/lib/data/remote";
-import { DEFAULT_PRACTICE, practiceQuery } from "@/lib/exercises/config";
+import { sessionHref } from "@/lib/exercises/config";
 import { LESSON_BY_ID, VOCAB, VOCAB_BY_ID, vocabByHanzi } from "@/lib/data/vocab";
 import { itemOf } from "@/lib/progress/model";
 import { useProgress } from "@/lib/progress/store";
@@ -38,16 +38,6 @@ import { hanChars } from "@/lib/text";
 import { translationQuery } from "@/lib/translate";
 import { SKILLS, type Sentence } from "@/lib/types";
 import { useDefinitions } from "@/hooks/useDictionary";
-
-/** A session of this word's writing exercises: traced, and written from memory with and without correction. */
-const writingQuery = (id: string) =>
-  practiceQuery({
-    ...DEFAULT_PRACTICE,
-    words: [id],
-    contents: ["words"],
-    answers: ["hanzi"],
-    methods: ["trace", "draw", "sketch"],
-  });
 
 function CharacterCard({ char }: { char: string }) {
   const { data } = useStrokeData(char);
@@ -168,10 +158,15 @@ function WordView() {
 
       {word ? (
         <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-          <ButtonLink href={`/practicar?id=${word.id}`} full className="sm:flex-1">
+          <ButtonLink href={sessionHref("clase", { words: [word.id] })} full className="sm:flex-1">
             <Shuffle size={20} /> Practicar esta palabra
           </ButtonLink>
-          <ButtonLink href={`/sesion?${writingQuery(word.id)}`} variant="ok" full className="sm:flex-1">
+          <ButtonLink
+            href={sessionHref("escritura", { words: [word.id] })}
+            variant="ok"
+            full
+            className="sm:flex-1"
+          >
             <PenLine size={20} /> Escribirla
           </ButtonLink>
         </div>

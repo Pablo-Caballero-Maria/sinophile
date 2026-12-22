@@ -200,7 +200,7 @@ describe("accounts (Better Auth) and the account's data", () => {
       body: {
         settings: {
           silentMode: true,
-          practice: { answers: ["sound"], lessons: ["2"] },
+          practice: { contents: ["words"], lessons: ["2"] },
           theme: "auto",
           dailyGoal: 150,
         },
@@ -209,11 +209,11 @@ describe("accounts (Better Auth) and the account's data", () => {
     expect(res.body.settings).toMatchObject({
       silentMode: true,
       theme: "light",
-      practice: { answers: ["sound"], lessons: ["2"] },
+      practice: { contents: ["words"], lessons: ["2"] },
     });
     expect(res.body.settings).not.toHaveProperty("dailyGoal");
-    expect((await call(account.GET, "GET", { cookie: session })).body.settings.practice.answers).toEqual([
-      "sound",
+    expect((await call(account.GET, "GET", { cookie: session })).body.settings.practice.contents).toEqual([
+      "words",
     ]);
   });
 

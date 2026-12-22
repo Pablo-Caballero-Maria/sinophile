@@ -1,7 +1,8 @@
 "use client";
 /**
- * /sesion?l=lessons&id=words&contenido=…&ves=…&respondes=…&forma=…&sin=… — a practice session
- * with the choices of the practice screen (lib/exercises/config.ts: what's missing is the default).
+ * /sesion?modo=clase|infinito|escritura&l=lessons&id=words&contenido=words|sentences — a practice
+ * session with the choices of the practice screen (lib/exercises/config.ts: what's missing is the
+ * default).
  */
 import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
@@ -10,7 +11,7 @@ import { Skeleton } from "@/components/ui/UI";
 import { useReady } from "@/lib/account/client";
 import { useExercises, usePhrases } from "@/lib/data/remote";
 import { VOCAB } from "@/lib/data/vocab";
-import { parsePracticeQuery, practiceQuery } from "@/lib/exercises/config";
+import { parsePracticeQuery } from "@/lib/exercises/config";
 import { allSentences } from "@/lib/exercises/pool";
 
 function SessionSkeleton() {
@@ -36,7 +37,8 @@ function SessionLoader() {
   const config = useMemo(() => parsePracticeQuery(new URLSearchParams(sp.toString())), [sp]);
   const ready = useReady();
   const exercises = useExercises();
-  const phrases = usePhrases(config.contents.includes("sentences"));
+  // "Modo clase" is made of the lessons' exercises.json; the real phrases are for the flashcards.
+  const phrases = usePhrases(config.mode === "infinito" && config.contents.includes("sentences"));
   const [run, setRun] = useState(0);
   const sets = exercises.data?.file.words;
   const sentences = useMemo(
@@ -50,7 +52,6 @@ function SessionLoader() {
       config={config}
       sets={sets ?? {}}
       sentences={sentences}
-      setupHref={`/practicar?${practiceQuery(config)}`}
       onRestart={() => setRun((r) => r + 1)}
     />
   );

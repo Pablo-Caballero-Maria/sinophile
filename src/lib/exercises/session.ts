@@ -1,10 +1,9 @@
 /**
  * The practice session's state machine (pure; the player component performs the side effects).
  *
- * There is one kind of session: infinite, with no lives. Each exercise is answered → its
- * feedback shows → the next one comes, until the learner ends the session (or no exercise can be
- * made). Ungraded exercises (drawing from memory without correction) skip the feedback: they
- * count as practised, never for or against the accuracy.
+ * Every session is infinite, with no lives. Each exercise is answered → its feedback shows → the
+ * next one comes, until the learner ends the session (or no exercise can be made). Flashcards
+ * aren't graded: they skip the feedback and only count as practised.
  */
 import type { AnswerResult, Exercise } from "./types";
 
@@ -20,7 +19,7 @@ export interface SessionState {
   /** Graded answers, and how many were right. */
   answered: number;
   correct: number;
-  /** Ungraded exercises finished (not part of answered/correct). */
+  /** Flashcards seen (not part of answered/correct). */
   practiced: number;
   log: LogEntry[];
   startedAt: number;
@@ -31,7 +30,7 @@ export type SessionAction =
   | { type: "answer"; result: AnswerResult }
   /** On to `exercise` (null: there is nothing else to practise), after the feedback or a skip. */
   | { type: "next"; exercise: Exercise | null }
-  /** An ungraded exercise was finished: on to `exercise`. */
+  /** A flashcard was seen: on to `exercise`. */
   | { type: "practiced"; exercise: Exercise | null }
   /** The learner ends the session. */
   | { type: "finish" };

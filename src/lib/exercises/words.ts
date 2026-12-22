@@ -1,7 +1,7 @@
 /**
  * Exercises of single words, derived from vocab.json alone, so a word is practicable the moment it
  * is added: every combination of what is shown (its hanzi, pinyin, meaning or sound) and what is
- * answered (choosing among options, typing, matching pairs, a self-graded card, writing the hanzi
+ * answered (choosing among options, typing, matching pairs, turning a card, writing the hanzi
  * by hand or saying it). lib/exercises/kinds.ts lists which combinations exist.
  */
 import { pinyinEquals, toneVariants } from "../pinyin";
@@ -9,7 +9,7 @@ import { sample, shuffle } from "../random";
 import { hasHan, normalizeLatin, splitMeanings, uniqueBy } from "../text";
 import type { Skill, VocabEntry } from "../types";
 import { wordKey, type GenContext } from "./pool";
-import type { CardFront, Display, Exercise, Option, Prompt, WriteStyle } from "./types";
+import type { Display, Exercise, Option, Prompt } from "./types";
 
 let counter = 0;
 const nextKey = (kind: string) => `${kind}-${++counter}`;
@@ -273,59 +273,43 @@ export function matchPairs(
   };
 }
 
-/** What each flashcard face asks, and the skill it trains (hearing the word is listening). */
-const CARD_PROMPTS: Record<CardFront, { instruction: string; skill: Skill }> = {
-  es: { instruction: "¿Cómo se dice en chino?", skill: "meaning" },
-  hanzi: { instruction: "¿Cómo se lee y qué significa?", skill: "meaning" },
-  pinyin: { instruction: "¿Qué palabra es?", skill: "pinyin" },
-  audio: { instruction: "¿Qué palabra has oído?", skill: "listening" },
-};
-
-export const flashcard = (kind: string, word: VocabEntry, front: CardFront): Exercise => ({
-  ...base(kind, CARD_PROMPTS[front].skill, word, CARD_PROMPTS[front].instruction),
+/** A flashcard: the Spanish, and on its back the hanzi and the pinyin. */
+export const wordCard = (kind: string, word: VocabEntry): Exercise => ({
+  ...base(kind, "meaning", word, "¿Cómo se dice en chino?"),
   type: "flashcard",
-  word,
-  front,
+  meaning: word.es,
+  hanzi: word.hanzi,
+  pinyin: word.pinyin,
 });
 
 /* ───────────── answers: writing and speaking ───────────── */
 
-/** Trace the hanzi over its outline, with its stroke order checked live. */
-export const trace = (kind: string, word: VocabEntry): Exercise => ({
-  ...base(kind, "writing", word, "Traza siguiendo el orden de los trazos"),
+/** Write the hanzi over its outline (whatever the order of the strokes). */
+export const writeOverOutline = (kind: string, word: VocabEntry): Exercise => ({
+  ...base(kind, "writing", word, "Escribe el hanzi sobre la plantilla"),
   type: "write",
   word,
-  style: "guided",
 });
 
 /** What is shown to write a hanzi from memory. */
 export type WriteFrom = "meaning" | "pinyin" | "sound";
 
-const FROM_MEMORY: Record<Exclude<WriteStyle, "guided">, Record<WriteFrom, string>> = {
-  graded: {
-    meaning: "Escribe en hanzi, de memoria",
-    pinyin: "Escribe en hanzi lo que dice el pinyin",
-    sound: "Escucha y escribe en hanzi lo que oyes",
-  },
-  free: {
-    meaning: "Dibuja de memoria",
-    pinyin: "Dibuja de memoria lo que dice el pinyin",
-    sound: "Escucha y dibuja de memoria lo que oyes",
-  },
+const FROM_MEMORY: Record<WriteFrom, string> = {
+  meaning: "Escribe en hanzi, de memoria",
+  pinyin: "Escribe en hanzi lo que dice el pinyin",
+  sound: "Escucha y escribe en hanzi lo que oyes",
 };
 
-/** Write the hanzi from memory, shown its meaning or pinyin or hearing it: corrected (graded) or not (free). */
+/** Write the hanzi from memory, shown its meaning or pinyin or hearing it. */
 export const writeFromMemory = (
   kind: string,
   word: VocabEntry,
-  style: Exclude<WriteStyle, "guided">,
   from: WriteFrom,
   ctx: GenContext,
 ): Exercise => ({
-  ...base(kind, "writing", word, FROM_MEMORY[style][from]),
+  ...base(kind, "writing", word, FROM_MEMORY[from]),
   type: "write",
   word,
-  style,
   prompt: wordPrompt(word, from, ctx),
 });
 

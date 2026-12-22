@@ -168,7 +168,8 @@ export function Chips<T extends string>({
   label,
   className,
 }: {
-  options: { value: T; label: ReactNode }[];
+  /** `name`: what screen readers say, when the label alone isn't enough. */
+  options: { value: T; label: ReactNode; name?: string }[];
   selected: readonly T[];
   onToggle: (value: T) => void;
   /** What the group chooses, for screen readers. */
@@ -183,6 +184,7 @@ export function Chips<T extends string>({
           <button
             key={o.value}
             type="button"
+            aria-label={o.name}
             aria-pressed={on}
             onClick={() => onToggle(o.value)}
             className={cn(

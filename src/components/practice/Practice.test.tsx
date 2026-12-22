@@ -9,7 +9,9 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vites
 
 import { accountStore } from "@/lib/account/client";
 import { LESSONS, VOCAB } from "@/lib/data/vocab";
-import { DEFAULT_PRACTICE, type PracticeConfig } from "@/lib/exercises/config";
+import type { PracticeConfig } from "@/lib/exercises/config";
+import * as generate from "@/lib/exercises/generate";
+import { OTHER_KINDS } from "@/lib/exercises/kinds";
 import { emptyProgress } from "@/lib/progress/model";
 import { progressStore } from "@/lib/progress/store";
 import { DEFAULT_SETTINGS } from "@/lib/settings/model";
@@ -20,7 +22,9 @@ import { connectDataWorker } from "@/worker/client";
 import { SessionRunner } from "../session/Player";
 import { PracticeSetup } from "./PracticeSetup";
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
+const push = vi.hoisted(() => vi.fn());
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
+vi.mock("@/lib/exercises/generate", { spy: true });
 vi.mock("@/lib/speech", async (original) => ({
   ...(await original<typeof import("@/lib/speech")>()),
   speak: vi.fn(() => Promise.resolve()),
@@ -56,83 +60,89 @@ function renderWithProviders(ui: ReactNode) {
   );
 }
 
-const startLink = () => screen.getAllByRole("link", { name: "Empezar" })[0]!;
-const kindsHeading = () => screen.getByRole("heading", { name: /tipos? de ejercicio/ });
+const link = (name: string) => screen.getByRole("link", { name });
+const lessonsGroup = () => within(screen.getByRole("group", { name: "Lecciones" }));
+const cardsGroup = () => within(screen.getByRole("group", { name: "Tarjetas de" }));
 
 describe("the practice screen", () => {
-  it("lists the kinds of exercise, without those the lessons have nothing for", async () => {
-    renderWithProviders(<PracticeSetup urlLessons={null} words={[]} />);
-    const fill = await screen.findByRole("checkbox", { name: /Completas una frase de clase/ });
-    expect(fill.closest("label")).toHaveTextContent("No saldrá: nada de este tipo en esta selección.");
-    expect(screen.getByRole("checkbox", { name: /Ves el pinyin y eliges el hanzi/ })).toBeChecked();
-    expect(startLink()).toHaveAttribute("href", "/sesion?");
+  it("has the lessons and two buttons, one per mode, and nothing else to set up", () => {
+    renderWithProviders(<PracticeSetup urlLessons={null} />);
+    expect(screen.getAllByRole("link").map((a) => a.textContent)).toEqual(["Modo clase", "Modo infinito"]);
+    expect(link("Modo clase")).toHaveAttribute("href", "/sesion?modo=clase");
+    expect(link("Modo infinito")).toHaveAttribute("href", "/sesion?modo=infinito");
+    expect(lessonsGroup().getAllByRole("button")).toHaveLength(LESSONS.length + 1);
+    expect(screen.getAllByRole("checkbox")).toHaveLength(1); // silent mode
   });
 
-  it("keeps out what isn't chosen, saves the choices and starts with them", async () => {
-    renderWithProviders(<PracticeSetup urlLessons={null} words={[]} />);
-    await screen.findByRole("checkbox", { name: /Oyes la palabra y eliges el hanzi/ });
-    const before = Number(kindsHeading().textContent!.match(/\d+/)![0]);
-
-    const seen = screen.getByRole("group", { name: "Lo que ves u oyes" });
-    await userEvent.click(within(seen).getByRole("button", { name: "Sonido (escuchar)" }));
-    expect(screen.queryByRole("checkbox", { name: /Oyes la palabra y eliges el hanzi/ })).toBeNull();
-    expect(Number(kindsHeading().textContent!.match(/\d+/)![0])).toBeLessThan(before);
-    expect(settingsStore.get().practice.prompts).toEqual(["hanzi", "pinyin", "meaning"]);
-
-    await userEvent.click(screen.getByRole("checkbox", { name: /Ves el hanzi y eliges qué significa/ }));
-    expect(settingsStore.get().practice.excluded).toEqual(["hanzi-meaning"]);
-    expect(startLink()).toHaveAttribute("href", "/sesion?ves=hanzi,pinyin,meaning&sin=hanzi-meaning");
+  it("chooses words or sentences for the cards of the infinite mode, always one at least", async () => {
+    renderWithProviders(<PracticeSetup urlLessons={null} />);
+    await userEvent.click(cardsGroup().getByRole("button", { name: "Palabras" }));
+    expect(link("Modo infinito")).toHaveAttribute("href", "/sesion?modo=infinito&contenido=sentences");
+    expect(link("Modo clase")).toHaveAttribute("href", "/sesion?modo=clase");
+    expect(settingsStore.get().practice.contents).toEqual(["sentences"]);
+    await userEvent.click(cardsGroup().getByRole("button", { name: "Frases" }));
+    expect(settingsStore.get().practice.contents).toEqual(["sentences"]);
   });
 
   it("starts with the lesson it was opened with, until the lessons are changed", async () => {
     const [first, second] = LESSONS;
-    renderWithProviders(<PracticeSetup urlLessons={[first!.id]} words={[]} />);
-    const lessons = screen.getByRole("group", { name: "Lecciones que practicar" });
-    expect(within(lessons).getByRole("button", { name: `Lección ${first!.number}` })).toHaveAttribute(
-      "aria-pressed",
-      "true",
-    );
-    expect(within(lessons).getByRole("button", { name: "Todas" })).toHaveAttribute("aria-pressed", "false");
-    expect(startLink()).toHaveAttribute("href", `/sesion?l=${first!.id}`);
-    await userEvent.click(within(lessons).getByRole("button", { name: `Lección ${second!.number}` }));
+    renderWithProviders(<PracticeSetup urlLessons={[first!.id]} />);
+    const button = (name: string) => lessonsGroup().getByRole("button", { name });
+    expect(button(`Lección ${first!.number}`)).toHaveAttribute("aria-pressed", "true");
+    expect(button("Todas")).toHaveAttribute("aria-pressed", "false");
+    expect(link("Modo clase")).toHaveAttribute("href", `/sesion?modo=clase&l=${first!.id}`);
+    await userEvent.click(button(`Lección ${second!.number}`));
     expect(settingsStore.get().practice.lessons).toEqual([first!.id, second!.id]);
-  });
-
-  it("can't start without any kind of exercise", async () => {
-    renderWithProviders(<PracticeSetup urlLessons={null} words={[]} />);
-    const answers = screen.getByRole("group", { name: "Lo que respondes" });
-    for (const name of [/^Hanzi/, /^Pinyin/, /^Significado/])
-      await userEvent.click(within(answers).getByRole("button", { name }));
-    expect(screen.queryByRole("link", { name: "Empezar" })).toBeNull();
-    expect(screen.getAllByRole("button", { name: "Elige algún tipo de ejercicio" })[0]).toBeDisabled();
+    expect(link("Modo infinito")).toHaveAttribute(
+      "href",
+      `/sesion?modo=infinito&l=${first!.id},${second!.id}`,
+    );
+    await userEvent.click(button("Todas"));
+    expect(settingsStore.get().practice.lessons).toEqual([]);
   });
 });
 
 describe("a practice session", () => {
   const words = VOCAB.slice(0, 6);
-  // Only "Ves el hanzi y eliges qué significa".
   const config: PracticeConfig = {
-    ...structuredClone(DEFAULT_PRACTICE),
+    mode: "infinito",
+    lessons: [],
     contents: ["words"],
-    prompts: ["hanzi"],
-    answers: ["meaning"],
-    methods: ["choice"],
     words: words.map((w) => w.id),
   };
-
-  it("goes on exercise after exercise, records the answers and ends with a summary", async () => {
+  const run = (patch: Partial<PracticeConfig> = {}) =>
     renderWithProviders(
-      <SessionRunner config={config} sets={{}} sentences={[]} setupHref="/practicar" onRestart={vi.fn()} />,
+      <SessionRunner config={{ ...config, ...patch }} sets={{}} sentences={[]} onRestart={vi.fn()} />,
     );
+
+  it("«infinito» turns card after card without grading them, and leaves without a summary", async () => {
+    run();
+    for (let round = 1; round <= 3; round++) {
+      await userEvent.click(screen.getByRole("button", { name: "Girar" }));
+      await userEvent.click(screen.getByRole("button", { name: "Siguiente" }));
+      expect(screen.getByText(round === 1 ? "1 tarjeta" : `${round} tarjetas`)).toBeInTheDocument();
+    }
+    expect(progressStore.get().items).toEqual({});
+    await userEvent.click(screen.getByRole("button", { name: "Salir" }));
+    expect(push).toHaveBeenCalledWith("/");
+    expect(screen.queryByRole("heading", { name: "Sesión terminada" })).toBeNull();
+  });
+
+  it("«clase» goes on exercise after exercise, records the answers and ends with a summary", async () => {
+    // Only "Ves el hanzi y eliges qué significa", so that the test can answer it.
+    const kind = OTHER_KINDS.find((k) => k.id === "hanzi-meaning")!;
+    vi.spyOn(generate, "sessionKinds").mockReturnValueOnce([[kind]]);
+    run({ mode: "clase", words: [], lessons: [LESSONS[0]!.id] });
     for (let round = 0; round < 3; round++) {
       expect(screen.getByRole("heading", { name: "¿Qué significa?" })).toBeInTheDocument();
       // The right option is the meaning of the word shown (the longest whose hanzi are on the page).
       const page = screen.getByRole("main").textContent!;
-      const shown = words
+      const shown = LESSONS[0]!.words
         .filter((w) => page.includes(w.hanzi))
         .sort((a, b) => b.hanzi.length - a.hanzi.length)[0]!;
-      const meaning = new RegExp(shown.es.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-      await userEvent.click(screen.getByRole("button", { name: meaning }));
+      await userEvent.click(
+        screen.getByRole("button", { name: (name) => name.replace(/^\d/, "") === shown.es }),
+      );
       await userEvent.click(screen.getByRole("button", { name: "Comprobar" }));
       await userEvent.click(await screen.findByRole("button", { name: "Continuar" }));
     }
@@ -143,23 +153,12 @@ describe("a practice session", () => {
     await userEvent.click(screen.getByRole("button", { name: /Terminar/ }));
     expect(screen.getByRole("heading", { name: "Sesión terminada" })).toBeInTheDocument();
     await waitFor(() => expect(screen.getByText("100%")).toBeInTheDocument());
-    expect(screen.getByRole("link", { name: "Cambiar ejercicios" })).toHaveAttribute("href", "/practicar");
+    expect(link("Cambiar de modo")).toHaveAttribute("href", `/practicar?l=${LESSONS[0]!.id}`);
   });
 
-  it("says so when the choices leave nothing to practise", () => {
-    renderWithProviders(
-      <SessionRunner
-        config={{ ...config, methods: [] }}
-        sets={{}}
-        sentences={[]}
-        setupHref="/practicar"
-        onRestart={vi.fn()}
-      />,
-    );
+  it("says so when there is nothing to practise", () => {
+    run({ contents: ["sentences"], words: [] });
     expect(screen.getByText("Nada que practicar con esta selección")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Cambiar los ejercicios" })).toHaveAttribute(
-      "href",
-      "/practicar",
-    );
+    expect(link("Volver")).toHaveAttribute("href", "/practicar");
   });
 });

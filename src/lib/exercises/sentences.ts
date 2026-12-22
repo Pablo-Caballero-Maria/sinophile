@@ -1,15 +1,14 @@
 /**
  * Exercises of whole sentences: the real phrases of phrases.json (collected from open corpora by
  * scripts/build-phrases.ts) and the example sentences of the lessons (exercises.json). Each one
- * credits every word of its sentence. Wrong options share the language of the right one (a phrase
- * whose sources only translate it into English is asked among English translations), and the
- * tiles exercises accept the other right answers a lesson gives.
+ * credits every word of its sentence, and the tiles exercises accept the other right answers a
+ * lesson gives.
  */
 import { shuffle } from "../random";
 import { isPunctuation, normalizeLatin, normalizeZh, spanishWords, uniqueBy } from "../text";
 import type { Sentence, Skill } from "../types";
 import { sentenceKey, wordKey, type GenContext } from "./pool";
-import type { CardFront, Display, Exercise, Prompt, SentenceItem } from "./types";
+import type { Display, Exercise, Prompt, SentenceItem } from "./types";
 
 let counter = 0;
 const nextKey = (kind: string) => `${kind}-${++counter}`;
@@ -30,7 +29,6 @@ export const asSentence = (s: SentenceItem): Sentence => ({
   zh: s.zh,
   pinyin: s.pinyin,
   es: s.translation,
-  ...(s.lang === "en" ? { translationLang: "en" as const } : {}),
 });
 
 /** The faces of a sentence, as lib/exercises/kinds.ts names them. */
@@ -49,18 +47,11 @@ export function sentencePrompt(s: SentenceItem, face: SentenceFace): Prompt {
   }
 }
 
-/**
- * When the translation involved is an English one: "(del inglés)" if it is what's shown, "(en
- * inglés)" if it is what's asked for.
- */
-const english = (s: SentenceItem, shown: boolean) =>
-  s.lang !== "en" ? "" : shown ? " (del inglés)" : " (en inglés)";
-
 /* ───────────── wrong options ───────────── */
 
 /**
- * `count` other sentences to offer as wrong options: in the same language, with another meaning,
- * text and pinyin, preferring those that share words with it (harder to tell apart).
+ * `count` other sentences to offer as wrong options: with another meaning, text and pinyin,
+ * preferring those that share words with it (harder to tell apart).
  */
 function wrongSentences(s: SentenceItem, ctx: GenContext, count: number): SentenceItem[] {
   const meaning = normalizeLatin(s.translation);
@@ -69,7 +60,6 @@ function wrongSentences(s: SentenceItem, ctx: GenContext, count: number): Senten
   const candidates = uniqueBy(
     shuffle(ctx.sentences, ctx.random).filter(
       (p) =>
-        p.lang === s.lang &&
         normalizeLatin(p.translation) !== meaning &&
         normalizeZh(chinese(p)) !== text &&
         normalizeLatin(p.pinyin) !== sound,
@@ -107,9 +97,8 @@ export function chooseSentence(
 ): Exercise | null {
   const wrong = wrongSentences(s, ctx, 3);
   if (wrong.length < 3) return null;
-  const note = from === "meaning" ? english(s, true) : to === "meaning" ? english(s, false) : "";
   return {
-    ...base(kind, skill, s, `${CHOICE_INSTRUCTIONS[from][to]}${note}`),
+    ...base(kind, skill, s, CHOICE_INSTRUCTIONS[from][to]!),
     type: "choice",
     prompt: sentencePrompt(s, from),
     options: shuffle(
@@ -153,7 +142,7 @@ export function buildChinese(
   ctx: GenContext,
 ): Exercise {
   return {
-    ...base(kind, skill, s, `${BUILD_INSTRUCTIONS[from]}${from === "meaning" ? english(s, true) : ""}`),
+    ...base(kind, skill, s, BUILD_INSTRUCTIONS[from]),
     type: "tiles",
     prompt: sentencePrompt(s, from),
     lang: "zh",
@@ -164,7 +153,7 @@ export function buildChinese(
   };
 }
 
-/** Build the translation with tiles of its words (and three from other translations in that language). */
+/** Build the translation with tiles of its words (and three from other translations). */
 export function buildTranslation(kind: string, s: SentenceItem, ctx: GenContext): Exercise | null {
   const words = spanishWords(s.translation);
   if (words.length === 0) return null;
@@ -174,16 +163,16 @@ export function buildTranslation(kind: string, s: SentenceItem, ctx: GenContext)
     ? given
     : uniqueBy(
         shuffle(
-          ctx.sentences.filter((p) => p.lang === s.lang).flatMap((p) => spanishWords(p.translation)),
+          ctx.sentences.flatMap((p) => spanishWords(p.translation)),
           ctx.random,
         ).filter((w) => !inSentence.has(normalizeLatin(w))),
         normalizeLatin,
       ).slice(0, 3);
   return {
-    ...base(kind, "sentences", s, s.lang === "en" ? "Traduce al inglés" : "Traduce al español"),
+    ...base(kind, "sentences", s, "Traduce al español"),
     type: "tiles",
     prompt: sentencePrompt(s, "hanzi"),
-    lang: s.lang,
+    lang: "es",
     tiles: shuffle([...words, ...extra], ctx.random),
     answers: [s.translation, ...(s.accept?.es ?? [])].map(normalizeLatin),
     solution: s.translation,
@@ -212,16 +201,12 @@ export const speakSentence = (
   translation: s.translation,
 });
 
-const CARD_PROMPTS: Record<CardFront, { instruction: string; skill: Skill }> = {
-  es: { instruction: "¿Cómo se dice en chino?", skill: "sentences" },
-  hanzi: { instruction: "¿Cómo se lee y qué significa?", skill: "sentences" },
-  pinyin: { instruction: "¿Qué frase es?", skill: "pinyin" },
-  audio: { instruction: "¿Qué frase has oído?", skill: "listening" },
-};
-
-export const sentenceCard = (kind: string, s: SentenceItem, front: CardFront): Exercise => ({
-  ...base(kind, CARD_PROMPTS[front].skill, s, CARD_PROMPTS[front].instruction),
-  type: "phrasecard",
-  phrase: s,
-  front,
+/** A flashcard of a sentence: the translation, and on its back the hanzi and the pinyin. */
+export const sentenceCard = (kind: string, s: SentenceItem): Exercise => ({
+  ...base(kind, "sentences", s, "¿Cómo se dice en chino?"),
+  type: "flashcard",
+  meaning: s.translation,
+  hanzi: chinese(s),
+  pinyin: s.pinyin,
+  source: s.source,
 });

@@ -33,7 +33,8 @@ vocabulario está organizado en una carpeta por clase dentro de data/, llamada
   • phrases.json → NO lo escribas ni lo edites: en cada push a GitHub, npm run phrases
     (GitHub Actions) busca en Tatoeba, Wiktionary, Mnemosyne y OpenSubtitles las frases
     hechas solo con palabras de los vocab.json y lo regenera. No sustituye a tus frases
-    de ejemplo: unas y otras se practican juntas, con los mismos ejercicios de frases. Si
+    de ejemplo: las recogidas solo salen en las tarjetas del modo infinito, y los
+    ejercicios del modo clase se hacen con las tuyas. Si
     una frase recogida está mal (mal partida, como 门口 leído 门 + 口, o incorrecta),
     añádela en una línea a data/phrases-blocklist.txt (con un comentario tras #).
 

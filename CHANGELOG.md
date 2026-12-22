@@ -9,6 +9,8 @@ repositorio.
 
 ### Cambiado
 
+- **Los hanzi escritos a mano se corrigen solo por su forma**, de memoria o sobre la plantilla: da igual el
+  orden, el sentido y el número de los trazos.
 - **Frases reales más largas y variadas**: ya no se recogen respuestas como «是，我。» o «是的，行。»: una frase
   necesita al menos 3 palabras distintas y 6 caracteres, y una traducción de más de una palabra (fuera «Sí.»,
   «Nada.»). De las que solo cambian en las personas o las partículas (你在说什么？, 他在说什么啊？,
@@ -65,28 +67,27 @@ repositorio.
 - **Frases reales** en cada lección (`data/lección N/phrases.json`): las frases de Tatoeba, Wiktionary
   (vía kaikki.org), las «20,000 Chinese sentences» de Mnemosyne (HSK 1-4) y los subtítulos de
   OpenSubtitles (OPUS, chino-español y chino-inglés) que se pueden decir solo con palabras de algún
-  `vocab.json`, cada una en la lección de su palabra más nueva. Llevan la traducción al español o, si las
-  fuentes solo la tienen en inglés, la inglesa (marcada «EN»), y el pinyin de cada `vocab.json` con los
+  `vocab.json`, cada una en la lección de su palabra más nueva. Salen en las tarjetas del modo infinito las que
+  tienen traducción al español (de las demás se guarda la inglesa), y llevan el pinyin de cada `vocab.json` con los
   cambios de tono de 一 y 不.
 - **`npm run phrases`** (`scripts/build-phrases.ts`) las recoge, y el workflow **Frases** lo ejecuta en
   cada _push_ a `main` y sube los `phrases.json` que cambien. Si una fuente no se puede descargar, se
   mantienen sus frases anteriores, se sube el resto y el workflow acaba en rojo para avisar. Las descargas
   quedan en `.cache/phrases/` (y OpenSubtitles, en la caché de Actions); `data/phrases-blocklist.txt`
   quita las frases que estén mal.
-- **Un solo modo de práctica, infinito y sin vidas**, y una **pantalla de práctica** (`/practicar`, con
-  **Elegir los ejercicios** en Inicio y desde cada lección y cada palabra) para decidir antes qué entra: las lecciones (o
-  la palabra), palabras y/o frases, lo que ves u oyes en la pregunta (hanzi, pinyin, significado, sonido), lo
-  que respondes (hanzi, pinyin, significado, pronunciación) y cómo (eligiendo, tecleando, con fichas,
-  emparejando, con tarjetas, trazando, escribiendo de memoria con corrección o dibujando sin ella); y, de los
-  53 tipos de ejercicio que salen, la lista de los que entran para quitar los que quieras. Se guarda con los
-  ajustes de la cuenta, y la sesión dura hasta que la terminas, con un resumen de respuestas, aciertos,
-  tiempo y fallos.
+- **Una pantalla de práctica** (`/practicar`, desde Inicio y desde cada lección) con las lecciones y **dos
+  modos**, los dos sin fin y sin vidas. **Modo clase** da ejercicios variados, la mitad de los `exercises.json`
+  de las clases y la otra mitad de todos los demás tipos (leer, escuchar, teclear, emparejar, escribir a mano,
+  pronunciar), y termina con un resumen de respuestas, aciertos, tiempo y fallos. **Modo infinito** enseña
+  tarjetas en español, de palabras, de frases o de ambas, y al girarlas, el hanzi y el pinyin, con un solo
+  botón, «Siguiente»: no se puntúan. Las lecciones y lo que enseñan las tarjetas se guardan con los ajustes de
+  la cuenta. «Practicar esta palabra», en su ficha, empieza un modo clase solo con ella.
 - **Combinaciones nuevas**: de cada palabra, cualquier cara a partir de cualquier otra (pinyin → hanzi o
   significado, significado → pinyin, sonido → pinyin elegido o tecleado, sonido → significado tecleado,
   significado o pinyin → decirlo en voz alta, repetir lo que oyes, dictado escrito a mano…); de cada frase
-  (las reales y las de ejemplo de las clases), traducirla con fichas al español (o al inglés), montarla
+  de ejemplo de las clases, traducirla con fichas en los dos sentidos, montarla
   desde su pinyin, elegir su pinyin, elegir qué significa al oírla o desde su pinyin y repetirla.
-- Vuelven, como tipos de ejercicio: **escribir de memoria con corrección** trazo a trazo (ahora a partir del
+- Vuelven, como tipos de ejercicio: **escribir de memoria con corrección** (ahora a partir del
   significado, del pinyin o de lo que oyes), **leer frases en voz alta**, el **dictado** de las frases de
   ejemplo y los ejercicios de **tonos** y de **escucha**.
 - **Un Web Worker con Comlink** (`src/worker/`) descarga, valida e indexa CC-CEDICT y busca en él (y parte en
@@ -131,15 +132,16 @@ repositorio.
 
 ### Eliminado
 
+- El dibujo de memoria sin corrección y las tarjetas con «Me la sabía / No me la sabía».
 - Las **cajas de Leitner** (la repetición espaciada) y la presentación de palabras nuevas de las lecciones.
 - La **gamificación**: XP, niveles, meta diaria, rachas, combos, logros, estrellas por lección, récords, vidas
   y el confeti. De lo que se guardó con versiones anteriores, la cuenta conserva las respuestas y los
   aciertos; XP, logros, récords, exámenes y cajas se descartan al guardar.
 - Los modos de práctica por separado (lección, infinito con vidas, tarjetas y escritura) y, de versiones
-  anteriores, Repaso, Examen, Escucha, Pronunciación, Pinyin y tonos y Frases: todos son ahora tipos de
-  ejercicio del único modo.
+  anteriores, Repaso, Examen, Escucha, Pronunciación, Pinyin y tonos y Frases: sus ejercicios salen ahora en
+  el modo clase.
 - Los ajustes **Meta diaria**, **Ejercicios por sesión** y **Pronunciación en las lecciones** (la
-  pronunciación se marca en la pantalla de práctica).
+  pronunciación sale en el modo clase cuando hay micrófono y no está el modo silencioso).
 
 ### Corregido
 
