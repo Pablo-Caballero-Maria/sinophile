@@ -1,8 +1,7 @@
 // @vitest-environment jsdom
 import { readFile } from "node:fs/promises";
 
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/preact";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
@@ -16,25 +15,22 @@ const shi = { id: "shi-10", hanzi: "十", pinyin: "shí", es: "diez", lesson: "1
 beforeEach(() => {
   // jsdom has no canvas: the drawing isn't painted, only its strokes are kept.
   vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
-  vi.spyOn(globalThis, "fetch").mockImplementation(async (url) => {
-    const char = decodeURIComponent(String(url)).match(/(.)\.json$/)![1];
-    return new Response(await readFile(`public/strokes/${char}.json`, "utf8"));
-  });
+  vi.spyOn(globalThis, "fetch").mockImplementation(
+    async () => new Response(await readFile("src/generated/packs/strokes.txt", "utf8")),
+  );
 });
 afterEach(() => vi.restoreAllMocks());
 
 async function show() {
   const onAnswer = vi.fn();
   render(
-    <QueryClientProvider client={new QueryClient()}>
-      <WriteExercise
-        exercise={writeOverOutline("write", shi) as Extract<Exercise, { type: "write" }>}
-        answered={false}
-        onAnswer={onAnswer}
-        onSkip={vi.fn()}
-        onPractice={vi.fn()}
-      />
-    </QueryClientProvider>,
+    <WriteExercise
+      exercise={writeOverOutline("write", shi) as Extract<Exercise, { type: "write" }>}
+      answered={false}
+      onAnswer={onAnswer}
+      onSkip={vi.fn()}
+      onPractice={vi.fn()}
+    />,
   );
   const canvas = screen.getByLabelText("Zona de dibujo");
   const size = parseFloat(canvas.style.width);

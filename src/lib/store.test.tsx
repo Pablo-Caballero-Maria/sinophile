@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/preact";
 import { describe, expect, it, vi } from "vitest";
 import { createStore, useStore } from "./store";
 
-describe("createStore (zustand)", () => {
+describe("createStore", () => {
   it("tells the change handlers about local changes, not about loads", () => {
     const store = createStore({ xp: 0 });
     const onChange = vi.fn();

@@ -4,7 +4,7 @@
  */
 import "@testing-library/jest-dom/vitest";
 
-import { cleanup } from "@testing-library/react";
+import { cleanup } from "@testing-library/preact";
 import { afterEach } from "vitest";
 
 // Sin `globals: true`, Testing Library no desmonta los componentes entre tests por sí sola.

@@ -1,11 +1,11 @@
-"use client";
 /**
- * Free-hand drawing surface for hanzi, tuned for iPad + Apple Pencil:
- * pointer events with coalesced points, no scrolling while drawing, and
- * palm rejection (once a pencil is detected, finger touches are ignored when
- * "solo lápiz" is enabled in settings).
+ * Free-hand drawing surface for hanzi, tuned for iPad + Apple Pencil: pointer events with
+ * coalesced points, only the new piece of the line is painted (and, where the browser can, without
+ * waiting for the next frame), no scrolling while drawing, and palm rejection (once a pencil is
+ * detected, finger touches are ignored when "solo lápiz" is enabled in settings).
  */
-import { useEffect, useImperativeHandle, useRef, type Ref } from "react";
+import type { Ref, TargetedPointerEvent } from "preact";
+import { useImperativeHandle, useLayoutEffect, useRef } from "preact/hooks";
 import type { Point } from "@/lib/drawing";
 import { useSettings } from "@/lib/settings/store";
 import { RiceGrid, themeColor } from "./Hanzi";
@@ -17,6 +17,28 @@ export interface DrawingCanvasHandle {
 }
 
 let penDetected = false; // shared across canvases for the whole visit
+
+const middle = (a: Point, b: Point): Point => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+
+/** Paints a stroke from its point `from` on: smoothed, through the midpoints. */
+function paint(ctx: CanvasRenderingContext2D, stroke: readonly Point[], from: number) {
+  const first = stroke[0]!;
+  ctx.beginPath();
+  if (stroke.length === 1) {
+    ctx.moveTo(first.x, first.y);
+    ctx.lineTo(first.x + 0.1, first.y);
+  } else {
+    const i = Math.max(1, from);
+    const start = i === 1 ? first : middle(stroke[i - 2]!, stroke[i - 1]!);
+    ctx.moveTo(start.x, start.y);
+    for (let k = i; k < stroke.length; k++) {
+      const previous = stroke[k - 1]!;
+      const end = middle(previous, stroke[k]!);
+      ctx.quadraticCurveTo(previous.x, previous.y, end.x, end.y);
+    }
+  }
+  ctx.stroke();
+}
 
 export function DrawingCanvas({
   size,
@@ -33,34 +55,28 @@ export function DrawingCanvas({
   ref?: Ref<DrawingCanvasHandle>;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const context = useRef<CanvasRenderingContext2D | null>(null);
   const strokes = useRef<Point[][]>([]);
   const active = useRef<number | null>(null);
+  /** Where the canvas is while a stroke is being drawn (nothing moves meanwhile). */
+  const corner = useRef<Point>({ x: 0, y: 0 });
   const penOnly = useSettings((s) => s.penOnly);
 
+  /** Ready to paint with the text's colour. */
+  const brush = (): CanvasRenderingContext2D | null => {
+    const ctx = context.current;
+    if (ctx) ctx.strokeStyle = themeColor("fg");
+    return ctx;
+  };
+
   const redraw = () => {
-    const el = canvas.current;
-    const ctx = el?.getContext("2d");
-    if (!el || !ctx) return;
-    const dpr = window.devicePixelRatio || 1;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const ctx = brush();
+    if (!ctx) return;
+    const fg = ctx.strokeStyle;
     ctx.clearRect(0, 0, size, size);
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    ctx.lineWidth = Math.max(6, size / 26);
-    const fg = themeColor("fg");
     strokes.current.forEach((stroke, i) => {
       ctx.strokeStyle = strokeColors?.[i] ?? fg;
-      ctx.beginPath();
-      stroke.forEach((p, k) => {
-        if (k === 0) ctx.moveTo(p.x, p.y);
-        else {
-          // quadratic smoothing through midpoints
-          const prev = stroke[k - 1];
-          ctx.quadraticCurveTo(prev.x, prev.y, (prev.x + p.x) / 2, (prev.y + p.y) / 2);
-        }
-      });
-      if (stroke.length === 1) ctx.lineTo(stroke[0].x + 0.1, stroke[0].y);
-      ctx.stroke();
+      paint(ctx, stroke, 0);
     });
   };
 
@@ -78,22 +94,28 @@ export function DrawingCanvas({
     },
   }));
 
-  // Size the backing store for crisp lines on retina screens.
-  useEffect(() => {
-    const el = canvas.current;
-    if (!el) return;
+  // The backing store has the screen's pixels, for crisp lines on retina screens.
+  useLayoutEffect(() => {
+    const el = canvas.current!;
     const dpr = window.devicePixelRatio || 1;
     el.width = size * dpr;
     el.height = size * dpr;
-    redraw();
+    const ctx = el.getContext("2d", { desynchronized: true });
+    context.current = ctx;
+    if (!ctx) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.lineWidth = Math.max(6, size / 26);
+  }, [size]);
+  useLayoutEffect(redraw, [size, strokeColors]);
+
+  const point = (e: PointerEvent): Point => ({
+    x: e.clientX - corner.current.x,
+    y: e.clientY - corner.current.y,
   });
 
-  const point = (e: React.PointerEvent | PointerEvent): Point => {
-    const rect = canvas.current!.getBoundingClientRect();
-    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
-  };
-
-  const onDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
+  const onDown = (e: TargetedPointerEvent<HTMLCanvasElement>) => {
     if (disabled || active.current !== null) return;
     if (e.pointerType === "pen") penDetected = true;
     if (penOnly && penDetected && e.pointerType === "touch") return; // palm rejection
@@ -104,31 +126,37 @@ export function DrawingCanvas({
       /* capture is a nicety (keeps strokes going outside the box) */
     }
     active.current = e.pointerId;
-    strokes.current = [...strokes.current, [point(e)]];
-    redraw();
+    const { left, top } = e.currentTarget.getBoundingClientRect();
+    corner.current = { x: left, y: top };
+    const stroke = [point(e)];
+    strokes.current = [...strokes.current, stroke];
+    const ctx = brush();
+    if (ctx) paint(ctx, stroke, 0);
   };
 
-  const onMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
+  const onMove = (e: TargetedPointerEvent<HTMLCanvasElement>) => {
     if (active.current !== e.pointerId) return;
-    const events = e.nativeEvent.getCoalescedEvents?.() ?? [e.nativeEvent];
-    const current = strokes.current[strokes.current.length - 1];
-    for (const ev of events.length ? events : [e.nativeEvent]) current.push(point(ev));
-    redraw();
+    const stroke = strokes.current[strokes.current.length - 1]!;
+    const from = stroke.length;
+    const events = e.getCoalescedEvents?.() ?? [];
+    for (const event of events.length ? events : [e]) stroke.push(point(event));
+    if (context.current) paint(context.current, stroke, from);
   };
 
-  const onUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
+  const onUp = (e: TargetedPointerEvent<HTMLCanvasElement>) => {
     if (active.current !== e.pointerId) return;
     active.current = null;
     onChange?.(strokes.current.length);
   };
 
+  const box = { width: `${size}px`, height: `${size}px` };
   return (
-    <div className="relative rounded-2xl bg-surface" style={{ width: size, height: size }}>
+    <div className="relative rounded-2xl bg-surface" style={box}>
       <RiceGrid />
       <canvas
         ref={canvas}
         className="relative touch-none select-none"
-        style={{ width: size, height: size }}
+        style={box}
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}

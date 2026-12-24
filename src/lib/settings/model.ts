@@ -1,9 +1,8 @@
 /**
- * User preferences: shape, defaults and validation (zod). Pure (shared by the browser
- * and the API, which stores them with the account).
+ * User preferences: shape, defaults and validation. Pure (shared by the browser and the API,
+ * which stores them with the account).
  */
-import { DEFAULT_PRACTICE, practiceSettingsSchema, type PracticeSettings } from "../exercises/config.ts";
-import { z } from "../zod.ts";
+import { DEFAULT_PRACTICE, sanitizePractice, type PracticeSettings } from "../exercises/config.ts";
 
 export interface Settings {
   /** Light unless the learner picks dark (accounts from before 1.2 may say "auto": read as light). */
@@ -38,24 +37,28 @@ export const DEFAULT_SETTINGS: Settings = {
   practice: DEFAULT_PRACTICE,
 };
 
-/** Each setting checked on its own: a wrong or missing value falls back to its default. */
-const settingsSchema = z
-  .object({
+/** Keeps only known, well-typed values; anything else (each on its own) falls back to its default. */
+export function sanitizeSettings(raw: unknown): Settings {
+  const given = (typeof raw === "object" && raw !== null ? raw : {}) as Partial<
+    Record<keyof Settings, unknown>
+  >;
+  const flag = (key: "sound" | "showPinyin" | "toneColors" | "penOnly" | "autoplayAudio" | "silentMode") => {
+    const value = given[key];
+    return typeof value === "boolean" ? value : DEFAULT_SETTINGS[key];
+  };
+  const { theme, ttsRate, voiceURI, practice } = given;
+  return {
     // Anything but "dark" (e.g. "auto", from before 1.2) is the default, light.
-    theme: z.enum(["light", "dark"]).catch(DEFAULT_SETTINGS.theme),
-    sound: z.boolean().catch(DEFAULT_SETTINGS.sound),
-    ttsRate: z.number().min(0.5).max(1.2).catch(DEFAULT_SETTINGS.ttsRate),
-    voiceURI: z.string().max(300).nullable().catch(null),
-    showPinyin: z.boolean().catch(DEFAULT_SETTINGS.showPinyin),
-    toneColors: z.boolean().catch(DEFAULT_SETTINGS.toneColors),
-    penOnly: z.boolean().catch(DEFAULT_SETTINGS.penOnly),
-    autoplayAudio: z.boolean().catch(DEFAULT_SETTINGS.autoplayAudio),
-    silentMode: z.boolean().catch(DEFAULT_SETTINGS.silentMode),
-    practice: practiceSettingsSchema
-      .optional()
-      .transform((practice) => practice ?? structuredClone(DEFAULT_PRACTICE)),
-  })
-  .catch(() => ({ ...DEFAULT_SETTINGS })) satisfies z.ZodType<Settings>;
-
-/** Keeps only known, well-typed values; anything else falls back to the default. */
-export const sanitizeSettings = (raw: unknown): Settings => settingsSchema.parse(raw);
+    theme: theme === "dark" ? "dark" : "light",
+    sound: flag("sound"),
+    ttsRate:
+      typeof ttsRate === "number" && ttsRate >= 0.5 && ttsRate <= 1.2 ? ttsRate : DEFAULT_SETTINGS.ttsRate,
+    voiceURI: typeof voiceURI === "string" && voiceURI.length <= 300 ? voiceURI : null,
+    showPinyin: flag("showPinyin"),
+    toneColors: flag("toneColors"),
+    penOnly: flag("penOnly"),
+    autoplayAudio: flag("autoplayAudio"),
+    silentMode: flag("silentMode"),
+    practice: sanitizePractice(practice),
+  };
+}

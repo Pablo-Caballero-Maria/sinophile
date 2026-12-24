@@ -5,8 +5,8 @@
  * by hand or saying it). lib/exercises/kinds.ts lists which combinations exist.
  */
 import { pinyinEquals, toneVariants } from "../pinyin";
-import { sample, shuffle } from "../random";
-import { hasHan, normalizeLatin, splitMeanings, uniqueBy } from "../text";
+import { sampleWhere, shuffle } from "../random";
+import { hasHan, normalizeLatin, splitMeanings } from "../text";
 import type { Skill, VocabEntry } from "../types";
 import { wordKey, type GenContext } from "./pool";
 import type { Display, Exercise, Option, Prompt } from "./types";
@@ -26,10 +26,19 @@ const base = (kind: string, skill: Skill, word: VocabEntry, instruction: string)
 
 /* ───────────── wrong options ───────────── */
 
+/** Each word's meanings, normalised, worked out once. */
+const meanings = new WeakMap<VocabEntry, Set<string>>();
+function meaningsOf(word: VocabEntry): Set<string> {
+  let all = meanings.get(word);
+  if (!all) meanings.set(word, (all = new Set(splitMeanings(word.es).map(normalizeLatin))));
+  return all;
+}
+
 /** Shares at least one meaning ("hijos (general)" and "niño; hijos"), so it can't be a wrong option. */
 export const sameMeaning = (a: VocabEntry, b: VocabEntry): boolean => {
-  const meanings = new Set(splitMeanings(a.es).map(normalizeLatin));
-  return splitMeanings(b.es).some((m) => meanings.has(normalizeLatin(m)));
+  const others = meaningsOf(b);
+  for (const meaning of meaningsOf(a)) if (others.has(meaning)) return true;
+  return false;
 };
 
 /** Sounds the same, tones aside (shì / shí): asked by ear or by pinyin, it can't be a wrong option. */
@@ -45,13 +54,20 @@ export function distractorWords(
   count: number,
   conflicts: (other: VocabEntry) => boolean,
 ): VocabEntry[] {
-  const candidates = uniqueBy(
-    shuffle(ctx.vocab, ctx.random).filter((w) => w.id !== word.id && w.hanzi !== word.hanzi && !conflicts(w)),
-    (w) => w.hanzi,
-  );
-  const distance = (w: VocabEntry) =>
-    (w.lesson === word.lesson ? 0 : 1) + Math.abs(w.hanzi.length - word.hanzi.length) * 0.5;
-  return candidates.sort((a, b) => distance(a) - distance(b)).slice(0, count);
+  // By how far they are: another lesson counts as two characters more or less.
+  const groups: VocabEntry[][] = [];
+  for (const w of ctx.vocab)
+    (groups[(w.lesson === word.lesson ? 0 : 2) + Math.abs(w.hanzi.length - word.hanzi.length)] ??= []).push(
+      w,
+    );
+  const seen = new Set([word.hanzi]);
+  const fits = (w: VocabEntry) => !seen.has(w.hanzi) && !conflicts(w) && Boolean(seen.add(w.hanzi));
+  const found: VocabEntry[] = [];
+  for (const group of groups) {
+    if (found.length === count) break;
+    if (group) found.push(...sampleWhere(group, count - found.length, fits, ctx.random));
+  }
+  return found;
 }
 
 const hanziOption = (w: VocabEntry): Option => ({
@@ -250,11 +266,16 @@ export function matchPairs(
   ctx: GenContext,
   variant: "es" | "pinyin",
 ): Exercise | null {
-  const right = (w: VocabEntry) => normalizeLatin(variant === "es" ? w.es : w.pinyin);
-  const chosen = uniqueBy(
-    uniqueBy(sample(words, words.length, ctx.random), (w) => w.hanzi),
-    right,
-  ).slice(0, 5);
+  const seen = new Set<string>();
+  const chosen = sampleWhere(
+    words,
+    5,
+    (w) => {
+      const right = normalizeLatin(variant === "es" ? w.es : w.pinyin);
+      return !seen.has(w.hanzi) && !seen.has(right) && Boolean(seen.add(w.hanzi).add(right));
+    },
+    ctx.random,
+  );
   if (chosen.length < 3) return null;
   return {
     key: nextKey(kind),

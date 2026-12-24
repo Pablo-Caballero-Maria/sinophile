@@ -1,4 +1,3 @@
-"use client";
 /** Short synthesised UI sounds (Web Audio, no audio files). */
 import { settingsStore } from "./settings/store";
 
@@ -18,12 +17,32 @@ const NOTES: Record<SoundName, [frequency: number, start: number, duration: numb
 
 let ctx: AudioContext | null = null;
 
+/**
+ * Opens the sound output, which takes a while, at the first touch (browsers don't allow it before)
+ * instead of at the first answer.
+ */
+export function warmUpSound(): void {
+  const events = ["pointerup", "keydown"] as const;
+  const open = () => {
+    for (const event of events) document.removeEventListener(event, open);
+    const { sound, silentMode } = settingsStore.get();
+    if (!sound || silentMode) return;
+    try {
+      ctx ??= new AudioContext({ latencyHint: "interactive" });
+      ctx.resume().catch(() => {});
+    } catch {
+      /* audio not available */
+    }
+  };
+  for (const event of events) document.addEventListener(event, open);
+}
+
 export function playSound(name: SoundName) {
   const { sound, silentMode } = settingsStore.get();
   if (typeof window === "undefined" || !sound || silentMode) return;
   try {
     ctx ??= new AudioContext();
-    if (ctx.state === "suspended") void ctx.resume();
+    if (ctx.state === "suspended") ctx.resume().catch(() => {});
     const now = ctx.currentTime;
     for (const [freq, start, duration] of NOTES[name]) {
       const osc = ctx.createOscillator();

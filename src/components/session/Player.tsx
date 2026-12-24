@@ -1,4 +1,3 @@
-"use client";
 /**
  * Runs a practice session: an endless series of exercises of the mode chosen on the practice
  * screen, each drawn at random (lib/exercises/generate.ts). It renders the current exercise,
@@ -6,22 +5,21 @@
  * session, the summary. The flashcards of "modo infinito" aren't graded: they just go on, and
  * leaving has no summary.
  */
-import { AnimatePresence } from "motion/react";
-import { VolumeX, X } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useReducer, useRef, useState } from "react";
+import { Icon } from "@/components/ui/icons";
+import { useCallback, useEffect, useLayoutEffect, useReducer, useRef, useState } from "preact/hooks";
+import type { SessionContent } from "@/lib/data/content";
 import { VOCAB, wordsOfLessons } from "@/lib/data/vocab";
 import type { PracticeConfig } from "@/lib/exercises/config";
 import { nextExercise, sessionKinds } from "@/lib/exercises/generate";
-import { buildPool, type GenContext } from "@/lib/exercises/pool";
+import { poolOf, type GenContext } from "@/lib/exercises/pool";
 import { accuracy, initialSession, sessionReducer } from "@/lib/exercises/session";
-import type { AnswerResult, Exercise, SentenceItem } from "@/lib/exercises/types";
+import type { AnswerResult, Exercise } from "@/lib/exercises/types";
 import { addPracticeTime, answer } from "@/lib/progress/store";
 import { secureRandom } from "@/lib/random";
 import { useSettings } from "@/lib/settings/store";
 import { playSound } from "@/lib/sound";
 import { speechInputSupported } from "@/lib/speech";
-import type { WordSet } from "@/lib/types";
+import { navigate } from "@/router";
 import { ExerciseView } from "../exercises";
 import { ButtonLink, EmptyState } from "@/components/ui/UI";
 import { FeedbackBar } from "./Feedback";
@@ -40,32 +38,28 @@ const exitHrefFor = ({ lessons }: Pick<PracticeConfig, "lessons">) =>
 
 export function SessionRunner({
   config,
-  sets,
-  sentences,
+  content,
   onRestart,
 }: {
   config: PracticeConfig;
-  sets: Record<string, WordSet>;
-  /** The sentences it may use, of any lesson (lib/exercises/pool.ts, allSentences). */
-  sentences: SentenceItem[];
+  content: SessionContent;
   onRestart: () => void;
 }) {
   const settings = useSettings();
-  const router = useRouter();
   // Fixed for the whole session: changing a setting mid-session doesn't reshuffle it.
   const [{ kinds, pool, ctx, silent }] = useState(() => {
     const words = wordsOfLessons(config.lessons);
     const env = { silent: settings.silentMode, speechInput: speechInputSupported() };
     const ctx: GenContext = {
       vocab: VOCAB,
-      sentences,
+      sentences: content.sentences,
       showPinyin: settings.showPinyin,
       random: secureRandom,
       recent: new Set(),
     };
     return {
       kinds: sessionKinds(config, env),
-      pool: buildPool(words, sentences, sets, config.lessons),
+      pool: poolOf(words, content, config.lessons),
       ctx,
       silent: env.silent,
     };
@@ -91,9 +85,11 @@ export function SessionRunner({
     (result: AnswerResult) => {
       if (!exercise || state.phase !== "answer") return;
       const ms = elapsed();
-      exercise.wordIds.forEach((id, i) =>
-        answer(id, exercise.skill, result.perWord?.[id] ?? result.correct, i === 0 ? ms : 0),
-      );
+      const answers = exercise.wordIds.map((wordId) => ({
+        wordId,
+        correct: result.perWord?.[wordId] ?? result.correct,
+      }));
+      answer(answers, exercise.skill, ms);
       playSound(result.correct ? "correct" : "wrong");
       dispatch({ type: "answer", result });
     },
@@ -114,13 +110,13 @@ export function SessionRunner({
   // Without graded answers (none yet, or flashcards) there is nothing to sum up.
   const ungraded = state.answered === 0;
   const finish = useCallback(
-    () => (ungraded ? router.push(exitHref) : dispatch({ type: "finish" })),
-    [exitHref, router, ungraded],
+    () => (ungraded ? navigate(exitHref) : dispatch({ type: "finish" })),
+    [exitHref, ungraded],
   );
 
   // Every new exercise starts at the top of the page.
-  useEffect(() => {
-    window.scrollTo({ top: 0 }); // (scrollTo returns a Promise in recent browsers: don't return it)
+  useLayoutEffect(() => {
+    if (window.scrollY) window.scrollTo(0, 0);
   }, [exercise]);
 
   useEffect(() => {
@@ -156,17 +152,18 @@ export function SessionRunner({
   const score = accuracy(state);
   return (
     <div className="min-h-dvh">
-      <header className="sticky top-0 z-30 bg-bg/95 pt-safe-top">
+      <header data-bar className="sticky top-0 z-30 bg-bg/95 pt-safe-top">
         <div className="mx-auto flex h-16 max-w-2xl items-center gap-3 px-4">
           {/* Nothing is lost by ending: what was answered is already saved, and the summary shows it. */}
           <button
             type="button"
+            data-press
             onClick={finish}
             aria-label={ungraded ? "Salir" : undefined}
             title={ungraded ? undefined : "Terminar y ver el resumen"}
             className="flex items-center gap-1 rounded-xl p-1 font-bold text-muted hover:bg-surface-2"
           >
-            <X size={28} />
+            <Icon name="x" size={28} />
             {!ungraded && <span className="text-sm">Terminar</span>}
           </button>
           <p className="flex-1 text-sm font-semibold text-muted" aria-live="polite">
@@ -177,31 +174,25 @@ export function SessionRunner({
                 : `${state.answered} ${state.answered === 1 ? "respuesta" : "respuestas"} · ${score} % de aciertos`}
           </p>
           {silent && (
-            <VolumeX size={22} role="img" aria-label="Modo silencioso" className="shrink-0 text-muted" />
+            <Icon name="volume-x" size={22} label="Modo silencioso" className="shrink-0 text-muted" />
           )}
         </div>
       </header>
 
       <main className="mx-auto w-full max-w-2xl px-4 pt-4 pb-48">
         {exercise && (
-          <div key={exercise.key} className="animate-fade-in">
-            <ExerciseView
-              exercise={exercise}
-              answered={state.phase === "feedback"}
-              onAnswer={onAnswer}
-              onSkip={onNext}
-              onPractice={onPractice}
-            />
-          </div>
+          <ExerciseView
+            key={exercise.key}
+            exercise={exercise}
+            answered={state.phase === "feedback"}
+            onAnswer={onAnswer}
+            onSkip={onNext}
+            onPractice={onPractice}
+          />
         )}
       </main>
 
-      {/* The feedback sheet slides back down when the next exercise comes. */}
-      <AnimatePresence>
-        {state.phase === "feedback" && state.last && exercise && (
-          <FeedbackBar key={exercise.key} result={state.last} onContinue={onNext} />
-        )}
-      </AnimatePresence>
+      {state.phase === "feedback" && state.last && <FeedbackBar result={state.last} onContinue={onNext} />}
     </div>
   );
 }

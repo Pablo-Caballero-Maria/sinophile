@@ -6,9 +6,8 @@
  *
  * The lessons and the cards' contents are kept with the account's settings.
  *
- * Pure and light (zod only): the API validates the settings with it too.
+ * Pure and light: the API validates the settings with it too.
  */
-import { z } from "../zod.ts";
 
 export type Mode = "clase" | "infinito";
 const MODES: readonly Mode[] = ["clase", "infinito"];
@@ -67,23 +66,18 @@ export function isAvailable(kind: KindShape, env: Environment): boolean {
 
 const ID_RE = /^[A-Za-z0-9_-]{1,100}$/;
 
-const ids = z
-  .array(z.unknown())
-  .transform((list) =>
-    [...new Set(list.filter((v): v is string => typeof v === "string" && ID_RE.test(v)))].slice(0, 200),
-  )
-  .catch([]);
-
-/** Unknown contents are dropped; without any left (or with a wrong type), all of them. */
-const contents = z
-  .array(z.unknown())
-  .transform((list) => CONTENTS.filter((c) => list.includes(c)))
-  .refine((list) => list.length > 0)
-  .catch([...CONTENTS]);
-
-export const practiceSettingsSchema = z
-  .object({ lessons: ids, contents })
-  .catch(() => structuredClone(DEFAULT_PRACTICE)) satisfies z.ZodType<PracticeSettings>;
+/** The practice's choices, checked: unknown values are dropped, and a wrong type (or no contents) is the default. */
+export function sanitizePractice(raw: unknown): PracticeSettings {
+  const given = (typeof raw === "object" && raw !== null ? raw : {}) as Record<string, unknown>;
+  const listOf = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
+  const lessons = listOf(given.lessons).filter((v): v is string => typeof v === "string" && ID_RE.test(v));
+  const chosen = listOf(given.contents);
+  const contents = CONTENTS.filter((c) => chosen.includes(c));
+  return {
+    lessons: [...new Set(lessons)].slice(0, 200),
+    contents: contents.length ? contents : [...CONTENTS],
+  };
+}
 
 /* ───────────── URLs: /sesion?modo=…&l=lessons&contenido=… ───────────── */
 
@@ -103,10 +97,7 @@ const list = (value: string | null) => value?.split(",").filter(Boolean);
 /** A session's choices from its query string: what's missing (or wrong) is the default. */
 export function parsePracticeQuery(params: URLSearchParams): PracticeConfig {
   return {
-    ...practiceSettingsSchema.parse({
-      lessons: list(params.get("l")),
-      contents: list(params.get("contenido")),
-    }),
+    ...sanitizePractice({ lessons: list(params.get("l")), contents: list(params.get("contenido")) }),
     mode: MODES.find((mode) => mode === params.get("modo")) ?? "clase",
   };
 }

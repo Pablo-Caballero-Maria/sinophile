@@ -1,19 +1,15 @@
-"use client";
 /**
- * The app's stores (settings, progress and the account state), each a zustand store with two ways
- * of changing it:
+ * The app's stores (settings, progress and the account state): a value, its subscribers, and two
+ * ways of changing it:
  *
  * - `set`: a local change (the learner did something). Subscribers re-render and the change
  *   handlers run: that's how the account layer (lib/account/client.ts) learns what to upload.
  * - `load`: data that is already saved elsewhere (the account, just downloaded). Subscribers
  *   re-render, nothing is uploaded.
  *
- * Nothing is persisted in the browser. During prerender the initial value is served (zustand's
- * server snapshot); pages use useReady() (lib/account/client.ts) to show skeletons until the
- * account is loaded.
+ * Nothing is persisted in the browser.
  */
-import { useStore as useZustandStore } from "zustand";
-import { createStore as createZustandStore, type StoreApi } from "zustand/vanilla";
+import { useLayoutEffect, useReducer, useRef } from "preact/hooks";
 
 export interface Store<T> {
   readonly initial: T;
@@ -26,32 +22,34 @@ export interface Store<T> {
   subscribe(listener: () => void): () => void;
   /** Called after every `set` with the new and the previous state. */
   onChange(handler: (next: T, prev: T) => void): () => void;
-  /** The zustand store underneath (for useStore). */
-  readonly api: StoreApi<{ value: T }>;
 }
 
 export function createStore<T>(initial: T): Store<T> {
-  const api = createZustandStore<{ value: T }>()(() => ({ value: initial }));
+  let value = initial;
+  const listeners = new Set<() => void>();
   const handlers = new Set<(next: T, prev: T) => void>();
-  const get = () => api.getState().value;
+  const load = (next: T) => {
+    value = next;
+    for (const listener of listeners) listener();
+  };
   return {
     initial,
-    api,
-    get,
+    get: () => value,
     set(next) {
-      const prev = get();
-      const value = typeof next === "function" ? (next as (current: T) => T)(prev) : next;
-      if (value === prev) return;
-      api.setState({ value });
-      handlers.forEach((handler) => handler(value, prev));
+      const prev = value;
+      const changed = typeof next === "function" ? (next as (current: T) => T)(prev) : next;
+      if (changed === prev) return;
+      load(changed);
+      for (const handler of handlers) handler(changed, prev);
     },
-    load(value) {
-      api.setState({ value });
+    load,
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => void listeners.delete(listener);
     },
-    subscribe: (listener) => api.subscribe(() => listener()),
     onChange(handler) {
       handlers.add(handler);
-      return () => handlers.delete(handler);
+      return () => void handlers.delete(handler);
     },
   };
 }
@@ -63,5 +61,17 @@ export function createStore<T>(initial: T): Store<T> {
 export function useStore<T>(store: Store<T>): T;
 export function useStore<T, S>(store: Store<T>, select: (state: T) => S): S;
 export function useStore<T, S>(store: Store<T>, select?: (state: T) => S): T | S {
-  return useZustandStore(store.api, (state) => (select ? select(state.value) : state.value));
+  const [, update] = useReducer((n: number) => n + 1, 0);
+  const read = () => (select ? select(store.get()) : store.get());
+  const value = read();
+  const latest = useRef({ read, value });
+  latest.current = { read, value };
+  useLayoutEffect(() => {
+    const check = () => {
+      if (!Object.is(latest.current.read(), latest.current.value)) update(0);
+    };
+    check(); // it may have changed between the render and now
+    return store.subscribe(check);
+  }, [store]);
+  return value;
 }

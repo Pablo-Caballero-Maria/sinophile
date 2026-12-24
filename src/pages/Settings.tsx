@@ -1,0 +1,344 @@
+import { Icon } from "@/components/ui/icons";
+import { useEffect, useRef, useState } from "preact/hooks";
+import {
+  Badge,
+  Button,
+  Card,
+  cn,
+  PageHeader,
+  SectionTitle,
+  Segmented,
+  Skeleton,
+  Toggle,
+} from "@/components/ui/UI";
+import { importProgress, resetProgress, useAccount, useReady } from "@/lib/account/client";
+import { PHRASE_SOURCES } from "@/lib/phrases/sources";
+import status from "@/generated/status.json";
+import type { Issue } from "@/lib/data/validate";
+import { LESSONS, VOCAB } from "@/lib/data/vocab";
+import { isEmptyProgress, reviveProgress } from "@/lib/progress/model";
+import { progressStore } from "@/lib/progress/store";
+import { updateSettings, useSettings } from "@/lib/settings/store";
+import { chineseVoices, onVoicesReady, speak } from "@/lib/speech";
+
+function VoicePicker() {
+  const settings = useSettings();
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  useEffect(() => onVoicesReady(() => setVoices(chineseVoices())), []);
+  return (
+    <div className="flex flex-col gap-2 py-2">
+      <label className="font-medium" htmlFor="voice">
+        Voz china
+      </label>
+      {voices.length ? (
+        <select
+          id="voice"
+          value={settings.voiceURI ?? ""}
+          onChange={(e) => updateSettings({ voiceURI: e.currentTarget.value || null })}
+          className="h-11 rounded-xl border-2 border-line bg-surface px-3"
+        >
+          <option value="">Automática ({voices[0]?.name})</option>
+          {voices.map((v) => (
+            <option key={v.voiceURI} value={v.voiceURI}>
+              {v.name} · {v.lang}
+            </option>
+          ))}
+        </select>
+      ) : (
+        <p className="text-sm text-bad">
+          No encuentro voces en chino en este dispositivo. En iPad: Ajustes → Accesibilidad → Contenido leído
+          → Voces → Chino.
+        </p>
+      )}
+      <label className="mt-2 font-medium" htmlFor="rate">
+        Velocidad: {settings.ttsRate.toFixed(2)}×
+      </label>
+      <input
+        id="rate"
+        type="range"
+        min={0.5}
+        max={1.2}
+        step={0.05}
+        value={settings.ttsRate}
+        onInput={(e) => updateSettings({ ttsRate: Number(e.currentTarget.value) })}
+      />
+      <Button
+        variant="secondary"
+        size="sm"
+        className="self-start"
+        disabled={settings.silentMode}
+        onClick={() => void speak("你好，我是你的中文老师。")}
+      >
+        Probar voz
+      </Button>
+    </div>
+  );
+}
+
+function AccountSection() {
+  const account = useAccount();
+  const user = account.status === "user";
+  return (
+    <a
+      href="/cuenta"
+      className="flex items-center gap-3 rounded-3xl border border-line bg-surface p-4 hover:bg-surface-2"
+    >
+      <span
+        className={cn(
+          "grid h-11 w-11 shrink-0 place-items-center rounded-full text-lg font-black text-white uppercase",
+          user ? "bg-sky" : "bg-line",
+        )}
+      >
+        {user ? account.username?.[0] : <Icon name="user-round" size={22} />}
+      </span>
+      <span className="min-w-0 flex-1">
+        <b className="block truncate">{user ? account.username : "Modo invitado"}</b>
+        <span className="text-sm text-muted">
+          {user
+            ? "Tu progreso y estos ajustes se guardan en tu cuenta."
+            : "No se guarda nada. Entra o crea una cuenta para conservar tu progreso."}
+        </span>
+      </span>
+      <Icon name="chevron-right" size={18} className="text-muted" />
+    </a>
+  );
+}
+
+function BackupSection() {
+  const account = useAccount();
+  const file = useRef<HTMLInputElement>(null);
+  const [confirmReset, setConfirmReset] = useState(false);
+  const [message, setMessage] = useState<string | null>(null);
+  const exportFile = () => {
+    const blob = new Blob([JSON.stringify(progressStore.get(), null, 1)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "progress.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+  const importFile = async (f: File) => {
+    try {
+      const incoming = reviveProgress(JSON.parse(await f.text()));
+      if (isEmptyProgress(incoming)) return setMessage("Ese archivo no contiene progreso.");
+      importProgress(incoming);
+      setMessage("Progreso importado y combinado con el actual.");
+    } catch {
+      setMessage("Ese archivo no es un progress.json válido.");
+    }
+  };
+  const reset = async () => {
+    try {
+      await resetProgress();
+      setMessage("Progreso borrado.");
+    } catch (e) {
+      setMessage(e instanceof Error ? e.message : "No se pudo borrar el progreso.");
+    }
+    setConfirmReset(false);
+  };
+  return (
+    <Card className="flex flex-col gap-3">
+      <p className="text-sm text-muted">
+        Descarga tu progreso como archivo o combina en él uno descargado antes.
+      </p>
+      <div className="flex flex-wrap gap-2">
+        <Button variant="secondary" onClick={exportFile}>
+          <Icon name="download" size={18} /> Exportar progress.json
+        </Button>
+        <Button variant="secondary" onClick={() => file.current?.click()}>
+          <Icon name="upload" size={18} /> Importar
+        </Button>
+        <input
+          ref={file}
+          type="file"
+          accept="application/json,.json"
+          hidden
+          onChange={({ currentTarget: { files } }) => files?.[0] && void importFile(files[0])}
+        />
+      </div>
+      {!confirmReset ? (
+        <Button variant="ghost" className="self-start text-bad" onClick={() => setConfirmReset(true)}>
+          <Icon name="trash-2" size={18} /> Borrar todo mi progreso
+        </Button>
+      ) : (
+        <div className="rounded-2xl bg-bad-soft p-3">
+          <p className="text-sm font-semibold text-bad">
+            ¿Seguro? Se borrará tu progreso
+            {account.status === "user" ? " de tu cuenta en todos tus dispositivos" : ""}. No se puede
+            deshacer.
+          </p>
+          <div className="mt-2 flex gap-2">
+            <Button variant="bad" size="sm" onClick={() => void reset()}>
+              Sí, borrar
+            </Button>
+            <Button variant="secondary" size="sm" onClick={() => setConfirmReset(false)}>
+              Cancelar
+            </Button>
+          </div>
+        </div>
+      )}
+      {message && <p className="text-sm font-semibold text-muted">{message}</p>}
+    </Card>
+  );
+}
+
+function DataStatus() {
+  const issues = status.issues as Issue[];
+  return (
+    <Card className="flex flex-col gap-3 text-sm">
+      <p>
+        <b>{VOCAB.length}</b> palabras en <b>{LESSONS.length}</b> lecciones (una carpeta{" "}
+        <code>data/lección N/</code> por clase).
+      </p>
+      <ul className="flex flex-col gap-2">
+        {LESSONS.map((lesson, i) => {
+          const { missing, phrases } = status.lessons[i]!;
+          return (
+            <li
+              key={lesson.id}
+              className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl bg-surface-2 px-3 py-2"
+            >
+              <span className="font-bold">Lección {lesson.number}</span>
+              <span className="flex-1 text-muted">
+                {lesson.words.length} palabras ·{" "}
+                {missing === 0 ? "todas con ejercicios propios" : `${missing} sin ejercicios propios`} ·{" "}
+                {phrases} frases reales
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      {issues.length === 0 ? (
+        <p className="font-semibold text-ok">
+          ✓ Todos los vocab.json, exercises.json y phrases.json están correctos.
+        </p>
+      ) : (
+        <ul className="flex flex-col gap-1">
+          {issues.map((issue, i) => (
+            <li
+              key={i}
+              className={cn(
+                issue.level === "error"
+                  ? "text-bad"
+                  : issue.level === "warning"
+                    ? "text-gold-strong"
+                    : "text-muted",
+              )}
+            >
+              {issue.level === "error" ? "❌" : issue.level === "warning" ? "⚠️" : "ℹ️"} {issue.message}
+            </li>
+          ))}
+        </ul>
+      )}
+    </Card>
+  );
+}
+
+export default function SettingsPage() {
+  const ready = useReady();
+  const settings = useSettings();
+  if (!ready) return <Skeleton className="h-[80vh] rounded-3xl" />;
+  return (
+    <>
+      <PageHeader title="Ajustes" />
+      <AccountSection />
+
+      <SectionTitle>Apariencia</SectionTitle>
+      <Card>
+        <Segmented
+          value={settings.theme}
+          onChange={(theme) => updateSettings({ theme })}
+          options={[
+            { value: "light", label: "Claro" },
+            { value: "dark", label: "Oscuro" },
+          ]}
+        />
+        <Toggle
+          checked={settings.toneColors}
+          onChange={(toneColors) => updateSettings({ toneColors })}
+          label="Colorear por tonos"
+          description="1.º azul · 2.º verde · 3.º amarillo · 4.º rojo · neutro gris"
+        />
+        <Toggle
+          checked={settings.showPinyin}
+          onChange={(showPinyin) => updateSettings({ showPinyin })}
+          label="Mostrar pinyin en los ejercicios"
+          description="Bajo los hanzi de las preguntas, salvo cuando el pinyin es lo que se pregunta."
+        />
+      </Card>
+
+      <SectionTitle>Audio y voz</SectionTitle>
+      <Card>
+        <Toggle
+          checked={settings.silentMode}
+          onChange={(silentMode) => updateSettings({ silentMode })}
+          label="Modo silencioso"
+        />
+        <Toggle
+          checked={settings.sound}
+          onChange={(sound) => updateSettings({ sound })}
+          label="Efectos de sonido"
+        />
+        <Toggle
+          checked={settings.autoplayAudio}
+          onChange={(autoplayAudio) => updateSettings({ autoplayAudio })}
+          label="Reproducir audio automáticamente"
+        />
+        <VoicePicker />
+      </Card>
+
+      <SectionTitle>Práctica</SectionTitle>
+      <Card>
+        <Toggle
+          checked={settings.penOnly}
+          onChange={(penOnly) => updateSettings({ penOnly })}
+          label="Solo lápiz al dibujar"
+          description="Si usas Apple Pencil, se ignoran los toques con la mano."
+        />
+      </Card>
+
+      <SectionTitle>Copia de seguridad</SectionTitle>
+      <BackupSection />
+
+      <SectionTitle>
+        <span id="datos" className="scroll-mt-20">
+          Estado de los datos
+        </span>
+      </SectionTitle>
+      <DataStatus />
+
+      <SectionTitle>Créditos</SectionTitle>
+      <Card className="text-sm text-muted">
+        <p>
+          Diccionario:{" "}
+          <a className="underline" href="https://cc-cedict.org/" target="_blank" rel="noreferrer">
+            CC-CEDICT
+          </a>{" "}
+          (CC BY-SA 4.0). Trazos: Make Me a Hanzi / hanzi-writer-data (Arphic Public License). Iconos:{" "}
+          <a className="underline" href="https://lucide.dev" target="_blank" rel="noreferrer">
+            Lucide
+          </a>{" "}
+          (ISC). Pinyin: pinyin-pro. Lista del HSK 2 (HSK 3.0, temario de 2025):{" "}
+          <a className="underline" href="https://github.com/ofou/hsk" target="_blank" rel="noreferrer">
+            ofou/hsk
+          </a>{" "}
+          (MIT). Traducción automática: Google Translate / MyMemory.
+        </p>
+        <p className="mt-2">
+          Frases reales:{" "}
+          {Object.values(PHRASE_SOURCES).map((source, i, all) => (
+            <span key={source.label}>
+              <a className="underline" href={source.home} target="_blank" rel="noreferrer">
+                {source.label}
+              </a>{" "}
+              ({source.license}){i < all.length - 1 ? ", " : "."}
+            </span>
+          ))}
+        </p>
+        <p className="mt-2">
+          <Badge>sinophile</Badge> · hecho con Preact
+        </p>
+      </Card>
+    </>
+  );
+}

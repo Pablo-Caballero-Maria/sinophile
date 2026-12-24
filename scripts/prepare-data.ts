@@ -1,22 +1,19 @@
 /**
- * Runs before `next dev`, `next build`, the tests and the type check (npm pre-scripts),
- * and on `npm run validate`.
+ * Runs before the dev server, the build, the tests and the type check (npm pre-scripts), and on
+ * `npm run validate`.
  *
  *  1. Reads every lesson folder data/lección N/ and fails with a clear message on
  *     JSON syntax errors (Vercel then keeps serving the previous deployment).
  *  2. Validates vocab, exercises and phrases and prints any issues (never fails on them:
  *     the app shows them in Ajustes → Estado de los datos).
- *  3. Writes the generated files the app reads:
- *       src/generated/lessons.json   all vocab.json files (bundled into the JS)
- *       public/data/exercises.json   all exercises.json files, keyed by lesson folder (fetched at runtime)
- *       public/data/phrases.json     all phrases.json files, keyed by lesson folder (fetched at runtime)
- *       public/data/cedict.json      the general dictionary
- *     and copies the stroke-order data of every character used to public/strokes/
- *     (from the hanzi-writer-data package).
+ *  3. Writes what the app is made with to src/generated/, checked and ready to use, so that the
+ *     browser has nothing left to validate or to work out: the vocabulary, what each word
+ *     teaches of the HSK list and the state of the data (part of the app's code), and the files
+ *     that are downloaded apart (packs/, see src/lib/data/packs.ts).
  *
  * `--check` only validates (steps 1-2).
  */
-import { copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import {
   sanitizeAllExercises,
@@ -25,8 +22,18 @@ import {
   type Issue,
   type LessonBundle,
 } from "../src/lib/data/validate.ts";
-import { hanChars } from "../src/lib/text.ts";
+import { HSK, hskPieces } from "../src/lib/hsk.ts";
 import { JsonSyntaxError, readDataDir, type RawData } from "./data-files.ts";
+import {
+  charactersOf,
+  packDictionary,
+  packExercises,
+  packPhrases,
+  packStrokes,
+  type StrokeFile,
+  packWords,
+  type CedictEntry,
+} from "./packs.ts";
 
 const root = new URL("../", import.meta.url);
 const path = (p: string) => fileURLToPath(new URL(p, root));
@@ -67,36 +74,60 @@ console.log(
 );
 if (checkOnly) process.exit(0);
 
-const writeJson = (file: string, value: unknown) => writeFileSync(path(file), JSON.stringify(value) + "\n");
+const write = (file: string, text: string) => writeFileSync(path(`src/generated/${file}`), text);
+const writeJson = (file: string, value: unknown) => write(file, JSON.stringify(value));
+rmSync(path("src/generated"), { recursive: true, force: true });
+mkdirSync(path("src/generated/packs"), { recursive: true });
 
-// Vocabulary, bundled into the app at build time.
-mkdirSync(path("src/generated"), { recursive: true });
-writeJson("src/generated/lessons.json", bundle);
+// The vocabulary, in the app's own code: a line of text per word, already checked.
+const column = (text: string) => text.replace(/\s+/g, " ");
+writeJson(
+  "vocab.json",
+  vocab.lessons.map(({ number, folder, words }) => [
+    number,
+    folder,
+    words.map((w) => [w.id, w.hanzi, w.pinyin, w.es].map(column).join("\t")).join("\n"),
+  ]),
+);
 
-// Runtime data fetched by the browser (recreated from scratch so no stale file survives).
-rmSync(path("public/data"), { recursive: true, force: true });
-mkdirSync(path("public/data"), { recursive: true });
-writeJson("public/data/exercises.json", exercisesByLesson);
-writeJson("public/data/phrases.json", phrasesByLesson);
-if (existsSync(path("data/cedict.json")))
-  copyFileSync(path("data/cedict.json"), path("public/data/cedict.json"));
+// What Ajustes → Estado de los datos says of the files.
+const missing = new Set(exercises.missing);
+writeJson("status.json", {
+  vocabIssues: vocab.issues.length,
+  issues: [...vocab.issues, ...exercises.issues, ...phrases.issues],
+  lessons: vocab.lessons.map((lesson) => ({
+    missing: lesson.words.filter((w) => missing.has(w.id)).length,
+    phrases: phrases.phrases.filter((p) => p.lesson === lesson.id).length,
+  })),
+});
 
-// Stroke data for every character in vocab + example sentences.
-const chars = new Set<string>();
-for (const word of vocab.entries) hanChars(word.hanzi).forEach((c) => chars.add(c));
-for (const set of Object.values(exercises.file.words)) {
-  for (const s of set.examples) hanChars(s.zh.join("")).forEach((c) => chars.add(c));
-}
-rmSync(path("public/strokes"), { recursive: true, force: true });
-mkdirSync(path("public/strokes"), { recursive: true });
-let copied = 0;
+// Which words of the HSK 2 list each word teaches (lib/hsk-count.ts), by their positions in both.
+const hskSet = new Set(HSK.map((w) => w.hanzi));
+writeJson("hsk.json", {
+  total: HSK.length,
+  words: vocab.entries.map(({ hanzi }) => {
+    const { pieces, complete } = hskPieces(hanzi, hskSet);
+    return [Number(complete), ...HSK.flatMap((w, i) => (pieces.includes(w.hanzi) ? [i] : []))];
+  }),
+});
+
+// The files that are downloaded apart from the app (src/lib/data/packs.ts).
+const sets = exercises.file.words;
+const cedict = existsSync(path("data/cedict.json"))
+  ? (JSON.parse(readFileSync(path("data/cedict.json"), "utf8")) as { entries: CedictEntry[] }).entries
+  : [];
+const chars = charactersOf(vocab.entries, sets);
+const strokes = new Map<string, StrokeFile>();
 for (const char of chars) {
   const source = path(`node_modules/hanzi-writer-data/${char}.json`);
-  if (existsSync(source)) {
-    copyFileSync(source, path(`public/strokes/${char}.json`));
-    copied++;
-  } else {
-    console.log(`ℹ️  Sin datos de trazos locales para ${char} (se usará la CDN).`);
-  }
+  if (existsSync(source)) strokes.set(char, JSON.parse(readFileSync(source, "utf8")));
+  else console.log(`ℹ️  Sin datos de trazos locales para ${char} (se usará la CDN).`);
 }
-console.log(`✔ trazos: ${copied}/${chars.size} caracteres copiados a public/strokes/`);
+writeJson("packs/words.json", packWords(vocab.entries, sets, cedict, chars));
+writeJson("packs/exercises.json", packExercises(vocab.entries, sets));
+writeJson("packs/phrases.json", packPhrases(vocab.entries, phrases.phrases));
+write("packs/strokes.txt", packStrokes(strokes));
+write("packs/dictionary.txt", packDictionary(cedict));
+console.log(
+  `✔ trazos de ${strokes.size}/${chars.length} caracteres · diccionario de ${cedict.length} entradas`,
+);

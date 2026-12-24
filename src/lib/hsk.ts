@@ -1,7 +1,7 @@
 /**
  * The HSK 2 word list of HSK 3.0 (the 500 words of levels 1 and 2 of the 2025 syllabus,
- * data/hsk2.json, made by `npm run hsk`) compared with the learner's vocabulary, for the home
- * page.
+ * data/hsk2.json, made by `npm run hsk`) compared with the learner's vocabulary: the list that opens
+ * on the home page (its totals come from hsk-count.ts, without the list).
  *
  * Each vocabulary word is split into HSK words, covering as many characters as possible:
  *  - an HSK word inside a word you know counts as known: 本书 → 本 + 书,
@@ -11,7 +11,7 @@
  *  - a noun without its 子 suffix counts for the HSK word with it (杯 → 杯子).
  * Words written alike (点 the classifier and 点 the verb) are known together.
  */
-import list from "@data/hsk2.json";
+import list from "../../data/hsk2.json" with { type: "json" };
 import type { VocabEntry } from "./types.ts";
 
 export interface HskWord {
@@ -50,9 +50,10 @@ export function posLabel(pos: string): string {
 }
 
 /** Characters that are more than one word of the list (点, 花, 过): those show their part of speech. */
-export const HOMOGRAPHS: ReadonlySet<string> = new Set(
-  HSK.filter((w, i) => HSK.findIndex((other) => other.hanzi === w.hanzi) !== i).map((w) => w.hanzi),
-);
+export const HOMOGRAPHS: ReadonlySet<string> = (() => {
+  const seen = new Set<string>();
+  return new Set(HSK.map((w) => w.hanzi).filter((hanzi) => seen.has(hanzi) || !seen.add(hanzi)));
+})();
 
 /**
  * Splits `hanzi` into words of `hsk`, covering as many characters as possible (then
@@ -106,7 +107,3 @@ export function hskSummary(
   }
   return { hskWords, known };
 }
-
-/** Rounded percentage of `part` in `total` (0 when the total is 0). */
-export const percent = (part: number, total: number): number =>
-  total ? Math.round((part / total) * 100) : 0;

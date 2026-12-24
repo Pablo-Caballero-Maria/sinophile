@@ -1,14 +1,12 @@
 /**
- * The HTTP security headers of every response (next.config.ts → headers()).
+ * The HTTP security headers of every response (scripts/build.ts writes them in the site's routes).
  *
  * The Content Security Policy only lets the page load code, styles, fonts and images from this
  * same site and connect only back to it, so an injected tag can't pull a script from elsewhere or
  * send anything away; the page can't be framed (clickjacking) and forms can only post here.
  *
- * Scripts still allow 'unsafe-inline': the pages are prerendered at build time, and Next.js puts
- * the React Server Components payload in inline <script> tags that only a per-request nonce could
- * authorise, which would mean rendering every page on each request (no CDN, no offline copies).
- * Subresource Integrity doesn't help there: it only covers the external script files.
+ * The page's own inline scripts are allowed one by one, by the hash of their content: any other
+ * doesn't run.
  */
 
 export type Directive =
@@ -30,8 +28,8 @@ export type Directive =
 export type Policy = Partial<Record<Directive, readonly string[]>>;
 
 export interface SecurityOptions {
-  /** `next dev`: React needs eval() there for its debugging features. */
-  dev?: boolean;
+  /** The page's inline scripts, as their hashes ("'sha256-…'"). */
+  inlineScripts?: readonly string[];
   /** A Vercel preview deployment, which shows Vercel's toolbar (vercel.live). */
   preview?: boolean;
   /** Served over HTTPS (on Vercel): plain-http subresources are upgraded. */
@@ -44,8 +42,8 @@ export interface SecurityOptions {
 
 const BASE_POLICY: Policy = {
   "default-src": ["'self'"],
-  "script-src": ["'self'", "'unsafe-inline'"],
-  // React's style={…} attributes and next/font's inline @font-face rules.
+  "script-src": ["'self'"],
+  // The page's <style> and the style="…" of the elements.
   "style-src": ["'self'", "'unsafe-inline'"],
   "img-src": ["'self'", "data:", "blob:"],
   "font-src": ["'self'"],
@@ -83,14 +81,14 @@ export function mergePolicies(...policies: Policy[]): Policy {
 
 /** The Content-Security-Policy header's value. */
 export function contentSecurityPolicy({
-  dev = false,
+  inlineScripts = [],
   preview = false,
   https = false,
   extra = {},
 }: SecurityOptions = {}): string {
   const policy = mergePolicies(
     BASE_POLICY,
-    dev ? { "script-src": ["'unsafe-eval'"] } : {},
+    { "script-src": inlineScripts },
     preview ? VERCEL_TOOLBAR : {},
     extra,
   );
@@ -122,7 +120,7 @@ export function permissionsPolicy(allow: readonly PermissionFeature[] = []): str
   return features.map((feature) => `${feature}=${allow.includes(feature) ? "(self)" : "()"}`).join(", ");
 }
 
-/** Every security header, in the shape of next.config.ts → headers(). */
+/** Every security header, each with its name and value. */
 export function securityHeaders(options: SecurityOptions = {}): { key: string; value: string }[] {
   return [
     { key: "Content-Security-Policy", value: contentSecurityPolicy(options) },
@@ -138,7 +136,7 @@ export function securityHeaders(options: SecurityOptions = {}): { key: string; v
   ];
 }
 
-/** Where the build runs, from the environment Vercel gives it (`dev` comes from Next's phase). */
+/** Where the build runs, from the environment Vercel gives it. */
 export function deploymentOptions(env: Partial<Record<string, string>> = process.env): SecurityOptions {
   return { preview: env.VERCEL_ENV === "preview", https: Boolean(env.VERCEL) };
 }

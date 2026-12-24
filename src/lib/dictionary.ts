@@ -2,13 +2,68 @@
  * Search over your vocabulary (instant, Spanish) and CC-CEDICT (English glosses). Queries can be
  * hanzi, pinyin (with or without tones/numbers) or Spanish/English words.
  *
- * Pure functions: the page searches the vocabulary itself, and the data worker (src/worker/)
- * downloads, indexes and searches CC-CEDICT's 108 000 entries off the main thread.
+ * Pure functions: the page searches the vocabulary itself; CC-CEDICT's 108 000 entries are
+ * searched by lib/cedict.ts, in a worker, with the same scores.
  */
 import { canonicalPinyin, stripTones } from "./pinyin.ts";
 import { hasHan, normalizeLatin } from "./text.ts";
 import type { DictEntry, VocabEntry } from "./types.ts";
-import { z } from "./zod.ts";
+
+/** A query, understood: hanzi, or else pinyin and words. */
+export interface Query {
+  text: string;
+  han: boolean;
+  /** As pinyin: its letters and its tones. */
+  letters: string;
+  tones: string;
+  /** As words of a meaning. */
+  words: string;
+}
+
+export function parseQuery(query: string): Query | null {
+  const text = query.trim();
+  if (!text) return null;
+  const { letters, tones } = canonicalPinyin(text);
+  return { text, han: hasHan(text), letters, tones: tones.join(), words: normalizeLatin(stripTones(text)) };
+}
+
+/* ───────────── relevance (0 = no match) ───────────── */
+
+/** Of a headword for a query in hanzi. */
+export const hanziScore = (hanzi: string, query: string): number =>
+  hanzi === query
+    ? 100
+    : hanzi.startsWith(query)
+      ? 70 - hanzi.length
+      : hanzi.includes(query)
+        ? 50 - hanzi.length
+        : 0;
+
+/** Of a pinyin with the query's letters: tones, if given, are expected to match. */
+export const samePinyinScore = (pinyin: string, q: Query): number =>
+  !q.tones || canonicalPinyin(pinyin).tones.join() === q.tones ? 95 : 60;
+/** Of a pinyin that begins with the query's (which has at least two letters and no tones). */
+export const pinyinPrefixScore = (extraLetters: number): number => 55 - extraLetters;
+export const canBePinyinPrefix = (q: Query): boolean => q.letters.length >= 2 && !q.tones;
+
+/** Of a meaning with the query as whole words: an exact gloss ("hello") ranks above longer definitions. */
+export const wholeWordScore = (exact: boolean, length: number): number =>
+  exact ? 90 : 75 - Math.min(20, length / 10);
+/** Of a meaning with a word that begins with the query (of at least three letters). */
+export const WORD_PREFIX_SCORE = 40;
+export const canBeWordPrefix = (q: Query): boolean => q.words.length >= 3;
+
+/** Among equals, the shortest words first. */
+export const lengthPenalty = (hanzi: string): number => hanzi.length * 0.5;
+
+/** The individual glosses of a meaning, normalised: "hello (greeting); hi" → ["hello", "hi"]. */
+export const glossesOf = (meaning: string): string[] =>
+  meaning
+    .split(/[;/,]/)
+    .map((g) => normalizeLatin(g.replace(/\(.*?\)/g, "")))
+    .filter(Boolean);
+
+/* ───────────── your vocabulary ───────────── */
 
 interface Indexed {
   entry: DictEntry;
@@ -19,92 +74,37 @@ interface Indexed {
   /** normalised individual glosses ("hello; hi" -> ["hello", "hi"]) */
   glosses: string[];
 }
+export type VocabIndex = Indexed[];
 
-const index = (entry: DictEntry): Indexed => ({
-  entry,
-  key: canonicalPinyin(entry.pinyin).letters,
-  meaning: ` ${normalizeLatin(entry.meaning)} `,
-  glosses: entry.meaning
-    .split(/[;/,]/)
-    .map((g) => normalizeLatin(g.replace(/\(.*?\)/g, "")))
-    .filter(Boolean),
-});
+export const indexVocab = (vocab: readonly VocabEntry[]): VocabIndex =>
+  vocab.map(({ id, hanzi, pinyin, es }) => ({
+    entry: { hanzi, pinyin, meaning: es, source: "vocab", id },
+    key: canonicalPinyin(pinyin).letters,
+    meaning: ` ${normalizeLatin(es)} `,
+    glosses: glossesOf(es),
+  }));
 
-export const indexVocab = (vocab: VocabEntry[]): Indexed[] =>
-  vocab.map((w) => index({ hanzi: w.hanzi, pinyin: w.pinyin, meaning: w.es, source: "vocab", id: w.id }));
-
-export type DictIndex = Indexed[];
-
-/** Where CC-CEDICT is served (public/data/cedict.json, ~3 MB gzip, written by scripts/prepare-data.ts). */
-export const CEDICT_URL = "/data/cedict.json";
-
-/** public/data/cedict.json: [hanzi, pinyin, English glosses] per entry. */
-export const cedictFileSchema = z.object({ entries: z.array(z.tuple([z.string(), z.string(), z.string()])) });
-
-/** Checks a downloaded CC-CEDICT (throws if it isn't one) and indexes it. */
-export const indexCedict = (raw: unknown): DictIndex =>
-  cedictFileSchema
-    .parse(raw)
-    .entries.map(([hanzi, pinyin, meaning]) => index({ hanzi, pinyin, meaning, source: "cedict" }));
-
-/** Relevance score of an entry for a query (0 = no match). */
-function score(
-  item: Indexed,
-  query: string,
-  han: boolean,
-  q: { letters: string; tones: number[]; text: string },
-): number {
-  const { entry } = item;
-  if (han) {
-    if (entry.hanzi === query) return 100;
-    if (entry.hanzi.startsWith(query)) return 70 - entry.hanzi.length;
-    if (entry.hanzi.includes(query)) return 50 - entry.hanzi.length;
-    return 0;
-  }
+function score({ entry, key, meaning, glosses }: Indexed, q: Query): number {
+  if (q.han) return hanziScore(entry.hanzi, q.text);
   let best = 0;
-  if (q.letters && item.key === q.letters) {
-    const tonesMatch = q.tones.length === 0 || canonicalPinyin(entry.pinyin).tones.join() === q.tones.join();
-    best = tonesMatch ? 95 : 60;
-  } else if (q.letters.length >= 2 && item.key.startsWith(q.letters) && q.tones.length === 0) {
-    best = 55 - (item.key.length - q.letters.length);
+  if (q.letters && key === q.letters) best = samePinyinScore(entry.pinyin, q);
+  else if (canBePinyinPrefix(q) && key.startsWith(q.letters))
+    best = pinyinPrefixScore(key.length - q.letters.length);
+  if (q.words) {
+    if (meaning.includes(` ${q.words} `))
+      best = Math.max(best, wholeWordScore(glosses.includes(q.words), meaning.length));
+    else if (canBeWordPrefix(q) && meaning.includes(` ${q.words}`)) best = Math.max(best, WORD_PREFIX_SCORE);
   }
-  if (q.text) {
-    const m = item.meaning;
-    if (m.includes(` ${q.text} `)) {
-      // whole-word hit; an exact gloss ("hello") ranks above longer definitions
-      const exact = item.glosses.includes(q.text);
-      best = Math.max(best, exact ? 90 : 75 - Math.min(20, m.length / 10));
-    } else if (q.text.length >= 3 && m.includes(` ${q.text}`)) {
-      best = Math.max(best, 40);
-    }
-  }
-  return best ? best - entry.hanzi.length * 0.5 : 0;
+  return best ? best - lengthPenalty(entry.hanzi) : 0;
 }
 
-export function search(items: DictIndex, query: string, limit = 40): DictEntry[] {
-  const trimmed = query.trim();
-  if (!trimmed) return [];
-  const han = hasHan(trimmed);
-  const canon = canonicalPinyin(trimmed);
-  const q = { letters: canon.letters, tones: canon.tones, text: normalizeLatin(stripTones(trimmed)) };
-  const hits: { entry: DictEntry; score: number }[] = [];
-  for (const item of items) {
-    const s = score(item, trimmed, han, q);
-    if (s > 0) hits.push({ entry: item.entry, score: s });
-  }
-  return hits
+export function search(items: VocabIndex, query: string, limit = 40): DictEntry[] {
+  const q = parseQuery(query);
+  if (!q) return [];
+  return items
+    .map((item) => ({ entry: item.entry, score: score(item, q) }))
+    .filter((hit) => hit.score > 0)
     .sort((a, b) => b.score - a.score)
     .slice(0, limit)
-    .map((h) => h.entry);
-}
-
-/** The entries of each headword, for exact lookups (the word page and its characters). */
-export function byHeadword(items: DictIndex): Map<string, DictEntry[]> {
-  const map = new Map<string, DictEntry[]>();
-  for (const { entry } of items) {
-    const list = map.get(entry.hanzi);
-    if (list) list.push(entry);
-    else map.set(entry.hanzi, [entry]);
-  }
-  return map;
+    .map((hit) => hit.entry);
 }

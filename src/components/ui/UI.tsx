@@ -1,9 +1,13 @@
 /**
  * Small presentational building blocks (buttons, cards, bars, skeletons…).
- * Styling relies on the design tokens defined in globals.css.
+ * Styling relies on the design tokens defined in styles.css.
  */
-import Link from "next/link";
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentChildren, JSX } from "preact";
+
+/** The attributes of an element, its class as plain text. */
+type Props<Tag extends "a" | "button" | "div"> = Omit<JSX.IntrinsicElements[Tag], "className" | "class"> & {
+  className?: string;
+};
 
 export const cn = (...classes: (string | false | null | undefined)[]) => classes.filter(Boolean).join(" ");
 
@@ -33,7 +37,7 @@ interface ButtonStyle {
 
 const buttonClass = ({ variant = "primary", size = "md", full }: ButtonStyle, className?: string) =>
   cn(
-    "inline-flex select-none items-center justify-center gap-2 font-bold tracking-wide transition-[transform,filter] duration-75",
+    "inline-flex select-none items-center justify-center gap-2 font-bold tracking-wide",
     variant !== "ghost" && variant !== "secondary" && "border-b-4",
     "active:translate-y-[2px] active:border-b-2 hover:brightness-105",
     "disabled:pointer-events-none disabled:border-line disabled:bg-surface-2 disabled:text-muted",
@@ -43,7 +47,7 @@ const buttonClass = ({ variant = "primary", size = "md", full }: ButtonStyle, cl
     className,
   );
 
-export function Button({ variant, size, full, className, ...props }: ButtonStyle & ComponentProps<"button">) {
+export function Button({ variant, size, full, className, ...props }: ButtonStyle & Props<"button">) {
   return <button type="button" className={buttonClass({ variant, size, full }, className)} {...props} />;
 }
 
@@ -53,8 +57,8 @@ export function ButtonLink({
   full,
   className,
   ...props
-}: ButtonStyle & ComponentProps<typeof Link>) {
-  return <Link className={buttonClass({ variant, size, full }, className)} {...props} />;
+}: ButtonStyle & Omit<Props<"a">, "href" | "role"> & { href: string }) {
+  return <a className={buttonClass({ variant, size, full }, className)} {...props} />;
 }
 
 const CARD_TONES = {
@@ -68,7 +72,7 @@ export function Card({
   className,
   tone = "default",
   ...props
-}: ComponentProps<"div"> & { tone?: keyof typeof CARD_TONES }) {
+}: Props<"div"> & { tone?: keyof typeof CARD_TONES }) {
   return <div className={cn("rounded-3xl border p-4", CARD_TONES[tone], className)} {...props} />;
 }
 
@@ -76,7 +80,7 @@ export function Card({
 export function Skeleton({ className }: { className?: string }) {
   return (
     <div
-      aria-hidden
+      aria-hidden="true"
       className={cn(
         "animate-shimmer rounded-xl bg-[linear-gradient(90deg,var(--color-surface-2)_25%,var(--color-line)_50%,var(--color-surface-2)_75%)] bg-size-[200%_100%]",
         className,
@@ -103,10 +107,7 @@ export function ProgressBar({
       aria-valuemin={0}
       aria-valuemax={100}
     >
-      <div
-        className={cn("h-full rounded-full transition-[width] duration-500", barClassName)}
-        style={{ width: `${pct}%` }}
-      />
+      <div className={cn("h-full rounded-full", barClassName)} style={{ width: `${pct}%` }} />
     </div>
   );
 }
@@ -123,13 +124,16 @@ export function Ring({
   size?: number;
   stroke?: number;
   color?: string;
-  children?: ReactNode;
+  children?: ComponentChildren;
 }) {
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   const v = Math.min(1, Math.max(0, value));
   return (
-    <div className="relative inline-grid place-items-center" style={{ width: size, height: size }}>
+    <div
+      className="relative inline-grid place-items-center"
+      style={{ width: `${size}px`, height: `${size}px` }}
+    >
       <svg width={size} height={size} className="-rotate-90">
         <circle
           cx={size / 2}
@@ -137,7 +141,7 @@ export function Ring({
           r={r}
           fill="none"
           stroke="var(--color-surface-2)"
-          strokeWidth={stroke}
+          stroke-width={stroke}
         />
         <circle
           cx={size / 2}
@@ -145,11 +149,10 @@ export function Ring({
           r={r}
           fill="none"
           stroke={color}
-          strokeWidth={stroke}
-          strokeLinecap="round"
-          strokeDasharray={c}
-          strokeDashoffset={c * (1 - v)}
-          className="transition-[stroke-dashoffset] duration-700"
+          stroke-width={stroke}
+          stroke-linecap="round"
+          stroke-dasharray={c}
+          stroke-dashoffset={c * (1 - v)}
         />
       </svg>
       <div className="absolute inset-0 grid place-items-center">{children}</div>
@@ -169,7 +172,7 @@ export function Chips<T extends string>({
   className,
 }: {
   /** `name`: what screen readers say, when the label alone isn't enough. */
-  options: { value: T; label: ReactNode; name?: string }[];
+  options: { value: T; label: ComponentChildren; name?: string }[];
   selected: readonly T[];
   onToggle: (value: T) => void;
   /** What the group chooses, for screen readers. */
@@ -188,7 +191,7 @@ export function Chips<T extends string>({
             aria-pressed={on}
             onClick={() => onToggle(o.value)}
             className={cn(
-              "rounded-full border-2 px-4 py-1.5 text-sm font-bold transition-colors",
+              "rounded-full border-2 px-4 py-1.5 text-sm font-bold",
               on ? "border-sky bg-sky-soft text-sky" : "border-line text-muted hover:text-fg",
             )}
           >
@@ -209,7 +212,7 @@ export function Segmented<T extends string | number>({
   className,
 }: {
   value: T;
-  options: { value: T; label: ReactNode }[];
+  options: { value: T; label: ComponentChildren }[];
   onChange: (v: T) => void;
   /** What the group chooses, for screen readers. */
   label?: string;
@@ -225,7 +228,7 @@ export function Segmented<T extends string | number>({
           aria-checked={o.value === value}
           onClick={() => onChange(o.value)}
           className={cn(
-            "flex-1 rounded-xl px-3 py-2 text-sm font-semibold transition-colors",
+            "flex-1 rounded-xl px-3 py-2 text-sm font-semibold",
             o.value === value ? "bg-surface text-fg shadow-sm" : "text-muted hover:text-fg",
           )}
         >
@@ -258,14 +261,11 @@ export function Toggle({
         role="switch"
         aria-checked={checked}
         onClick={() => onChange(!checked)}
-        className={cn(
-          "relative h-7 w-12 shrink-0 rounded-full transition-colors",
-          checked ? "bg-ok" : "bg-line",
-        )}
+        className={cn("relative h-7 w-12 shrink-0 rounded-full", checked ? "bg-ok" : "bg-line")}
       >
         <span
           className={cn(
-            "absolute top-0.5 h-6 w-6 rounded-full bg-white shadow transition-[left]",
+            "absolute top-0.5 h-6 w-6 rounded-full bg-white shadow",
             checked ? "left-[1.375rem]" : "left-0.5",
           )}
         />
@@ -274,7 +274,13 @@ export function Toggle({
   );
 }
 
-export function SectionTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
+export function SectionTitle({
+  children,
+  action,
+}: {
+  children: ComponentChildren;
+  action?: ComponentChildren;
+}) {
   return (
     <div className="mt-8 mb-3 flex items-center justify-between">
       <h2 className="text-lg font-extrabold">{children}</h2>
@@ -288,9 +294,9 @@ export function EmptyState({
   title,
   children,
 }: {
-  icon: ReactNode;
+  icon: ComponentChildren;
   title: string;
-  children?: ReactNode;
+  children?: ComponentChildren;
 }) {
   return (
     <div className="flex flex-col items-center gap-2 py-10 text-center">
@@ -306,19 +312,19 @@ export function PageHeader({
   subtitle,
   back,
 }: {
-  title: ReactNode;
-  subtitle?: ReactNode;
+  title: ComponentChildren;
+  subtitle?: ComponentChildren;
   back?: string;
 }) {
   return (
     <header className="mb-4">
       {back && (
-        <Link
+        <a
           href={back}
           className="mb-2 inline-flex items-center gap-1 text-sm font-semibold text-muted hover:text-fg"
         >
           ← Volver
-        </Link>
+        </a>
       )}
       <h1 className="text-2xl font-black tracking-tight sm:text-3xl">{title}</h1>
       {subtitle && <p className="mt-1 text-muted">{subtitle}</p>}
@@ -326,7 +332,7 @@ export function PageHeader({
   );
 }
 
-export function Badge({ children, className }: { children: ReactNode; className?: string }) {
+export function Badge({ children, className }: { children: ComponentChildren; className?: string }) {
   return (
     <span
       className={cn(

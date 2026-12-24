@@ -1,0 +1,113 @@
+/**
+ * Going from page to page without loading them: the links of the pages are plain `<a href>`, and a
+ * single listener takes those of this site. The next page is drawn right there, in the same turn
+ * of the event, with the back button and the scroll positions left to the browser.
+ *
+ * And it doesn't wait for the finger or the button to be lifted when the press alone already says
+ * what's wanted, which saves the 50 to 100 ms that a click takes: with a mouse, on any link and on
+ * the buttons marked with `data-press` (those of a session); with a finger or a pencil, on those
+ * that are in a bar fixed to the screen (`data-bar`) or on any if the page fits in it: elsewhere, a press
+ * may be the start of a scroll.
+ */
+
+export interface Route {
+  path: string;
+  /** "?id=3", or "". */
+  search: string;
+  params: URLSearchParams;
+}
+
+/** The page at an address of this site. */
+export const routeOf = ({ pathname, search }: Pick<Location, "pathname" | "search">): Route => ({
+  path: pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname,
+  search,
+  params: new URLSearchParams(search),
+});
+
+let show: (route: Route) => void = () => {};
+/** The page being shown, without the hash. */
+let shown = "";
+const here = () => location.pathname + location.search;
+
+const draw = () => {
+  shown = here();
+  show(routeOf(location));
+};
+
+/** (In the page that's seen: those got ready ahead may have the same ids.) */
+const scrollToHash = () =>
+  document
+    .querySelector(`main > :not([inert]) #${CSS.escape(decodeURIComponent(location.hash.slice(1)))}`)
+    ?.scrollIntoView();
+
+/** Goes to a page of the app. */
+export function navigate(href: string): void {
+  const url = new URL(href, location.href);
+  if (url.href !== location.href) history.pushState(null, "", url);
+  draw();
+  if (url.hash) scrollToHash();
+  else window.scrollTo(0, 0);
+}
+
+const modified = (e: MouseEvent) => e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
+
+/** The page of this site a click there goes to, if it's one the app draws. */
+export function linkedPage(target: Element): string | null {
+  const link = target.closest("a");
+  if (!link || link.origin !== location.origin || link.target || link.hasAttribute("download")) return null;
+  if (link.pathname.includes(".")) return null; // a file
+  // Only the hash changes: the browser does it.
+  if (link.hash && link.pathname + link.search === here()) return null;
+  return link.href;
+}
+
+const scrolls = () => document.documentElement.scrollHeight > window.innerHeight;
+
+/** Acts on a press; true if it did. */
+function press(event: PointerEvent): boolean {
+  const target = event.target as Element;
+  if (modified(event) || !event.isPrimary) return false;
+  if (event.pointerType !== "mouse" && !target.closest("[data-bar]") && scrolls()) return false;
+  const page = linkedPage(target);
+  if (page) {
+    navigate(page);
+    return true;
+  }
+  const button = target.closest<HTMLButtonElement>("button[data-press]");
+  if (!button || button.disabled) return false;
+  button.click();
+  return true;
+}
+
+export function startRouter(render: (route: Route) => void): void {
+  show = render;
+  shown = here();
+  /** The press already did its work: the click it ends in, wherever it falls now, does nothing. */
+  let done = false;
+  document.addEventListener("pointerdown", (event) => {
+    done = false; // before anything it does
+    done = press(event);
+  });
+  document.addEventListener(
+    "click",
+    (event) => {
+      if (done && event.isTrusted && event.detail) {
+        done = false;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        return;
+      }
+      if (event.defaultPrevented || modified(event)) return;
+      const page = linkedPage(event.target as Element);
+      if (!page) return;
+      event.preventDefault();
+      navigate(page);
+    },
+    true,
+  );
+  // Dragging what was pressed would leave the press without its click.
+  document.addEventListener("dragstart", (event) => done && event.preventDefault());
+  window.addEventListener("popstate", () => {
+    if (here() !== shown) draw();
+  });
+}

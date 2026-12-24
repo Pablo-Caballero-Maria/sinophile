@@ -1,8 +1,8 @@
-/** The tone colours in globals.css: 1 blue, 2 green, 3 yellow, 4 red, neutral grey, readable in both themes. */
+/** The tone colours in styles.css: 1 blue, 2 green, 3 yellow, 4 red, neutral grey, readable in both themes. */
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
+const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
 /** One palette per block: light, dark. */
 const palettes = [
   ...css.matchAll(

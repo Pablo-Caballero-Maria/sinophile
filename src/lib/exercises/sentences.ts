@@ -4,8 +4,8 @@
  * credits every word of its sentence, and the tiles exercises accept the other right answers a
  * lesson gives.
  */
-import { shuffle } from "../random";
-import { isPunctuation, normalizeLatin, normalizeZh, spanishWords, uniqueBy } from "../text";
+import { sampleWhere, shuffle } from "../random";
+import { isPunctuation, normalizeLatin, normalizeZh, spanishWords } from "../text";
 import type { Sentence, Skill } from "../types";
 import { sentenceKey, wordKey, type GenContext } from "./pool";
 import type { Display, Exercise, Prompt, SentenceItem } from "./types";
@@ -49,7 +49,7 @@ export function sentencePrompt(s: SentenceItem, face: SentenceFace): Prompt {
 
 /* ───────────── wrong options ───────────── */
 
-/** What sentences are compared by, worked out once each: every exercise goes through all of them. */
+/** What sentences are compared by, worked out once each. */
 const comparable = new WeakMap<SentenceItem, { meaning: string; text: string; sound: string }>();
 function comparableOf(s: SentenceItem) {
   let forms = comparable.get(s);
@@ -64,24 +64,56 @@ function comparableOf(s: SentenceItem) {
   return forms;
 }
 
+/** Something worked out from a list of sentences, once per list. */
+function oncePerList<T>(make: (sentences: readonly SentenceItem[]) => T) {
+  const made = new WeakMap<readonly SentenceItem[], T>();
+  return (sentences: readonly SentenceItem[]): T => {
+    let value = made.get(sentences);
+    if (value === undefined) made.set(sentences, (value = make(sentences)));
+    return value;
+  };
+}
+
+/** The sentences of each word (by its id). */
+const byWord = oncePerList((sentences) => {
+  const index = new Map<string, SentenceItem[]>();
+  for (const s of sentences)
+    for (const id of s.words) {
+      const list = index.get(id);
+      if (list) list.push(s);
+      else index.set(id, [s]);
+    }
+  return index;
+});
+
 /**
  * `count` other sentences to offer as wrong options: with another meaning, text and pinyin,
  * preferring those that share words with it (harder to tell apart).
  */
 function wrongSentences(s: SentenceItem, ctx: GenContext, count: number): SentenceItem[] {
-  const { meaning, text, sound } = comparableOf(s);
-  const candidates = uniqueBy(
-    shuffle(ctx.sentences, ctx.random).filter((p) => {
-      const other = comparableOf(p);
-      return other.meaning !== meaning && other.text !== text && other.sound !== sound;
-    }),
-    (p) => comparableOf(p).meaning,
-  );
-  const shared = (p: SentenceItem) => p.words.filter((id) => s.words.includes(id)).length;
-  return uniqueBy(
-    candidates.sort((a, b) => shared(b) - shared(a)),
-    (p) => comparableOf(p).text,
-  ).slice(0, count);
+  const own = comparableOf(s);
+  const meanings = new Set([own.meaning]);
+  const texts = new Set([own.text]);
+  const fits = (p: SentenceItem) => {
+    const { meaning, text, sound } = comparableOf(p);
+    if (meanings.has(meaning) || texts.has(text) || sound === own.sound) return false;
+    meanings.add(meaning);
+    texts.add(text);
+    return true;
+  };
+  const shared = new Map<SentenceItem, number>();
+  const index = byWord(ctx.sentences);
+  for (const id of s.words) for (const p of index.get(id) ?? []) shared.set(p, (shared.get(p) ?? 0) + 1);
+  const groups: SentenceItem[][] = [];
+  for (const [p, words] of shared) (groups[words] ??= []).push(p);
+
+  const wrong: SentenceItem[] = [];
+  const take = (from: readonly SentenceItem[], accept: (p: SentenceItem) => boolean) => {
+    if (wrong.length < count) wrong.push(...sampleWhere(from, count - wrong.length, accept, ctx.random));
+  };
+  for (let words = groups.length - 1; words > 0; words--) take(groups[words] ?? [], fits);
+  take(ctx.sentences, (p) => !shared.has(p) && fits(p));
+  return wrong;
 }
 
 const OPTION_DISPLAY: Record<"hanzi" | "pinyin" | "meaning", (s: SentenceItem) => Display> = {
@@ -125,16 +157,19 @@ export function chooseSentence(
 /** Chinese tiles: the sentence's words and two that don't belong (the lesson's own, if it has them). */
 function chineseTiles(s: SentenceItem, ctx: GenContext) {
   const tokens = s.zh.filter((t) => !isPunctuation(t));
-  const given = s.distractors?.zh ?? [];
-  const extra = given.length
-    ? given
-    : shuffle(
-        ctx.vocab.filter((w) => !tokens.includes(w.hanzi) && !chinese(s).includes(w.hanzi)),
+  let extra = s.distractors?.zh ?? [];
+  if (extra.length === 0) {
+    const text = chinese(s);
+    const some = (count: number, sameLesson: boolean) =>
+      sampleWhere(
+        ctx.vocab,
+        count,
+        (w) => (w.lesson === s.lesson) === sameLesson && !text.includes(w.hanzi),
         ctx.random,
-      )
-        .sort((a, b) => Number(b.lesson === s.lesson) - Number(a.lesson === s.lesson))
-        .slice(0, 2)
-        .map((w) => w.hanzi);
+      );
+    const near = some(2, true);
+    extra = [...near, ...some(2 - near.length, false)].map((w) => w.hanzi);
+  }
   return shuffle([...tokens, ...extra], ctx.random);
 }
 
@@ -164,21 +199,17 @@ export function buildChinese(
   };
 }
 
+/** Every word of the translations of a list of sentences. */
+const translationWords = oncePerList((sentences) => sentences.flatMap((s) => spanishWords(s.translation)));
+
 /** `count` different words of other translations, none of them among `words` (normalised). */
 function otherWords(words: ReadonlySet<string>, ctx: GenContext, count: number): string[] {
   const seen = new Set(words);
-  const found: string[] = [];
-  for (const word of shuffle(
-    ctx.sentences.flatMap((p) => spanishWords(p.translation)),
-    ctx.random,
-  )) {
-    if (found.length === count) break;
+  const fits = (word: string) => {
     const form = normalizeLatin(word);
-    if (seen.has(form)) continue;
-    seen.add(form);
-    found.push(word);
-  }
-  return found;
+    return !seen.has(form) && Boolean(seen.add(form));
+  };
+  return sampleWhere(translationWords(ctx.sentences), count, fits, ctx.random);
 }
 
 /** Build the translation with tiles of its words (and three from other translations). */

@@ -1,4 +1,3 @@
-"use client";
 /**
  * Browser speech: Chinese text-to-speech (Web Speech synthesis) and speech
  * recognition for pronunciation practice (webkitSpeechRecognition where
@@ -8,16 +7,29 @@ import { settingsStore } from "./settings/store";
 
 export const ttsSupported = () => typeof window !== "undefined" && "speechSynthesis" in window;
 
+let voices: SpeechSynthesisVoice[] | null = null;
+
+/** Asks for the voices, which some browsers take a while to list, and for the next times keeps the Chinese ones. */
+export function warmUpVoices(): void {
+  if (!ttsSupported()) return;
+  speechSynthesis.addEventListener("voiceschanged", () => {
+    voices = null;
+    chineseVoices();
+  });
+  chineseVoices();
+}
+
 /** Chinese voices, best first (Mandarin mainland, then others). */
 export function chineseVoices(): SpeechSynthesisVoice[] {
   if (!ttsSupported()) return [];
+  if (voices?.length) return voices;
   const rank = (v: SpeechSynthesisVoice) =>
     (/zh[-_]CN/i.test(v.lang) ? 0 : /cmn/i.test(v.lang) ? 1 : /zh[-_]TW/i.test(v.lang) ? 3 : 2) -
     (/google|premium|enhanced|tingting/i.test(v.name) ? 0.5 : 0);
-  return speechSynthesis
+  return (voices = speechSynthesis
     .getVoices()
     .filter((v) => /^(zh|cmn)/i.test(v.lang) && !/HK|yue/i.test(v.lang))
-    .sort((a, b) => rank(a) - rank(b));
+    .sort((a, b) => rank(a) - rank(b)));
 }
 
 /** Calls back when the voice list is ready (it loads asynchronously in Chrome). */
@@ -32,13 +44,14 @@ export function onVoicesReady(callback: () => void): () => void {
 export function speak(text: string, { slow = false, lang = "zh-CN" } = {}): Promise<void> {
   const { ttsRate, voiceURI, silentMode } = settingsStore.get();
   if (!ttsSupported() || !text || silentMode) return Promise.resolve();
-  speechSynthesis.cancel();
+  // Only when there is something to stop: some browsers take a while to start again after it.
+  if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = lang;
   utterance.rate = slow ? Math.max(0.4, ttsRate * 0.6) : ttsRate;
   if (lang.startsWith("zh")) {
-    const voices = chineseVoices();
-    const voice = voices.find((v) => v.voiceURI === voiceURI) ?? voices[0];
+    const chinese = chineseVoices();
+    const voice = chinese.find((v) => v.voiceURI === voiceURI) ?? chinese[0];
     if (voice) utterance.voice = voice;
   }
   return new Promise((resolve) => {
@@ -154,6 +167,9 @@ export interface PronunciationScore {
   heardPinyin: string;
 }
 
+/** The pinyin of anything (its data is big: it's loaded apart, when the browser is idle). */
+export const loadPinyin = () => import("pinyin-pro");
+
 /**
  * Compares what the recogniser heard with the expected text: exact hanzi
  * match = 1, otherwise syllable overlap of the (toneless) pinyin of both.
@@ -162,7 +178,7 @@ export async function scorePronunciation(
   expected: string,
   alternatives: string[],
 ): Promise<PronunciationScore> {
-  const { pinyin } = await import("pinyin-pro");
+  const { pinyin } = await loadPinyin();
   const clean = (s: string) => s.replace(/[\p{P}\p{S}\s]/gu, "");
   const syllables = (s: string) => pinyin(clean(s), { toneType: "none", type: "array", v: true }) as string[];
   const target = syllables(expected);

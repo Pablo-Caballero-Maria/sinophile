@@ -15,7 +15,9 @@
  *   users, sessions                    accounts from before Better Auth (v1.1 and earlier), moved
  *                                      into Better Auth's collections on first use (legacy.ts)
  *
- * The client is created once per server instance and reused across requests.
+ * The client is created once per server instance and reused across requests. Connecting does
+ * nothing else: the indexes, and what only Better Auth needs to know of the server, are left for
+ * `prepareForAuth`, which signing up and in go through.
  */
 import { MongoClient, type Collection, type Db, type ObjectId } from "mongodb";
 import { attachDatabasePool } from "@vercel/functions";
@@ -54,6 +56,15 @@ export interface AuthAccountDoc {
   updatedAt: Date;
 }
 
+/** Better Auth's `session` collection (only the fields that session.ts reads). */
+export interface SessionDoc {
+  _id: ObjectId;
+  token: string;
+  userId: ObjectId;
+  expiresAt: Date;
+  updatedAt: Date;
+}
+
 export interface ProgressDoc {
   /** Same as the user's _id. */
   _id: ObjectId;
@@ -86,10 +97,9 @@ export interface LegacySessionDoc {
 export interface Database {
   client: MongoClient;
   db: Db;
-  /** Multi-document transactions need a replica set (Atlas is one; a lone local mongod isn't). */
-  transactions: boolean;
   users: Collection<AuthUserDoc>;
   accounts: Collection<AuthAccountDoc>;
+  sessions: Collection<SessionDoc>;
   progress: Collection<ProgressDoc>;
   legacyUsers: Collection<LegacyUserDoc>;
   legacySessions: Collection<LegacySessionDoc>;
@@ -107,34 +117,46 @@ async function connect(): Promise<Database> {
   attachDatabasePool(client);
   await client.connect();
   const db = client.db(env.MONGODB_DB);
-  const hello = await db.admin().command({ hello: 1 });
-  const database: Database = {
+  return {
     client,
     db,
-    transactions: typeof hello.setName === "string",
     users: db.collection<AuthUserDoc>("user"),
     accounts: db.collection<AuthAccountDoc>("account"),
+    sessions: db.collection<SessionDoc>("session"),
     progress: db.collection<ProgressDoc>("progress"),
     legacyUsers: db.collection<LegacyUserDoc>("users"),
     legacySessions: db.collection<LegacySessionDoc>("sessions"),
   };
-  // Better Auth's adapter doesn't create indexes on MongoDB: these are the ones its queries need.
-  await Promise.all([
-    database.users.createIndex({ username: 1 }, { unique: true }),
-    database.users.createIndex({ email: 1 }, { unique: true }),
-    database.accounts.createIndex({ userId: 1 }),
-    db.collection("session").createIndex({ token: 1 }, { unique: true }),
-    db.collection("session").createIndex({ userId: 1 }),
-    db.collection("session").createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
-    db.collection("rateLimit").createIndex({ key: 1 }, { unique: true }),
-  ]);
-  return database;
 }
 
-// Cached on globalThis so that `next dev` hot reloads don't open a new pool each time.
+/**
+ * What Better Auth needs before its first request: the indexes of its queries, which its adapter
+ * doesn't create on MongoDB, and whether there are multi-document transactions (they need a
+ * replica set: Atlas is one, a lone local mongod isn't).
+ */
+export async function prepareForAuth({
+  db,
+  users,
+  accounts,
+  sessions,
+}: Database): Promise<{ transactions: boolean }> {
+  const [hello] = await Promise.all([
+    db.admin().command({ hello: 1 }),
+    users.createIndex({ username: 1 }, { unique: true }),
+    users.createIndex({ email: 1 }, { unique: true }),
+    accounts.createIndex({ userId: 1 }),
+    sessions.createIndex({ token: 1 }, { unique: true }),
+    sessions.createIndex({ userId: 1 }),
+    sessions.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
+    db.collection("rateLimit").createIndex({ key: 1 }, { unique: true }),
+  ]);
+  return { transactions: typeof hello.setName === "string" };
+}
+
+// Cached on globalThis so that the dev server's rebuilds don't open a new pool each time.
 const cache = globalThis as typeof globalThis & { __sinophileDb?: Promise<Database> };
 
-/** Connected collections (connects and creates the indexes on first use). */
+/** Connected collections (connects on first use). */
 export function getDatabase(): Promise<Database> {
   cache.__sinophileDb ??= connect().catch((error) => {
     cache.__sinophileDb = undefined; // retry on the next request

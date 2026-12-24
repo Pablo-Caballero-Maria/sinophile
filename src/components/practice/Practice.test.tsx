@@ -1,11 +1,7 @@
 // @vitest-environment jsdom
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/preact";
 import userEvent from "@testing-library/user-event";
-import { expose } from "comlink";
-import { domAnimation, LazyMotion } from "motion/react";
-import type { ReactNode } from "react";
-import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { accountStore } from "@/lib/account/client";
 import { LESSONS } from "@/lib/data/vocab";
@@ -16,34 +12,17 @@ import { emptyProgress } from "@/lib/progress/model";
 import { progressStore } from "@/lib/progress/store";
 import { DEFAULT_SETTINGS } from "@/lib/settings/model";
 import { settingsStore } from "@/lib/settings/store";
-import { createDataApi } from "@/worker/api";
-import { connectDataWorker } from "@/worker/client";
+import { navigate } from "@/router";
 
 import { SessionRunner } from "../session/Player";
 import { PracticeSetup } from "./PracticeSetup";
 
-const push = vi.hoisted(() => vi.fn());
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
+vi.mock("@/router", () => ({ navigate: vi.fn() }));
 vi.mock("@/lib/exercises/generate", { spy: true });
 vi.mock("@/lib/speech", async (original) => ({
   ...(await original<typeof import("@/lib/speech")>()),
   speak: vi.fn(() => Promise.resolve()),
 }));
-
-// The data worker, played by one end of a MessageChannel: the lessons without exercises or phrases.
-const channel = new MessageChannel();
-beforeAll(() => {
-  expose(
-    createDataApi(async () => ({})),
-    channel.port1,
-  );
-  connectDataWorker(() => channel.port2);
-});
-afterAll(() => {
-  connectDataWorker();
-  channel.port1.close();
-  channel.port2.close();
-});
 
 beforeEach(() => {
   settingsStore.load(structuredClone(DEFAULT_SETTINGS));
@@ -51,22 +30,13 @@ beforeEach(() => {
   accountStore.load({ status: "guest", username: null, save: "idle", expired: false });
 });
 
-function renderWithProviders(ui: ReactNode) {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  return render(
-    <QueryClientProvider client={client}>
-      <LazyMotion features={domAnimation}>{ui}</LazyMotion>
-    </QueryClientProvider>,
-  );
-}
-
 const link = (name: string) => screen.getByRole("link", { name });
 const lessonsGroup = () => within(screen.getByRole("group", { name: "Lecciones" }));
 const cardsGroup = () => within(screen.getByRole("group", { name: "Tarjetas de" }));
 
 describe("the practice screen", () => {
   it("has the lessons and two buttons, one per mode, and nothing else to set up", () => {
-    renderWithProviders(<PracticeSetup urlLessons={null} />);
+    render(<PracticeSetup urlLessons={null} />);
     expect(screen.getAllByRole("link").map((a) => a.textContent)).toEqual(["Modo clase", "Modo infinito"]);
     expect(link("Modo clase")).toHaveAttribute("href", "/sesion?modo=clase");
     expect(link("Modo infinito")).toHaveAttribute("href", "/sesion?modo=infinito");
@@ -75,7 +45,7 @@ describe("the practice screen", () => {
   });
 
   it("chooses words or sentences for the cards of the infinite mode, always one at least", async () => {
-    renderWithProviders(<PracticeSetup urlLessons={null} />);
+    render(<PracticeSetup urlLessons={null} />);
     await userEvent.click(cardsGroup().getByRole("button", { name: "Palabras" }));
     expect(link("Modo infinito")).toHaveAttribute("href", "/sesion?modo=infinito&contenido=sentences");
     expect(link("Modo clase")).toHaveAttribute("href", "/sesion?modo=clase");
@@ -86,7 +56,7 @@ describe("the practice screen", () => {
 
   it("starts with the lesson it was opened with, until the lessons are changed", async () => {
     const [first, second] = LESSONS;
-    renderWithProviders(<PracticeSetup urlLessons={[first!.id]} />);
+    render(<PracticeSetup urlLessons={[first!.id]} />);
     const button = (name: string) => lessonsGroup().getByRole("button", { name });
     expect(button(`Lección ${first!.number}`)).toHaveAttribute("aria-pressed", "true");
     expect(button("Todas")).toHaveAttribute("aria-pressed", "false");
@@ -106,8 +76,12 @@ describe("a practice session", () => {
   const lesson = LESSONS[0]!;
   const config: PracticeConfig = { mode: "infinito", lessons: [lesson.id], contents: ["words"] };
   const run = (patch: Partial<PracticeConfig> = {}) =>
-    renderWithProviders(
-      <SessionRunner config={{ ...config, ...patch }} sets={{}} sentences={[]} onRestart={vi.fn()} />,
+    render(
+      <SessionRunner
+        config={{ ...config, ...patch }}
+        content={{ sets: {}, sentences: [] }}
+        onRestart={vi.fn()}
+      />,
     );
 
   it("«infinito» turns card after card without grading them, and leaves without a summary", async () => {
@@ -119,7 +93,7 @@ describe("a practice session", () => {
     }
     expect(progressStore.get().items).toEqual({});
     await userEvent.click(screen.getByRole("button", { name: "Salir" }));
-    expect(push).toHaveBeenCalledWith(`/leccion?id=${lesson.id}`);
+    expect(navigate).toHaveBeenCalledWith(`/leccion?id=${lesson.id}`);
     expect(screen.queryByRole("heading", { name: "Sesión terminada" })).toBeNull();
   });
 

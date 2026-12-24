@@ -1,6 +1,5 @@
-"use client";
 /** Multiple choice: meaning, reverse, listening, tones, fill-in-the-blank, dialogues, questions. */
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "preact/hooks";
 import { checkChoice } from "@/lib/exercises/check";
 import type { Exercise } from "@/lib/exercises/types";
 import { speak } from "@/lib/speech";
@@ -62,6 +61,7 @@ export function ChoiceExercise({ exercise: ex, answered, onAnswer }: ExercisePro
               type="button"
               disabled={answered}
               onClick={() => choose(o.id)}
+              data-press
               className={cn(
                 optionClass(state),
                 "relative flex min-h-16 items-center justify-center text-center",

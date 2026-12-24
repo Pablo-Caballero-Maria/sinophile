@@ -3,19 +3,26 @@
  * built in. The pool holds the words of the chosen lessons, their sentences (the real phrases of
  * phrases.json and the example sentences of exercises.json) and the lessons' own exercises (fill in the blank, dialogues, questions).
  */
-import { pick, type Random } from "../random";
-import { normalizeZh, uniqueBy } from "../text";
-import type { CuratedExercise, Phrase, VocabEntry, WordSet } from "../types";
-import type { SentenceItem } from "./types";
+import { pick, type Random } from "../random.ts";
+import { normalizeZh, uniqueBy } from "../text.ts";
+import type { CuratedExercise, Phrase, VocabEntry, WordSet } from "../types.ts";
+import type { SentenceItem } from "./types.ts";
 
 /** The lessons' exercises that aren't translations (those come with their sentences). */
 export type ClassExercise = Exclude<CuratedExercise, { type: "translate" }>;
 
+/** One of the lessons' own exercises, with the word it was written for. */
+export interface Curated<T extends ClassExercise["type"] = ClassExercise["type"]> {
+  word: VocabEntry;
+  set: WordSet;
+  exercise: Extract<ClassExercise, { type: T }>;
+}
+
 export interface Pool {
   words: VocabEntry[];
   sentences: SentenceItem[];
-  /** The lessons' own exercises of the pool's words. */
-  curated: { word: VocabEntry; set: WordSet; exercise: ClassExercise }[];
+  /** The lessons' own exercises of the pool's words, by type. */
+  curated: { [T in ClassExercise["type"]]: Curated<T>[] };
 }
 
 export interface GenContext {
@@ -47,6 +54,12 @@ export function sentenceKey({ zh }: Pick<SentenceItem, "zh">): string {
 /** One of `items` at random, every one equally likely, avoiding the previous exercise's when there are others. */
 export function drawItem<T>(items: readonly T[], key: (item: T) => string, ctx: GenContext): T | null {
   if (items.length === 0) return null;
+  // Drawing again until it isn't a recent one is as uniform as choosing among the others, without
+  // going through the whole list. Only a list with hardly anything else is worth filtering.
+  for (let tries = 0; tries < 8; tries++) {
+    const item = pick(items, ctx.random);
+    if (!ctx.recent.has(key(item))) return item;
+  }
   const fresh = items.filter((item) => !ctx.recent.has(key(item)));
   return pick(fresh.length ? fresh : items, ctx.random);
 }
@@ -108,15 +121,33 @@ export function buildPool(
   sets: Record<string, WordSet>,
   lessons: readonly string[],
 ): Pool {
+  const curated: Pool["curated"] = { fill: [], dialogue: [], choice: [] };
+  for (const word of words) {
+    const set = sets[word.id];
+    if (!set) continue;
+    for (const exercise of set.exercises)
+      if (exercise.type !== "translate") (curated[exercise.type] as Curated[]).push({ word, set, exercise });
+  }
+  const chosen = new Set(lessons);
   return {
     words: [...words],
-    sentences: sentences.filter((s) => lessons.length === 0 || lessons.includes(s.lesson)),
-    curated: words.flatMap((word) => {
-      const set = sets[word.id];
-      if (!set) return [];
-      return set.exercises
-        .filter((e): e is ClassExercise => e.type !== "translate")
-        .map((exercise) => ({ word, set, exercise }));
-    }),
+    sentences: chosen.size ? sentences.filter((s) => chosen.has(s.lesson)) : [...sentences],
+    curated,
   };
+}
+
+const pools = new WeakMap<Record<string, WordSet>, Map<string, Pool>>();
+
+/** The same, made only once for each choice of lessons. */
+export function poolOf(
+  words: readonly VocabEntry[],
+  { sets, sentences }: { sets: Record<string, WordSet>; sentences: readonly SentenceItem[] },
+  lessons: readonly string[],
+): Pool {
+  let made = pools.get(sets);
+  if (!made) pools.set(sets, (made = new Map()));
+  const key = lessons.join();
+  let pool = made.get(key);
+  if (!pool) made.set(key, (pool = buildPool(words, sentences, sets, lessons)));
+  return pool;
 }

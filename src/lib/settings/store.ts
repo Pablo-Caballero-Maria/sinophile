@@ -1,4 +1,3 @@
-"use client";
 /**
  * User preferences in memory. Signed-in users get them from their account and
  * every change is saved there (lib/account/client.ts); guests start with the

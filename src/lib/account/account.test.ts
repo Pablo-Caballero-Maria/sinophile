@@ -1,13 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_SETTINGS, sanitizeSettings } from "../settings/model";
 import { Saver, type SaveStatus } from "./saver";
-import {
-  credentialsError,
-  normalizeUsername,
-  signInFormSchema,
-  signUpFormSchema,
-  usernameError,
-} from "./types";
+import { credentialsError, normalizeUsername, signInErrors, signUpErrors, usernameError } from "./types";
 
 describe("credentials", () => {
   it("normalises usernames and explains invalid ones in Spanish", () => {
@@ -134,31 +128,27 @@ describe("Saver (background uploads)", () => {
   });
 });
 
-describe("account forms (zod)", () => {
-  it("signing in only needs both fields, and normalises the username", () => {
-    expect(signInFormSchema.parse({ username: " Pablo ", password: "x", repeat: "" })).toEqual({
-      username: "pablo",
-      password: "x",
+describe("account forms", () => {
+  it("signing in only needs both fields", () => {
+    expect(signInErrors({ username: " Pablo ", password: "x", repeat: "" })).toEqual({});
+    expect(signInErrors({ username: "  ", password: "", repeat: "" })).toEqual({
+      username: "Escribe tu nombre de usuario.",
+      password: "Escribe tu contraseña.",
     });
-    const empty = signInFormSchema.safeParse({ username: "  ", password: "", repeat: "" });
-    expect(empty.error!.issues.map((issue) => [issue.path[0], issue.message])).toEqual([
-      ["username", "Escribe tu nombre de usuario."],
-      ["password", "Escribe tu contraseña."],
-    ]);
   });
 
   it("creating an account checks the rules and the repeated password", () => {
-    expect(signUpFormSchema.parse({ username: "Pablo", password: "12345678", repeat: "12345678" })).toEqual({
-      username: "pablo",
-      password: "12345678",
+    expect(signUpErrors({ username: "Pablo", password: "12345678", repeat: "12345678" })).toEqual({});
+    expect(signUpErrors({ username: "pa", password: "12345678", repeat: "12345678" })).toEqual({
+      username: "El nombre de usuario debe tener entre 3 y 30 caracteres.",
     });
-    const issues = (form: object) =>
-      signUpFormSchema.safeParse(form).error!.issues.map((issue) => [issue.path[0], issue.message]);
-    expect(issues({ username: "pa", password: "12345678", repeat: "12345678" })).toEqual([
-      ["username", "El nombre de usuario debe tener entre 3 y 30 caracteres."],
-    ]);
-    expect(issues({ username: "pablo", password: "12345678", repeat: "87654321" })).toEqual([
-      ["repeat", "Las contraseñas no coinciden."],
+    expect(signUpErrors({ username: "pablo", password: "12345678", repeat: "87654321" })).toEqual({
+      repeat: "Las contraseñas no coinciden.",
+    });
+    expect(Object.keys(signUpErrors({ username: "pa", password: "1", repeat: "" }))).toEqual([
+      "username",
+      "password",
+      "repeat",
     ]);
   });
 

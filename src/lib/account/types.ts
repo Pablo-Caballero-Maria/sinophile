@@ -1,10 +1,9 @@
 /**
- * Shapes and rules shared by the browser, the API (src/app/api/**) and Better Auth's configuration
+ * Shapes and rules shared by the browser, the API (src/server/api.ts) and Better Auth's configuration
  * (src/server/auth.ts). Pure: no browser or Node APIs.
  */
 import type { Progress } from "../progress/model.ts";
 import type { Settings } from "../settings/model.ts";
-import { z } from "../zod.ts";
 
 export interface PublicUser {
   username: string;
@@ -32,30 +31,26 @@ const USERNAME_RE = /^[a-z0-9._-]+$/;
 /** Usernames are case-insensitive: "Pablo " and "pablo" are the same account. */
 export const normalizeUsername = (raw: string): string => raw.trim().toLowerCase();
 
-const USERNAME_LENGTH = `El nombre de usuario debe tener entre ${USERNAME_MIN} y ${USERNAME_MAX} caracteres.`;
+/** Spanish error message for an invalid username, or null when it is acceptable. */
+export function usernameError(username: string): string | null {
+  const name = normalizeUsername(username);
+  if (name.length < USERNAME_MIN || name.length > USERNAME_MAX)
+    return `El nombre de usuario debe tener entre ${USERNAME_MIN} y ${USERNAME_MAX} caracteres.`;
+  return USERNAME_RE.test(name)
+    ? null
+    : "El nombre de usuario solo puede tener letras sin tildes, números, «.», «-» y «_».";
+}
 
-/** A username, normalised; the messages are the ones the learner sees. */
-export const usernameSchema = z
-  .string()
-  .transform(normalizeUsername)
-  .pipe(
-    z
-      .string()
-      .min(USERNAME_MIN, USERNAME_LENGTH)
-      .max(USERNAME_MAX, USERNAME_LENGTH)
-      .regex(
-        USERNAME_RE,
-        "El nombre de usuario solo puede tener letras sin tildes, números, «.», «-» y «_».",
-      ),
-  );
+const passwordError = (password: string): string | null =>
+  password.length < PASSWORD_MIN
+    ? `La contraseña debe tener al menos ${PASSWORD_MIN} caracteres.`
+    : password.length > PASSWORD_MAX
+      ? "La contraseña es demasiado larga."
+      : null;
 
-export const passwordSchema = z
-  .string()
-  .min(PASSWORD_MIN, `La contraseña debe tener al menos ${PASSWORD_MIN} caracteres.`)
-  .max(PASSWORD_MAX, "La contraseña es demasiado larga.");
-
-/** What a new account needs. */
-export const credentialsSchema = z.object({ username: usernameSchema, password: passwordSchema });
+/** Spanish error message for invalid credentials, or null when they are acceptable. */
+export const credentialsError = (username: string, password: string): string | null =>
+  usernameError(username) ?? passwordError(password);
 
 /** What the account form holds (`repeat` is only shown when creating an account). */
 export interface AuthFormInput {
@@ -64,42 +59,28 @@ export interface AuthFormInput {
   repeat: string;
 }
 
-const onlyCredentials = ({ username, password }: { username: string; password: string }): Credentials => ({
-  username,
-  password,
-});
+/** The problem of each field, in Spanish (none: the form can be sent). */
+export type FormErrors = Partial<Record<keyof AuthFormInput, string>>;
+
+const problems = (found: Record<string, string | null | false>): FormErrors =>
+  Object.fromEntries(Object.entries(found).filter(([, message]) => message)) as FormErrors;
+
+export const EMPTY_PASSWORD = "Escribe tu contraseña.";
 
 /** Signing in: just not empty (the server says whether they're right). */
-export const signInFormSchema: z.ZodType<Credentials, AuthFormInput> = z
-  .object({
-    username: z.string().trim().min(1, "Escribe tu nombre de usuario.").transform(normalizeUsername),
-    password: z.string().min(1, "Escribe tu contraseña."),
-    repeat: z.string(),
-  })
-  .transform(onlyCredentials);
+export const signInErrors = ({ username, password }: AuthFormInput): FormErrors =>
+  problems({
+    username: !username.trim() && "Escribe tu nombre de usuario.",
+    password: !password && EMPTY_PASSWORD,
+  });
 
 /** Creating an account: valid credentials, the password typed twice. */
-export const signUpFormSchema: z.ZodType<Credentials, AuthFormInput> = z
-  .object({ username: usernameSchema, password: passwordSchema, repeat: z.string() })
-  .refine((form) => form.password === form.repeat, {
-    path: ["repeat"],
-    error: "Las contraseñas no coinciden.",
-  })
-  .transform(onlyCredentials);
-
-/** Deleting the account: the password, asked again to avoid accidents. */
-export const deleteAccountSchema = z.object({ password: z.string().min(1, "Escribe tu contraseña.") });
-
-const firstProblem = (result: { error?: z.ZodError }): string | null =>
-  result.error?.issues[0]?.message ?? null;
-
-/** Spanish error message for an invalid username, or null when it is acceptable. */
-export const usernameError = (username: string): string | null =>
-  firstProblem(usernameSchema.safeParse(username));
-
-/** Spanish error message for invalid credentials, or null when they are acceptable. */
-export const credentialsError = (username: string, password: string): string | null =>
-  firstProblem(credentialsSchema.safeParse({ username, password }));
+export const signUpErrors = ({ username, password, repeat }: AuthFormInput): FormErrors =>
+  problems({
+    username: usernameError(username),
+    password: passwordError(password),
+    repeat: password !== repeat && "Las contraseñas no coinciden.",
+  });
 
 /**
  * The e-mail address Better Auth requires for every account. sinophile accounts have none, so it is

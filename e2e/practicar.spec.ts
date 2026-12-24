@@ -84,3 +84,38 @@ test("el modo clase mezcla ejercicios sin fin; en silencio, ninguno de escuchar 
   await expect(page.getByRole("heading", { level: 2 })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: /Escucha|voz alta/ })).toHaveCount(0);
 });
+
+test("una pulsación hace una sola cosa, aunque al soltar haya otro botón en el mismo sitio", async ({
+  page,
+}) => {
+  await page.goto("/sesion?modo=infinito&contenido=words");
+  const caja = (await page.getByRole("button", { name: "Girar", exact: true }).boundingBox())!;
+  await page.mouse.move(caja.x + caja.width / 2, caja.y + caja.height / 2);
+  // La tarjeta gira al pulsar, sin esperar a soltar, y «Siguiente» ocupa el lugar de «Girar».
+  await page.mouse.down();
+  await expect(page.getByRole("button", { name: "Siguiente" })).toBeVisible();
+  await page.mouse.up();
+  await expect(page.getByRole("button", { name: "Siguiente" })).toBeVisible();
+  await expect(page.getByText("Practica todo lo que quieras")).toBeVisible();
+  await page.mouse.down();
+  await page.mouse.up();
+  await expect(page.getByText("1 tarjeta", { exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Girar", exact: true })).toBeVisible();
+});
+
+test.describe("con el dedo", () => {
+  test.use({ hasTouch: true, viewport: { width: 820, height: 1180 } });
+
+  test("las tarjetas y las pestañas responden a un toque", async ({ page }) => {
+    await page.goto("/sesion?modo=infinito&l=1&contenido=words");
+    for (let i = 1; i <= 2; i++) {
+      await page.getByRole("button", { name: "Girar", exact: true }).tap();
+      await page.getByRole("button", { name: "Siguiente" }).tap();
+      await expect(page.getByText(i === 1 ? "1 tarjeta" : `${i} tarjetas`, { exact: true })).toBeVisible();
+    }
+    await page.getByRole("button", { name: "Salir" }).tap();
+    await expect(page).toHaveURL(/\/leccion\?id=1$/);
+    await page.getByRole("navigation").getByRole("link", { name: "Progreso" }).tap();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tu progreso");
+  });
+});

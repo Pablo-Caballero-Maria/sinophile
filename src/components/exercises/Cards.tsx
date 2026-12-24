@@ -1,10 +1,9 @@
-"use client";
 /**
  * The flashcards of "modo infinito": a word or a sentence in Spanish, and on turning it the hanzi
  * and the pinyin. Nothing is graded: turn it, look and on to the next one (Enter does both).
  */
-import { ExternalLink } from "lucide-react";
-import { useState } from "react";
+import { Icon } from "@/components/ui/icons";
+import { useState } from "preact/hooks";
 import type { Exercise } from "@/lib/exercises/types";
 import { sourceCredit } from "@/lib/phrases/sources";
 import { useSettings } from "@/lib/settings/store";
@@ -26,7 +25,7 @@ function SourceCredit({ source }: { source: string }) {
       title={credit.license}
       className="inline-flex items-center gap-1 text-xs font-semibold text-muted underline"
     >
-      Fuente: {credit.label} <ExternalLink size={12} aria-hidden />
+      Fuente: {credit.label} <Icon name="external-link" size={12} />
     </a>
   );
 }
@@ -49,7 +48,7 @@ export function FlashcardExercise({ exercise: ex, onPractice }: ExerciseProps<Fl
       >
         <span
           className={cn(
-            "grid min-h-80 transition-transform duration-500 transform-3d motion-reduce:transition-none",
+            "grid min-h-80 transition-transform duration-100 transform-3d motion-reduce:transition-none",
             flipped && "rotate-y-180",
           )}
         >
@@ -72,7 +71,7 @@ export function FlashcardExercise({ exercise: ex, onPractice }: ExerciseProps<Fl
         </span>
       </button>
       {flipped && (
-        <div className="mt-4 flex animate-fade-in flex-col items-center gap-3">
+        <div className="mt-4 flex flex-col items-center gap-3">
           <SpeakButton text={ex.hanzi} size="sm" autoPlay={autoplay} />
           {ex.source && <SourceCredit source={ex.source} />}
         </div>

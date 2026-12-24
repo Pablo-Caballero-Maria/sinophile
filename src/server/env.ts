@@ -1,41 +1,41 @@
-/**
- * The server's environment variables, checked with zod (server only). Read when the first
- * request needs them, not at build time.
- */
-import { z } from "../lib/zod.ts";
+/** The server's environment variables, checked (server only) when the first request needs them. */
 
-const envSchema = z
-  .object({
-    MONGODB_URI: z
-      .string({ error: "Falta la variable de entorno MONGODB_URI." })
-      .regex(/^mongodb(\+srv)?:\/\//, "MONGODB_URI debe empezar por mongodb:// o mongodb+srv://."),
-    MONGODB_DB: z
-      .string()
-      .optional()
-      .transform((name) => name || "sinophile"),
-    /** Signs the session cookies (Better Auth reads it too). `openssl rand -base64 32` gives 44 characters. */
-    BETTER_AUTH_SECRET: z
-      .string()
-      .min(32, "BETTER_AUTH_SECRET debe tener al menos 32 caracteres.")
-      .optional(),
-    /** "off" turns Better Auth's per-IP limit off (the end-to-end tests: every browser shares one IP). */
-    AUTH_RATE_LIMIT: z.enum(["on", "off"]).default("on"),
-    VERCEL_ENV: z.enum(["production", "preview", "development"]).optional(),
-  })
-  .refine((env) => env.BETTER_AUTH_SECRET || !env.VERCEL_ENV || env.VERCEL_ENV === "development", {
-    path: ["BETTER_AUTH_SECRET"],
-    error: "Falta la variable de entorno BETTER_AUTH_SECRET (obligatoria en Vercel).",
-  });
+export interface ServerEnv {
+  MONGODB_URI: string;
+  MONGODB_DB: string;
+  /** Signs the session cookies. `openssl rand -base64 32` gives 44 characters. */
+  BETTER_AUTH_SECRET?: string;
+  /** "off" turns Better Auth's per-IP limit off (the end-to-end tests: every browser shares one IP). */
+  AUTH_RATE_LIMIT: "on" | "off";
+}
 
-export type ServerEnv = z.infer<typeof envSchema>;
-
-/** Parses the environment; throws one error listing every problem. */
+/** Reads the environment; throws one error listing every problem. */
 export function parseEnv(env: Readonly<Record<string, string | undefined>> = process.env): ServerEnv {
-  const result = envSchema.safeParse(env);
-  if (result.success) return result.data;
-  throw new Error(result.error.issues.map((issue) => issue.message).join(" "));
+  const { MONGODB_URI, MONGODB_DB, BETTER_AUTH_SECRET, AUTH_RATE_LIMIT = "on", VERCEL_ENV } = env;
+  const deployed = VERCEL_ENV !== undefined && VERCEL_ENV !== "development";
+  const problems = [
+    MONGODB_URI === undefined
+      ? "Falta la variable de entorno MONGODB_URI."
+      : !/^mongodb(\+srv)?:\/\//.test(MONGODB_URI) &&
+        "MONGODB_URI debe empezar por mongodb:// o mongodb+srv://.",
+    BETTER_AUTH_SECRET
+      ? BETTER_AUTH_SECRET.length < 32 && "BETTER_AUTH_SECRET debe tener al menos 32 caracteres."
+      : deployed && "Falta la variable de entorno BETTER_AUTH_SECRET (obligatoria en Vercel).",
+    AUTH_RATE_LIMIT !== "on" && AUTH_RATE_LIMIT !== "off" && "AUTH_RATE_LIMIT debe ser «on» u «off».",
+  ].filter(Boolean);
+  if (problems.length) throw new Error(problems.join(" "));
+  return {
+    MONGODB_URI: MONGODB_URI!,
+    MONGODB_DB: MONGODB_DB || "sinophile",
+    ...(BETTER_AUTH_SECRET && { BETTER_AUTH_SECRET }),
+    AUTH_RATE_LIMIT: AUTH_RATE_LIMIT as ServerEnv["AUTH_RATE_LIMIT"],
+  };
 }
 
 let cached: ServerEnv | undefined;
-/** The process's environment, parsed once. */
+/** The process's environment, read once. */
 export const serverEnv = (): ServerEnv => (cached ??= parseEnv());
+
+/** What signs the session cookies; without the variable (only outside Vercel), one that is no secret at all. */
+export const authSecret = (): string =>
+  serverEnv().BETTER_AUTH_SECRET ?? "sinophile-development-only-secret-0123456789";

@@ -1,12 +1,11 @@
-"use client";
 /**
  * Pronunciation: shown the hanzi, the pinyin or the meaning of a word or sentence (or after
  * hearing it), the learner says it aloud. With speech recognition the result is scored
  * automatically (syllable match); without it, the learner records themselves, compares with the
  * model and self-assesses. The model can only be heard first when hearing it is the prompt.
  */
-import { Mic, Square } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Icon } from "@/components/ui/icons";
+import { useEffect, useRef, useState } from "preact/hooks";
 import type { Exercise } from "@/lib/exercises/types";
 import { listen, recognitionSupported, scorePronunciation, type PronunciationScore } from "@/lib/speech";
 import { Hanzi, Pinyin, SpeakButton } from "@/components/hanzi/Hanzi";
@@ -57,13 +56,13 @@ function Recognizer({
         disabled={answered || status !== "idle"}
         onClick={() => void start()}
         className={cn(
-          "grid h-24 w-24 place-items-center rounded-full border-b-[6px] text-white transition-transform active:translate-y-1",
+          "grid h-24 w-24 place-items-center rounded-full border-b-[6px] text-white active:translate-y-1",
           status === "listening" ? "animate-pulse border-bad-strong bg-bad" : "border-brand-strong bg-brand",
           "disabled:opacity-60",
         )}
         aria-label="Hablar"
       >
-        <Mic size={40} />
+        <Icon name="mic" size={40} />
       </button>
       <p className="text-sm font-semibold text-muted">
         {status === "listening"
@@ -156,7 +155,7 @@ function Recorder({
         )}
         aria-label={recording ? "Parar" : "Grabar"}
       >
-        {recording ? <Square size={36} /> : <Mic size={40} />}
+        {recording ? <Icon name="square" size={36} /> : <Icon name="mic" size={40} />}
       </button>
       <p className="text-sm font-semibold text-muted">
         {recording ? "Grabando… pulsa para parar" : "Graba tu voz y compárala con el modelo"}
@@ -185,7 +184,7 @@ function Recorder({
 /** What was to be said, and how it sounds: shown once answered (or to compare a recording). */
 function Model({ ex }: { ex: Speak }) {
   return (
-    <div className="flex animate-fade-in flex-col items-center gap-2 text-center">
+    <div className="flex flex-col items-center gap-2 text-center">
       <Hanzi text={ex.hanzi} pinyin={ex.pinyin} className={ex.hanzi.length > 4 ? "text-4xl" : "text-6xl"} />
       <Pinyin text={ex.pinyin} className="text-xl font-semibold" />
       <p className="text-muted">{ex.translation}</p>

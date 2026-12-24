@@ -11,7 +11,7 @@ import {
   FACES,
   isAvailable,
   parsePracticeQuery,
-  practiceSettingsSchema,
+  sanitizePractice,
   sessionHref,
   type Environment,
   type Mode,
@@ -329,8 +329,10 @@ describe("sentences", () => {
     const pool = buildPool(lesson.words, sentences, sets, [lesson.id]);
     expect(pool.sentences.length).toBeGreaterThan(0);
     expect(pool.sentences.every((s) => s.lesson === lesson.id)).toBe(true);
-    expect(pool.curated.length).toBeGreaterThan(0);
-    expect(pool.curated.every((c) => c.word.lesson === lesson.id)).toBe(true);
+    for (const [type, curated] of Object.entries(pool.curated)) {
+      expect(curated.length, type).toBeGreaterThan(0);
+      expect(curated.every((c) => c.word.lesson === lesson.id && c.exercise.type === type)).toBe(true);
+    }
   });
 
   it("accept the other translations and word orders the lessons give, built with tiles", () => {
@@ -453,7 +455,7 @@ describe("the choices, in URLs and settings", () => {
   });
 
   it("are sanitised: unknown values dropped, a wrong type or no contents is the default", () => {
-    const clean = (raw: unknown) => practiceSettingsSchema.parse(raw);
+    const clean = sanitizePractice;
     expect(clean({ contents: ["words", "poems"], lessons: ["1", "$x", 2] })).toEqual({
       contents: ["words"],
       lessons: ["1"],

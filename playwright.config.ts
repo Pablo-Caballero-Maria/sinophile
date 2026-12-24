@@ -1,6 +1,6 @@
 /**
  * Tests de extremo a extremo (`npm run test:e2e`): el build de producción (`npm run build` antes)
- * servido con `next start` y manejado en un Chromium real.
+ * servido con `npm start` (scripts/serve.ts) y manejado en un Chromium real.
  *
  * Las cuentas necesitan un MongoDB: por defecto `mongodb://127.0.0.1:27017` y la base de datos
  * `sinophile_e2e` (MONGODB_URI y MONGODB_DB lo cambian). Better Auth recibe un secreto de prueba y
@@ -26,7 +26,7 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   webServer: {
-    command: `npx next start --port ${PORT} --hostname 127.0.0.1`,
+    command: `node scripts/serve.ts --port ${PORT}`,
     url: `http://127.0.0.1:${PORT}`,
     reuseExistingServer: false,
     timeout: 60_000,

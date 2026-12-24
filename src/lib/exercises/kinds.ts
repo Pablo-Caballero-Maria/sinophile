@@ -6,7 +6,15 @@
 import type { Exercise, SentenceItem } from "./types";
 import type { Content, KindShape } from "./config";
 import { dialogue, fillBlank, question } from "./curated";
-import { drawItem, sentenceKey, wordKey, type GenContext, type Pool } from "./pool";
+import {
+  drawItem,
+  sentenceKey,
+  wordKey,
+  type ClassExercise,
+  type Curated,
+  type GenContext,
+  type Pool,
+} from "./pool";
 import { buildChinese, buildTranslation, chooseSentence, sentenceCard, speakSentence } from "./sentences";
 import {
   chooseHanzi,
@@ -50,20 +58,13 @@ const ofSentence =
 
 /** A kind of the lessons' own exercises (exercises.json) of type `type`, one drawn at random. */
 const ofClass =
-  <T extends Pool["curated"][number]["exercise"]["type"]>(
+  <T extends ClassExercise["type"]>(
     type: T,
-    make: (
-      entry: Pool["curated"][number] & {
-        exercise: Extract<Pool["curated"][number]["exercise"], { type: T }>;
-      },
-      ctx: GenContext,
-      kind: string,
-    ) => Exercise | null,
+    make: (entry: Curated<T>, ctx: GenContext, kind: string) => Exercise | null,
   ) =>
   (id: string) =>
   (pool: Pool, ctx: GenContext): Exercise | null => {
-    const entries = pool.curated.filter((c) => c.exercise.type === type) as Parameters<typeof make>[0][];
-    const entry = drawItem(entries, (c) => wordKey(c.word), ctx);
+    const entry = drawItem<Curated<T>>(pool.curated[type], (c) => wordKey(c.word), ctx);
     return entry ? make(entry, ctx, id) : null;
   };
 

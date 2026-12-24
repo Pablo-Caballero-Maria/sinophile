@@ -1,9 +1,9 @@
-"use client";
 /** Pieces shared by all exercise components: prompt rendering, option rendering, footer bar. */
-import { useEffect, type ReactNode } from "react";
+import type { ComponentChildren } from "preact";
 import type { AnswerResult, Display, Prompt } from "@/lib/exercises/types";
 import { useSettings } from "@/lib/settings/store";
 import { Hanzi, Pinyin, SentenceView, SpeakButton } from "@/components/hanzi/Hanzi";
+import { useEnter } from "@/components/ui/keys";
 import { Button, cn } from "@/components/ui/UI";
 
 export interface ExerciseProps<T> {
@@ -17,7 +17,7 @@ export interface ExerciseProps<T> {
   onPractice: () => void;
 }
 
-export function Instruction({ children }: { children: ReactNode }) {
+export function Instruction({ children }: { children: ComponentChildren }) {
   return <h2 className="mb-5 text-xl font-extrabold sm:text-2xl">{children}</h2>;
 }
 
@@ -139,10 +139,10 @@ export function DisplayView({
 }
 
 /** Bottom action bar of an exercise (hidden while the feedback bar is showing). */
-export function Footer({ children, hidden }: { children: ReactNode; hidden?: boolean }) {
+export function Footer({ children, hidden }: { children: ComponentChildren; hidden?: boolean }) {
   if (hidden) return null;
   return (
-    <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-bg/95 pb-safe">
+    <div data-bar className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-bg/95 pb-safe">
       <div className="mx-auto flex max-w-2xl gap-3 px-4 pt-3">{children}</div>
     </div>
   );
@@ -160,23 +160,13 @@ export function CheckFooter({
   onCheck: () => void;
   answered: boolean;
   label?: string;
-  secondary?: ReactNode;
+  secondary?: ComponentChildren;
 }) {
-  useEffect(() => {
-    if (answered || disabled) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Enter" && !e.isComposing) {
-        e.preventDefault();
-        onCheck();
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [answered, disabled, onCheck]);
+  useEnter(answered || disabled ? null : onCheck);
   return (
     <Footer hidden={answered}>
       {secondary}
-      <Button variant="ok" size="lg" className="flex-1" disabled={disabled} onClick={onCheck}>
+      <Button variant="ok" size="lg" className="flex-1" disabled={disabled} data-press onClick={onCheck}>
         {label}
       </Button>
     </Footer>
@@ -186,7 +176,7 @@ export function CheckFooter({
 /** Style of an answer button according to its state. */
 export function optionClass(state: "idle" | "selected" | "correct" | "wrong" | "dim") {
   return cn(
-    "rounded-2xl border-2 border-b-4 bg-surface px-4 py-3 transition-colors active:translate-y-[2px] disabled:active:translate-y-0",
+    "rounded-2xl border-2 border-b-4 bg-surface px-4 py-3 active:translate-y-[2px] disabled:active:translate-y-0",
     state === "idle" && "border-line hover:bg-surface-2",
     state === "selected" && "border-sky bg-sky-soft text-sky",
     state === "correct" && "border-ok bg-ok-soft text-ok",

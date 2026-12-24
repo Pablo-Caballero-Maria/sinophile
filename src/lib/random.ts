@@ -8,13 +8,18 @@
 /** A source of random numbers in [0, 1), like Math.random. */
 export type Random = () => number;
 
-const words = new Uint32Array(2);
+/** Random bits asked for in batches: a call to the generator costs far more than the bits it gives. */
+const words = new Uint32Array(256);
+let next = words.length;
 
 /** A uniform number in [0, 1) with 53 random bits (all a double can hold), from crypto.getRandomValues. */
 export function secureRandom(): number {
-  crypto.getRandomValues(words);
+  if (next === words.length) {
+    crypto.getRandomValues(words);
+    next = 0;
+  }
   // 27 + 26 bits → an integer below 2^53, scaled into [0, 1).
-  return ((words[0]! >>> 5) * 2 ** 26 + (words[1]! >>> 6)) / 2 ** 53;
+  return ((words[next++]! >>> 5) * 2 ** 26 + (words[next++]! >>> 6)) / 2 ** 53;
 }
 
 /** A reproducible generator (mulberry32), so sessions can be replayed in tests. */
@@ -43,6 +48,27 @@ export function shuffle<T>(items: readonly T[], random: Random = secureRandom): 
 export const pick = <T>(items: readonly T[], random: Random = secureRandom): T =>
   items[Math.floor(random() * items.length)]!;
 
+/**
+ * Up to `count` distinct random items that `accept` takes, asked about one by one in random order:
+ * the list is shuffled (and its items checked) only as far as needed.
+ */
+export function sampleWhere<T>(
+  items: readonly T[],
+  count: number,
+  accept: (item: T) => boolean,
+  random: Random = secureRandom,
+): T[] {
+  const left = [...items];
+  const taken: T[] = [];
+  for (let end = left.length; end > 0 && taken.length < count; end--) {
+    const i = Math.floor(random() * end);
+    const item = left[i]!;
+    left[i] = left[end - 1]!;
+    if (accept(item)) taken.push(item);
+  }
+  return taken;
+}
+
 /** `count` distinct random items. */
 export const sample = <T>(items: readonly T[], count: number, random: Random = secureRandom): T[] =>
-  shuffle(items, random).slice(0, count);
+  sampleWhere(items, count, () => true, random);

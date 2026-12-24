@@ -1,14 +1,11 @@
-"use client";
 /** Bottom sheet shown after each answer (green/red), Duolingo-style. */
-import { Check, X } from "lucide-react";
-import { useIsPresent } from "motion/react";
-import * as m from "motion/react-m";
-import { useEffect, useState } from "react";
+import { Icon } from "@/components/ui/icons";
+import { useState } from "preact/hooks";
 import type { AnswerResult } from "@/lib/exercises/types";
-import { pop, sheet } from "@/lib/motion";
 import { pick } from "@/lib/random";
 import { hasHan } from "@/lib/text";
 import { Hanzi } from "@/components/hanzi/Hanzi";
+import { useEnter } from "@/components/ui/keys";
 import { Button, cn } from "@/components/ui/UI";
 
 const PRAISE = [
@@ -23,47 +20,32 @@ const PRAISE = [
 
 export function FeedbackBar({ result, onContinue }: { result: AnswerResult; onContinue: () => void }) {
   const [praise] = useState(() => pick(PRAISE));
-  // False while the sheet slides away (the next exercise is already showing): it no longer reacts.
-  const present = useIsPresent();
-  useEffect(() => {
-    if (!present) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Enter" && !e.isComposing) {
-        e.preventDefault();
-        onContinue();
-      }
-    };
-    // Delay so the Enter that submitted the answer doesn't also skip the feedback.
-    const timer = setTimeout(() => window.addEventListener("keydown", onKey), 150);
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [onContinue, present]);
+  useEnter(onContinue);
 
   const ok = result.correct;
   return (
-    <m.div
-      {...sheet}
+    <div
+      data-bar
       className={cn(
         "fixed inset-x-0 bottom-0 z-40 border-t-2 pb-safe",
-        !present && "pointer-events-none",
         ok ? "border-ok/30 bg-ok-soft" : "border-bad/30 bg-bad-soft",
       )}
       role="status"
-      aria-hidden={present ? undefined : true}
     >
       <div className="mx-auto flex max-w-2xl flex-col gap-3 px-4 pt-4 sm:flex-row sm:items-center">
         <div className="flex min-w-0 flex-1 gap-3">
-          <m.span
-            {...pop}
+          <span
             className={cn(
               "grid h-12 w-12 shrink-0 place-items-center rounded-full text-white",
               ok ? "bg-ok" : "bg-bad",
             )}
           >
-            {ok ? <Check size={28} strokeWidth={3} /> : <X size={28} strokeWidth={3} />}
-          </m.span>
+            {ok ? (
+              <Icon name="check" size={28} strokeWidth={3} />
+            ) : (
+              <Icon name="x" size={28} strokeWidth={3} />
+            )}
+          </span>
           <div className={cn("min-w-0", ok ? "text-ok" : "text-bad")}>
             <p className="text-xl font-black">
               {ok ? praise : result.solution ? "Respuesta correcta:" : "¡Casi!"}
@@ -81,10 +63,10 @@ export function FeedbackBar({ result, onContinue }: { result: AnswerResult; onCo
             {result.note && <p className="text-sm font-medium opacity-90">{result.note}</p>}
           </div>
         </div>
-        <Button variant={ok ? "ok" : "bad"} size="lg" className="sm:w-48" onClick={onContinue}>
+        <Button variant={ok ? "ok" : "bad"} size="lg" className="sm:w-48" data-press onClick={onContinue}>
           Continuar
         </Button>
       </div>
-    </m.div>
+    </div>
   );
 }

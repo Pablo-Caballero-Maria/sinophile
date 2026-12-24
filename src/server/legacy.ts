@@ -38,7 +38,9 @@ async function moveUser(db: Database, legacy: LegacyUserDoc): Promise<void> {
     // Already moved (an earlier, interrupted call), unless another account took the name meanwhile.
     const existing = await db.users.findOne({ username: legacy.username }, { projection: { _id: 1 } });
     if (!existing?._id.equals(legacy._id))
-      throw new Error(`No se pudo migrar la cuenta «${legacy.username}»: el nombre ya está en uso.`);
+      throw new Error(`No se pudo migrar la cuenta «${legacy.username}»: el nombre ya está en uso.`, {
+        cause: error,
+      });
   }
   await db.accounts.updateOne(
     { userId: legacy._id, providerId: "credential" },

@@ -23,7 +23,7 @@ describe("contentSecurityPolicy", () => {
   it("only lets the page load from and talk to this site", () => {
     const csp = parse(contentSecurityPolicy());
     expect(csp["default-src"]).toEqual(["'self'"]);
-    expect(csp["script-src"]).toEqual(["'self'", "'unsafe-inline'"]);
+    expect(csp["script-src"]).toEqual(["'self'"]);
     expect(csp["connect-src"]).toEqual(["'self'"]);
     expect(csp["img-src"]).toEqual(["'self'", "data:", "blob:"]);
     expect(csp["object-src"]).toEqual(["'none'"]);
@@ -33,9 +33,9 @@ describe("contentSecurityPolicy", () => {
     expect(csp).not.toHaveProperty("upgrade-insecure-requests");
   });
 
-  it("allows eval only in development", () => {
-    expect(parse(contentSecurityPolicy({ dev: true }))["script-src"]).toContain("'unsafe-eval'");
-    expect(contentSecurityPolicy()).not.toContain("unsafe-eval");
+  it("runs only the inline scripts it is told of, by their hash", () => {
+    const csp = parse(contentSecurityPolicy({ inlineScripts: ["'sha256-abc='"] }));
+    expect(csp["script-src"]).toEqual(["'self'", "'sha256-abc='"]);
   });
 
   it("lets Vercel's toolbar in on preview deployments only", () => {

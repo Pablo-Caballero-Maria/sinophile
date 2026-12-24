@@ -1,6 +1,5 @@
-"use client";
 /** Matching game: tap a hanzi, then its meaning/pinyin. Completes itself when all pairs match. */
-import { useRef, useState } from "react";
+import { useRef, useState } from "preact/hooks";
 import type { Exercise } from "@/lib/exercises/types";
 import { playSound } from "@/lib/sound";
 import { speak } from "@/lib/speech";
@@ -57,6 +56,7 @@ export function MatchExercise({ exercise: ex, answered, onAnswer }: ExerciseProp
               key={p.wordId}
               type="button"
               disabled={answered || matched.includes(p.wordId)}
+              data-press
               onClick={() => {
                 if (p.left.kind === "hanzi") void speak(p.left.text);
                 setPickLeft(p.wordId);
@@ -74,6 +74,7 @@ export function MatchExercise({ exercise: ex, answered, onAnswer }: ExerciseProp
               key={p.wordId}
               type="button"
               disabled={answered || matched.includes(p.wordId)}
+              data-press
               onClick={() => {
                 setPickRight(p.wordId);
                 attempt(pickLeft, p.wordId);

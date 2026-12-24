@@ -2,7 +2,8 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { readDataDir } from "../../scripts/data-files";
 import { sanitizeLessons } from "./data/validate";
-import { HOMOGRAPHS, HSK, hskPieces, hskSummary, percent, posLabel } from "./hsk";
+import { HOMOGRAPHS, HSK, hskPieces, hskSummary, posLabel } from "./hsk";
+import { hskCount, HSK_TOTAL, percent } from "./hsk-count";
 import type { VocabEntry } from "./types";
 
 const raw = readDataDir(fileURLToPath(new URL("../../data", import.meta.url)));
@@ -85,5 +86,17 @@ describe("HSK coverage", () => {
     // 西班牙, the shades of colour and the classifier 栋 aren't in the list.
     for (const id of ["xibanya", "qianlanse", "dong"]) expect(ids).not.toContain(id);
     expect(known.get("朋友")?.id).toBe("pengyou");
+  });
+
+  it("counts the same as the home page, which has it worked out beforehand", () => {
+    expect(HSK_TOTAL).toBe(HSK.length);
+    expect(hskCount([])).toEqual({ own: 0, known: 0 });
+    for (const some of [vocab, vocab.slice(0, 40), vocab.filter((_, i) => i % 7 === 3)]) {
+      const { hskWords, known } = hskSummary(some);
+      expect(hskCount(some.map((w) => vocab.indexOf(w)))).toEqual({
+        own: hskWords.length,
+        known: HSK.filter((w) => known.has(w.hanzi)).length,
+      });
+    }
   });
 });

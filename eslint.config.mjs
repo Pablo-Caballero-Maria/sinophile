@@ -1,33 +1,27 @@
-import { defineConfig, globalIgnores } from "eslint/config";
-import nextVitals from "eslint-config-next/core-web-vitals";
-import nextTs from "eslint-config-next/typescript";
+import js from "@eslint/js";
 import prettier from "eslint-config-prettier/flat";
+import reactHooks from "eslint-plugin-react-hooks";
+import { defineConfig, globalIgnores } from "eslint/config";
+import tseslint from "typescript-eslint";
 
-const eslintConfig = defineConfig([
-  ...nextVitals,
-  ...nextTs,
-  // El formato lo decide Prettier: fuera las reglas de ESLint que chocarían con él.
-  prettier,
+export default defineConfig([
+  globalIgnores([".vercel/**", "coverage/**", "src/generated/**", "test-results/**", "playwright-report/**"]),
+  js.configs.recommended,
+  ...tseslint.configs.recommended,
   {
-    // zod comes from src/lib/zod.ts, which keeps it from probing eval (the CSP forbids it).
-    ignores: ["src/lib/zod.ts"],
+    files: ["src/**/*.{ts,tsx}"],
+    plugins: { "react-hooks": reactHooks },
+    // Las reglas clásicas de los hooks, que Preact comparte; las del compilador de React no le aplican.
+    rules: { "react-hooks/rules-of-hooks": "error", "react-hooks/exhaustive-deps": "warn" },
+  },
+  {
     rules: {
-      "no-restricted-imports": [
-        "error",
-        { paths: [{ name: "zod", message: 'Import z from "@/lib/zod" (zod without eval, for the CSP).' }] },
-      ],
+      // Lo que se recibe y no se usa se llama «_».
+      "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
+      // TypeScript ya avisa de lo que no existe.
+      "no-undef": "off",
     },
   },
-  // Override default ignores of eslint-config-next.
-  globalIgnores([
-    // Default ignores of eslint-config-next:
-    ".next/**",
-    "out/**",
-    "build/**",
-    "next-env.d.ts",
-    // Informes de cobertura (npm run test:coverage):
-    "coverage/**",
-  ]),
+  // El formato lo decide Prettier: fuera las reglas de ESLint que chocarían con él.
+  prettier,
 ]);
-
-export default eslintConfig;

@@ -1,4 +1,3 @@
-"use client";
 /** Picks the component for an exercise type. */
 import type { Exercise } from "@/lib/exercises/types";
 import { FlashcardExercise } from "./Cards";

@@ -1,24 +1,19 @@
 /**
  * End-to-end tests of the API against a throwaway MongoDB (mongodb-memory-server downloads a mongod
- * binary on the first run): Better Auth's endpoints (/api/auth/*, through the same handler as
- * src/app/api/auth/[...all]/route.ts), the app's own route handlers, and the move of accounts from
- * before Better Auth.
+ * binary on the first run): Better Auth's endpoints (/api/auth/*), the account's data, the sessions
+ * as both of them see them, and the move of accounts from before Better Auth.
  */
-import { randomBytes, scryptSync } from "node:crypto";
+import { createHmac, randomBytes, scryptSync } from "node:crypto";
 import { MongoMemoryServer } from "mongodb-memory-server-core";
 import { ObjectId } from "mongodb";
-import { NextRequest, type NextResponse } from "next/server";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import * as account from "@/app/api/account/route";
-import * as authRoute from "@/app/api/auth/[...all]/route";
-import * as progress from "@/app/api/progress/route";
-import * as settings from "@/app/api/settings/route";
 import { emptyProgress, recordAnswer, type Progress } from "@/lib/progress/model";
 import { DEFAULT_SETTINGS } from "@/lib/settings/model";
-import { AUTH_COOKIE_PREFIX } from "./auth";
+import { handleApi } from "./api";
 import { closeDatabase, getDatabase } from "./db";
 import { migrateAllLegacyUsers } from "./legacy";
 import { MAX_FAILED_LOGINS } from "./lockout";
+import { AUTH_COOKIE_PREFIX, SESSION_DAYS } from "./session";
 
 const ORIGIN = "http://localhost:3000";
 const COOKIE = `${AUTH_COOKIE_PREFIX}.session_token`;
@@ -65,27 +60,25 @@ async function auth(path: string, body: unknown, cookie?: string): Promise<Reply
     headers,
     body: JSON.stringify(body),
   });
-  return reply(await authRoute.POST(request));
+  return reply(await handleApi(request));
 }
 
-type Handler = (request: NextRequest) => Promise<NextResponse>;
-
-/** One of the app's route handlers, with the session cookie. */
+/** One of the app's own endpoints ("GET /api/account"), with the session cookie. */
 async function call(
-  handler: Handler,
-  method: string,
+  endpoint: string,
   {
     body,
     cookie,
     contentType = "application/json",
   }: { body?: unknown; cookie?: string; contentType?: string } = {},
 ): Promise<Reply> {
+  const [method, path] = endpoint.split(" ");
   const headers = new Headers();
   if (body !== undefined) headers.set("content-type", contentType);
   if (cookie) headers.set("cookie", `${COOKIE}=${cookie}`);
   return reply(
-    await handler(
-      new NextRequest(`${ORIGIN}/api`, {
+    await handleApi(
+      new Request(`${ORIGIN}${path}`, {
         method,
         headers,
         body: body === undefined ? undefined : JSON.stringify(body),
@@ -93,6 +86,7 @@ async function call(
     ),
   );
 }
+const getAccount = (cookie?: string) => call("GET /api/account", { cookie });
 
 const signUp = (username: string, password: string, email = "ignored@example.com") =>
   auth("/sign-up/email", { username, name: username, email, password });
@@ -105,8 +99,8 @@ describe("accounts (Better Auth) and the account's data", () => {
   let session = "";
 
   it("treats visitors without a session as guests", async () => {
-    expect(await call(account.GET, "GET")).toMatchObject({ status: 200, body: { user: null } });
-    expect((await call(account.GET, "GET", { cookie: "made-up" })).body.user).toBeNull();
+    expect(await getAccount()).toMatchObject({ status: 200, body: { user: null } });
+    expect((await getAccount("made-up")).body.user).toBeNull();
   });
 
   it("validates sign-up data", async () => {
@@ -138,7 +132,7 @@ describe("accounts (Better Auth) and the account's data", () => {
   });
 
   it("returns the new account, with empty progress and the default settings", async () => {
-    const res = await call(account.GET, "GET", { cookie: session });
+    const res = await getAccount(session);
     expect(res.body).toEqual({
       user: { username: "pablo" },
       progress: emptyProgress(),
@@ -149,10 +143,10 @@ describe("accounts (Better Auth) and the account's data", () => {
   it("merges progress changes, also when they arrive at the same time", async () => {
     const patches = ["ni", "wo", "ta-m", "ta-f", "women"].map((id) => practise([id], "2026-11-05"));
     const results = await Promise.all(
-      patches.map((patch) => call(progress.POST, "POST", { cookie: session, body: { patch } })),
+      patches.map((patch) => call("POST /api/progress", { cookie: session, body: { patch } })),
     );
     expect(results.map((r) => r.status)).toEqual([200, 200, 200, 200, 200]);
-    const items = (await call(account.GET, "GET", { cookie: session })).body.progress.items;
+    const items = (await getAccount(session)).body.progress.items;
     expect(Object.keys(items).sort()).toEqual([
       "ni:meaning",
       "ta-f:meaning",
@@ -167,35 +161,35 @@ describe("accounts (Better Auth) and the account's data", () => {
       days: { $where: { xp: 1 } },
       items: { "a.b:meaning": { b: 1, d: "2026-11-05", s: 1, c: 1, t: 1 } },
     };
-    expect((await call(progress.POST, "POST", { cookie: session, body: { patch } })).status).toBe(200);
+    expect((await call("POST /api/progress", { cookie: session, body: { patch } })).status).toBe(200);
     const stored = await (await getDatabase()).progress.findOne({});
     expect(JSON.stringify(stored)).not.toContain("$where");
     expect(JSON.stringify(stored)).not.toContain("a.b");
   });
 
   it("requires a session and a JSON body for changes", async () => {
-    expect((await call(progress.POST, "POST", { body: { patch: practise(["x"]) } })).status).toBe(401);
+    expect((await call("POST /api/progress", { body: { patch: practise(["x"]) } })).status).toBe(401);
     expect(
-      (await call(progress.POST, "POST", { cookie: session, body: { patch: {} }, contentType: "text/plain" }))
+      (await call("POST /api/progress", { cookie: session, body: { patch: {} }, contentType: "text/plain" }))
         .status,
     ).toBe(415);
   });
 
-  it("checks the body's shape (zod) and says what is missing", async () => {
+  it("checks the body's shape and says what is missing", async () => {
     expect(
-      await call(progress.POST, "POST", { cookie: session, body: { patch: "everything" } }),
+      await call("POST /api/progress", { cookie: session, body: { patch: "everything" } }),
     ).toMatchObject({
       status: 400,
       body: { error: "Falta el progreso que guardar." },
     });
-    expect(await call(settings.PUT, "PUT", { cookie: session, body: {} })).toMatchObject({
+    expect(await call("PUT /api/settings", { cookie: session, body: {} })).toMatchObject({
       status: 400,
       body: { error: "Faltan los ajustes que guardar." },
     });
   });
 
   it("saves settings, the practice's choices among them (light theme unless dark is chosen)", async () => {
-    const res = await call(settings.PUT, "PUT", {
+    const res = await call("PUT /api/settings", {
       cookie: session,
       body: {
         settings: {
@@ -212,16 +206,14 @@ describe("accounts (Better Auth) and the account's data", () => {
       practice: { contents: ["words"], lessons: ["2"] },
     });
     expect(res.body.settings).not.toHaveProperty("dailyGoal");
-    expect((await call(account.GET, "GET", { cookie: session })).body.settings.practice.contents).toEqual([
-      "words",
-    ]);
+    expect((await getAccount(session)).body.settings.practice.contents).toEqual(["words"]);
   });
 
   it("signs out (the old session no longer works) and back in", async () => {
     const out = await auth("/sign-out", {}, session);
     expect(out.status).toBe(200);
     expect(out.cookie).toBe("");
-    expect((await call(account.GET, "GET", { cookie: session })).body.user).toBeNull();
+    expect((await getAccount(session)).body.user).toBeNull();
 
     const wrong = await signIn("pablo", "mal-contraseña");
     expect(wrong.status).toBe(401);
@@ -231,9 +223,58 @@ describe("accounts (Better Auth) and the account's data", () => {
     const res = await signIn("Pablo", "contraseña-segura");
     expect(res.status).toBe(200);
     session = res.cookie!;
-    const payload = (await call(account.GET, "GET", { cookie: session })).body;
+    const payload = (await getAccount(session)).body;
     expect(payload.progress.items).toHaveProperty("ni:meaning");
     expect(payload.settings.practice.lessons).toEqual(["2"]);
+  });
+
+  it("only takes a session's cookie as Better Auth signed it", async () => {
+    expect((await getAccount(session)).body.user).toEqual({ username: "pablo" });
+    const [token, signature] = decodeURIComponent(session).split(".") as [string, string];
+    const signed = (secret: string) =>
+      encodeURIComponent(`${token}.${createHmac("sha256", secret).update(token).digest("base64")}`);
+    expect(signed(process.env.BETTER_AUTH_SECRET!)).toBe(session);
+    for (const forged of [
+      token,
+      `${token}.`,
+      signed("another secret"),
+      encodeURIComponent(`${token.slice(1)}x.${signature}`),
+      "%E0%A4%A",
+      "",
+    ]) {
+      const res = await getAccount(forged);
+      expect(res.body.user, forged).toBeNull();
+      expect(res.cookie ?? "", "the cookie is thrown away").toBe("");
+    }
+  });
+
+  it("renews a session at most once a day, and refuses it once it expires", async () => {
+    const { sessions } = await getDatabase();
+    const token = decodeURIComponent(session).split(".")[0]!;
+    const day = 86_400_000;
+    const expiry = async () => (await sessions.findOne({ token }))!.expiresAt.getTime();
+    const full = Date.now() + SESSION_DAYS * day;
+
+    const before = await expiry();
+    expect((await getAccount(session)).cookie).toBeUndefined();
+    expect(await expiry()).toBe(before);
+
+    await sessions.updateOne({ token }, { $set: { expiresAt: new Date(full - 2 * day) } });
+    const renewed = await getAccount(session);
+    expect(renewed.body.user).toEqual({ username: "pablo" });
+    expect(renewed.cookie).toBe(session);
+    expect(await expiry()).toBeGreaterThanOrEqual(full);
+
+    await sessions.updateOne({ token }, { $set: { expiresAt: new Date(Date.now() - 1000) } });
+    const expired = await getAccount(session);
+    expect(expired).toMatchObject({ status: 200, body: { user: null }, cookie: "" });
+    expect((await call("PUT /api/settings", { cookie: session, body: { settings: {} } })).status).toBe(401);
+    session = (await signIn("pablo", "contraseña-segura")).cookie!;
+  });
+
+  it("only answers what there is", async () => {
+    expect((await call("GET /api/nada")).status).toBe(404);
+    expect((await call("GET /api/progress", { cookie: session })).status).toBe(405);
   });
 
   it("doesn't sign in by e-mail (sinophile accounts have no real address)", async () => {
@@ -245,8 +286,8 @@ describe("accounts (Better Auth) and the account's data", () => {
   });
 
   it("resets the progress", async () => {
-    expect((await call(progress.DELETE, "DELETE", { cookie: session, body: {} })).status).toBe(200);
-    expect((await call(account.GET, "GET", { cookie: session })).body.progress.items).toEqual({});
+    expect((await call("DELETE /api/progress", { cookie: session, body: {} })).status).toBe(200);
+    expect((await getAccount(session)).body.progress.items).toEqual({});
   });
 
   it("locks an account after too many wrong passwords, and a success resets the count", async () => {
@@ -324,7 +365,7 @@ describe("accounts from before Better Auth", () => {
     expect(await db.legacySessions.countDocuments({ userId: id })).toBe(0);
     expect((await db.accounts.findOne({ userId: id }))?.password).toMatch(/^scrypt\$/);
 
-    const payload = (await call(account.GET, "GET", { cookie: res.cookie })).body;
+    const payload = (await getAccount(res.cookie)).body;
     expect(payload.user).toEqual({ username: "maria" });
     expect(payload.progress.items).toHaveProperty("hao:meaning");
   });

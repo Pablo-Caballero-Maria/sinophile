@@ -1,10 +1,9 @@
-"use client";
 /**
  * The practice screen (/practicar): the lessons, and a button for each of the two modes. "Modo
  * clase" gives every kind of exercise of those lessons and "Modo infinito" turns flashcards, of
  * words, sentences or both. The choices are kept with the account's settings.
  */
-import { useState } from "react";
+import { useState } from "preact/hooks";
 import { useReady } from "@/lib/account/client";
 import { LESSONS, wordsOfLessons } from "@/lib/data/vocab";
 import { CONTENT_LABELS, CONTENTS, sessionHref, type PracticeSettings } from "@/lib/exercises/config";
@@ -33,7 +32,7 @@ export function PracticeSetup({ urlLessons }: { urlLessons: string[] | null }) {
   // Until the account (or guest mode) is loaded its settings could still replace these choices.
   if (!ready)
     return (
-      <div className="flex flex-col gap-4" aria-busy>
+      <div className="flex flex-col gap-4" aria-busy="true">
         <Skeleton className="h-28 rounded-3xl" />
         <Skeleton className="h-40 rounded-3xl" />
       </div>

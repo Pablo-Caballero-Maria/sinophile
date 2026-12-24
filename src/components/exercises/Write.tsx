@@ -1,24 +1,18 @@
-"use client";
 /**
  * Writing hanzi by hand, one character at a time: from memory on a blank grid (from the meaning,
  * the pinyin or the sound) or over the outline of the character. When done, the drawing is
  * compared with the real character: only its shape counts, never the order of the strokes
  * (lib/drawing.ts).
  */
-import { Eraser, Undo2 } from "lucide-react";
-import { useRef, useState } from "react";
+import { Icon } from "@/components/ui/icons";
+import { useRef, useState } from "preact/hooks";
 import { gradeDrawing, type DrawingGrade } from "@/lib/drawing";
 import type { Exercise } from "@/lib/exercises/types";
+import { useResource } from "@/lib/resource";
+import { strokesOf } from "@/lib/strokes";
 import { hanChars } from "@/lib/text";
 import { DrawingCanvas, type DrawingCanvasHandle } from "@/components/hanzi/DrawingCanvas";
-import {
-  CharacterSvg,
-  Pinyin,
-  RiceGrid,
-  SpeakButton,
-  themeColor,
-  useStrokeData,
-} from "@/components/hanzi/Hanzi";
+import { CharacterSvg, Pinyin, RiceGrid, SpeakButton, themeColor } from "@/components/hanzi/Hanzi";
 import { Button, cn } from "@/components/ui/UI";
 import { Footer, Instruction, PromptView, type ExerciseProps } from "./Common";
 
@@ -73,7 +67,7 @@ export function WriteExercise({ exercise: ex, answered, onAnswer, onSkip }: Exer
   const passed = useRef<boolean[]>([]);
   const canvas = useRef<DrawingCanvasHandle>(null);
   const [size] = useState(boxSize);
-  const { data, error } = useStrokeData(chars[index]);
+  const { value: data, error } = useResource(strokesOf(chars[index]!));
   const outline = !ex.prompt;
   const isLast = index === chars.length - 1;
 
@@ -126,14 +120,11 @@ export function WriteExercise({ exercise: ex, answered, onAnswer, onSkip }: Exer
             onChange={setStrokeCount}
           />
           {data && (outline || correction) && (
-            <CharacterSvg
-              data={data}
-              className="pointer-events-none absolute inset-0 animate-fade-in text-fg opacity-20"
-            />
+            <CharacterSvg data={data} className="pointer-events-none absolute inset-0 text-fg opacity-20" />
           )}
         </div>
         {data && correction && (
-          <div className="flex animate-fade-in flex-col items-center gap-2">
+          <div className="flex flex-col items-center gap-2">
             <div className="relative h-36 w-36 rounded-2xl bg-surface">
               <RiceGrid />
               <CharacterSvg data={data} colors={correction.character} className="relative h-full w-full" />
@@ -163,30 +154,33 @@ export function WriteExercise({ exercise: ex, answered, onAnswer, onSkip }: Exer
         {!correction ? (
           <>
             {/* Four buttons in a row: they need less padding to fit on a phone. */}
-            <Button variant="ghost" className="whitespace-nowrap max-sm:px-1" onClick={onSkip}>
+            <Button variant="ghost" className="whitespace-nowrap max-sm:px-1" data-press onClick={onSkip}>
               Ahora no
             </Button>
             <Button
               variant="secondary"
               className="max-sm:px-3"
               aria-label="Deshacer"
+              data-press
               onClick={() => canvas.current?.undo()}
             >
-              <Undo2 size={20} />
+              <Icon name="undo-2" size={20} />
             </Button>
             <Button
               variant="secondary"
               className="max-sm:px-3"
               aria-label="Borrar"
+              data-press
               onClick={() => canvas.current?.clear()}
             >
-              <Eraser size={20} />
+              <Icon name="eraser" size={20} />
             </Button>
             <Button
               variant="ok"
               size="lg"
               className="flex-1 max-sm:px-1"
               disabled={strokeCount === 0 || !data}
+              data-press
               onClick={check}
             >
               Comprobar
@@ -197,6 +191,7 @@ export function WriteExercise({ exercise: ex, answered, onAnswer, onSkip }: Exer
             variant={correction.grade.passed ? "ok" : "bad"}
             size="lg"
             full
+            data-press
             onClick={isLast ? finish : next}
           >
             {isLast ? "Continuar" : "Siguiente carácter"}

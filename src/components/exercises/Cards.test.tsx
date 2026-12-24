@@ -1,5 +1,7 @@
 // @vitest-environment jsdom
-import { render, screen } from "@testing-library/react";
+import { readFile } from "node:fs/promises";
+
+import { render, screen } from "@testing-library/preact";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -8,6 +10,7 @@ import type { Exercise, SentenceItem } from "@/lib/exercises/types";
 import { wordCard } from "@/lib/exercises/words";
 import { DEFAULT_SETTINGS } from "@/lib/settings/model";
 import { settingsStore } from "@/lib/settings/store";
+import { applySettings } from "@/lib/settings/theme";
 import { speak } from "@/lib/speech";
 
 import { FlashcardExercise } from "./Cards";
@@ -42,7 +45,10 @@ function show(card: Exercise) {
 }
 
 beforeEach(() => vi.mocked(speak).mockClear());
-afterEach(() => settingsStore.set(DEFAULT_SETTINGS));
+afterEach(() => {
+  settingsStore.set(DEFAULT_SETTINGS);
+  applySettings(DEFAULT_SETTINGS);
+});
 
 describe("FlashcardExercise", () => {
   it("shows the Spanish alone and turns to the hanzi and the pinyin", async () => {
@@ -95,11 +101,20 @@ describe("FlashcardExercise", () => {
   });
 
   it("is quiet without automatic audio, and has no sound at all in silent mode", async () => {
-    settingsStore.set({ ...DEFAULT_SETTINGS, autoplayAudio: false, silentMode: true });
+    const settings = { ...DEFAULT_SETTINGS, autoplayAudio: false, silentMode: true };
+    settingsStore.set(settings);
+    applySettings(settings);
+    // The buttons are hidden by the styles.
+    const styles = await readFile("src/styles.css", "utf8");
+    const rule = document.createElement("style");
+    rule.textContent = /\[data-silent\] \[data-speaker\] \{[^}]*\}/.exec(styles)![0];
+    document.head.append(rule);
     show(wordCard("card", word));
     await userEvent.click(screen.getByRole("button", { name: "Girar" }));
     await new Promise((resolve) => setTimeout(resolve, 300));
     expect(speak).not.toHaveBeenCalled();
     expect(screen.queryByRole("button", { name: /Escuchar/ })).toBeNull();
+    rule.remove();
+    expect(screen.getAllByRole("button", { name: /Escuchar/ })).toHaveLength(2);
   });
 });

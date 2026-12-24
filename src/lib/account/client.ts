@@ -1,4 +1,3 @@
-"use client";
 /**
  * Account state in the browser: guest mode vs. signed-in user.
  *
@@ -10,7 +9,11 @@
  * - Guest: everything stays in memory and is lost when the page is closed.
  *   When a guest signs in or signs up, what they practised can be added to the
  *   account.
- * Nothing is written to browser storage. The stores are zustand stores (lib/store.ts).
+ * Nothing is written to browser storage.
+ *
+ * The pages don't wait for the account: they're drawn at once and what depends on it appears when
+ * it comes. That's as soon as possible, because the HTML asks for it before anything else
+ * (scripts/html.ts).
  */
 import {
   diffProgress,
@@ -18,15 +21,15 @@ import {
   isEmptyProgress,
   mergeProgress,
   type Progress,
-} from "../progress/model";
-import { progressStore } from "../progress/store";
-import { DEFAULT_SETTINGS, type Settings } from "../settings/model";
-import { settingsStore } from "../settings/store";
-import { createStore, useStore } from "../store";
-import { api, ApiError } from "./api";
-import { auth } from "./auth-client";
-import { Saver, type SaveStatus } from "./saver";
-import type { AccountPayload, Credentials } from "./types";
+} from "../progress/model.ts";
+import { progressStore } from "../progress/store.ts";
+import { DEFAULT_SETTINGS, type Settings } from "../settings/model.ts";
+import { settingsStore } from "../settings/store.ts";
+import { createStore, useStore } from "../store.ts";
+import { api, ApiError } from "./api.ts";
+import { auth } from "./auth-client.ts";
+import { Saver, type SaveStatus } from "./saver.ts";
+import type { AccountPayload, Credentials } from "./types.ts";
 
 export interface AccountState {
   /**
@@ -48,7 +51,7 @@ export const accountStore = createStore<AccountState>({
   expired: false,
 });
 export const useAccount = () => useStore(accountStore);
-/** False during prerender and until the account (or guest mode) is loaded: pages show skeletons meanwhile. */
+/** False until the account (or guest mode) is loaded: pages leave its numbers out meanwhile. */
 export const useReady = () => useStore(accountStore, (account) => account.status !== "loading");
 
 const update = (patch: Partial<AccountState>) => accountStore.set((s) => ({ ...s, ...patch }));
@@ -136,11 +139,26 @@ function resetToGuest() {
 
 /* ───────────── start-up ───────────── */
 
+declare global {
+  interface Window {
+    /** The answer of /api/account, asked for by the page's HTML. */
+    __account?: Promise<Response>;
+  }
+}
+
+/** What was changed since the defaults, before the account came. */
+function changedSettings(): Partial<Settings> {
+  const now = settingsStore.get();
+  return Object.fromEntries(
+    Object.entries(now).filter(([key, value]) => value !== DEFAULT_SETTINGS[key as keyof Settings]),
+  );
+}
+
 let booted = false;
 
-/** Called once by the app shell. */
+/** Called once when the app starts. */
 export async function bootAccount(): Promise<void> {
-  if (booted || typeof window === "undefined") return;
+  if (booted) return;
   booted = true;
   window.addEventListener("pagehide", flushOnExit);
   document.addEventListener("visibilitychange", () =>
@@ -148,9 +166,14 @@ export async function bootAccount(): Promise<void> {
   );
 
   try {
-    const payload = await api.account();
-    if (payload.user) enterAccount(payload);
-    else update({ status: "guest" });
+    const payload = await api.account(window.__account);
+    if (!payload.user) return update({ status: "guest" });
+    // What was done meanwhile is a change to the account like any other.
+    const settings = changedSettings();
+    const progress = progressStore.get();
+    enterAccount(payload);
+    if (Object.keys(settings).length) settingsStore.set((s) => ({ ...s, ...settings }));
+    if (!isEmptyProgress(progress)) progressStore.set((p) => mergeProgress(p, progress));
   } catch {
     update({ status: "offline" });
   }

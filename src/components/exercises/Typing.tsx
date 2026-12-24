@@ -1,6 +1,5 @@
-"use client";
 /** Free typing: pinyin with tones (marks or numbers) or the Spanish meaning. */
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "preact/hooks";
 import { checkTyping } from "@/lib/exercises/check";
 import type { Exercise } from "@/lib/exercises/types";
 import { prettifyTyped } from "@/lib/pinyin";
@@ -28,13 +27,13 @@ export function TypingExercise({ exercise: ex, answered, onAnswer }: ExercisePro
       <input
         ref={input}
         value={value}
-        onChange={(e) => setValue(e.target.value)}
+        onInput={(e) => setValue(e.currentTarget.value)}
         disabled={answered}
         placeholder={pinyin ? "p. ej. ni3 hao3" : "Escribe en español…"}
         autoCapitalize="off"
         autoCorrect="off"
         autoComplete="off"
-        spellCheck={false}
+        spellcheck={false}
         lang={pinyin ? "zh-Latn" : "es"}
         className="mt-6 w-full rounded-2xl border-2 border-line bg-surface px-4 py-4 text-xl outline-none focus:border-sky"
       />

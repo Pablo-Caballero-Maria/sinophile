@@ -1,5 +1,5 @@
 /**
- * Typed calls to the app's own API (src/app/api/**: the account's data). Every request is JSON
+ * Typed calls to the app's own API (src/server/api.ts: the account's data). Every request is JSON
  * (the server requires it: CSRF defence) and errors carry the server's Spanish message. Signing
  * up, in and out goes through Better Auth instead (auth-client.ts).
  */
@@ -15,17 +15,20 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(method: string, path: string, body: unknown = {}, keepalive = false): Promise<T> {
+const send = (method: string, path: string, body: unknown = {}, keepalive = false): Promise<Response> =>
+  fetch(path, {
+    method,
+    headers: method === "GET" ? undefined : { "Content-Type": "application/json" },
+    body: method === "GET" ? undefined : JSON.stringify(body),
+    credentials: "same-origin",
+    cache: "no-store",
+    keepalive,
+  });
+
+async function answer<T>(sent: Promise<Response>): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(path, {
-      method,
-      headers: method === "GET" ? undefined : { "Content-Type": "application/json" },
-      body: method === "GET" ? undefined : JSON.stringify(body),
-      credentials: "same-origin",
-      cache: "no-store",
-      keepalive,
-    });
+    response = await sent;
   } catch {
     throw new ApiError(0, "No hay conexión con el servidor.");
   }
@@ -36,10 +39,11 @@ async function request<T>(method: string, path: string, body: unknown = {}, keep
 }
 
 export const api = {
-  account: () => request<AccountPayload>("GET", "/api/account"),
+  /** The account; `asked`: its answer, when it was already asked for (by the page's HTML). */
+  account: (asked?: Promise<Response>) => answer<AccountPayload>(asked ?? send("GET", "/api/account")),
   saveProgress: (patch: Progress, keepalive = false) =>
-    request<{ ok: true }>("POST", "/api/progress", { patch }, keepalive),
-  resetProgress: () => request<{ ok: true }>("DELETE", "/api/progress"),
+    answer<{ ok: true }>(send("POST", "/api/progress", { patch }, keepalive)),
+  resetProgress: () => answer<{ ok: true }>(send("DELETE", "/api/progress")),
   saveSettings: (settings: Settings, keepalive = false) =>
-    request<{ settings: Settings }>("PUT", "/api/settings", { settings }, keepalive),
+    answer<{ settings: Settings }>(send("PUT", "/api/settings", { settings }, keepalive)),
 };

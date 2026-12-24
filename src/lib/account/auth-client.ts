@@ -1,14 +1,11 @@
 /**
- * Better Auth's client (src/server/auth.ts is the server): sign up, sign in by username, sign out
- * and delete the account, against /api/auth/* on this same origin. The session is Better Auth's
- * HttpOnly cookie. Failures become ApiErrors with a Spanish message, like the rest of the API.
+ * Better Auth from the browser (src/server/auth.ts is the server): sign up, sign in by username,
+ * sign out and delete the account, against /api/auth/* on this same origin. They're four plain
+ * requests, so its client library isn't needed. The session is Better Auth's HttpOnly cookie.
+ * Failures become ApiErrors with a Spanish message, like the rest of the API.
  */
-import { createAuthClient } from "better-auth/react";
-import { usernameClient } from "better-auth/client/plugins";
-import { ApiError } from "./api";
-import { accountEmail, normalizeUsername, type Credentials } from "./types";
-
-export const authClient = createAuthClient({ plugins: [usernameClient()] });
+import { ApiError } from "./api.ts";
+import { accountEmail, normalizeUsername, type Credentials } from "./types.ts";
 
 /** Spanish messages for Better Auth's error codes (the ones these calls can return). */
 const MESSAGES: Record<string, string> = {
@@ -38,15 +35,22 @@ export function authErrorMessage({ status, code }: AuthFailure): string {
   return `El servidor respondió ${status}.`;
 }
 
-/** Runs a Better Auth call; its `{ error }` (or a network failure) becomes an ApiError. */
-async function run(call: () => Promise<{ error: AuthFailure | null }>): Promise<void> {
-  let result: { error: AuthFailure | null };
+/** Calls one of Better Auth's endpoints; an error answer (or a network failure) becomes an ApiError. */
+async function post(endpoint: string, body: Record<string, string> = {}): Promise<void> {
+  let response: Response;
   try {
-    result = await call();
+    response = await fetch(`/api/auth/${endpoint}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      credentials: "same-origin",
+    });
   } catch {
     throw new ApiError(0, authErrorMessage({ status: 0 }));
   }
-  if (result.error) throw new ApiError(result.error.status, authErrorMessage(result.error));
+  if (response.ok) return;
+  const failure = (await response.json().catch(() => null)) as { code?: string } | null;
+  throw new ApiError(response.status, authErrorMessage({ status: response.status, code: failure?.code }));
 }
 
 export const auth = {
@@ -54,10 +58,10 @@ export const auth = {
     const name = normalizeUsername(username);
     // The server derives name and e-mail from the username too (accountEmail); they're sent
     // because Better Auth's sign-up requires them.
-    return run(() => authClient.signUp.email({ username: name, name, email: accountEmail(name), password }));
+    return post("sign-up/email", { username: name, name, email: accountEmail(name), password });
   },
   signIn: ({ username, password }: Credentials) =>
-    run(() => authClient.signIn.username({ username: normalizeUsername(username), password })),
-  signOut: () => run(() => authClient.signOut()),
-  deleteAccount: (password: string) => run(() => authClient.deleteUser({ password })),
+    post("sign-in/username", { username: normalizeUsername(username), password }),
+  signOut: () => post("sign-out"),
+  deleteAccount: (password: string) => post("delete-user", { password }),
 };

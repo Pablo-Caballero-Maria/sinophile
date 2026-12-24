@@ -14,23 +14,16 @@ y Trainchinese.
 [![Licencia: MIT](https://img.shields.io/github/license/Pablo-Caballero-Maria/sinophile?label=licencia)](LICENSE)
 [![Web](https://img.shields.io/website?url=https%3A%2F%2Fsinophile.vercel.app&label=sinophile.vercel.app&up_message=en%20l%C3%ADnea)](https://sinophile.vercel.app)
 
-![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs)
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![Preact](https://img.shields.io/badge/Preact-11-673AB8?logo=preact&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+![esbuild](https://img.shields.io/badge/esbuild-build_en_0,2_s-FFCF00?logo=esbuild&logoColor=black)
 ![MongoDB Atlas](https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-desplegada-000000?logo=vercel)
-![Vitest](https://img.shields.io/badge/Vitest-265_tests-6E9F18?logo=vitest&logoColor=white)
-![Playwright](https://img.shields.io/badge/Playwright-25_tests_e2e-2EAD33?logo=playwright&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-280_tests-6E9F18?logo=vitest&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-28_tests_e2e-2EAD33?logo=playwright&logoColor=white)
 ![Better Auth](https://img.shields.io/badge/Better_Auth-cuentas-000000)
-![Comlink](https://img.shields.io/badge/Comlink-Web_Worker-4285F4)
 ![PWA](https://img.shields.io/badge/PWA-funciona_sin_conexi%C3%B3n-5A0FC8?logo=pwa&logoColor=white)
-![Zod](https://img.shields.io/badge/Zod-4-3E67B1?logo=zod&logoColor=white)
-![TanStack Query](https://img.shields.io/badge/TanStack_Query-5-FF4154?logo=reactquery&logoColor=white)
-![Zustand](https://img.shields.io/badge/Zustand-5-443E38)
-![React Hook Form](https://img.shields.io/badge/React_Hook_Form-7-EC5990?logo=reacthookform&logoColor=white)
-![Motion](https://img.shields.io/badge/Motion-14-FFF312?logo=framer&logoColor=black)
-![Vercel Analytics](https://img.shields.io/badge/Vercel-Analytics_·_Speed_Insights-000000?logo=vercel)
 
 [**Abrir la app**](https://sinophile.vercel.app) ·
 [Wiki](https://github.com/Pablo-Caballero-Maria/sinophile/wiki) ·
@@ -41,18 +34,12 @@ y Trainchinese.
 
 </div>
 
-Next.js desplegada en Vercel en cada _push_ a `main`: las páginas son estáticas, funcionan sin conexión
-(_service worker_) y una pequeña API con [Better Auth](https://www.better-auth.com) guarda las cuentas y
-el progreso en MongoDB Atlas. Cada respuesta lleva una política de seguridad de contenidos (CSP) y las
-demás cabeceras de seguridad, y el Firewall de Vercel vigila el tráfico.
-
-> [!TIP]
-> No hace falta cuenta para probarla: el **modo invitado** permite usarlo todo, aunque al cerrar la app
-> no se guarda nada.
-
-| 📚 Lecciones | 🈶 Palabras | ✍️ Tipos de ejercicio |        📖 Diccionario        | ⏱️ De la clase a la web |
-| :----------: | :---------: | :-------------------: | :--------------------------: | :---------------------: |
-|      13      |     463     |          44           | CC-CEDICT (108 563 entradas) |         1-2 min         |
+Una app de una sola página, hecha con [Preact](https://preactjs.com) y desplegada en Vercel en cada _push_ a
+`main`. Al abrirla se descarga y se prepara todo; a partir de ahí **cada toque se responde desde la memoria,
+en uno o dos fotogramas**, también sin conexión (_service worker_). Una pequeña API con
+[Better Auth](https://www.better-auth.com) guarda las cuentas y el progreso en MongoDB Atlas. Cada respuesta
+lleva una política de seguridad de contenidos (CSP) y las demás cabeceras de seguridad, y el Firewall de
+Vercel vigila el tráfico.
 
 ## Índice
 
@@ -166,17 +153,17 @@ flowchart LR
 ```mermaid
 flowchart LR
     subgraph Navegador
-        UI["Páginas estáticas<br/>React 19"]
-        W["Web Worker (Comlink)<br/>CC-CEDICT, ejercicios y frases"]
+        UI["La app (Preact)<br/>todo en memoria"]
+        W["Web Worker<br/>CC-CEDICT"]
         S["Sesión: invitado o cuenta<br/>(cookie HttpOnly de Better Auth)"]
-        SW["Service worker<br/>(la app sin conexión)"]
+        SW["Service worker<br/>(la app entera, en el dispositivo)"]
     end
     subgraph Vercel
-        CDN["CDN<br/>HTML, JS, ejercicios y trazos"]
-        API["API · src/app/api<br/>Better Auth + progreso<br/>(funciones en París, cdg1)"]
+        CDN["CDN<br/>un HTML, JS y datos"]
+        API["API · src/server<br/>Better Auth + progreso<br/>(función en París, cdg1)"]
     end
     DB[("MongoDB Atlas<br/>user · account · session · progress<br/>GCP europe-west1")]
-    UI <-- "Comlink" --> W
+    UI <--> W
     UI --> SW --> CDN
     W --> SW
     UI -- "JSON (solo cambios)" --> API
@@ -184,38 +171,42 @@ flowchart LR
     S -.-> API
 ```
 
-La lógica vive en módulos de TypeScript sin React (el catálogo de ejercicios y su generación al azar,
+La lógica vive en módulos de TypeScript sin componentes (el catálogo de ejercicios y su generación al azar,
 pinyin con _erhua_, corrección tolerante, corrección de la escritura, voz, búsqueda en el diccionario,
-comparación con el HSK 2) y los componentes solo la presentan. Lo pesado va en segundo plano: un **Web
-Worker** ([`src/worker/`](src/worker)) descarga, valida e indexa CC-CEDICT (7 MB, 108 563 entradas) y busca
-en él a cada tecla, y descarga y valida los ejercicios y las frases de
-todas las lecciones; [Comlink](https://github.com/GoogleChromeLabs/comlink) convierte sus funciones en
-promesas para la página, y TanStack Query guarda cada respuesta. En producción, **Vercel Web Analytics** (visitas, sin cookies) y **Speed
-Insights** (Core Web Vitals de visitas reales) miden el uso y el rendimiento; solo se incluyen en el build que
-hace Vercel. Más detalle en la wiki:
+comparación con el HSK 2) y los componentes solo la presentan. Más detalle en la wiki:
 [Arquitectura](https://github.com/Pablo-Caballero-Maria/sinophile/wiki/Arquitectura).
 
-| Pieza                                                                   | Para qué                                                                                                                                                  |
-| ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Comlink](https://github.com/GoogleChromeLabs/comlink)                  | el Web Worker de los datos (`src/worker/`): la página llama a sus funciones como si fueran suyas y recibe promesas                                        |
-| [Zustand](https://zustand.docs.pmnd.rs)                                 | los ajustes, el progreso y el estado de la cuenta; los cambios del alumno se suben solos a su cuenta                                                      |
-| [TanStack Query](https://tanstack.com/query)                            | lo que se descarga (ejercicios, CC-CEDICT, trazos, traducciones) y las acciones de la cuenta                                                              |
-| [React Hook Form](https://react-hook-form.com) + [Zod](https://zod.dev) | los formularios (entrar, crear o borrar la cuenta), validados con los mismos esquemas que usa el servidor                                                 |
-| Zod                                                                     | también la API (cuerpos de las peticiones), las variables de entorno del servidor y todo lo descargado de fuera                                           |
-| [Motion](https://motion.dev)                                            | pocas animaciones y suaves: la hoja de corrección tras cada respuesta y los errores de los formularios (ninguna si el sistema pide reducir el movimiento) |
+### Por qué es rápida
+
+La única espera es la primera carga. Después no se pide nada a la red y cada toque se resuelve en el mismo
+turno del evento:
+
+- **Un solo HTML** para todas las direcciones, con los estilos dentro, y un solo JavaScript
+  ([`scripts/build.ts`](scripts/build.ts)). El _service worker_ ([`src/sw.ts`](src/sw.ts)) lo sirve todo desde
+  el dispositivo; una versión nueva se instala por detrás y entra cuando no interrumpe nada
+  ([`src/lib/updates.ts`](src/lib/updates.ts)).
+- **Todo preparado de antemano** ([`src/lib/prepare.tsx`](src/lib/prepare.tsx)): los ejercicios, las frases, los
+  trazos y CC-CEDICT (108 563 entradas, en un Web Worker) se cargan al abrir. En los ratos libres se dibuja
+  una vez cada pantalla y cada tipo de ejercicio a escondidas, para que el navegador ya tenga compilado su
+  código y medidos sus caracteres.
+- **Páginas listas antes de pedirlas** ([`src/lib/ahead.ts`](src/lib/ahead.ts)): las secciones de la barra están
+  siempre montadas, invisibles, y la página de un enlace se monta en cuanto el dedo lo toca o el ratón se
+  para en él. Al pulsar solo hay que enseñarla.
+- **Sin esperar a soltar** ([`src/router.ts`](src/router.ts)): la barra y los botones de la sesión responden al
+  tocar, no al levantar el dedo.
+- **Poco que dibujar**: las listas son texto HTML hecho de una vez, lo que no se ve no se calcula
+  (`content-visibility`) y los ajustes que cambian el aspecto (tema, colores por tono, silencio) los aplica
+  el CSS sin volver a dibujar nada.
 
 ### Seguridad
 
 - **Cabeceras** en todas las respuestas (`src/lib/security-headers.ts`): una **Content Security Policy**
   que solo deja cargar código, estilos y fuentes de la propia web y conectarse con ella y con los tres
-  servicios que usa (el traductor de Google, MyMemory y jsDelivr para los trazos que no están en
-  `public/strokes/`), **HSTS**, `nosniff`, sin incrustar en otras webs (`frame-ancestors 'none'`,
+  servicios que usa (el traductor de Google, MyMemory y jsDelivr para los trazos de los caracteres que no
+  salen en las lecciones), **HSTS**, `nosniff`, sin incrustar en otras webs (`frame-ancestors 'none'`,
   `X-Frame-Options`), `Referrer-Policy` estricta, `Cross-Origin-Opener-Policy` y una
-  `Permissions-Policy` que solo concede el micrófono, y solo a la propia web. Los scripts admiten
-  `'unsafe-inline'` porque las páginas son estáticas: los datos que Next.js mete en `<script>` en línea
-  solo se podrían autorizar con un _nonce_ por petición, lo que obligaría a renderizar cada visita.
-- **Zod sin eval**: zod 4 prueba si puede compilar sus validadores con `new Function`; aquí no lo
-  intenta (`src/lib/zod.ts`, impuesto por ESLint), porque el CSP lo prohíbe.
+  `Permissions-Policy` que solo concede el micrófono, y solo a la propia web. El único script en línea
+  está autorizado por su _hash_. Nada de esto cuesta tiempo al navegar (está medido).
 - **Firewall de Vercel**: protección DDoS de la plataforma, una regla que registra a los escáneres que
   buscan WordPress, `.env`, `.git` y similares, y _Bot Protection_ y _AI Bots_, de momento en modo
   registro. El límite de peticiones por IP lo pone Better Auth (más el bloqueo de la cuenta tras 10
@@ -300,7 +291,7 @@ id, contraseña y progreso (o todas a la vez con `npm run migrate:auth`). Las fu
 `0.0.0.0/0`).
 
 <details>
-<summary><b>API</b> (<code>src/app/api/</code>)</summary>
+<summary><b>API</b> (<code>src/server/api.ts</code>)</summary>
 
 | Método            | Ruta                         | Para qué                                                        |
 | ----------------- | ---------------------------- | --------------------------------------------------------------- |
@@ -332,7 +323,7 @@ npm run build && npm start
 
 | Orden                                | Qué hace                                                                                                             |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
-| `npm run dev`                        | servidor de desarrollo                                                                                               |
+| `npm run dev`                        | servidor de desarrollo: recompila y recarga con cada cambio                                                          |
 | `npm run check`                      | lo que comprueba la CI salvo el build: tipos, lint, formato y tests                                                  |
 | `npm test`                           | tests (Vitest): datos, lógica, la API contra un MongoDB en memoria y componentes (Testing Library)                   |
 | `npm run test:coverage`              | los mismos tests, con cobertura (`coverage/`)                                                                        |
@@ -345,11 +336,11 @@ npm run build && npm start
 | `npm run migrate:auth`               | pasa a Better Auth las cuentas de antes que queden (opcional: cada una se pasa sola al entrar)                       |
 
 `scripts/prepare-data.ts` se ejecuta antes de `dev`, `build`, `test` y `typecheck`: valida los datos y
-genera `src/generated/lessons.json` (todo el vocabulario, que va dentro del JavaScript),
-`public/data/exercises.json` y `public/data/phrases.json` (los ejercicios y las frases de todas las
-clases, que se descargan al usarlos) y los
-trazos de cada carácter usado (paquete `hanzi-writer-data`) en `public/strokes/`. Los tests de la API
-descargan un `mongod` la primera vez.
+genera en `src/generated/` el vocabulario (que va dentro del JavaScript) y los ficheros que la app descarga
+al abrirse (`packs/`): las palabras con sus ejemplos, los ejercicios, las frases, el diccionario y los trazos
+de cada carácter usado (paquete `hanzi-writer-data`). `scripts/build.ts` deja el sitio en `.vercel/output`
+([Build Output API](https://vercel.com/docs/build-output-api)), que es lo que publica Vercel y lo que sirve
+`npm start` (`scripts/serve.ts`). Los tests de la API descargan un `mongod` la primera vez.
 
 ## Calidad e integración continua
 
@@ -359,7 +350,7 @@ Cada _push_ y _pull request_ pasa por [GitHub Actions](https://github.com/Pablo-
 flowchart LR
     P(["push / PR"]) --> Q["Datos, lint, formato y tipos<br/>validate · ESLint · Prettier · tsc"]
     P --> T["Tests y cobertura<br/>Vitest + v8"]
-    P --> B["Build y extremo a extremo<br/>next build · Playwright<br/>(MongoDB 8)"]
+    P --> B["Build y extremo a extremo<br/>build · Playwright<br/>(MongoDB 8)"]
     P --> C["CodeQL<br/>JS/TS y workflows"]
     Q & T & B --> I["Insignia de cobertura<br/>(solo en main)"]
     P --> F["Frases reales<br/>npm run phrases → commit<br/>(solo en main)"]
@@ -368,9 +359,9 @@ flowchart LR
 | Comprobación                                                                                                                                                                                                    | Herramienta                                         | Dónde                                      |
 | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------------ |
 | Datos de las lecciones                                                                                                                                                                                          | `scripts/prepare-data.ts --check`                   | [ci.yml](.github/workflows/ci.yml)         |
-| Lint, formato y tipos                                                                                                                                                                                           | ESLint (Next.js), Prettier y TypeScript estricto    | [ci.yml](.github/workflows/ci.yml)         |
+| Lint, formato y tipos                                                                                                                                                                                           | ESLint, Prettier y TypeScript estricto              | [ci.yml](.github/workflows/ci.yml)         |
 | Tests unitarios, de integración (API + MongoDB en memoria) y de componentes                                                                                                                                     | Vitest, Testing Library, cobertura v8               | [ci.yml](.github/workflows/ci.yml)         |
-| Build de producción                                                                                                                                                                                             | Next.js                                             | [ci.yml](.github/workflows/ci.yml)         |
+| Build de producción                                                                                                                                                                                             | esbuild y Tailwind CSS (`scripts/build.ts`)         | [ci.yml](.github/workflows/ci.yml)         |
 | Tests de extremo a extremo (invitado, lecciones de `data/`, la pantalla de práctica y la sesión, diccionario, cuentas, ajustes, sin conexión y cabeceras de seguridad); fallan ante cualquier violación del CSP | Playwright en Chromium, con la API real y MongoDB 8 | [ci.yml](.github/workflows/ci.yml)         |
 | Análisis de seguridad                                                                                                                                                                                           | CodeQL                                              | [codeql.yml](.github/workflows/codeql.yml) |
 | Frases reales de cada lección (sube los `phrases.json` que cambian; en rojo si falla alguna fuente)                                                                                                             | `npm run phrases`                                   | [frases.yml](.github/workflows/frases.yml) |
@@ -380,41 +371,42 @@ flowchart LR
 ## Estructura
 
 ```
-scripts/          prepare-data (genera los datos), data-files (lee data/), diccionario, iconos,
-                  build-phrases + phrases/ (las frases reales: fuentes, descargas, segmentación, pinyin)
+scripts/          prepare-data y packs (validan y generan los datos), data-files (lee data/), build y html (el
+                  sitio), serve (el servidor local), diccionario, HSK, build-phrases + phrases/ (las frases
+                  reales: fuentes, descargas, segmentación, pinyin)
 src/
-  app/            páginas: inicio, practicar (la pantalla de práctica), sesion, leccion, diccionario, palabra,
+  client.tsx      donde empieza la app en el navegador
+  app.tsx         las páginas por su dirección, y las que se dejan listas
+  router.ts       la navegación
+  pages/          inicio, practicar (la pantalla de práctica), sesión, lección, diccionario, palabra,
                   progreso, ajustes, cuenta
-  app/api/        rutas de la API (cuentas, progreso, ajustes)
-  app/~offline/   lo que se ve sin conexión en una página aún no guardada
-  app/serwist/    el service worker (/serwist/sw.js), construido con Serwist
-  server/         solo servidor: MongoDB con colecciones tipadas, Better Auth (auth.ts), contraseñas,
-                  bloqueo por intentos, migración de las cuentas antiguas, progreso y ajustes
-  sw/             el service worker (worker.ts) y qué se cachea y cómo
-  worker/         el Web Worker de los datos (CC-CEDICT, ejercicios, frases) y su cliente con Comlink
-  components/     componentes de React, en PascalCase y por área: layout/ (barras, tema, proveedores),
-                  ui/ (UI.tsx), hanzi/ (caracteres y lienzo), home/, settings/, practice/ (la pantalla
-                  de práctica), exercises/, session/
-  hooks/          hooks de React: useDictionary.ts (CC-CEDICT a través del worker)
+  sw.ts           el service worker
+  worker/         el Web Worker que busca en CC-CEDICT
+  server/         solo servidor: la API (api.ts; function.ts es la función de Vercel), MongoDB con
+                  colecciones tipadas, Better Auth (auth.ts), contraseñas, bloqueo por intentos, migración de
+                  las cuentas antiguas, progreso y ajustes
+  components/     componentes de Preact, en PascalCase y por área: layout/ (barras, tema), ui/ (UI.tsx y los
+                  iconos), hanzi/ (caracteres, filas, trazos y lienzo), home/, practice/ (la pantalla de
+                  práctica), exercises/, session/
   lib/
     account/      sesión en el navegador (invitado / cuenta), cliente de Better Auth, guardado en segundo plano
-    data/         carga + validación de las lecciones
+    data/         el vocabulario, los ficheros que se descargan (packs.ts, content.ts) y el diccionario
     exercises/    el catálogo de tipos de ejercicio (kinds.ts), los modos de práctica (config.ts, generate.ts),
                   palabras, frases y ejercicios de clase, la generación al azar, corrección y la sesión
     phrases/      las fuentes de las frases reales y cómo se citan
     progress/     modelo de progreso (respuestas y aciertos por palabra, destreza y día; combinación),
                   estadísticas, store en memoria
     settings/     ajustes (modelo + store en memoria) y tema claro/oscuro
+    prepare.tsx   todo lo que se prepara al abrir; ahead.ts, las páginas listas; idle.ts, los ratos libres
+    updates.ts    las versiones nuevas
     pinyin.ts     tonos, comparación tolerante, división en sílabas (con erhua)
     random.ts     el azar (crypto.getRandomValues) y un generador con semilla para los tests
     drawing.ts    la corrección de los hanzi escritos a mano, solo por su forma
     speech.ts     voz (TTS) y reconocimiento
     dictionary.ts búsqueda
     hsk.ts        comparación del vocabulario con la lista del HSK 2 (HSK 3.0)
-    zod.ts        zod sin eval (por el CSP): de aquí lo importa todo el código
-    query.ts      el cliente de TanStack Query
-    store.ts      los stores (zustand) de ajustes, progreso y cuenta
-    security-headers.ts  las cabeceras de seguridad y el CSP de next.config.ts
+    store.ts      los stores de ajustes, progreso y cuenta; resource.ts, lo que se descarga una vez
+    security-headers.ts  las cabeceras de seguridad y el CSP
 docs/img/         capturas del README
 ```
 
@@ -466,8 +458,8 @@ _Cite this repository_ en la barra lateral).
 ## Licencia y créditos
 
 El código está bajo la [licencia MIT](LICENSE). Los datos de terceros conservan sus licencias:
-CC-CEDICT (CC BY-SA 4.0), Make Me a Hanzi / hanzi-writer-data (Arphic Public License), Hanzi Writer
-(MIT), pinyin-pro (MIT) y la lista del HSK 3.0 de [ofou/hsk](https://github.com/ofou/hsk) (MIT), copia
+CC-CEDICT (CC BY-SA 4.0), Make Me a Hanzi / hanzi-writer-data (Arphic Public License), los iconos
+de [Lucide](https://lucide.dev) (ISC), pinyin-pro (MIT) y la lista del HSK 3.0 de [ofou/hsk](https://github.com/ofou/hsk) (MIT), copia
 del sistema oficial de consulta del《HSK 考试大纲》de 2025. Las frases reales vienen de
 [Tatoeba](https://tatoeba.org) (CC BY 2.0 FR), [Wiktionary](https://en.wiktionary.org) (CC BY-SA 4.0, vía
 [kaikki.org](https://kaikki.org)), las «20,000 Chinese sentences» de Mnemosyne (Brian Vaughan, ejemplos

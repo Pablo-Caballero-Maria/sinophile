@@ -1,6 +1,5 @@
-"use client";
 /** Build a sentence from word tiles (translations both ways and dictations). */
-import { useCallback, useState } from "react";
+import { useCallback, useState } from "preact/hooks";
 import { vocabByHanzi } from "@/lib/data/vocab";
 import { checkTiles } from "@/lib/exercises/check";
 import type { Exercise } from "@/lib/exercises/types";
@@ -14,7 +13,7 @@ type Tiles = Extract<Exercise, { type: "tiles" }>;
 
 function TileLabel({ text, zh, showPinyin }: { text: string; zh: boolean; showPinyin: boolean }) {
   if (!zh) return <span className="text-lg font-semibold">{text}</span>;
-  const pinyin = vocabByHanzi(text)[0]?.pinyin;
+  const pinyin = vocabByHanzi(text)?.pinyin;
   return (
     <span className="flex flex-col items-center leading-tight">
       <Hanzi text={text} className="text-2xl" />
@@ -58,7 +57,8 @@ export function TilesExercise({ exercise: ex, answered, onAnswer }: ExerciseProp
             type="button"
             disabled={answered}
             onClick={() => setChosen((c) => c.filter((x) => x !== i))}
-            className={cn(tileClass, "animate-pop")}
+            data-press
+            className={tileClass}
           >
             <TileLabel text={ex.tiles[i]} zh={zh} showPinyin={showPinyin} />
           </button>
@@ -71,12 +71,19 @@ export function TilesExercise({ exercise: ex, answered, onAnswer }: ExerciseProp
             <span
               key={i}
               className={cn(tileClass, "border-transparent bg-surface-2 text-transparent")}
-              aria-hidden
+              aria-hidden="true"
             >
               <TileLabel text={t} zh={zh} showPinyin={showPinyin} />
             </span>
           ) : (
-            <button key={i} type="button" disabled={answered} onClick={() => add(i)} className={tileClass}>
+            <button
+              key={i}
+              type="button"
+              disabled={answered}
+              data-press
+              onClick={() => add(i)}
+              className={tileClass}
+            >
               <TileLabel text={t} zh={zh} showPinyin={showPinyin} />
             </button>
           ),

@@ -9,6 +9,18 @@ repositorio.
 
 ### Cambiado
 
+- **La app responde al instante**: reescrita sin Next.js ni React para que, una vez abierta, cada toque se
+  pinte en uno o dos fotogramas. Al abrirse carga y prepara todo (ejercicios, frases, trazos y el diccionario
+  entero); después no pide nada a la red. Es una sola página con Preact, un enrutador propio y un _service
+  worker_ propio que la sirve desde el dispositivo; las secciones de la barra están siempre montadas y la
+  página de un enlace se monta al tocarlo, antes de levantar el dedo. El README explica cómo («Por qué es
+  rápida»).
+- La barra, los botones de la sesión y, con ratón, los enlaces responden al pulsar, no al soltar. Fuera las
+  animaciones que hacían esperar: la hoja de corrección y las pantallas aparecen sin deslizarse, las tarjetas
+  giran en 0,1 s y el audio automático suena sin pausa previa.
+- Las versiones nuevas se instalan por detrás y entran solas cuando no interrumpen una sesión ni pierden lo
+  practicado como invitado.
+- El CSP ya no necesita `'unsafe-inline'` en los scripts.
 - **Los hanzi escritos a mano se corrigen solo por su forma**, de memoria o sobre la plantilla: da igual el
   orden, el sentido y el número de los trazos.
 - **Frases reales más largas y variadas**: ya no se recogen respuestas como «是，我。» o «是的，行。»: una frase
@@ -136,6 +148,9 @@ repositorio.
 
 ### Eliminado
 
+- **Next.js, React y otras ocho librerías** (TanStack Query, Zustand, Zod, React Hook Form, Motion, Comlink,
+  Serwist y Hanzi Writer): lo que hacían aquí lo hacen ahora unas pocas líneas propias o el navegador.
+- **Vercel Web Analytics y Speed Insights**: trabajaban en cada cambio de página.
 - El dibujo de memoria sin corrección y las tarjetas con «Me la sabía / No me la sabía».
 - Los botones **Practicar esta palabra**, **Escribirla** y **Trazar** de la ficha de cada palabra.
 - El **traductor** del diccionario.

@@ -3,7 +3,7 @@ import { expect, test } from "./fixtures";
 // Los fixtures hacen fallar un test ante cualquier error de la consola: un script, estilo o
 // petición que el CSP bloquee en cualquier otro test lo hace fallar también.
 test.describe("cabeceras de seguridad", () => {
-  for (const ruta of ["/", "/cuenta", "/data/exercises.json", "/api/account"]) {
+  for (const ruta of ["/", "/cuenta", "/icon.svg", "/api/account"]) {
     test(`llegan con ${ruta}`, async ({ request }) => {
       const cabeceras = (await request.get(ruta)).headers();
       const csp = cabeceras["content-security-policy"];

@@ -1,21 +1,17 @@
 /**
- * El service worker (src/sw/worker.ts): tras la primera visita, la app abre y funciona sin conexión,
+ * El service worker (src/sw.ts): tras la primera visita, la app abre y funciona sin conexión,
  * también páginas que aún no se habían visitado; y el tema claro/oscuro.
  */
 import type { Page } from "@playwright/test";
 
 import { expect, test } from "./fixtures";
 
-/** Espera a que el service worker controle la página y haya guardado las páginas de la app. */
+/** Espera a que el service worker controle la página: para entonces ya lo ha guardado todo. */
 async function esperarServiceWorker(page: Page) {
   await page.evaluate(async () => {
-    await navigator.serviceWorker.ready;
     if (!navigator.serviceWorker.controller)
       await new Promise((resolve) => navigator.serviceWorker.addEventListener("controllerchange", resolve));
   });
-  await expect
-    .poll(() => page.evaluate(async () => (await (await caches.open("pages")).keys()).length))
-    .toBeGreaterThanOrEqual(9); // OFFLINE_PAGES (src/sw/pages.ts)
 }
 
 test.describe("sin conexión", () => {
@@ -34,11 +30,14 @@ test.describe("sin conexión", () => {
     await page.reload();
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Lección 2");
 
-    // The data worker downloads the lessons' exercises through the service worker too.
+    // También están los ejercicios y el diccionario general.
     await page.goto("/sesion?modo=clase&l=2");
     await expect(page.getByRole("main").getByRole("heading", { level: 2 })).toBeVisible();
     await page.goto("/sesion?modo=infinito&l=2&contenido=sentences");
     await expect(page.getByRole("button", { name: "Girar", exact: true })).toBeVisible();
+
+    await page.goto("/diccionario?q=电脑");
+    await expect(page.getByText(/computer/i).first()).toBeVisible();
 
     await context.setOffline(false);
   });

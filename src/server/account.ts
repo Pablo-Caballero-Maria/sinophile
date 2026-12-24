@@ -1,59 +1,45 @@
 /**
- * Account data used by the API route handlers (server only): who is signed in (Better Auth's
- * session) and the account's progress and settings. Each function takes the connected Database so
- * it can be tested against a throwaway MongoDB. Inputs are untrusted JSON; errors meant for the
- * user are HttpErrors.
+ * The account's progress and settings, for the API (server only). Each function takes the connected
+ * Database so it can be tested against a throwaway MongoDB. Inputs are untrusted JSON; errors meant
+ * for the user are HttpErrors.
  */
-import { MongoServerError, ObjectId } from "mongodb";
+import { MongoServerError, type ObjectId } from "mongodb";
 import type { AccountPayload } from "../lib/account/types.ts";
 import { emptyProgress, mergeProgress, reviveProgress, type Progress } from "../lib/progress/model.ts";
 import { sanitizeSettings, type Settings } from "../lib/settings/model.ts";
-import type { Auth } from "./auth.ts";
-import type { AuthUserDoc, Database } from "./db.ts";
+import type { Database, ProgressDoc } from "./db.ts";
 import { HttpError } from "./http.ts";
+import type { SignedIn } from "./session.ts";
 
 const isDuplicateKey = (error: unknown) => error instanceof MongoServerError && error.code === 11000;
 
-/* ───────────── who is signed in ───────────── */
-
-/** The signed-in user (from Better Auth's session cookie), or null for guests and ended sessions. */
-export async function currentUser(auth: Auth, db: Database, headers: Headers): Promise<AuthUserDoc | null> {
-  const session = await auth.api.getSession({ headers, query: { disableCookieCache: true } });
-  if (!session || !ObjectId.isValid(session.user.id)) return null;
-  return db.users.findOne({ _id: new ObjectId(session.user.id) });
-}
-
-export async function requireUser(auth: Auth, db: Database, headers: Headers): Promise<AuthUserDoc> {
-  const user = await currentUser(auth, db, headers);
-  if (!user) throw new HttpError(401, "Tu sesión ha caducado. Vuelve a iniciar sesión.");
-  return user;
-}
-
 /** Everything the app needs after loading: user, progress and settings. */
-export async function accountPayload(db: Database, user: AuthUserDoc): Promise<AccountPayload> {
-  return {
-    user: { username: user.username },
-    progress: await loadProgress(db, user._id),
-    settings: sanitizeSettings(user.settings),
-  };
-}
+export const accountPayload = ({ user, progress }: SignedIn): AccountPayload => ({
+  user: { username: user.username },
+  progress: progressOf(progress),
+  settings: sanitizeSettings(user.settings),
+});
 
 /* ───────────── progress & settings ───────────── */
 
-export async function loadProgress(db: Database, userId: ObjectId): Promise<Progress> {
-  const doc = await db.progress.findOne({ _id: userId });
-  return doc ? reviveProgress(doc.progress) : emptyProgress();
-}
+const progressOf = (doc: ProgressDoc | null): Progress =>
+  doc ? reviveProgress(doc.progress) : emptyProgress();
 
 /**
  * Merges a (usually partial) progress into the stored one with mergeProgress,
  * so concurrent saves from several devices never lose work. Uses the `rev`
- * field for optimistic concurrency and retries if another write got in between.
+ * field for optimistic concurrency and retries if another write got in between. `doc`: the stored
+ * one as it was read a moment ago.
  */
-export async function mergeIntoProgress(db: Database, userId: ObjectId, patch: Progress): Promise<Progress> {
+export async function mergeIntoProgress(
+  db: Database,
+  userId: ObjectId,
+  doc: ProgressDoc | null,
+  patch: Progress,
+): Promise<Progress> {
   for (let attempt = 0; attempt < 5; attempt++) {
-    const doc = await db.progress.findOne({ _id: userId });
-    const merged = mergeProgress(doc ? reviveProgress(doc.progress) : emptyProgress(), patch);
+    if (attempt) doc = await db.progress.findOne({ _id: userId });
+    const merged = mergeProgress(progressOf(doc), patch);
     const updatedAt = new Date();
     if (!doc) {
       try {

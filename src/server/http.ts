@@ -1,8 +1,6 @@
 /**
- * Small helpers shared by the API route handlers (server only).
+ * Small helpers shared by the API's handlers (server only): plain web Requests and Responses.
  */
-import { NextResponse, type NextRequest } from "next/server";
-import type { z } from "../lib/zod.ts";
 
 /** An error whose message can be shown to the user (in Spanish). */
 export class HttpError extends Error {
@@ -14,23 +12,26 @@ export class HttpError extends Error {
 }
 
 /** JSON response that is never cached. */
-export const json = (body: unknown, init?: ResponseInit): NextResponse => {
-  const response = NextResponse.json(body, init);
-  response.headers.set("Cache-Control", "no-store");
-  return response;
-};
+export const json = (body: unknown, status = 200, headers: Record<string, string> = {}): Response =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...headers },
+  });
+
+const isObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
 
 /**
  * Reads a JSON object body.
  * Requiring `Content-Type: application/json` is also the CSRF defence: a page
  * on another site cannot send it without a CORS preflight, which is not allowed.
  */
-export async function readJson(request: NextRequest, maxBytes = 100_000): Promise<Record<string, unknown>> {
+export async function readJson(request: Request, maxBytes = 100_000): Promise<Record<string, unknown>> {
   if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
     throw new HttpError(415, "La petición debe ser JSON.");
   }
   const text = await request.text();
-  if (new TextEncoder().encode(text).length > maxBytes)
+  if (Buffer.byteLength(text) > maxBytes)
     throw new HttpError(413, "Los datos enviados son demasiado grandes.");
   let body: unknown;
   try {
@@ -38,27 +39,18 @@ export async function readJson(request: NextRequest, maxBytes = 100_000): Promis
   } catch {
     throw new HttpError(400, "JSON no válido.");
   }
-  if (typeof body !== "object" || body === null || Array.isArray(body))
-    throw new HttpError(400, "Se esperaba un objeto JSON.");
-  return body as Record<string, unknown>;
+  if (!isObject(body)) throw new HttpError(400, "Se esperaba un objeto JSON.");
+  return body;
 }
 
-/** Reads a JSON body and checks it with a zod schema; the first problem is the 400's message. */
-export async function readBody<T>(request: NextRequest, schema: z.ZodType<T>, maxBytes?: number): Promise<T> {
-  const result = schema.safeParse(await readJson(request, maxBytes));
-  if (!result.success) throw new HttpError(400, result.error.issues[0]?.message ?? "Datos no válidos.");
-  return result.data;
-}
-
-/** Wraps a route handler: HttpErrors become `{ error }` responses, anything else a generic 500. */
-export function route(handler: (request: NextRequest) => Promise<NextResponse>) {
-  return async (request: NextRequest): Promise<NextResponse> => {
-    try {
-      return await handler(request);
-    } catch (error) {
-      if (error instanceof HttpError) return json({ error: error.message }, { status: error.status });
-      console.error("[api]", request.method, request.nextUrl.pathname, error);
-      return json({ error: "Error del servidor. Inténtalo de nuevo en un momento." }, { status: 500 });
-    }
-  };
+/** The object in `field` of a JSON body; without it, a 400 with the message `missing`. */
+export async function readField(
+  request: Request,
+  field: string,
+  missing: string,
+  maxBytes?: number,
+): Promise<Record<string, unknown>> {
+  const value = (await readJson(request, maxBytes))[field];
+  if (!isObject(value)) throw new HttpError(400, missing);
+  return value;
 }

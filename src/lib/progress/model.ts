@@ -9,7 +9,7 @@
  * devices (or a partial update, see diffProgress) never lose work.
  */
 import { dayKey } from "../text.ts";
-import { SKILLS, type Lesson, type Skill, type VocabEntry } from "../types.ts";
+import type { Lesson, Skill, VocabEntry } from "../types.ts";
 
 export interface DayStats {
   /** Graded answers, and how many were right. */
@@ -136,28 +136,39 @@ const itemKey = (wordId: string, skill: Skill) => `${wordId}:${skill}`;
 const emptyDay = (): DayStats => ({ answered: 0, correct: 0, ms: 0 });
 const touch = (p: Progress): Progress => ({ ...p, updatedAt: new Date().toISOString() });
 
-/** One graded answer about a word in a skill, which took `ms` (counted once per exercise). */
-export function recordAnswer(
+/** The graded answers of an exercise, about one word or several, in a skill; it took `ms`. */
+export function recordAnswers(
+  p: Progress,
+  answers: readonly { wordId: string; correct: boolean }[],
+  skill: Skill,
+  ms: number,
+  today = dayKey(),
+  now = Date.now(),
+): Progress {
+  const items = { ...p.items };
+  const day = { ...(p.days[today] ?? emptyDay()) };
+  day.ms += ms;
+  for (const { wordId, correct } of answers) {
+    const key = itemKey(wordId, skill);
+    const item = items[key];
+    const right = correct ? 1 : 0;
+    items[key] = { s: (item?.s ?? 0) + 1, c: (item?.c ?? 0) + right, t: now };
+    day.answered++;
+    day.correct += right;
+  }
+  return touch({ ...p, items, days: { ...p.days, [today]: day } });
+}
+
+/** One graded answer. */
+export const recordAnswer = (
   p: Progress,
   wordId: string,
   skill: Skill,
   correct: boolean,
   ms: number,
-  today = dayKey(),
-  now = Date.now(),
-): Progress {
-  const key = itemKey(wordId, skill);
-  const item = p.items[key];
-  const day = p.days[today] ?? emptyDay();
-  return touch({
-    ...p,
-    items: { ...p.items, [key]: { s: (item?.s ?? 0) + 1, c: (item?.c ?? 0) + (correct ? 1 : 0), t: now } },
-    days: {
-      ...p.days,
-      [today]: { answered: day.answered + 1, correct: day.correct + (correct ? 1 : 0), ms: day.ms + ms },
-    },
-  });
-}
+  today?: string,
+  now?: number,
+): Progress => recordAnswers(p, [{ wordId, correct }], skill, ms, today, now);
 
 /** Time spent on something ungraded (flashcards). */
 export function recordTime(p: Progress, ms: number, today = dayKey()): Progress {
@@ -184,14 +195,35 @@ export const ratio = (t: Tally): number | null => (t.answered ? t.correct / t.an
 export const itemOf = (p: Progress, wordId: string, skill: Skill): ItemStats | undefined =>
   p.items[itemKey(wordId, skill)];
 
-/** Every answer about a word, in any skill. */
-export const wordTally = (p: Progress, wordId: string): Tally =>
-  SKILLS.reduce((t, { id: skill }) => {
-    const item = itemOf(p, wordId, skill);
-    return item ? add(t, item) : t;
-  }, none());
+const NONE: Tally = none();
+/** The tallies of every word, by the items they come from: worked out once for each change. */
+const wordTallies = new WeakMap<Progress["items"], Map<string, Tally>>();
 
-export const isPractised = (p: Progress, wordId: string): boolean => wordTally(p, wordId).answered > 0;
+function talliesOf({ items }: Progress): Map<string, Tally> {
+  let tallies = wordTallies.get(items);
+  if (!tallies) {
+    wordTallies.set(items, (tallies = new Map()));
+    for (const key in items) {
+      const { s, c } = items[key]!;
+      if (!s) continue;
+      const wordId = key.slice(0, key.lastIndexOf(":"));
+      const tally = tallies.get(wordId);
+      if (tally) {
+        tally.answered += s;
+        tally.correct += c;
+      } else tallies.set(wordId, { answered: s, correct: c });
+    }
+  }
+  return tallies;
+}
+
+/** Every answer about a word, in any skill. */
+export const wordTally = (p: Progress, wordId: string): Readonly<Tally> => talliesOf(p).get(wordId) ?? NONE;
+
+export const isPractised = (p: Progress, wordId: string): boolean => talliesOf(p).has(wordId);
+
+/** The ids of the words that have been practised. */
+export const practisedWords = (p: Progress): Iterable<string> => talliesOf(p).keys();
 
 /** Every answer of a skill, over some words. */
 export const skillTally = (p: Progress, words: readonly VocabEntry[], skill: Skill): Tally =>

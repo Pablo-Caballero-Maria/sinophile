@@ -1,8 +1,7 @@
-"use client";
 /** End-of-session screen: answers, accuracy and time, and the mistakes to go over. */
-import { CircleCheck, Clock, Target, UserRound } from "lucide-react";
-import Link from "next/link";
-import { useState } from "react";
+import { Icon } from "@/components/ui/icons";
+import type { ComponentChildren } from "preact";
+import { useState } from "preact/hooks";
 import { useAccount } from "@/lib/account/client";
 import { accuracy, mistakes, type SessionState } from "@/lib/exercises/session";
 import type { Exercise } from "@/lib/exercises/types";
@@ -38,7 +37,7 @@ function Tile({
   value,
   color,
 }: {
-  icon: React.ReactNode;
+  icon: ComponentChildren;
   label: string;
   value: string;
   color: string;
@@ -72,24 +71,24 @@ export function SessionSummary({
   const wrong = mistakes(state);
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-2xl animate-fade-in flex-col px-4 pt-10 pb-32">
+    <div className="mx-auto flex min-h-dvh max-w-2xl flex-col px-4 pt-10 pb-32">
       <h1 className="text-center text-3xl font-black">Sesión terminada</h1>
 
       <div className="mt-8 grid grid-cols-3 gap-3">
         <Tile
-          icon={<CircleCheck size={20} />}
+          icon={<Icon name="circle-check" size={20} />}
           label="Respuestas"
           value={`${state.answered}`}
           color="border-sky text-sky"
         />
         <Tile
-          icon={<Target size={20} />}
+          icon={<Icon name="target" size={20} />}
           label="Aciertos"
           value={score === null ? "—" : `${score}%`}
           color="border-ok text-ok"
         />
         <Tile
-          icon={<Clock size={20} />}
+          icon={<Icon name="clock" size={20} />}
           label="Tiempo"
           value={`${minutes} min`}
           color="border-line text-fg"
@@ -97,16 +96,16 @@ export function SessionSummary({
       </div>
 
       {account.status !== "user" && (
-        <Link
+        <a
           href="/cuenta"
           className="mt-6 flex items-center gap-3 rounded-2xl border-2 border-sky/40 bg-sky-soft p-3 text-sm"
         >
-          <UserRound size={22} className="shrink-0 text-sky" />
+          <Icon name="user-round" size={22} className="shrink-0 text-sky" />
           <span>
             <b>Modo invitado:</b> lo practicado se perderá al cerrar la app. Entra o crea una cuenta para
             guardarlo.
           </span>
-        </Link>
+        </a>
       )}
 
       {wrong.length > 0 && (
@@ -131,9 +130,9 @@ export function SessionSummary({
         </div>
       )}
 
-      <div className="fixed inset-x-0 bottom-0 border-t border-line bg-bg/95 pb-safe">
+      <div data-bar className="fixed inset-x-0 bottom-0 border-t border-line bg-bg/95 pb-safe">
         <div className="mx-auto flex max-w-2xl flex-wrap gap-3 px-4 pt-3">
-          <Button size="lg" className="flex-1" onClick={onRestart}>
+          <Button size="lg" className="flex-1" data-press onClick={onRestart}>
             Seguir practicando
           </Button>
           <ButtonLink href={setupHref} variant="secondary" size="lg" className="flex-1">
