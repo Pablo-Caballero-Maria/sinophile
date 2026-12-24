@@ -30,10 +30,19 @@ export interface GenContext {
   recent: ReadonlySet<string>;
 }
 
+/** The sentences' keys, worked out once each: every draw goes through all of them. */
+const sentenceKeys = new WeakMap<readonly string[], string>();
+
 /** What a pool's items are told apart by: a word's id, a sentence's text. */
 export const wordKey = (word: Pick<VocabEntry, "id">): string => `w:${word.id}`;
-export const sentenceKey = (sentence: Pick<SentenceItem, "zh">): string =>
-  `s:${normalizeZh(sentence.zh.join(""))}`;
+export function sentenceKey({ zh }: Pick<SentenceItem, "zh">): string {
+  let key = sentenceKeys.get(zh);
+  if (key === undefined) {
+    key = `s:${normalizeZh(zh.join(""))}`;
+    sentenceKeys.set(zh, key);
+  }
+  return key;
+}
 
 /** One of `items` at random, every one equally likely, avoiding the previous exercise's when there are others. */
 export function drawItem<T>(items: readonly T[], key: (item: T) => string, ctx: GenContext): T | null {

@@ -49,27 +49,38 @@ export function sentencePrompt(s: SentenceItem, face: SentenceFace): Prompt {
 
 /* ───────────── wrong options ───────────── */
 
+/** What sentences are compared by, worked out once each: every exercise goes through all of them. */
+const comparable = new WeakMap<SentenceItem, { meaning: string; text: string; sound: string }>();
+function comparableOf(s: SentenceItem) {
+  let forms = comparable.get(s);
+  if (!forms) {
+    forms = {
+      meaning: normalizeLatin(s.translation),
+      text: normalizeZh(chinese(s)),
+      sound: normalizeLatin(s.pinyin),
+    };
+    comparable.set(s, forms);
+  }
+  return forms;
+}
+
 /**
  * `count` other sentences to offer as wrong options: with another meaning, text and pinyin,
  * preferring those that share words with it (harder to tell apart).
  */
 function wrongSentences(s: SentenceItem, ctx: GenContext, count: number): SentenceItem[] {
-  const meaning = normalizeLatin(s.translation);
-  const text = normalizeZh(chinese(s));
-  const sound = normalizeLatin(s.pinyin);
+  const { meaning, text, sound } = comparableOf(s);
   const candidates = uniqueBy(
-    shuffle(ctx.sentences, ctx.random).filter(
-      (p) =>
-        normalizeLatin(p.translation) !== meaning &&
-        normalizeZh(chinese(p)) !== text &&
-        normalizeLatin(p.pinyin) !== sound,
-    ),
-    (p) => normalizeLatin(p.translation),
+    shuffle(ctx.sentences, ctx.random).filter((p) => {
+      const other = comparableOf(p);
+      return other.meaning !== meaning && other.text !== text && other.sound !== sound;
+    }),
+    (p) => comparableOf(p).meaning,
   );
   const shared = (p: SentenceItem) => p.words.filter((id) => s.words.includes(id)).length;
   return uniqueBy(
     candidates.sort((a, b) => shared(b) - shared(a)),
-    (p) => normalizeZh(chinese(p)),
+    (p) => comparableOf(p).text,
   ).slice(0, count);
 }
 
@@ -153,21 +164,30 @@ export function buildChinese(
   };
 }
 
+/** `count` different words of other translations, none of them among `words` (normalised). */
+function otherWords(words: ReadonlySet<string>, ctx: GenContext, count: number): string[] {
+  const seen = new Set(words);
+  const found: string[] = [];
+  for (const word of shuffle(
+    ctx.sentences.flatMap((p) => spanishWords(p.translation)),
+    ctx.random,
+  )) {
+    if (found.length === count) break;
+    const form = normalizeLatin(word);
+    if (seen.has(form)) continue;
+    seen.add(form);
+    found.push(word);
+  }
+  return found;
+}
+
 /** Build the translation with tiles of its words (and three from other translations). */
 export function buildTranslation(kind: string, s: SentenceItem, ctx: GenContext): Exercise | null {
   const words = spanishWords(s.translation);
   if (words.length === 0) return null;
   const inSentence = new Set(words.map(normalizeLatin));
   const given = s.distractors?.es ?? [];
-  const extra = given.length
-    ? given
-    : uniqueBy(
-        shuffle(
-          ctx.sentences.flatMap((p) => spanishWords(p.translation)),
-          ctx.random,
-        ).filter((w) => !inSentence.has(normalizeLatin(w))),
-        normalizeLatin,
-      ).slice(0, 3);
+  const extra = given.length ? given : otherWords(inSentence, ctx, 3);
   return {
     ...base(kind, "sentences", s, "Traduce al español"),
     type: "tiles",

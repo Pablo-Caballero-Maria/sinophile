@@ -25,7 +25,8 @@ repositorio.
 - **Muchos más ejercicios en la lección 13**: 537 frases de ejemplo y 2 004 ejercicios nuevos (huecos,
   traducciones en los dos sentidos, diálogos y preguntas) para sus 48 palabras, más de 40 por palabra, solo con
   vocabulario de las lecciones 1 a 13. En uno de los que ya había, 他 sobraba como distractor, porque también
-  era correcto.
+  era correcto. Con tantas frases, preparar cada ejercicio tardaba más: lo que se compara de cada una se
+  calcula ahora una sola vez.
 - **Lección 13**: el trabajo, los estudios y los lugares, 48 palabras nuevas de las fotocopias de clase: las del
   texto sobre la familia (最, 最小, 每天, 到, 做, 念, 念书, 兄妹, 退休, 希望, 将来, 像, 一样…), las profesiones, con
   家庭主妇 y 工程师 (医生, 律师, 记者, 厨师…) y los sitios donde se trabaja (学校, 药店, 餐厅, 银行, 火车站…), con
