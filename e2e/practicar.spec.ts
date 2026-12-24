@@ -24,7 +24,9 @@ test("cada lección de data/ tiene su página con todas sus palabras", async ({ 
   for (const { numero, palabras } of lecciones) {
     await page.goto(`/leccion?id=${numero}`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(`Lección ${numero}`);
-    await expect(page.getByText(`${palabras} palabras`, { exact: true })).toBeVisible();
+    // Solo en la página que se ve: Inicio, que queda lista detrás (src/lib/ahead.ts), también lo dice.
+    const resumen = page.getByText(`${palabras} palabras`, { exact: true }).filter({ visible: true });
+    await expect(resumen).toBeVisible();
     await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(palabras);
   }
 });
