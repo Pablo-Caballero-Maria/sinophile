@@ -112,7 +112,27 @@ export function segment(text: string, lexicon: Lexicon): string[] | null {
       if (!best[j] || words(split) < words(best[j]!)) best[j] = split;
     }
   }
-  return best[chars.length];
+  const tokens = best[chars.length];
+  return tokens && resplit(tokens, lexicon);
+}
+
+/**
+ * The splits that the fewest words get wrong, put right: 好的 is «vale» only as a clause of its own
+ * (最好的朋友 is 最 + 好 + 的 + 朋友), 十分 is «ten minutes» after 点 or a number (三点十分, 二十分)
+ * and 没有钱 is 没有 + 钱, not 没 + 有钱 «rich».
+ */
+function resplit(tokens: readonly string[], lexicon: Lexicon): string[] {
+  const alone = (t: string | undefined) => t === undefined || PUNCTUATION.has(t);
+  return tokens.flatMap((token, i) => {
+    const before = tokens[i - 1];
+    const after = tokens[i + 1];
+    let parts = [token];
+    if (token === "好的" && !(alone(before) && alone(after))) parts = ["好", "的"];
+    if (token === "十分" && before && (before === "点" || BEFORE_HOUR.has(before))) parts = ["十", "分"];
+    if (token === "没" && after === "有钱") parts = ["没有"];
+    if (token === "有钱" && before === "没") parts = ["钱"];
+    return parts.every((part) => lexicon.words.has(part)) ? parts : [token];
+  });
 }
 
 /** Shorter than a sentence worth practising: fewer than MIN_WORDS different words or MIN_CHARS characters. */
@@ -164,9 +184,12 @@ export function hasMisreadClassifier(tokens: readonly string[], lexicon: Lexicon
 /**
  * Words that aren't the sum of the vocabulary words they are made of, so a sentence with them is
  * split wrong: 国家 «país» (not 国 + 家), 上海, 但是 and 不过 «pero», 分手 «romper», 回事
- * «asunto», 小说 «novela», 出卖 «traicionar», 天下 «el mundo», 想念 «echar de menos», and 过来, with
- * the verb guò. They are looked for in the words of the sentence, not in its text: 中国家庭 is 中国 +
- * 家庭 and 今天下雨 is 今天 + 下雨.
+ * «asunto», 小说 «novela», 出卖 «traicionar», 天下 «el mundo», 想念 «echar de menos», 大家 «todos»,
+ * 重要 «importante», 好像 «parece que», 前天 and 前年 «anteayer» and «hace dos años», 前来 «acudir»,
+ * 近来 «últimamente», 水手 «marinero», 高手 «experto», the 好 of 不好意思 «perdón» and of 好几, 好些,
+ * 好长 «bastante», and the ones with another reading: 过来 (guò), 长大 and 长高 (zhǎng), 重来 (chóng)
+ * and 少女 (shào). They are looked for in the words of the sentence, not in its text: 中国家庭 is
+ * 中国 + 家庭 and 今天下雨 is 今天 + 下雨.
  */
 const FALSE_COMPOUNDS: ReadonlySet<string> = new Set([
   "国家",
@@ -180,10 +203,43 @@ const FALSE_COMPOUNDS: ReadonlySet<string> = new Set([
   "天下",
   "过来",
   "想念",
+  "大家",
+  "重要",
+  "好像",
+  "前天",
+  "前年",
+  "前来",
+  "近来",
+  "水手",
+  "高手",
+  "好意思",
+  "好几",
+  "好些",
+  "好长",
+  "长大",
+  "长高",
+  "重来",
+  "少女",
 ]);
+/** «Lately» and «had better», but also «the nearest» and «the best»: see hasFalseCompound. */
+const SUPERLATIVES: ReadonlySet<string> = new Set(["最近", "最好"]);
 
+/**
+ * Whether a sentence has one of FALSE_COMPOUNDS, or 最近 or 最好 as an adverb: they are the sum of
+ * their parts only before 的 (最近的银行) or closing the sentence (哪个最好？).
+ */
 export function hasFalseCompound(tokens: readonly string[]): boolean {
-  return tokens.some((token, i) => FALSE_COMPOUNDS.has(token + (tokens[i + 1] ?? "")));
+  return tokens.some((token, i) => {
+    const pair = token + (tokens[i + 1] ?? "");
+    if (!SUPERLATIVES.has(pair)) return FALSE_COMPOUNDS.has(pair);
+    const after = tokens[i + 2];
+    return after !== undefined && after !== "的" && !FINAL.has(after);
+  });
+}
+
+/** 喂 as «to feed» (喂狗, wèi) and not the «¿diga?» of the telephone, which is a clause of its own. */
+export function hasMisreadHello(tokens: readonly string[]): boolean {
+  return tokens.some((token, i) => token === "喂" && !PUNCTUATION.has(tokens[i + 1] ?? "。"));
 }
 
 /** What 点 «hora» follows: a number or 几 (三点, 几点). */
@@ -199,8 +255,8 @@ export function hasMisreadHour(tokens: readonly string[]): boolean {
 
 /**
  * The words of a sentence if it is a phrase (known words only, not too short, MAX_CHARS at most,
- * not a stammer, no swearing, no false compound, every classifier used as one and 点 as the hour),
- * else null.
+ * not a stammer, no swearing, no false compound, every classifier used as one, 点 as the hour and
+ * 喂 as the greeting), else null.
  */
 export function phraseTokens(text: string, lexicon: Lexicon): string[] | null {
   if (!mayMatch(text, lexicon)) return null; // first, as it rules out almost every line of a corpus
@@ -209,6 +265,6 @@ export function phraseTokens(text: string, lexicon: Lexicon): string[] | null {
   if ([...clean].filter((c) => HAN.test(c)).length > MAX_CHARS) return null;
   const tokens = segment(clean, lexicon);
   if (!tokens || isTooShort(tokens) || isStammer(tokens)) return null;
-  if (hasFalseCompound(tokens) || hasMisreadHour(tokens)) return null;
+  if (hasFalseCompound(tokens) || hasMisreadHour(tokens) || hasMisreadHello(tokens)) return null;
   return hasMisreadClassifier(tokens, lexicon) ? null : tokens;
 }

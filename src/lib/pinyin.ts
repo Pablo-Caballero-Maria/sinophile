@@ -34,9 +34,9 @@ for (const [base, forms] of Object.entries(MARKS)) {
 
 const VOWELS = "aeiouüvAEIOUÜV" + [...UNMARK.keys()].join("");
 
-/** Regex matching one pinyin syllable (tone-marked or plain). See splitSyllables. */
+/** Regex matching one pinyin syllable (tone-marked or plain), with the r of erhua (zhèr, diǎnr). See splitSyllables. */
 const SYLLABLE_RE = new RegExp(
-  `(?:[zcsZCS]h|[bpmfdtnlgkhjqxrzcsywBPMFDTNLGKHJQXRZCSYW])?[${VOWELS}]+(?:ng(?![${VOWELS}])|n(?![${VOWELS}])|r(?![${VOWELS}]))?`,
+  `(?:[zcsZCS]h|[bpmfdtnlgkhjqxrzcsywBPMFDTNLGKHJQXRZCSYW])?[${VOWELS}]+(?:ng(?![${VOWELS}])|n(?![${VOWELS}]))?(?:r(?![${VOWELS}]))?`,
   "g",
 );
 

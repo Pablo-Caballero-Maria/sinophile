@@ -34,6 +34,17 @@ repositorio.
 
 ### Añadido
 
+- **Lección 15**: la comparación, 26 palabras nuevas de las fotocopias de clase: 比 y lo que la matiza (更, 一点儿,
+  得多, 多, 那么, 十分, 非常), 公斤 y 箱子, y los adjetivos con sus contrarios (高 / 矮, 美丽 / 丑陋, 瘦 / 胖, 硬 / 软,
+  远 / 近, 大, 重, 慢, 坏, 聪明 y 无聊). 414 frases de ejemplo y 1 464 ejercicios, más de 50 por palabra; las notas
+  explican por qué 很, 十分 y 非常 no van con 比, y cómo se niega (不比, 没有…那么…). 小, 快, 这么 y 还 ya estaban; la
+  nota de 还 (lección 9) añade 比…还要….
+- **Lección 14**: pedir, disculparse, dar las gracias e ir en taxi, 26 palabras nuevas de los ejercicios de
+  clase (对不起, 没关系, 谢谢, 好的, 喂, 先生, 能, 没, 怎么, 多少, 看见, 学习, 回来, 坐, 出租车, 饭店…). 389 frases de
+  ejemplo y 1 403 ejercicios, que no usan nada de la lección 15.
+- Frases reales de las dos lecciones. Ya no se recogen 重要, 大家, 好像, 前天, 不好意思 ni 长大 partidas en sus
+  caracteres, 最近 y 最好 cuando son «últimamente» y «más vale», ni 喂 «dar de comer»; 十分 detrás de la hora vuelve
+  a ser 十 + 分, 最好的 es 最 + 好 + 的 y 没有钱, 没有 + 钱. La lista de bloqueo quita 67 más.
 - **Muchos más ejercicios en la lección 13**: 537 frases de ejemplo y 2 004 ejercicios nuevos (huecos,
   traducciones en los dos sentidos, diálogos y preguntas) para sus 48 palabras, más de 40 por palabra, solo con
   vocabulario de las lecciones 1 a 13. En uno de los que ya había, 他 sobraba como distractor, porque también

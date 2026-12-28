@@ -403,3 +403,70 @@
 我什么都不用做。  # 不用 («no hace falta») no es 不 + 用 (usar)
 你最好看看这个。  # 最好 («más vale») + 看看, no 最 + 好看
 他是最年长的儿子。  # 年长 se lee niánzhǎng, no cháng («largo»)
+不，这是很好的。  # calco del inglés («No, está bien»)
+对不起这一点。  # 一点 es aquí «este punto», no la hora
+对不起，你的父母。  # subtítulo incompleto
+对不起，是什么？  # calco del inglés («Sorry, what is it?»)
+对不起，我一分钟。  # incorrecta («Sorry, just a minute»)
+多少年过去了。  # 过去 («pasar») no es «antes, el pasado»
+好的，可以工作。  # mal traducida («Apto para trabajar»)
+看见那只猫了吗？  # mal traducida («Mira a esa»)
+没关系的，妈妈。  # mal traducida («Está bien, nena»)
+没有，也没关系。  # mal traducida («No, está bien»)
+不用了，没关系。  # 不用 («no hace falta») no es 不 + 用 (usar)
+不用了，谢谢你。  # 不用 («no hace falta») no es 不 + 用 (usar)
+你认识钱先生吗？  # 钱 es aquí un apellido, no «dinero»
+你认识高先生吗？  # 高 es aquí un apellido, no «alto»
+你这人怎么这么二！  # 二 es aquí «tonto» (jerga)
+你们一行有多少人？  # 一行 («grupo») no es 一 + 行
+是啊，我们是很好的。  # calco del inglés
+是的先生，我能歌唱。  # calco del inglés
+他的母亲，他能看见她！  # calco del inglés
+她是我最要好的朋友。  # 要好 («íntimo») no es 要 + 好
+他在问那个女的。  # mal traducida («Pregunta el nombre de ella»)
+喂，你要去哪里？  # 喂 es aquí «¡eh!» (wèi) y falta en la traducción
+喂，你在做什么？  # 喂 es aquí «¡eh!» (wèi) y falta en la traducción
+我不怎么喜欢喝啤酒。  # 不怎么 («no mucho») no es 不 + 怎么
+我什么都没能看见。  # mal traducida («No puedo ver nada», en presente)
+我也没有看见过它。  # 没有看见过 es de Taiwán; aquí 没看见过
+我有看见过他。  # 有 + verbo es de Taiwán; aquí 我看见过他
+我一点咖啡也不喝。  # 一点 es aquí «un poco», no la hora
+我们喝了一点水。  # 一点 es aquí «un poco», no la hora
+我怎么不是我自己了？  # calco del inglés
+五百年前是一家。  # refrán sobre los apellidos
+有一个好的一天。  # calco del inglés («Have a nice day»)
+有的，先生你有几位？  # incorrecta
+这是很好的看你。  # calco del inglés («It's good to see you»)
+这是一个很好的一个。  # calco del inglés («That's a good one»)
+这里的大学太水了。  # 水 es aquí «malo» (jerga)
+长不高不是坏事。  # 长 se lee zhǎng («crecer»), no cháng («largo»)
+汉语字是很美丽的。  # incorrecta: se dice 汉字
+好了，没有更多的。  # calco del inglés («no more»)
+妈妈比爸爸大，。  # frase rota
+没有更多，没有少。  # calco del inglés («no more, no less»)
+那没什么大不了的。  # 大不了 («grave») no es 大 + 不 + 了
+那么，她有没有？  # mal traducida («Va, ¿lo estás o no lo estás?»)
+男不坏，女不爱。  # refrán
+你比这更好的。  # calco del inglés («You're better than this»)
+你考试考的比我好。  # incorrecta: es 考得
+你没有我聪明。  # mal traducida («No tienes mi inteligencia»)
+你能开慢一点吗？  # 一点 es aquí «un poco», no la hora
+你要出远门吗？  # 出远门 («hacer un viaje largo») no es 远 + 门
+你怎么那么长？  # calco del inglés («What took you so long?»)
+她不比你聪明。  # mal traducida: 不比 es «no más que», no «no tanto como»
+她看到了更好的明天。  # calco del inglés
+他们是美丽的。  # calco del inglés («They are beautiful»)
+我比你高一点。  # 一点 es aquí «un poco», no la hora
+我不是一个坏人。  # mal traducida («Yo no soy el villano»)
+我的手机是美丽的。  # calco del inglés: un móvil es 好看
+我和她近一样高。  # incorrecta
+我那么喜欢她。  # mal traducida («La amo»)
+我们有多远了？  # calco del inglés («How far along are we?»)
+一个更多的时间。  # calco del inglés («One more time»)
+这是更喜欢它。  # calco del inglés («That's more like it»)
+不用，没关系的。  # 不用 («no hace falta») no es 不 + 用 (usar)
+还有什么好说的？  # 好说的 («que decir») no es 好 + 说
+好好看这张照片。  # 好好 («bien, con atención») + 看, no 好 + 好看
+小朋友多是外国人。  # 小朋友 («niños») y 多是 («la mayoría son»)
+饭做好了，来吃吧！  # traducción incompleta («La comida está lista»)
+这是你的，先生。  # mal traducida («Aquí tiene, señor»)

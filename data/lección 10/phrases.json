@@ -31,7 +31,6 @@
     {"zh":["那","是","去年","的","事","。"],"pinyin":"Nà shì qùnián de shì.","es":"Eso fue el año pasado.","source":"opensubtitles"},
     {"zh":["那","是","我","的","爱好","。"],"pinyin":"Nà shì wǒ de àihào.","en":"That's my hobby.","source":"tatoeba:3658530"},
     {"zh":["那","天","她","来","看","我","了","。"],"pinyin":"Nà tiān tā lái kàn wǒ le.","es":"Ella vino a verme el otro día.","source":"tatoeba:414236"},
-    {"zh":["奶奶","，","我","回","来","了","。"],"pinyin":"Nǎinai, wǒ huí lái le.","en":"Grandma, I'm home.","source":"opensubtitles"},
     {"zh":["你","不","可以","出","去","。"],"pinyin":"Nǐ bù kěyǐ chū qù.","es":"No puedes salir.","source":"tatoeba:366910"},
     {"zh":["你","不","是","我","的","朋友","了","。"],"pinyin":"Nǐ bú shì wǒ de péngyou le.","en":"You're not my friend anymore.","source":"tatoeba:2383477"},
     {"zh":["你","的","爱好","是","什么","？"],"pinyin":"Nǐ de àihào shì shénme?","es":"¿Cuál es tu afición?","source":"tatoeba:2185225"},
@@ -53,6 +52,7 @@
     {"zh":["你","去","过","那里","吗","？"],"pinyin":"Nǐ qù guo nàlǐ ma?","es":"¿Has estado allí?","source":"opensubtitles"},
     {"zh":["你","去","过","中国","吗","？"],"pinyin":"Nǐ qù guo Zhōngguó ma?","en":"Have you (ever) been to China?","source":"wiktionary:過"},
     {"zh":["你","去年","住","在","哪儿","？"],"pinyin":"Nǐ qùnián zhù zài nǎr?","en":"Where did you live last year?","source":"tatoeba:8924835"},
+    {"zh":["你","是","什么","人","啊","？"],"pinyin":"Nǐ shì shénme rén a?","en":"Who are you?","source":"opensubtitles"},
     {"zh":["你","是","外","国","人","吗","？"],"pinyin":"Nǐ shì wài guó rén ma?","en":"Are you a foreigner?","source":"opensubtitles"},
     {"zh":["你","问","过","她","了","吗","？"],"pinyin":"Nǐ wèn guo tā le ma?","en":"Did you ask her?","source":"opensubtitles"},
     {"zh":["你","喜欢","下雨","吗","？"],"pinyin":"Nǐ xǐhuan xiàyǔ ma?","es":"¿Te gusta la lluvia?","source":"tatoeba:894324"},
@@ -88,6 +88,7 @@
     {"zh":["他","上学","去","了","吗","？"],"pinyin":"Tā shàngxué qù le ma?","en":"Does he go to school?","source":"tatoeba:3378287"},
     {"zh":["她","睡","了","几","小时","。"],"pinyin":"Tā shuì le jǐ xiǎoshí.","en":"She slept for a few hours.","source":"tatoeba:9007523"},
     {"zh":["他","四月","十","八","日","来","了","。"],"pinyin":"Tā sìyuè shí bā rì lái le.","en":"He came on the 18th of April.","source":"tatoeba:7774609"},
+    {"zh":["他","问","了","我","的","妈妈","。"],"pinyin":"Tā wèn le wǒ de māma.","es":"Le preguntó a mi madre.","source":"tatoeba:760707"},
     {"zh":["她","问","了","我","一","个","问题","。"],"pinyin":"Tā wèn le wǒ yí gè wèntí.","es":"Ella me hizo una pregunta.","source":"tatoeba:4878917"},
     {"zh":["他","学","了","两","个","小时","。"],"pinyin":"Tā xué le liǎng gè xiǎoshí.","en":"He has been studying for two hours.","source":"tatoeba:784523"},
     {"zh":["他","爷爷","快","七","十","岁","了","。"],"pinyin":"Tā yéye kuài qī shí suì le.","en":"His grandfather is nearly seventy.","source":"mnemosyne"},
@@ -105,8 +106,6 @@
     {"zh":["我","的","意思","是","，","是","的","。"],"pinyin":"Wǒ de yìsi shì, shì de.","en":"I mean, yeah.","source":"opensubtitles"},
     {"zh":["我","父亲","出门","了","。"],"pinyin":"Wǒ fùqīn chūmén le.","en":"My father is out.","source":"tatoeba:8798302"},
     {"zh":["我","父亲","外","出","了","。"],"pinyin":"Wǒ fùqīn wài chū le.","en":"My father is out.","source":"tatoeba:1467045"},
-    {"zh":["我","回","来","了","！","啊","？","我们","有","客人","啊","？"],"pinyin":"Wǒ huí lái le! A? Wǒmen yǒu kèrén a?","en":"I'm back! Oh? Have we got a guest?","source":"tatoeba:437448"},
-    {"zh":["我","回","来","了","！","啊","？","有","人","来","看","我们","吗","？"],"pinyin":"Wǒ huí lái le! A? Yǒu rén lái kàn wǒmen ma?","en":"I'm back! Oh? Have we got a guest?","source":"tatoeba:8652759"},
     {"zh":["我","今天","没有","时间","去","那里","了","。"],"pinyin":"Wǒ jīntiān méiyǒu shíjiān qù nàlǐ le.","en":"I don't have time to go there today.","source":"tatoeba:10062410"},
     {"zh":["我","今天","去","买","衣服","了","。"],"pinyin":"Wǒ jīntiān qù mǎi yīfu le.","es":"Hoy he ido a comprar ropa.","source":"tatoeba:1512392"},
     {"zh":["我","今天","下午","不","想","出","外","。"],"pinyin":"Wǒ jīntiān xiàwǔ bù xiǎng chū wài.","en":"I don't want to go outside this afternoon.","source":"tatoeba:423886"},
@@ -124,7 +123,6 @@
     {"zh":["我","一","个","人","很","快乐","。"],"pinyin":"Wǒ yí gè rén hěn kuàilè.","en":"I'm perfectly happy being alone.","source":"tatoeba:2913028"},
     {"zh":["我","自己","进","来","了","。"],"pinyin":"Wǒ zìjǐ jìn lái le.","en":"I let myself in.","source":"opensubtitles"},
     {"zh":["我们","不","喜欢","下雨","天","。"],"pinyin":"Wǒmen bù xǐhuan xiàyǔ tiān.","es":"No nos gusta la lluvia.","source":"tatoeba:3752902"},
-    {"zh":["我们","很","快","回","来","。"],"pinyin":"Wǒmen hěn kuài huí lái.","en":"We'll be right back.","source":"opensubtitles"},
     {"zh":["我们","可以","进","来","吗","？"],"pinyin":"Wǒmen kěyǐ jìn lái ma?","es":"¿Podemos entrar?","source":"opensubtitles"},
     {"zh":["我们","可以","进去","吗","？"],"pinyin":"Wǒmen kěyǐ jìnqù ma?","es":"¿Podemos entrar?","source":"opensubtitles"},
     {"zh":["我们","可以","上去","吗","？"],"pinyin":"Wǒmen kěyǐ shàngqù ma?","en":"May we come up?","source":"opensubtitles"},
@@ -146,6 +144,7 @@
     {"zh":["这","是","什么","意思","？"],"pinyin":"Zhè shì shénme yìsi?","es":"¿Qué quiere decir esto?","source":"tatoeba:469553"},
     {"zh":["这","是","我","的","右","手","。"],"pinyin":"Zhè shì wǒ de yòu shǒu.","en":"This is my right hand.","source":"opensubtitles"},
     {"zh":["这里","出","了","什么","事","？"],"pinyin":"Zhèlǐ chū le shénme shì?","es":"¿Qué pasó aquí?","source":"opensubtitles"},
+    {"zh":["这里","是","哪里","啊","？"],"pinyin":"Zhèlǐ shì nǎlǐ a?","es":"¿Dónde estamos?","source":"opensubtitles"},
     {"zh":["这些","都","是","什么","啊","？"],"pinyin":"Zhèxiē dōu shì shénme a?","es":"¿Qué es todo esto?","source":"opensubtitles"}
   ]
 }

@@ -2,7 +2,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import hsk from "../../../data/hsk2.json";
 import { readDataDir } from "../../../scripts/data-files";
-import { hasFalseCompound, hasMisreadHour, isTooShort } from "../../../scripts/phrases/lexicon";
+import { hasFalseCompound, hasMisreadHello, hasMisreadHour, isTooShort } from "../../../scripts/phrases/lexicon";
 import { similarityKey } from "../../../scripts/phrases/select";
 import { hskSummary } from "../hsk";
 import { normalizeLatin, splitMeanings } from "../text";
@@ -72,7 +72,7 @@ describe("data/ folder: the real phrases (npm run phrases)", () => {
       expect(p.words.length, p.zh.join("")).toBeGreaterThanOrEqual(1);
       // Whole sentences, not replies like 是，我。: three different words and six characters or more.
       expect(isTooShort(p.zh), p.zh.join("")).toBe(false);
-      expect(hasFalseCompound(p.zh) || hasMisreadHour(p.zh), p.zh.join("")).toBe(false);
+      expect(hasFalseCompound(p.zh) || hasMisreadHour(p.zh) || hasMisreadHello(p.zh), p.zh.join("")).toBe(false);
       expect(p.translation.match(/\p{L}+/gu)!.length, p.translation).toBeGreaterThanOrEqual(2);
       expect(p.translation).not.toMatch(/\p{Script=Han}/u);
       expect(p.source).toMatch(/^(tatoeba:\d+|wiktionary:.+|mnemosyne|opensubtitles)$/);
@@ -246,7 +246,8 @@ describe("words the learner asked to fix", () => {
     const all = words.flatMap(meanings);
     expect(new Set(all).size).toBe(all.length);
     const others = real.entries.filter((w) => w.lesson !== "12").flatMap((w) => splitMeanings(w.es).map(normalizeLatin));
-    expect(all.filter((m) => others.includes(m))).toEqual([]);
+    // Only «vale», shared with 好的 (lesson 14): the two accept a proposal.
+    expect(all.filter((m) => others.includes(m))).toEqual(["vale"]);
     // Bound characters appear inside compounds made of known words: 海 + 洋, 心 + 情, 外 + 语, 小 + 心…
     const sentences = (id: string) => realExercises.file.words[id].examples.map((s) => s.zh.join(""));
     expect(sentences("yang")).toContain("海洋是蓝色的。");
@@ -273,6 +274,41 @@ describe("words the learner asked to fix", () => {
     const sentences = (id: string) => realExercises.file.words[id].examples.map((s) => s.zh.join(""));
     expect(sentences("zuo")).toContain("你做什么工作？");
     expect(sentences("zuixiao")).toContain("我是家中年纪最小的。");
+  });
+
+  it("lesson 14: requests, thanks and taxis, without repeating the words of earlier lessons", () => {
+    const words = ["对不起", "看见", "学习", "前", "回来", "喂", "先生", "能", "没关系", "没", "后面", "男", "女", "例如", "喝", "水", "怎么", "饭店", "现在", "杯子", "多少", "坐", "出租车", "好的", "谢谢", "好"];
+    expect(words).toHaveLength(26);
+    expect(words.map((hanzi) => wordOf(hanzi)?.lesson)).toEqual(words.map(() => "14"));
+    const meanings = (hanzi: string) => splitMeanings(wordOf(hanzi)!.es).map(normalizeLatin);
+    // Synonyms share a meaning, so that neither is offered as a wrong answer for the other.
+    for (const [a, b] of [["学习", "学"], ["饭店", "餐厅"], ["饭店", "旅馆"], ["没关系", "没事"], ["好的", "行"]])
+      expect(meanings(a!).some((m) => meanings(b!).includes(m)), `${a} / ${b}`).toBe(true);
+    // 对不起 without the tone of 不, and 喂 as it is said on the telephone.
+    expect(["对不起", "喂", "多少"].map((hanzi) => wordOf(hanzi)?.pinyin)).toEqual(["duìbuqǐ", "wéi", "duōshao"]);
+    const sentences = (id: string) => realExercises.file.words[id].examples.map((s) => s.zh.join(""));
+    expect(sentences("wei-telefono")).toContain("喂，张先生在家吗？");
+    expect(sentences("duoshao")).toContain("这本书多少钱？");
+    // It doesn't use the words of lesson 15.
+    const later = new Set(real.entries.filter((w) => w.lesson === "15").map((w) => w.hanzi));
+    const used = real.entries.filter((w) => w.lesson === "14").flatMap((w) => realExercises.file.words[w.id].examples);
+    expect(used.flatMap((s) => s.zh).filter((t) => later.has(t))).toEqual([]);
+  });
+
+  it("lesson 15: the comparison with 比 and its adjectives", () => {
+    const words = ["比", "十分", "非常", "更", "一点儿", "得多", "多", "高", "箱子", "重", "公斤", "那么", "大", "聪明", "矮", "坏", "美丽", "丑陋", "瘦", "胖", "慢", "无聊", "硬", "软", "远", "近"];
+    expect(words).toHaveLength(26);
+    expect(words.map((hanzi) => wordOf(hanzi)?.lesson)).toEqual(words.map(() => "15"));
+    const repeated = ["小", "快", "这么", "还"];
+    expect(repeated.flatMap((hanzi) => real.entries.filter((w) => w.hanzi === hanzi && w.lesson === "15"))).toEqual([]);
+    expect(["得多", "聪明", "一点儿"].map((hanzi) => wordOf(hanzi)?.pinyin)).toEqual(["de duō", "cōngming", "yìdiǎnr"]);
+    const comparing = Object.values(realExercises.file.words)
+      .flatMap((set) => set.examples)
+      .filter((s) => s.zh.includes("比"))
+      .map((s) => s.zh.join(""));
+    expect(comparing).toEqual(expect.arrayContaining(["我爸爸比我妈妈大。", "这个比那个好多了。", "哥哥比弟弟重两公斤。"]));
+    // 很, 十分 and 非常 don't go with 比 («这个比那个很好» is wrong).
+    expect(comparing.filter((s) => /比[^，。！？]*(很|十分|非常)/.test(s))).toEqual([]);
   });
 
   it("classifiers are words of their own, as in the HSK list (the nouns keep their ids)", () => {

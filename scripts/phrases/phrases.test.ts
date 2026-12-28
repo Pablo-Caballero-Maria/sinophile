@@ -5,6 +5,7 @@ import {
   cleanChinese,
   hasFalseCompound,
   hasMisreadClassifier,
+  hasMisreadHello,
   hasMisreadHour,
   isStammer,
   isTooShort,
@@ -92,6 +93,34 @@ describe("which sentences only use known words (lexicon.ts)", () => {
     expect(segment("你有时间吗？", tied)).toEqual(["你", "有", "时间", "吗", "？"]);
     expect(segment("你好看。", tied)).toEqual(["你", "好看", "。"]);
     expect(segment("你好。你有时。", tied)).toEqual(["你好", "。", "你", "有时", "。"]);
+  });
+
+  it("puts right 好的 inside a clause, 十分 as minutes and 没有钱", () => {
+    const words = [
+      ["我", "wǒ"],
+      ["最", "zuì"],
+      ["好", "hǎo"],
+      ["的", "de"],
+      ["好的", "hǎo de"],
+      ["朋友", "péngyou"],
+      ["十", "shí"],
+      ["分", "fēn"],
+      ["十分", "shífēn"],
+      ["三", "sān"],
+      ["点", "diǎn"],
+      ["高", "gāo"],
+      ["没", "méi"],
+      ["没有", "méiyǒu"],
+      ["有钱", "yǒuqián"],
+      ["钱", "qián"],
+    ];
+    const known = buildLexicon(words.map(([hanzi, pinyin]) => word(hanzi!, pinyin!)));
+    expect(segment("好的，朋友。", known)).toEqual(["好的", "，", "朋友", "。"]);
+    expect(segment("我最好的朋友。", known)).toEqual(["我", "最", "好", "的", "朋友", "。"]);
+    expect(segment("三点十分。", known)).toEqual(["三", "点", "十", "分", "。"]);
+    expect(segment("三点三十分。", known)).toEqual(["三", "点", "三", "十", "分", "。"]);
+    expect(segment("我十分高。", known)).toEqual(["我", "十分", "高", "。"]);
+    expect(segment("我没有钱。", known)).toEqual(["我", "没有", "钱", "。"]);
   });
 
   it("keeps whole sentences: three different words and six characters or more, and not too long", () => {
@@ -186,6 +215,20 @@ describe("which sentences only use known words (lexicon.ts)", () => {
     expect(hasFalseCompound(["我", "想", "念", "我", "的", "朋友", "。"])).toBe(true);
     expect(hasFalseCompound(["我", "是", "中国", "家庭", "的", "孩子", "。"])).toBe(false);
     expect(hasFalseCompound(["今天", "下雨", "了", "。"])).toBe(false);
+    expect(hasFalseCompound(["这", "很", "重", "要", "。"])).toBe(true);
+    expect(hasFalseCompound(["不", "好", "意思", "。"])).toBe(true);
+  });
+
+  it("takes 最近 and 最好 only as «the nearest» and «the best», not «lately» and «had better»", () => {
+    expect(hasFalseCompound(["最", "近", "的", "银行", "在", "哪里", "？"])).toBe(false);
+    expect(hasFalseCompound(["哪个", "最", "好", "？"])).toBe(false);
+    expect(hasFalseCompound(["你", "最", "近", "好", "吗", "？"])).toBe(true);
+    expect(hasFalseCompound(["你", "最", "好", "不要", "去", "。"])).toBe(true);
+  });
+
+  it("leaves out 喂 «to feed»: on the telephone it is a clause of its own", () => {
+    expect(hasMisreadHello(["喂", "，", "你", "是", "谁", "？"])).toBe(false);
+    expect(hasMisreadHello(["我", "喂", "狗", "。"])).toBe(true);
   });
 });
 

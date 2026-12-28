@@ -58,6 +58,8 @@ describe("pinyin", () => {
   it("aligns erhua (儿 merged into the previous syllable)", () => {
     expect(charTones("这儿", "zhèr")).toEqual([4, 4]);
     expect(charTones("这儿有猫", "zhèr yǒu māo")).toEqual([4, 4, 3, 1]);
+    expect(charTones("一点儿", "yìdiǎnr")).toEqual([4, 3, 3]);
+    expect(splitSyllables("rénrén").map((s) => s.text)).toEqual(["rén", "rén"]);
     expect(charTones("女儿", "nǚ'ér")).toEqual([3, 2]);
     expect(charTones("儿", "ér")).toEqual([2]);
     expect(charTones("这儿", "zhè")).toBeNull();
