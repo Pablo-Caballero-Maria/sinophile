@@ -40,7 +40,10 @@ export function startAhead(): void {
     clearTimeout(timer);
     const href = linkedPage(target as Element);
     if (href)
-      timer = setTimeout(() => getReady(routeOf(new URL(href)), (key) => SECTIONS.includes(key)), wait);
+      timer = setTimeout(
+        () => getReady(routeOf(new URL(href)), (address) => SECTIONS.includes(address)),
+        wait,
+      );
   };
   document.addEventListener("pointerover", ({ pointerType, target }) => {
     if (pointerType === "mouse") goingTo(target, PAUSE);

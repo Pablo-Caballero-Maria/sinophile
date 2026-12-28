@@ -16,7 +16,6 @@ import SettingsPage from "@/pages/Settings";
 import WordPage from "@/pages/Word";
 import { startAhead } from "./ahead";
 import { exercisesPack, phrasesPack, readySessionContent, wordsPack } from "./data/content";
-import { searchDictionary, warmUpDictionary } from "./data/dictionary";
 import { LESSONS, VOCAB } from "./data/vocab";
 import { sessionKinds } from "./exercises/generate";
 import type { ExerciseKind } from "./exercises/kinds";
@@ -97,7 +96,6 @@ function* exercises(): Generator<() => void> {
 
 export async function prepareEverything(): Promise<void> {
   const data = [wordsPack, exercisesPack, phrasesPack, strokesPack].map((pack) => pack.load());
-  warmUpDictionary();
   warmUpVoices();
   warmUpSound();
   await Promise.allSettled(data);
@@ -105,7 +103,6 @@ export async function prepareEverything(): Promise<void> {
     prepareAllWords,
     () => readySessionContent(false),
     () => readySessionContent(true),
-    () => searchDictionary("hao"),
     loadPinyin,
   ]);
   startAhead();

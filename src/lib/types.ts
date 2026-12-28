@@ -87,16 +87,6 @@ export const SKILLS: { id: Skill; label: string; icon: string }[] = [
   { id: "sentences", label: "Frases", icon: "句" },
 ];
 
-/** A dictionary hit from any source. */
-export interface DictEntry {
-  hanzi: string;
-  pinyin: string;
-  meaning: string;
-  source: "vocab" | "cedict";
-  /** Vocab id when source === "vocab". */
-  id?: string;
-}
-
 /** A lesson = one class = one data/lección N/ folder. */
 export interface Lesson {
   /** The lesson number as text ("1", "2"…): used in URLs and stored progress. */

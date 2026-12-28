@@ -10,7 +10,7 @@ import type { Phrase, Sentence, WordSet } from "../types.ts";
 import {
   TOKEN_SEPARATOR,
   type ExercisesPack,
-  type PackedDefinition,
+  type PackedGloss,
   type PackedPhrase,
   type PackedSentence,
   type PackUrls,
@@ -28,7 +28,6 @@ export const PACK_URLS: PackUrls =
         exercises: "/data/exercises.json",
         phrases: "/data/phrases.json",
         strokes: "/data/strokes.txt",
-        dictionary: "/data/dictionary.txt",
       }
     : __PACK_URLS__;
 
@@ -50,10 +49,9 @@ const sentence = ([zh, pinyin, es]: PackedSentence): Sentence => ({
   es,
 });
 
-/** What a word's page shows of the course: its note, its entries in CC-CEDICT and some sentences with it. */
+/** What a word's page shows of the course: its note and some sentences with it. */
 export interface WordContent {
   note: string;
-  definitions: PackedDefinition[];
   examples: Sentence[];
 }
 
@@ -61,7 +59,7 @@ const MAX_EXAMPLES = 8;
 
 /** Of the word at `position` in the vocabulary (undefined: not in the course): its own examples come first, then any other with it. */
 export function wordContent(pack: WordsPack, hanzi: string, position: number | undefined): WordContent {
-  const [note, own, definitions] = (position === undefined ? undefined : pack.words[position]) ?? ["", [], []];
+  const [note, own] = (position === undefined ? undefined : pack.words[position]) ?? ["", []];
   const found = new Map<string, PackedSentence>();
   const add = (example: PackedSentence) => {
     const text = example[0].replaceAll(TOKEN_SEPARATOR, "");
@@ -72,12 +70,15 @@ export function wordContent(pack: WordsPack, hanzi: string, position: number | u
     if (found.size >= MAX_EXAMPLES) break;
     if (example[0].includes(hanzi) && example[0].split(TOKEN_SEPARATOR).includes(hanzi)) add(example);
   }
-  return { note, definitions, examples: [...found.values()].slice(0, MAX_EXAMPLES).map(sentence) };
+  return { note, examples: [...found.values()].slice(0, MAX_EXAMPLES).map(sentence) };
 }
 
-/** Everything a word's page shows apart from the vocabulary; `glosses`: of its characters. */
+/** Everything a word's page shows apart from the vocabulary. */
 export interface WordPageData extends WordContent {
-  glosses: Record<string, string>;
+  /** What it means, for those that aren't in the course. */
+  gloss: PackedGloss | undefined;
+  /** What each of its characters means. */
+  charGlosses: Record<string, string>;
 }
 
 const pageData = new Map<string, WordPageData>();
@@ -86,11 +87,10 @@ function wordPageData(pack: WordsPack, hanzi: string, id: string | undefined): W
   const key = `${id ?? ""} ${hanzi}`;
   let data = pageData.get(key);
   if (!data) {
-    const glosses = Object.fromEntries(
-      [...hanzi].flatMap((char) => (pack.chars[char] ? [[char, pack.chars[char]] as const] : [])),
-    );
+    const charGlosses = Object.fromEntries([...hanzi].map((char) => [char, pack.glosses[char]?.[1] ?? ""]));
     const position = id === undefined ? undefined : VOCAB_POSITION.get(id);
-    pageData.set(key, (data = { ...wordContent(pack, hanzi, position), glosses }));
+    data = { ...wordContent(pack, hanzi, position), gloss: pack.glosses[hanzi], charGlosses };
+    pageData.set(key, data);
   }
   return data;
 }

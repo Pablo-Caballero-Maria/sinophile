@@ -3,14 +3,15 @@
  * data. Pure: scripts/prepare-data.ts writes them.
  */
 import {
-  COLUMN_SEPARATOR,
   TOKEN_SEPARATOR,
   type ExercisesPack,
-  type PackedDefinition,
+  type PackedGloss,
   type PackedPhrase,
   type PackedStrokes,
   type WordsPack,
 } from "../src/lib/data/packs.ts";
+import type { HskWord } from "../src/lib/hsk.ts";
+import { canonicalPinyin } from "../src/lib/pinyin.ts";
 import { hanChars } from "../src/lib/text.ts";
 import type { ExercisesFile, Phrase, VocabEntry } from "../src/lib/types.ts";
 
@@ -30,29 +31,55 @@ export function charactersOf(vocab: readonly VocabEntry[], sets: ExercisesFile["
   return [...new Set(texts.flatMap(hanChars))];
 }
 
+/**
+ * CC-CEDICT's pinyin and meaning of the words of the HSK list, of their characters and of `chars`: all
+ * that can be opened without being in the course. Of a headword with several readings (听 tīng, but
+ * also an archaic yǐn that comes first), the one of the course or else of the HSK list.
+ */
+export function glossesFor(
+  chars: readonly string[],
+  vocab: readonly VocabEntry[],
+  hsk: readonly HskWord[],
+  cedict: readonly CedictEntry[],
+): WordsPack["glosses"] {
+  const wanted = new Set([...chars, ...hsk.flatMap(({ hanzi }) => [hanzi, ...hanChars(hanzi)])]);
+  const readings = new Map<string, PackedGloss[]>();
+  for (const [hanzi, pinyin, meaning] of cedict) {
+    if (!wanted.has(hanzi)) continue;
+    const others = readings.get(hanzi);
+    if (others) others.push([pinyin, meaning]);
+    else readings.set(hanzi, [[pinyin, meaning]]);
+  }
+  const taught = new Map([...hsk, ...vocab].map(({ hanzi, pinyin }) => [hanzi, pinyin]));
+  const glossOf = (hanzi: string): PackedGloss | undefined => {
+    const pinyin = taught.get(hanzi);
+    const found = readings.get(hanzi);
+    if (!pinyin) return found?.[0];
+    if (!found) return [pinyin, ""];
+    const { letters, tones } = canonicalPinyin(pinyin);
+    const alike = found.filter(([p]) => canonicalPinyin(p).letters === letters);
+    return alike.find(([p]) => canonicalPinyin(p).tones.join() === tones.join()) ?? alike[0] ?? found[0];
+  };
+  return Object.fromEntries(
+    [...wanted].flatMap((hanzi) => {
+      const gloss = glossOf(hanzi);
+      return gloss ? [[hanzi, gloss] as const] : [];
+    }),
+  );
+}
+
 export function packWords(
   vocab: readonly VocabEntry[],
   sets: ExercisesFile["words"],
-  cedict: readonly CedictEntry[],
-  chars: readonly string[],
+  glosses: WordsPack["glosses"],
 ): WordsPack {
-  const headwords = new Map<string, PackedDefinition[]>();
-  for (const [hanzi, pinyin, meaning] of cedict) {
-    const definitions = headwords.get(hanzi);
-    if (definitions) definitions.push([pinyin, meaning]);
-    else headwords.set(hanzi, [[pinyin, meaning]]);
-  }
   const examples: WordsPack["examples"] = [];
-  const words = vocab.map(({ id, hanzi }): WordsPack["words"][number] => {
+  const words = vocab.map(({ id }): WordsPack["words"][number] => {
     const set = sets[id];
     const own = (set?.examples ?? []).map((s) => examples.push([joinTokens(s.zh), s.pinyin, s.es]) - 1);
-    return [set?.note ?? "", own, headwords.get(hanzi) ?? []];
+    return [set?.note ?? "", own];
   });
-  const glosses = chars.flatMap((char) => {
-    const first = headwords.get(char)?.[0];
-    return first ? [[char, first[1]] as const] : [];
-  });
-  return { examples, words, chars: Object.fromEntries(glosses) };
+  return { examples, words, glosses };
 }
 
 export const packExercises = (vocab: readonly VocabEntry[], sets: ExercisesFile["words"]): ExercisesPack =>
@@ -92,7 +119,3 @@ export function packStrokes(strokes: ReadonlyMap<string, StrokeFile>): string {
     "\n",
   );
 }
-
-/** CC-CEDICT by columns: alike texts together are smaller, and each is searched on its own (lib/dictionary.ts). */
-export const packDictionary = (cedict: readonly CedictEntry[]): string =>
-  [0, 1, 2].map((i) => cedict.map((e) => e[i]!.replace(/[\n\0]/g, " ")).join("\n")).join(COLUMN_SEPARATOR);

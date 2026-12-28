@@ -26,7 +26,7 @@ import { HSK, hskPieces } from "../src/lib/hsk.ts";
 import { JsonSyntaxError, readDataDir, type RawData } from "./data-files.ts";
 import {
   charactersOf,
-  packDictionary,
+  glossesFor,
   packExercises,
   packPhrases,
   packStrokes,
@@ -123,11 +123,8 @@ for (const char of chars) {
   if (existsSync(source)) strokes.set(char, JSON.parse(readFileSync(source, "utf8")));
   else console.log(`ℹ️  Sin datos de trazos locales para ${char} (se usará la CDN).`);
 }
-writeJson("packs/words.json", packWords(vocab.entries, sets, cedict, chars));
+writeJson("packs/words.json", packWords(vocab.entries, sets, glossesFor(chars, vocab.entries, HSK, cedict)));
 writeJson("packs/exercises.json", packExercises(vocab.entries, sets));
 writeJson("packs/phrases.json", packPhrases(vocab.entries, phrases.phrases));
 write("packs/strokes.txt", packStrokes(strokes));
-write("packs/dictionary.txt", packDictionary(cedict));
-console.log(
-  `✔ trazos de ${strokes.size}/${chars.length} caracteres · diccionario de ${cedict.length} entradas`,
-);
+console.log(`✔ trazos de ${strokes.size}/${chars.length} caracteres`);

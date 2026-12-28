@@ -197,15 +197,11 @@ export async function buildSite({ dev }: SiteOptions = {}): Promise<void> {
     cp(join(ROOT, "public"), STATIC, { recursive: true }),
     api(),
   ]);
-  const worker = await browserCode({ worker: "src/worker/dictionary.worker.ts" }, { minify, define: {} });
   const app = await browserCode(
     { app: "src/client.tsx" },
     {
       minify,
-      define: {
-        __PACK_URLS__: JSON.stringify(packs),
-        __DICTIONARY_WORKER__: JSON.stringify(worker.urls.worker),
-      },
+      define: { __PACK_URLS__: JSON.stringify(packs) },
     },
   );
 
@@ -220,7 +216,6 @@ export async function buildSite({ dev }: SiteOptions = {}): Promise<void> {
   ]);
   if (dev) return;
 
-  const { dictionary, ...needed } = packs;
   await esbuild({
     absWorkingDir: ROOT,
     entryPoints: { sw: "src/sw.ts" },
@@ -232,8 +227,8 @@ export async function buildSite({ dev }: SiteOptions = {}): Promise<void> {
     define: {
       __VERSION__: JSON.stringify(version),
       __FILES__: JSON.stringify({
-        needed: ["/", ...Object.values(app.urls), ...Object.values(worker.urls), ...Object.values(needed)],
-        later: [...app.chunks, dictionary, "/manifest.webmanifest", "/icon.svg", "/icon-192.png"],
+        needed: ["/", ...Object.values(app.urls), ...Object.values(packs)],
+        later: [...app.chunks, "/manifest.webmanifest", "/icon.svg", "/icon-192.png"],
       }),
     },
   });

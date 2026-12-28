@@ -1,7 +1,7 @@
 /**
  * Stroke-order data (Make Me a Hanzi / hanzi-writer-data, Arphic Public License). The characters of
- * the words and their examples come together in one file (data/packs.ts); any other (dictionary
- * lookups) from the jsDelivr CDN, whose answer is checked before it's used.
+ * the words and their examples come together in one file (data/packs.ts); any other (of the
+ * HSK list) from the jsDelivr CDN, whose answer is checked before it's used.
  */
 import { download, PACK_URLS } from "./data/content.ts";
 import type { PackedStrokes } from "./data/packs.ts";

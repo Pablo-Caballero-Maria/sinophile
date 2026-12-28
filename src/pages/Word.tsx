@@ -20,7 +20,6 @@ import {
 } from "@/components/ui/UI";
 import { useReady } from "@/lib/account/client";
 import { useWordData } from "@/lib/data/content";
-import { definitionsOf } from "@/lib/data/dictionary";
 import { suggestId, vocabLine } from "@/lib/data/format";
 import { LESSON_BY_ID, relatedWords, vocabByHanzi, wordById } from "@/lib/data/vocab";
 import { dictionaryBack, wordHref } from "@/lib/links";
@@ -32,11 +31,8 @@ import { hanChars } from "@/lib/text";
 import { spanishOf } from "@/lib/translate";
 import { SKILLS, type VocabEntry } from "@/lib/types";
 
-/** `gloss`: the character's in CC-CEDICT, or null when it has to be looked up there. */
-function CharacterCard({ char, gloss, back }: { char: string; gloss: string | null; back: string | null }) {
+function CharacterCard({ char, gloss, back }: { char: string; gloss?: string; back: string | null }) {
   const { value: data } = useResource(strokesOf(char));
-  const { value: found } = useResource(gloss === null ? definitionsOf(char) : null);
-  const definition = gloss ?? found?.[0]?.meaning;
   return (
     <div className="flex flex-col items-center gap-2 rounded-3xl border border-line bg-surface p-3">
       <StrokeOrder char={char} />
@@ -44,9 +40,7 @@ function CharacterCard({ char, gloss, back }: { char: string; gloss: string | nu
         <Hanzi text={char} className="text-xl" />
       </a>
       <span className="text-xs text-muted">{data ? `${data.strokes.length} trazos` : "…"}</span>
-      {definition && (
-        <span className="line-clamp-2 max-w-[11rem] text-center text-xs text-muted">{definition}</span>
-      )}
+      {gloss && <span className="line-clamp-2 max-w-[11rem] text-center text-xs text-muted">{gloss}</span>}
     </div>
   );
 }
@@ -120,15 +114,11 @@ export default function WordPage({ params }: PageProps) {
   const word = id ? wordById(id) : vocabByHanzi(params.get("h") ?? "");
   const hanzi = word?.hanzi ?? params.get("h") ?? "";
   const data = useWordData(hanzi, word?.id);
-  // The course's words come with their entries; the others are looked up in the whole dictionary.
-  const lookup = useResource(word || !hanzi ? null : definitionsOf(hanzi));
   if (!hanzi) return <EmptyState icon="🔍" title="Palabra no encontrada" />;
 
-  const definitions = word
-    ? (data?.definitions ?? []).map(([pinyin, meaning]) => ({ pinyin, meaning }))
-    : (lookup.value ?? []);
-  const loading = !word && !lookup.value && !lookup.error;
-  const pinyin = word?.pinyin ?? definitions[0]?.pinyin ?? "";
+  const loading = !word && !data;
+  const pinyin = word?.pinyin ?? data?.gloss?.[0] ?? "";
+  const english = data?.gloss?.[1];
   const lesson = word && LESSON_BY_ID.get(word.lesson);
   const back = dictionaryBack(params.get("volver"));
   const related = relatedWords(hanzi);
@@ -148,9 +138,9 @@ export default function WordPage({ params }: PageProps) {
         )}
         {word ? (
           <p className="text-2xl font-bold">{word.es}</p>
-        ) : definitions.length ? (
+        ) : english ? (
           <p className="text-lg">
-            {definitions[0]!.meaning} <Badge>inglés</Badge>
+            {english} <Badge>inglés</Badge>
           </p>
         ) : (
           loading && <Skeleton className="h-6 w-48" />
@@ -171,12 +161,7 @@ export default function WordPage({ params }: PageProps) {
       <SectionTitle>Caracteres y orden de trazos</SectionTitle>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {[...new Set(hanChars(hanzi))].map((char) => (
-          <CharacterCard
-            key={char}
-            char={char}
-            gloss={data ? (data.glosses[char] ?? null) : ""}
-            back={back}
-          />
+          <CharacterCard key={char} char={char} gloss={data?.charGlosses[char]} back={back} />
         ))}
       </div>
 
@@ -212,20 +197,6 @@ export default function WordPage({ params }: PageProps) {
               </a>
             ))}
           </div>
-        </>
-      )}
-
-      {definitions.length > 0 && (
-        <>
-          <SectionTitle action={<Badge>CC-CEDICT</Badge>}>Diccionario general (inglés)</SectionTitle>
-          <ul className="flex flex-col gap-2">
-            {definitions.map((definition, i) => (
-              <li key={i} className="rounded-2xl border border-line bg-surface p-3">
-                <Pinyin text={definition.pinyin} className="font-semibold" />{" "}
-                <span className="text-muted">— {definition.meaning}</span>
-              </li>
-            ))}
-          </ul>
         </>
       )}
     </>

@@ -310,7 +310,7 @@ export default function SettingsPage() {
       <SectionTitle>Créditos</SectionTitle>
       <Card className="text-sm text-muted">
         <p>
-          Diccionario:{" "}
+          Significados en inglés:{" "}
           <a className="underline" href="https://cc-cedict.org/" target="_blank" rel="noreferrer">
             CC-CEDICT
           </a>{" "}

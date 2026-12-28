@@ -30,14 +30,14 @@ test.describe("sin conexión", () => {
     await page.reload();
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Lección 2");
 
-    // También están los ejercicios y el diccionario general.
+    // También están los ejercicios.
     await page.goto("/sesion?modo=clase&l=2");
     await expect(page.getByRole("main").getByRole("heading", { level: 2 })).toBeVisible();
     await page.goto("/sesion?modo=infinito&l=2&contenido=sentences");
     await expect(page.getByRole("button", { name: "Girar", exact: true })).toBeVisible();
 
-    await page.goto("/diccionario?q=电脑");
-    await expect(page.getByText(/computer/i).first()).toBeVisible();
+    await page.goto("/diccionario?q=laoshi");
+    await expect(page.getByRole("link", { name: /^老师 lǎoshī/ })).toBeVisible();
 
     await context.setOffline(false);
   });

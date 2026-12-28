@@ -2,9 +2,9 @@
 import { fireEvent } from "@testing-library/preact";
 import { beforeAll, beforeEach, expect, it, vi } from "vitest";
 
-import { startRouter, type Route } from "./router";
+import { navigate, readdress, startRouter, type Show } from "./router";
 
-const show = vi.fn<(route: Route) => void>();
+const show = vi.fn<Show>();
 beforeAll(() => {
   vi.stubGlobal("scrollTo", vi.fn());
   startRouter(show);
@@ -26,7 +26,8 @@ beforeEach(() => {
     <button id="go" data-press>Seguir</button>`;
   // jsdom can't go to other pages: what the router leaves to the browser is stopped here.
   document.body.onclick = (event) => event.preventDefault();
-  show.mockClear();
+  show.mockReset();
+  vi.mocked(window.scrollTo).mockClear();
 });
 
 const get = (id: string) => document.getElementById(id)!;
@@ -68,4 +69,39 @@ it("presses the marked buttons once, whatever the button of the mouse", () => {
   expect(onClick).not.toHaveBeenCalled();
   fireEvent.pointerDown(get("go"), pointer("mouse"));
   expect(onClick).toHaveBeenCalledOnce();
+});
+
+it("comes back to the height a page was left at, but a section of the bar starts at the top", () => {
+  show.mockReturnValue(700);
+  navigate("/diccionario?q=shi");
+  expect(window.scrollTo).toHaveBeenLastCalledWith(0, 700);
+  navigate("/diccionario#palabra-shi");
+  expect(window.scrollTo).toHaveBeenLastCalledWith(0, 700);
+  // The browser would go to the row by itself when coming back.
+  expect(location.pathname + location.hash).toBe("/diccionario");
+  navigate("/diccionario");
+  expect(window.scrollTo).toHaveBeenLastCalledWith(0, 0);
+
+  show.mockReturnValue(undefined);
+  navigate("/leccion?id=3");
+  expect(window.scrollTo).toHaveBeenLastCalledWith(0, 0);
+});
+
+it("gives another address to the page that's seen without drawing it, and says it when it's left", async () => {
+  navigate("/diccionario");
+  show.mockClear();
+  readdress("/diccionario?q=shi");
+  expect(location.search).toBe("?q=shi");
+  expect(show).not.toHaveBeenCalled();
+
+  navigate("/palabra?h=是");
+  expect(show).toHaveBeenLastCalledWith(
+    expect.objectContaining({ path: "/palabra", from: "/diccionario?q=shi" }),
+  );
+
+  show.mockReturnValue(700);
+  history.back();
+  await vi.waitFor(() => expect(show).toHaveBeenCalledTimes(2));
+  expect(show).toHaveBeenLastCalledWith(expect.objectContaining({ path: "/diccionario", search: "?q=shi" }));
+  expect(window.scrollTo).toHaveBeenLastCalledWith(0, 700);
 });

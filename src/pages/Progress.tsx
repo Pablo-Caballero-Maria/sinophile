@@ -172,7 +172,7 @@ export default function ProgressPage() {
 
   return (
     <>
-      <PageHeader title="Tu progreso" subtitle="Lo que has practicado, sin puntos ni rachas." />
+      <PageHeader title="Tu progreso" />
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <StatTile

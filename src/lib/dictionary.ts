@@ -1,16 +1,13 @@
 /**
- * Search over your vocabulary (instant, Spanish) and CC-CEDICT (English glosses). Queries can be
- * hanzi, pinyin (with or without tones/numbers) or Spanish/English words.
- *
- * Pure functions: the page searches the vocabulary itself; CC-CEDICT's 108 000 entries are
- * searched by lib/cedict.ts, in a worker, with the same scores.
+ * Search over your vocabulary. Queries can be hanzi, pinyin (with or without tones/numbers) or
+ * Spanish words. Pure functions.
  */
 import { canonicalPinyin, stripTones } from "./pinyin.ts";
 import { hasHan, normalizeLatin } from "./text.ts";
-import type { DictEntry, VocabEntry } from "./types.ts";
+import type { VocabEntry } from "./types.ts";
 
 /** A query, understood: hanzi, or else pinyin and words. */
-export interface Query {
+interface Query {
   text: string;
   han: boolean;
   /** As pinyin: its letters and its tones. */
@@ -20,7 +17,7 @@ export interface Query {
   words: string;
 }
 
-export function parseQuery(query: string): Query | null {
+function parseQuery(query: string): Query | null {
   const text = query.trim();
   if (!text) return null;
   const { letters, tones } = canonicalPinyin(text);
@@ -30,7 +27,7 @@ export function parseQuery(query: string): Query | null {
 /* ───────────── relevance (0 = no match) ───────────── */
 
 /** Of a headword for a query in hanzi. */
-export const hanziScore = (hanzi: string, query: string): number =>
+const hanziScore = (hanzi: string, query: string): number =>
   hanzi === query
     ? 100
     : hanzi.startsWith(query)
@@ -40,48 +37,46 @@ export const hanziScore = (hanzi: string, query: string): number =>
         : 0;
 
 /** Of a pinyin with the query's letters: tones, if given, are expected to match. */
-export const samePinyinScore = (pinyin: string, q: Query): number =>
+const samePinyinScore = (pinyin: string, q: Query): number =>
   !q.tones || canonicalPinyin(pinyin).tones.join() === q.tones ? 95 : 60;
 /** Of a pinyin that begins with the query's (which has at least two letters and no tones). */
-export const pinyinPrefixScore = (extraLetters: number): number => 55 - extraLetters;
-export const canBePinyinPrefix = (q: Query): boolean => q.letters.length >= 2 && !q.tones;
+const pinyinPrefixScore = (extraLetters: number): number => 55 - extraLetters;
+const canBePinyinPrefix = (q: Query): boolean => q.letters.length >= 2 && !q.tones;
 
-/** Of a meaning with the query as whole words: an exact gloss ("hello") ranks above longer definitions. */
-export const wholeWordScore = (exact: boolean, length: number): number =>
+/** Of a meaning with the query as whole words: an exact gloss ("hola") ranks above longer definitions. */
+const wholeWordScore = (exact: boolean, length: number): number =>
   exact ? 90 : 75 - Math.min(20, length / 10);
 /** Of a meaning with a word that begins with the query (of at least three letters). */
-export const WORD_PREFIX_SCORE = 40;
-export const canBeWordPrefix = (q: Query): boolean => q.words.length >= 3;
+const WORD_PREFIX_SCORE = 40;
+const canBeWordPrefix = (q: Query): boolean => q.words.length >= 3;
 
 /** Among equals, the shortest words first. */
-export const lengthPenalty = (hanzi: string): number => hanzi.length * 0.5;
+const lengthPenalty = (hanzi: string): number => hanzi.length * 0.5;
 
-/** The individual glosses of a meaning, normalised: "hello (greeting); hi" → ["hello", "hi"]. */
-export const glossesOf = (meaning: string): string[] =>
+/** The individual glosses of a meaning, normalised: "hola (saludo); buenas" → ["hola", "buenas"]. */
+const glossesOf = (meaning: string): string[] =>
   meaning
     .split(/[;/,]/)
     .map((g) => normalizeLatin(g.replace(/\(.*?\)/g, "")))
     .filter(Boolean);
 
-/* ───────────── your vocabulary ───────────── */
-
 interface Indexed {
-  entry: DictEntry;
+  entry: VocabEntry;
   /** toneless pinyin letters, no spaces */
   key: string;
   /** normalised meaning text, padded with spaces for whole-word search */
   meaning: string;
-  /** normalised individual glosses ("hello; hi" -> ["hello", "hi"]) */
+  /** normalised individual glosses */
   glosses: string[];
 }
 export type VocabIndex = Indexed[];
 
 export const indexVocab = (vocab: readonly VocabEntry[]): VocabIndex =>
-  vocab.map(({ id, hanzi, pinyin, es }) => ({
-    entry: { hanzi, pinyin, meaning: es, source: "vocab", id },
-    key: canonicalPinyin(pinyin).letters,
-    meaning: ` ${normalizeLatin(es)} `,
-    glosses: glossesOf(es),
+  vocab.map((entry) => ({
+    entry,
+    key: canonicalPinyin(entry.pinyin).letters,
+    meaning: ` ${normalizeLatin(entry.es)} `,
+    glosses: glossesOf(entry.es),
   }));
 
 function score({ entry, key, meaning, glosses }: Indexed, q: Query): number {
@@ -98,7 +93,7 @@ function score({ entry, key, meaning, glosses }: Indexed, q: Query): number {
   return best ? best - lengthPenalty(entry.hanzi) : 0;
 }
 
-export function search(items: VocabIndex, query: string, limit = 40): DictEntry[] {
+export function search(items: VocabIndex, query: string, limit = 40): VocabEntry[] {
   const q = parseQuery(query);
   if (!q) return [];
   return items

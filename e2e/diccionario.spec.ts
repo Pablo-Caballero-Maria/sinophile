@@ -11,12 +11,16 @@ test("busca por español y por pinyin sin tonos", async ({ page }) => {
   await expect(page.getByRole("link", { name: /^老师 lǎoshī/ }).first()).toBeVisible();
 });
 
-test("encuentra palabras de CC-CEDICT que no están en las lecciones", async ({ page }) => {
-  await page.goto("/diccionario");
-  await page.getByRole("searchbox").fill("电脑");
-  // CC-CEDICT (6,5 MB) se descarga al abrir la app; en la primera visita compite con la instalación
-  // del service worker.
-  await expect(page.getByText(/computer/i).first()).toBeVisible({ timeout: 15_000 });
+test("solo busca en el vocabulario; las palabras de la lista del HSK tienen su ficha", async ({ page }) => {
+  await page.goto("/diccionario?q=电脑城");
+  await expect(page.getByText("Ninguna de tus palabras coincide.")).toBeVisible();
+  await expect(page.getByText(/CC-CEDICT|Diccionario general/)).toHaveCount(0);
+
+  // 读 también se lee dòu («coma»): sale la lectura que se aprende.
+  await page.goto("/palabra?h=读");
+  await expect(page.getByText(/^to read/).first()).toBeVisible();
+  await expect(page.getByText("dú", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText(/CC-CEDICT|Diccionario general/)).toHaveCount(0);
 });
 
 test("la ficha de una palabra muestra trazos y ejemplos", async ({ page }) => {
@@ -44,7 +48,7 @@ test("«Volver» lleva de una palabra al diccionario o a la lección, según des
   await ultima.click();
   await expect(page).toHaveURL(/\/palabra\?/);
   await volver.click();
-  await expect(page).toHaveURL(/\/diccionario#/);
+  await expect(page).toHaveURL(/\/diccionario$/);
   await expect(page.locator(`a[href="${nombre}"]`)).toBeInViewport();
 
   // Desde una búsqueda, y pasando por otra palabra: vuelve a la búsqueda.
@@ -62,4 +66,67 @@ test("«Volver» lleva de una palabra al diccionario o a la lección, según des
   await page.getByRole("main").getByRole("listitem").first().getByRole("link").click();
   await volver.click();
   await expect(page).toHaveURL(/\/leccion\?id=1$/);
+});
+
+test("al volver de una ficha, el diccionario está como se dejó: lo escrito y la altura", async ({ page }) => {
+  const buscador = page.getByRole("searchbox");
+  const volver = page.getByRole("link", { name: "Volver" });
+  const resultados = page.getByRole("main").getByRole("listitem");
+  const altura = () => page.evaluate(() => Math.round(window.scrollY));
+
+  /** Baja hasta un resultado y lo abre; devuelve a qué altura estaba la página. */
+  const abrir = async (n: number) => {
+    const enlace = resultados.nth(n).getByRole("link");
+    await enlace.scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollBy(0, 150)); // ni arriba del todo ni justo en la fila
+    await enlace.hover();
+    const antes = await altura();
+    expect(antes).toBeGreaterThan(300);
+    await enlace.click();
+    await expect(page).toHaveURL(/\/palabra\?/);
+    await expect(volver).toBeVisible();
+    return antes;
+  };
+  const comoEstaba = async (q: string, antes: number) => {
+    await expect(buscador).toHaveValue(q);
+    await expect.poll(altura).toBe(antes);
+  };
+
+  await page.goto("/diccionario");
+  await buscador.fill("de");
+
+  // Con «Volver» y con el botón Atrás.
+  for (const n of [14, 25]) {
+    let antes = await abrir(n);
+    await volver.click();
+    await comoEstaba("de", antes);
+
+    antes = await abrir(n);
+    await page.goBack();
+    await comoEstaba("de", antes);
+  }
+
+  // Pasando por otra ficha.
+  const antes = await abrir(25);
+  await page
+    .getByRole("main")
+    .getByRole("link", { name: /^\p{Script=Han}$/u })
+    .first()
+    .click();
+  await volver.click();
+  await comoEstaba("de", antes);
+
+  // Lo escrito sigue también si la página se carga de nuevo.
+  await page.reload();
+  await expect(buscador).toHaveValue("de");
+
+  // La sección de la barra empieza de cero.
+  await abrir(14);
+  await page.getByRole("link", { name: "Diccionario", exact: true }).first().click();
+  await comoEstaba("", 0);
+
+  // Sin buscar nada, en la lista de todas las palabras.
+  const enLista = await abrir(60);
+  await volver.click();
+  await comoEstaba("", enLista);
 });

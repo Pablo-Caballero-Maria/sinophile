@@ -10,8 +10,8 @@ repositorio.
 ### Cambiado
 
 - **La app responde al instante**: reescrita sin Next.js ni React para que, una vez abierta, cada toque se
-  pinte en uno o dos fotogramas. Al abrirse carga y prepara todo (ejercicios, frases, trazos y el diccionario
-  entero); después no pide nada a la red. Es una sola página con Preact, un enrutador propio y un _service
+  pinte en uno o dos fotogramas. Al abrirse carga y prepara todo (ejercicios, frases y trazos); después no
+  pide nada a la red. Es una sola página con Preact, un enrutador propio y un _service
   worker_ propio que la sirve desde el dispositivo; las secciones de la barra están siempre montadas y la
   página de un enlace se monta al tocarlo, antes de levantar el dedo. El README explica cómo («Por qué es
   rápida»).
@@ -21,6 +21,10 @@ repositorio.
 - Las versiones nuevas se instalan por detrás y entran solas cuando no interrumpen una sesión ni pierden lo
   practicado como invitado.
 - El CSP ya no necesita `'unsafe-inline'` en los scripts.
+- Al volver de una ficha al diccionario, con «Volver» o con el botón Atrás, sigue lo que se había escrito y la
+  lista está a la misma altura. La búsqueda forma parte de la dirección (`/diccionario?q=…`), así que tampoco
+  se pierde al recargar.
+- Fuera los subtítulos de «Diccionario» y «Tu progreso», y el texto de ayuda del buscador.
 - **Los hanzi escritos a mano se corrigen solo por su forma**, de memoria o sobre la plantilla: da igual el
   orden, el sentido y el número de los trazos.
 - **Frases reales más largas y variadas**: ya no se recogen respuestas como «是，我。» o «是的，行。»: una frase
@@ -118,8 +122,6 @@ repositorio.
 - Vuelven, como tipos de ejercicio: **escribir de memoria con corrección** (ahora a partir del
   significado, del pinyin o de lo que oyes), **leer frases en voz alta**, el **dictado** de las frases de
   ejemplo y los ejercicios de **tonos** y de **escucha**.
-- **Un Web Worker con Comlink** (`src/worker/`) descarga, valida e indexa CC-CEDICT y busca en él, y descarga y valida los ejercicios y las frases de las lecciones, fuera del
-  hilo de la página: escribir en el diccionario ya no la bloquea.
 - Ajustes → Estado de los datos cuenta las frases de cada lección, y los créditos citan sus fuentes.
 
 ### Cambiado
@@ -164,6 +166,9 @@ repositorio.
 - **Vercel Web Analytics y Speed Insights**: trabajaban en cada cambio de página.
 - El dibujo de memoria sin corrección y las tarjetas con «Me la sabía / No me la sabía».
 - Los botones **Practicar esta palabra**, **Escribirla** y **Trazar** de la ficha de cada palabra.
+- El **diccionario general** (CC-CEDICT, 108 563 entradas): se busca solo en tu vocabulario, y la app descarga
+  6,5 MB menos. Los caracteres sueltos y las palabras de la lista del HSK 2 conservan su ficha, con el
+  significado de la lectura que se aprende (读 es dú, «to read», y no dòu, «comma»).
 - El **traductor** del diccionario.
 - La casilla del **modo silencioso** en Inicio: ahora solo está en los ajustes.
 - Las **cajas de Leitner** (la repetición espaciada) y la presentación de palabras nuevas de las lecciones.

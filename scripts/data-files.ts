@@ -7,7 +7,7 @@
  *       exercises.json       ← curated exercises for those words (Claude, see instructions.txt)
  *       phrases.json         ← real sentences that only use known words (npm run phrases)
  *     lección 2/ …
- *     cedict.json            ← general dictionary (npm run dictionary)
+ *     cedict.json            ← CC-CEDICT, for the glosses (npm run dictionary)
  *     hsk2.json              ← HSK 2 word list of HSK 3.0, 500 words (npm run hsk)
  *     phrases-blocklist.txt  ← sentences npm run phrases must never collect
  *     instructions.txt       ← how Claude writes exercises.json

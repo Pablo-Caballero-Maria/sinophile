@@ -127,16 +127,14 @@ flowchart LR
   杯子); las que se escriben igual (点, 花, 过) muestran su categoría gramatical.
 - **Estadísticas** en Progreso, sin puntos, rachas ni logros: respuestas, aciertos, tiempo, días y
   palabras practicadas, la actividad por día y los aciertos por destreza y por lección.
-- **Diccionario** (tu vocabulario + CC-CEDICT) con búsqueda por hanzi, pinyin con o sin tonos, español o
-  inglés; ficha de palabra con trazos animados, ejemplos y aciertos por
-  destreza. CC-CEDICT (108 563 entradas) se descarga, se indexa y se busca en un **Web Worker**, así que
-  escribir en el buscador nunca bloquea la página.
+- **Diccionario** de tu vocabulario con búsqueda por hanzi, pinyin con o sin tonos o español, y ficha de
+  palabra con trazos animados, ejemplos y aciertos por destreza. También tienen ficha los caracteres sueltos y
+  las palabras de la lista del HSK 2, con su significado en inglés (de CC-CEDICT).
 - **Colores por tono**, voz china (TTS del navegador), tema claro (por defecto) u oscuro (el botón de la
   barra superior o Ajustes → Apariencia) y diseño para móvil e iPad: tres secciones (Inicio, Diccionario y
   Progreso) en la barra de pestañas o en la lateral, y los ajustes en el engranaje de arriba.
 - **Funciona sin conexión**: tras la primera visita, un _service worker_ guarda la app entera (páginas,
-  lecciones, ejercicios y trazos) y se puede practicar sin internet; el diccionario general se guarda la
-  primera vez que se usa. Mientras algo carga se ve su esqueleto (_skeleton loader_), no un hueco.
+  lecciones, ejercicios y trazos) y se puede practicar sin internet. Mientras algo carga se ve su esqueleto (_skeleton loader_), no un hueco.
 
 | Tono    |   1.º   |   2.º    |     3.º     |   4.º   | neutro  |
 | ------- | :-----: | :------: | :---------: | :-----: | :-----: |
@@ -154,7 +152,6 @@ flowchart LR
 flowchart LR
     subgraph Navegador
         UI["La app (Preact)<br/>todo en memoria"]
-        W["Web Worker<br/>CC-CEDICT"]
         S["Sesión: invitado o cuenta<br/>(cookie HttpOnly de Better Auth)"]
         SW["Service worker<br/>(la app entera, en el dispositivo)"]
     end
@@ -163,9 +160,7 @@ flowchart LR
         API["API · src/server<br/>Better Auth + progreso<br/>(función en París, cdg1)"]
     end
     DB[("MongoDB Atlas<br/>user · account · session · progress<br/>GCP europe-west1")]
-    UI <--> W
     UI --> SW --> CDN
-    W --> SW
     UI -- "JSON (solo cambios)" --> API
     API --> DB
     S -.-> API
@@ -185,13 +180,14 @@ turno del evento:
   ([`scripts/build.ts`](scripts/build.ts)). El _service worker_ ([`src/sw.ts`](src/sw.ts)) lo sirve todo desde
   el dispositivo; una versión nueva se instala por detrás y entra cuando no interrumpe nada
   ([`src/lib/updates.ts`](src/lib/updates.ts)).
-- **Todo preparado de antemano** ([`src/lib/prepare.tsx`](src/lib/prepare.tsx)): los ejercicios, las frases, los
-  trazos y CC-CEDICT (108 563 entradas, en un Web Worker) se cargan al abrir. En los ratos libres se dibuja
+- **Todo preparado de antemano** ([`src/lib/prepare.tsx`](src/lib/prepare.tsx)): los ejercicios, las frases y
+  los trazos se cargan al abrir. En los ratos libres se dibuja
   una vez cada pantalla y cada tipo de ejercicio a escondidas, para que el navegador ya tenga compilado su
   código y medidos sus caracteres.
 - **Páginas listas antes de pedirlas** ([`src/lib/ahead.ts`](src/lib/ahead.ts)): las secciones de la barra están
   siempre montadas, invisibles, y la página de un enlace se monta en cuanto el dedo lo toca o el ratón se
-  para en él. Al pulsar solo hay que enseñarla.
+  para en él. Al pulsar solo hay que enseñarla. El diccionario se queda como estaba al abrir una palabra: al
+  volver siguen lo escrito, los resultados y la altura.
 - **Sin esperar a soltar** ([`src/router.ts`](src/router.ts)): la barra y los botones de la sesión responden al
   tocar, no al levantar el dedo.
 - **Poco que dibujar**: las listas son texto HTML hecho de una vez, lo que no se ve no se calcula
@@ -220,7 +216,7 @@ turno del evento:
 | `lección N/exercises.json` | Claude (ver `instructions.txt`)  | notas, frases de ejemplo, huecos, traducciones, diálogos y preguntas por palabra |
 | `lección N/phrases.json`   | `npm run phrases` (en cada push) | frases reales que solo usan palabras del vocabulario, la más nueva de esa clase  |
 | `phrases-blocklist.txt`    | yo o Claude                      | frases que `npm run phrases` no debe recoger (una mal partida, una incorrecta…)  |
-| `cedict.json`              | `npm run dictionary`             | diccionario CC-CEDICT compacto (CC BY-SA 4.0)                                    |
+| `cedict.json`              | `npm run dictionary`             | CC-CEDICT compacto (CC BY-SA 4.0): de él salen los significados en inglés        |
 | `hsk2.json`                | `npm run hsk`                    | las 500 palabras del HSK 2 del HSK 3.0 (temario de 2025), para el inicio         |
 | `instructions.txt`         | —                                | instrucciones para que Claude escriba el `exercises.json` de una clase           |
 
@@ -381,7 +377,6 @@ src/
   pages/          inicio, practicar (la pantalla de práctica), sesión, lección, diccionario, palabra,
                   progreso, ajustes, cuenta
   sw.ts           el service worker
-  worker/         el Web Worker que busca en CC-CEDICT
   server/         solo servidor: la API (api.ts; function.ts es la función de Vercel), MongoDB con
                   colecciones tipadas, Better Auth (auth.ts), contraseñas, bloqueo por intentos, migración de
                   las cuentas antiguas, progreso y ajustes
@@ -390,7 +385,7 @@ src/
                   práctica), exercises/, session/
   lib/
     account/      sesión en el navegador (invitado / cuenta), cliente de Better Auth, guardado en segundo plano
-    data/         el vocabulario, los ficheros que se descargan (packs.ts, content.ts) y el diccionario
+    data/         el vocabulario, los ficheros que se descargan (packs.ts, content.ts)
     exercises/    el catálogo de tipos de ejercicio (kinds.ts), los modos de práctica (config.ts, generate.ts),
                   palabras, frases y ejercicios de clase, la generación al azar, corrección y la sesión
     phrases/      las fuentes de las frases reales y cómo se citan

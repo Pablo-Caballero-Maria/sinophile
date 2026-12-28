@@ -15,7 +15,12 @@ export interface Route {
   /** "?id=3", or "". */
   search: string;
   params: URLSearchParams;
+  /** The address of the page that's left, when going to this one. */
+  from?: string;
 }
+
+/** Draws a page. If it's still there from before, returns the height it was left at. */
+export type Show = (route: Route) => number | undefined;
 
 /** The page at an address of this site. */
 export const routeOf = ({ pathname, search }: Pick<Location, "pathname" | "search">): Route => ({
@@ -24,28 +29,45 @@ export const routeOf = ({ pathname, search }: Pick<Location, "pathname" | "searc
   params: new URLSearchParams(search),
 });
 
-let show: (route: Route) => void = () => {};
+let show: Show = () => undefined;
 /** The page being shown, without the hash. */
 let shown = "";
 const here = () => location.pathname + location.search;
 
 const draw = () => {
+  const from = shown;
   shown = here();
-  show(routeOf(location));
+  return show({ ...routeOf(location), from });
 };
 
+/** The page that's seen has now another address (the dictionary's has what's being searched). */
+export function readdress(href: string): void {
+  try {
+    history.replaceState(null, "", href);
+  } catch {
+    return; // Safari only takes 100 in a few seconds; the next one will do
+  }
+  shown = here();
+}
+
 /** (In the page that's seen: those got ready ahead may have the same ids.) */
-const scrollToHash = () =>
+const scrollToHash = (hash: string) =>
   document
-    .querySelector(`main > :not([inert]) #${CSS.escape(decodeURIComponent(location.hash.slice(1)))}`)
+    .querySelector(`main > :not([inert]) #${CSS.escape(decodeURIComponent(hash.slice(1)))}`)
     ?.scrollIntoView();
 
-/** Goes to a page of the app. */
+/**
+ * Goes to a page of the app. The hash only says where in it: it isn't kept in the address, or the
+ * browser would go there again, and not to where the page was, when coming back to it.
+ */
 export function navigate(href: string): void {
   const url = new URL(href, location.href);
-  if (url.href !== location.href) history.pushState(null, "", url);
-  draw();
-  if (url.hash) scrollToHash();
+  const page = url.pathname + url.search;
+  if (page !== here()) history.pushState(null, "", page);
+  const height = draw();
+  // The sections of the bar, with nothing after their path, always start at the top.
+  if (height !== undefined && (url.search || url.hash)) window.scrollTo(0, height);
+  else if (url.hash) scrollToHash(url.hash);
   else window.scrollTo(0, 0);
 }
 
@@ -79,7 +101,7 @@ function press(event: PointerEvent): boolean {
   return true;
 }
 
-export function startRouter(render: (route: Route) => void): void {
+export function startRouter(render: Show): void {
   show = render;
   shown = here();
   /** The press already did its work: the click it ends in, wherever it falls now, does nothing. */
@@ -108,6 +130,8 @@ export function startRouter(render: (route: Route) => void): void {
   // Dragging what was pressed would leave the press without its click.
   document.addEventListener("dragstart", (event) => done && event.preventDefault());
   window.addEventListener("popstate", () => {
-    if (here() !== shown) draw();
+    if (here() === shown) return;
+    const height = draw();
+    if (height !== undefined) window.scrollTo(0, height);
   });
 }
