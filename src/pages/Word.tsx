@@ -1,7 +1,7 @@
 /**
  * /palabra?id=<vocab id>  or  /palabra?h=<hanzi>  — word details, strokes, examples, answers per
- * skill. "Volver" goes to the dictionary when the word was opened there (`volver`, lib/links.ts),
- * or else to its lesson.
+ * skill. "Volver" goes to the word or the dictionary where it was opened (lib/links.ts), or else to its
+ * lesson.
  */
 import { useState } from "preact/hooks";
 import type { PageProps } from "@/app";
@@ -22,7 +22,7 @@ import { useReady } from "@/lib/account/client";
 import { useWordData } from "@/lib/data/content";
 import { suggestId, vocabLine } from "@/lib/data/format";
 import { LESSON_BY_ID, relatedWords, vocabByHanzi, wordById } from "@/lib/data/vocab";
-import { dictionaryBack, wordHref } from "@/lib/links";
+import { nextWordHref, wordBack } from "@/lib/links";
 import { itemOf } from "@/lib/progress/model";
 import { useProgress } from "@/lib/progress/store";
 import { useResource } from "@/lib/resource";
@@ -31,12 +31,12 @@ import { hanChars } from "@/lib/text";
 import { spanishOf } from "@/lib/translate";
 import { SKILLS, type VocabEntry } from "@/lib/types";
 
-function CharacterCard({ char, gloss, back }: { char: string; gloss?: string; back: string | null }) {
+function CharacterCard({ char, gloss, href }: { char: string; gloss?: string; href: string }) {
   const { value: data } = useResource(strokesOf(char));
   return (
     <div className="flex flex-col items-center gap-2 rounded-3xl border border-line bg-surface p-3">
       <StrokeOrder char={char} />
-      <a href={wordHref(char, vocabByHanzi(char)?.id, back)} className="text-center">
+      <a href={href} className="text-center">
         <Hanzi text={char} className="text-xl" />
       </a>
       <span className="text-xs text-muted">{data ? `${data.strokes.length} trazos` : "…"}</span>
@@ -120,13 +120,12 @@ export default function WordPage({ params }: PageProps) {
   const pinyin = word?.pinyin ?? data?.gloss?.[0] ?? "";
   const english = data?.gloss?.[1];
   const lesson = word && LESSON_BY_ID.get(word.lesson);
-  const back = dictionaryBack(params.get("volver"));
   const related = relatedWords(hanzi);
 
   return (
     <>
       <PageHeader
-        back={back ?? (lesson ? `/leccion?id=${lesson.id}` : "/diccionario")}
+        back={wordBack(params) ?? (lesson ? `/leccion?id=${lesson.id}` : "/diccionario")}
         title={<span className="sr-only">{hanzi}</span>}
       />
       <Card className="flex flex-col items-center gap-2 text-center">
@@ -161,7 +160,12 @@ export default function WordPage({ params }: PageProps) {
       <SectionTitle>Caracteres y orden de trazos</SectionTitle>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {[...new Set(hanChars(hanzi))].map((char) => (
-          <CharacterCard key={char} char={char} gloss={data?.charGlosses[char]} back={back} />
+          <CharacterCard
+            key={char}
+            char={char}
+            gloss={data?.charGlosses[char]}
+            href={nextWordHref(params, char, vocabByHanzi(char)?.id)}
+          />
         ))}
       </div>
 
@@ -189,7 +193,7 @@ export default function WordPage({ params }: PageProps) {
             {related.map((w) => (
               <a
                 key={w.id}
-                href={wordHref(w.hanzi, w.id, back)}
+                href={nextWordHref(params, w.hanzi, w.id)}
                 className="rounded-2xl border border-line bg-surface px-3 py-2 hover:bg-surface-2"
               >
                 <Hanzi text={w.hanzi} pinyin={w.pinyin} className="text-xl" />{" "}

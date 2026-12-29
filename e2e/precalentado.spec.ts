@@ -58,11 +58,11 @@ test("la página de un enlace está lista antes de pulsarlo, y es la que se abre
     true,
   );
 
-  // Al cambiar los ajustes se preparan otra vez con ellos.
+  // Al cambiar los ajustes se preparan otra vez con ellos. La lección de la que se viene sigue ahí.
   await page.getByRole("button", { name: /oscuro/ }).click();
-  await expect(listas).toHaveCount(3);
+  await expect(listas).toHaveCount(4);
   await page.setViewportSize({ width: 700, height: 800 });
-  await expect(listas).toHaveCount(3);
+  await expect(listas).toHaveCount(4);
   await page.getByRole("navigation").getByRole("link", { name: "Progreso" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Tu progreso");
   await expect(page.getByRole("heading", { level: 1 })).toBeInViewport();

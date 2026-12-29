@@ -1,8 +1,8 @@
 /**
  * Every page of the app, by its path, and the ones that are got ready ahead (lib/ahead.ts says which):
  * they're already in the document, drawn and measured in the very place they'd take, only that they
- * can't be seen. To go to one of them is to uncover it. The dictionary stays there too when it's left,
- * so that coming back from a word finds it as it was: its search, its results and its height.
+ * can't be seen. To go to one of them is to uncover it. The dictionary and a lesson stay there too when
+ * they're left, so that coming back from a word finds them as they were: the search, the list and its height.
  */
 import type { ComponentType, VNode } from "preact";
 import { useLayoutEffect, useReducer } from "preact/hooks";
@@ -36,6 +36,9 @@ const PAGES: Record<PagePath, ComponentType<PageProps>> = {
   "/sesion": Session,
 };
 
+/** Those with a list of words, which stay in the document when they're left: the last of each. */
+const STAY: readonly string[] = ["/diccionario", "/leccion"] satisfies PagePath[];
+
 const isPage = (path: string): path is PagePath => (PAGE_PATHS as readonly string[]).includes(path);
 
 interface Drawn {
@@ -44,15 +47,17 @@ interface Drawn {
   /** A page opened again with another address is another page. */
   address: string;
   page: VNode;
-  /** The height at which it was left, if it was (only the dictionary stays). */
+  /** The height at which it was left, if it was (only those of STAY are still here then). */
   left?: number;
 }
 
-/** The pages in the document: the one that's seen, those got ready and the dictionary that was left. */
+/** The pages in the document: the one that's seen, those got ready and those that were left and stay. */
 let drawn: Drawn[] = [];
 let seen: Drawn | undefined;
 let lastKey = 0;
 let height: number | undefined;
+/** Where the pages of words were left, by their address: they don't stay, but are drawn again the same. */
+const wordHeights = new Map<string, number>();
 let redraw: (() => void) | undefined;
 
 const addressOf = ({ path, search }: Route) => path + search;
@@ -120,21 +125,24 @@ export function forgetReady(): void {
   redraw?.();
 }
 
-/** Leaves the page that's seen. It goes, unless it's the dictionary: that one takes the place of the last. */
+/** Leaves the page that's seen. It goes, unless it's one of STAY: that one takes the place of its last. */
 function leave(page: Drawn): void {
   seen = undefined;
-  if (page.path !== "/diccionario") {
+  if (!STAY.includes(page.path)) {
+    if (page.path === "/palabra") wordHeights.set(page.address, window.scrollY);
     drawn = drawn.filter((other) => other !== page);
     return;
   }
   drawn = drawn.filter(
-    (other) => other === page || (other.left === undefined && other.address !== page.address),
+    (other) =>
+      other === page ||
+      (other.address !== page.address && (other.left === undefined || other.path !== page.path)),
   );
   page.left = window.scrollY;
   place = placeAhead();
 }
 
-/** The height at which the page that's seen had been left, if it was still there. */
+/** The height at which the page that's seen had been left, if it's known. */
 export const heightLeft = (): number | undefined => height;
 
 export function App({ route }: { route: Route }) {
@@ -148,7 +156,7 @@ export function App({ route }: { route: Route }) {
   if (!seen) {
     seen = drawn.find((page) => page.address === address);
     if (!seen) drawn = [...drawn, (seen = pageOf(route))];
-    height = seen.left;
+    height = seen.left ?? wordHeights.get(address);
     seen.left = undefined;
   }
   return (

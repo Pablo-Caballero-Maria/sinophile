@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { dictionaryBack, dictionaryHref, wordHref } from "./links";
+import { dictionaryHref, nextWordHref, wordBack, wordHref } from "./links";
 
 /** Where "Volver" goes from the page a link opens. */
-const backFrom = (href: string) => dictionaryBack(new URL(href, "https://x").searchParams.get("volver"));
+const paramsOf = (href: string) => new URL(href, "https://x").searchParams;
+const backFrom = (href: string) => wordBack(paramsOf(href));
 
 describe("links to a word's page", () => {
   it("are by id for the course's words and by hanzi for the rest", () => {
@@ -33,6 +34,27 @@ describe("links to a word's page", () => {
       "javascript:alert(1)",
       "/diccionarios",
     ])
-      expect(dictionaryBack(volver), String(volver)).toBeNull();
+      expect(wordBack(new URLSearchParams(volver === null ? {} : { volver })), String(volver)).toBeNull();
+  });
+
+  it("go back word by word, and then to where the first was opened", () => {
+    for (const dictionary of [undefined, dictionaryHref({ q: "niño & 你", id: "tamen" })]) {
+      const first = wordHref("他们", "tamen", dictionary);
+      const second = nextWordHref(paramsOf(first), "他", "ta");
+      const third = nextWordHref(paramsOf(second), "也"); // not in the course
+      const fourth = nextWordHref(paramsOf(third), "他们", "tamen"); // again
+      expect(paramsOf(fourth).get("id")).toBe("tamen");
+      expect(backFrom(fourth)).toBe(third);
+      expect(backFrom(third)).toBe(second);
+      expect(backFrom(second)).toBe(first);
+      expect(backFrom(first)).toBe(dictionary ?? null);
+    }
+  });
+
+  it("of a word to itself don't make the way longer", () => {
+    const word = nextWordHref(paramsOf(wordHref("他们", "tamen")), "他", "ta");
+    expect(nextWordHref(paramsOf(word), "他", "ta")).toBe(word);
+    const other = wordHref("也");
+    expect(nextWordHref(paramsOf(other), "也")).toBe(other);
   });
 });

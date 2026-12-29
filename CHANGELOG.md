@@ -24,6 +24,10 @@ repositorio.
 - Al volver de una ficha al diccionario, con «Volver» o con el botón Atrás, sigue lo que se había escrito y la
   lista está a la misma altura. La búsqueda forma parte de la dirección (`/diccionario?q=…`), así que tampoco
   se pierde al recargar.
+- Al volver de una ficha a su lección, la lista de palabras también está a la misma altura. Abierta desde
+  Inicio o Progreso, la lección empieza arriba.
+- Al saltar de una ficha a otra (un carácter, una palabra relacionada), «Volver» lleva a la ficha anterior, a la
+  altura a la que se dejó, y así hasta la lección o el diccionario; antes iba directamente a ellos.
 - Fuera los subtítulos de «Diccionario» y «Tu progreso», y el texto de ayuda del buscador.
 - **Los hanzi escritos a mano se corrigen solo por su forma**, de memoria o sobre la plantilla: da igual el
   orden, el sentido y el número de los trazos.

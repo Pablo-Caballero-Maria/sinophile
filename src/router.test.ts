@@ -71,19 +71,26 @@ it("presses the marked buttons once, whatever the button of the mouse", () => {
   expect(onClick).toHaveBeenCalledOnce();
 });
 
-it("comes back to the height a page was left at, but a section of the bar starts at the top", () => {
-  show.mockReturnValue(700);
-  navigate("/diccionario?q=shi");
-  expect(window.scrollTo).toHaveBeenLastCalledWith(0, 700);
-  navigate("/diccionario#palabra-shi");
-  expect(window.scrollTo).toHaveBeenLastCalledWith(0, 700);
+it("comes back with «Volver» to the height a page was left at; any other link opens it at the top", () => {
+  /** Where a page that had been left at 700 is shown. */
+  const heightAt = (href: string, back: boolean) => {
+    document.body.innerHTML = `<a id="link" href="${href}" ${back ? "data-back" : ""}><span id="in">Ir</span></a>`;
+    show.mockReturnValueOnce(700);
+    fireEvent.click(get("in"));
+    return vi.mocked(window.scrollTo).mock.lastCall!.at(1);
+  };
+  expect(heightAt("/diccionario?q=shi", true)).toBe(700);
+  expect(heightAt("/leccion?id=3", true)).toBe(700);
+  expect(heightAt("/diccionario#palabra-shi", true)).toBe(700);
   // The browser would go to the row by itself when coming back.
   expect(location.pathname + location.hash).toBe("/diccionario");
-  navigate("/diccionario");
-  expect(window.scrollTo).toHaveBeenLastCalledWith(0, 0);
 
-  show.mockReturnValue(undefined);
-  navigate("/leccion?id=3");
+  expect(heightAt("/leccion?id=3", false)).toBe(0);
+  expect(heightAt("/diccionario", false)).toBe(0);
+  // A section of the bar, always.
+  expect(heightAt("/diccionario", true)).toBe(0);
+
+  navigate("/leccion?id=3", true); // it wasn't there any more
   expect(window.scrollTo).toHaveBeenLastCalledWith(0, 0);
 });
 

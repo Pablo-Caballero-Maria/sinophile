@@ -186,8 +186,9 @@ turno del evento:
   código y medidos sus caracteres.
 - **Páginas listas antes de pedirlas** ([`src/lib/ahead.ts`](src/lib/ahead.ts)): las secciones de la barra están
   siempre montadas, invisibles, y la página de un enlace se monta en cuanto el dedo lo toca o el ratón se
-  para en él. Al pulsar solo hay que enseñarla. El diccionario se queda como estaba al abrir una palabra: al
-  volver siguen lo escrito, los resultados y la altura.
+  para en él. Al pulsar solo hay que enseñarla. El diccionario y la lección se quedan como estaban al abrir
+  una palabra: al volver siguen lo escrito, la lista y la altura. De una palabra a otra, «Volver» deshace el
+  camino ficha a ficha ([`src/lib/links.ts`](src/lib/links.ts)).
 - **Sin esperar a soltar** ([`src/router.ts`](src/router.ts)): la barra y los botones de la sesión responden al
   tocar, no al levantar el dedo.
 - **Poco que dibujar**: las listas son texto HTML hecho de una vez, lo que no se ve no se calcula

@@ -19,7 +19,7 @@ export interface Route {
   from?: string;
 }
 
-/** Draws a page. If it's still there from before, returns the height it was left at. */
+/** Draws a page. If it's still there from before, or the same as then, returns the height it was left at. */
 export type Show = (route: Route) => number | undefined;
 
 /** The page at an address of this site. */
@@ -57,16 +57,17 @@ const scrollToHash = (hash: string) =>
     ?.scrollIntoView();
 
 /**
- * Goes to a page of the app. The hash only says where in it: it isn't kept in the address, or the
+ * Goes to a page of the app; `back`: with «Volver» (the links marked with `data-back`). The hash only says where in it: it isn't kept in the address, or the
  * browser would go there again, and not to where the page was, when coming back to it.
  */
-export function navigate(href: string): void {
+export function navigate(href: string, back = false): void {
   const url = new URL(href, location.href);
   const page = url.pathname + url.search;
   if (page !== here()) history.pushState(null, "", page);
   const height = draw();
-  // The sections of the bar, with nothing after their path, always start at the top.
-  if (height !== undefined && (url.search || url.hash)) window.scrollTo(0, height);
+  // Any other link opens a page at its top, even if it's still there from before. And so do always the
+  // sections of the bar, with nothing after their path.
+  if (back && height !== undefined && (url.search || url.hash)) window.scrollTo(0, height);
   else if (url.hash) scrollToHash(url.hash);
   else window.scrollTo(0, 0);
 }
@@ -83,6 +84,8 @@ export function linkedPage(target: Element): string | null {
   return link.href;
 }
 
+const goesBack = (target: Element) => target.closest("a[data-back]") !== null;
+
 const scrolls = () => document.documentElement.scrollHeight > window.innerHeight;
 
 /** Acts on a press; true if it did. */
@@ -92,7 +95,7 @@ function press(event: PointerEvent): boolean {
   if (event.pointerType !== "mouse" && !target.closest("[data-bar]") && scrolls()) return false;
   const page = linkedPage(target);
   if (page) {
-    navigate(page);
+    navigate(page, goesBack(target));
     return true;
   }
   const button = target.closest<HTMLButtonElement>("button[data-press]");
@@ -120,10 +123,11 @@ export function startRouter(render: Show): void {
         return;
       }
       if (event.defaultPrevented || modified(event)) return;
-      const page = linkedPage(event.target as Element);
+      const target = event.target as Element;
+      const page = linkedPage(target);
       if (!page) return;
       event.preventDefault();
-      navigate(page);
+      navigate(page, goesBack(target));
     },
     true,
   );

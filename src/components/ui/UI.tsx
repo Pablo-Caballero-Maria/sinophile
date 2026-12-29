@@ -321,6 +321,7 @@ export function PageHeader({
       {back && (
         <a
           href={back}
+          data-back
           className="mb-2 inline-flex items-center gap-1 text-sm font-semibold text-muted hover:text-fg"
         >
           ← Volver
