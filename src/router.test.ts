@@ -2,7 +2,7 @@
 import { fireEvent } from "@testing-library/preact";
 import { beforeAll, beforeEach, expect, it, vi } from "vitest";
 
-import { navigate, readdress, startRouter, type Show } from "./router";
+import { currentRoute, navigate, readdress, startRouter, type Show } from "./router";
 
 const show = vi.fn<Show>();
 beforeAll(() => {
@@ -111,4 +111,26 @@ it("gives another address to the page that's seen without drawing it, and says i
   await vi.waitFor(() => expect(show).toHaveBeenCalledTimes(2));
   expect(show).toHaveBeenLastCalledWith(expect.objectContaining({ path: "/diccionario", search: "?q=shi" }));
   expect(window.scrollTo).toHaveBeenLastCalledWith(0, 700);
+});
+
+it("keeps the way to a word's page with its entry of the history, never in its address", async () => {
+  const shown = () => {
+    const { path, search, way } = show.mock.lastCall![0];
+    return [path + search, way];
+  };
+  navigate("/diccionario?q=ta");
+  navigate("/palabra?id=tamen");
+  navigate("/palabra?id=ta");
+  const toTamen = ["/diccionario?q=ta#palabra-tamen"];
+  expect(shown()).toEqual(["/palabra?id=ta", [...toTamen, "/palabra?id=tamen"]]);
+  expect(location.href).toMatch(/\/palabra\?id=ta$/);
+  // Loaded again, the page is the same.
+  expect(currentRoute()).toMatchObject({ search: "?id=ta", way: [...toTamen, "/palabra?id=tamen"] });
+
+  navigate("/palabra?id=tamen", true); // «Volver»
+  expect(shown()).toEqual(["/palabra?id=tamen", toTamen]);
+  const calls = show.mock.calls.length;
+  history.back();
+  await vi.waitFor(() => expect(show).toHaveBeenCalledTimes(calls + 1));
+  expect(shown()).toEqual(["/palabra?id=ta", [...toTamen, "/palabra?id=tamen"]]);
 });

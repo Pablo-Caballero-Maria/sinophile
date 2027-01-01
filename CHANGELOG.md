@@ -187,6 +187,10 @@ repositorio.
 
 ### Corregido
 
+- **Cientos de miles de peticiones al día de los rastreadores de Google**: el camino que deshace «Volver» iba en
+  los enlaces de las fichas (`?desde=…`), así que cada una llevaba a direcciones nuevas, sin fin, y se pedían
+  todas. Ahora cada palabra tiene una sola dirección y el camino se guarda en el historial del navegador;
+  «Volver» funciona igual. Además, `robots.txt` deja a los rastreadores solo las páginas sin `?`.
 - **Volver**, en la ficha de una palabra abierta desde el diccionario, vuelve al diccionario (a la búsqueda o a
   la altura de la palabra en la lista), no a la lección de la palabra.
 - Las frases reales se parten en palabras con el emparejamiento máximo inverso cuando dos particiones

@@ -1,60 +1,61 @@
 import { describe, expect, it } from "vitest";
 
-import { dictionaryHref, nextWordHref, wordBack, wordHref } from "./links";
-
-/** Where "Volver" goes from the page a link opens. */
-const paramsOf = (href: string) => new URL(href, "https://x").searchParams;
-const backFrom = (href: string) => wordBack(paramsOf(href));
+import { dictionaryHref, wayTo, wordHref, type Way } from "./links";
 
 describe("links to a word's page", () => {
   it("are by id for the course's words and by hanzi for the rest", () => {
     expect(wordHref("你好", "ni-hao")).toBe("/palabra?id=ni-hao");
-    expect(new URL(wordHref("电影院"), "https://x").searchParams.get("h")).toBe("电影院");
-    expect(backFrom(wordHref("你好", "ni-hao"))).toBeNull();
+    const { pathname, searchParams } = new URL(wordHref("电影院"), "https://x");
+    expect([pathname, ...searchParams]).toEqual(["/palabra", ["h", "电影院"]]);
   });
+});
 
-  it("carry the way back to the dictionary: its search and the word's row", () => {
-    for (const from of [{}, { id: "ni-hao" }, { q: "niño & 你", id: "hai-zi" }, { q: "computer" }]) {
-      const back = dictionaryHref(from);
-      expect(backFrom(wordHref("你", "ni", back))).toBe(back);
-      const url = new URL(back, "https://x");
+describe("the way back from a word's page", () => {
+  const tamen = wordHref("他们", "tamen");
+  const ta = wordHref("他", "ta");
+  const ye = wordHref("也"); // not in the course
+
+  it("goes to the dictionary as it was: its search and the word's row", () => {
+    for (const q of [undefined, "niño & 你", "computer"]) {
+      const way = wayTo(tamen, dictionaryHref(q), []);
+      expect(way).toHaveLength(1);
+      const url = new URL(way[0]!, "https://x");
       expect(url.pathname).toBe("/diccionario");
-      expect(url.searchParams.get("q")).toBe(from.q ?? null);
-      expect(url.hash).toBe(from.id ? `#palabra-${from.id}` : "");
+      expect(url.searchParams.get("q")).toBe(q ?? null);
+      expect(url.hash).toBe("#palabra-tamen");
     }
     expect(dictionaryHref()).toBe("/diccionario");
   });
 
-  it("don't lead anywhere else", () => {
-    for (const volver of [
-      null,
-      "",
-      "https://example.com",
-      "//example.com",
-      "javascript:alert(1)",
-      "/diccionarios",
-    ])
-      expect(wordBack(new URLSearchParams(volver === null ? {} : { volver })), String(volver)).toBeNull();
+  it("is none from anywhere else, and only the words' pages have one", () => {
+    for (const here of ["/", "/leccion?id=3", "/progreso"]) expect(wayTo(tamen, here, [])).toEqual([]);
+    for (const page of ["/", "/leccion?id=1", "/diccionario?q=ta"])
+      for (const back of [false, true]) expect(wayTo(page, ta, [tamen], back)).toEqual([]);
   });
 
-  it("go back word by word, and then to where the first was opened", () => {
-    for (const dictionary of [undefined, dictionaryHref({ q: "niño & 你", id: "tamen" })]) {
-      const first = wordHref("他们", "tamen", dictionary);
-      const second = nextWordHref(paramsOf(first), "他", "ta");
-      const third = nextWordHref(paramsOf(second), "也"); // not in the course
-      const fourth = nextWordHref(paramsOf(third), "他们", "tamen"); // again
-      expect(paramsOf(fourth).get("id")).toBe("tamen");
-      expect(backFrom(fourth)).toBe(third);
-      expect(backFrom(third)).toBe(second);
-      expect(backFrom(second)).toBe(first);
-      expect(backFrom(first)).toBe(dictionary ?? null);
+  it("goes word by word, and then to where the first was opened", () => {
+    for (const from of ["/leccion?id=3", "/diccionario?q=ta"]) {
+      const ways: Way[] = [];
+      let here = from;
+      let way: Way = [];
+      for (const page of [tamen, ta, ye, tamen]) {
+        way = wayTo(page, here, way);
+        here = page;
+        ways.push(way);
+      }
+      expect(way.slice(-3)).toEqual([tamen, ta, ye]);
+      // «Volver», from the last to the first.
+      for (const before of ways.slice(0, -1).reverse()) {
+        const page = way.at(-1)!;
+        way = wayTo(page, here, way, true);
+        here = page;
+        expect(way).toEqual(before);
+      }
+      expect(way).toEqual(from === "/leccion?id=3" ? [] : ["/diccionario?q=ta#palabra-tamen"]);
     }
   });
 
-  it("of a word to itself don't make the way longer", () => {
-    const word = nextWordHref(paramsOf(wordHref("他们", "tamen")), "他", "ta");
-    expect(nextWordHref(paramsOf(word), "他", "ta")).toBe(word);
-    const other = wordHref("也");
-    expect(nextWordHref(paramsOf(other), "也")).toBe(other);
+  it("isn't made longer by a word's link to itself", () => {
+    expect(wayTo(ta, ta, [tamen])).toEqual([tamen]);
   });
 });

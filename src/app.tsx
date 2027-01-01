@@ -7,6 +7,7 @@
 import type { ComponentType, VNode } from "preact";
 import { useLayoutEffect, useReducer } from "preact/hooks";
 import { Shell } from "@/components/layout/Shell";
+import type { Way } from "@/lib/links";
 import type { Route } from "@/router";
 import Account from "@/pages/Account";
 import Dictionary from "@/pages/Dictionary";
@@ -22,6 +23,8 @@ import { PAGE_PATHS, type PagePath } from "@/paths";
 
 export interface PageProps {
   params: URLSearchParams;
+  /** The pages gone through to this one (only the words' pages have them). */
+  way?: Way;
 }
 
 const PAGES: Record<PagePath, ComponentType<PageProps>> = {
@@ -46,6 +49,8 @@ interface Drawn {
   path: string;
   /** A page opened again with another address is another page. */
   address: string;
+  /** And the same word reached by another way, too. */
+  way: string;
   page: VNode;
   /** The height at which it was left, if it was (only those of STAY are still here then). */
   left?: number;
@@ -56,11 +61,18 @@ let drawn: Drawn[] = [];
 let seen: Drawn | undefined;
 let lastKey = 0;
 let height: number | undefined;
-/** Where the pages of words were left, by their address: they don't stay, but are drawn again the same. */
+/** Where the pages of words were left, by their address and way: they don't stay, but are drawn again the same. */
 const wordHeights = new Map<string, number>();
 let redraw: (() => void) | undefined;
 
 const addressOf = ({ path, search }: Route) => path + search;
+const wayOf = ({ way }: Route) => way.join(" "); // addresses have no spaces
+const placeOf = ({ address, way }: Drawn) => `${address} ${way}`;
+const isOf = (route: Route) => {
+  const address = addressOf(route);
+  const way = wayOf(route);
+  return (page: Drawn) => page.address === address && page.way === way;
+};
 /** Got ready, and not seen yet. */
 const isReady = (page: Drawn) => page !== seen && page.left === undefined;
 
@@ -68,7 +80,13 @@ function pageOf(route: Route): Drawn {
   const Page = isPage(route.path) ? PAGES[route.path] : NotFound;
   const key = ++lastKey;
   // Always the same element, so what's drawn stays as it is while others come and go.
-  return { key, path: route.path, address: addressOf(route), page: <Page key={key} params={route.params} /> };
+  return {
+    key,
+    path: route.path,
+    address: addressOf(route),
+    way: wayOf(route),
+    page: <Page key={key} params={route.params} way={route.way} />,
+  };
 }
 
 /** Out of sight, where the page would be with the document scrolled to its beginning. */
@@ -111,8 +129,7 @@ function Pages({ shown }: { shown: number }) {
  * aren't: each one is different, and starts by speaking.
  */
 export function getReady(route: Route, keep: (address: string) => boolean): void {
-  if (!redraw || route.path === "/sesion" || drawn.some(({ address }) => address === addressOf(route)))
-    return;
+  if (!redraw || route.path === "/sesion" || drawn.some(isOf(route))) return;
   place = placeAhead();
   drawn = [...drawn.filter((page) => !isReady(page) || keep(page.address)), pageOf(route)];
   redraw();
@@ -129,7 +146,7 @@ export function forgetReady(): void {
 function leave(page: Drawn): void {
   seen = undefined;
   if (!STAY.includes(page.path)) {
-    if (page.path === "/palabra") wordHeights.set(page.address, window.scrollY);
+    if (page.path === "/palabra") wordHeights.set(placeOf(page), window.scrollY);
     drawn = drawn.filter((other) => other !== page);
     return;
   }
@@ -149,14 +166,13 @@ export function App({ route }: { route: Route }) {
   height = undefined;
   // Practice sessions are full-screen and distraction-free.
   if (route.path === "/sesion") return pageOf(route).page;
-  const address = addressOf(route);
   // Its address may have changed since it was opened.
   if (seen && route.from) seen.address = route.from;
-  if (seen && seen.address !== address) leave(seen);
+  if (seen && !isOf(route)(seen)) leave(seen);
   if (!seen) {
-    seen = drawn.find((page) => page.address === address);
+    seen = drawn.find(isOf(route));
     if (!seen) drawn = [...drawn, (seen = pageOf(route))];
-    height = seen.left ?? wordHeights.get(address);
+    height = seen.left ?? wordHeights.get(placeOf(seen));
     seen.left = undefined;
   }
   return (

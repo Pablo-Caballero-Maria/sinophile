@@ -1,0 +1,6 @@
+# Todas las direcciones de sinophile son el mismo HTML: lo que va detrás de «?» solo le dice a la app
+# qué enseñar. A los rastreadores les bastan las pocas páginas sin «?»; así, hagan lo que hagan los
+# enlaces de la app, no hay más direcciones que pedir.
+User-agent: *
+Disallow: /*?
+Disallow: /api/

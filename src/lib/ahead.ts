@@ -6,7 +6,7 @@
  *   finger touches it. The click comes 50 to 100 ms later, and by then there's only to show it.
  */
 import { forgetReady, getReady } from "@/app";
-import { linkedPage, routeOf } from "@/router";
+import { linkedRoute, routeOf } from "@/router";
 import { whenIdle } from "./idle";
 import { settingsStore } from "./settings/store";
 
@@ -38,12 +38,8 @@ export function startAhead(): void {
   let timer: ReturnType<typeof setTimeout>;
   const goingTo = (target: EventTarget | null, wait: number) => {
     clearTimeout(timer);
-    const href = linkedPage(target as Element);
-    if (href)
-      timer = setTimeout(
-        () => getReady(routeOf(new URL(href)), (address) => SECTIONS.includes(address)),
-        wait,
-      );
+    const route = linkedRoute(target as Element);
+    if (route) timer = setTimeout(() => getReady(route, (address) => SECTIONS.includes(address)), wait);
   };
   document.addEventListener("pointerover", ({ pointerType, target }) => {
     if (pointerType === "mouse") goingTo(target, PAUSE);

@@ -12,7 +12,7 @@ import { prepareEverything } from "@/lib/prepare";
 import { settingsStore } from "@/lib/settings/store";
 import { applySettings } from "@/lib/settings/theme";
 import { keepUpToDate } from "@/lib/updates";
-import { routeOf, startRouter, type Route } from "@/router";
+import { currentRoute, startRouter, type Route } from "@/router";
 
 const root = document.getElementById("app")!;
 const draw = (route: Route) => {
@@ -23,7 +23,7 @@ const draw = (route: Route) => {
 
 settingsStore.subscribe(() => applySettings(settingsStore.get()));
 startRouter(draw);
-draw(routeOf(location));
+draw(currentRoute());
 void bootAccount();
 void prepareEverything();
 keepUpToDate();

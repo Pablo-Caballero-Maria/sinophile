@@ -21,6 +21,14 @@ test.describe("cabeceras de seguridad", () => {
   }
 });
 
+test("robots.txt deja a los rastreadores solo las páginas sin parámetros", async ({ request }) => {
+  const respuesta = await request.get("/robots.txt");
+  expect(respuesta.status()).toBe(200);
+  expect(respuesta.headers()["content-type"]).toContain("text/plain");
+  const reglas = (await respuesta.text()).split("\n").filter((linea) => linea && !linea.startsWith("#"));
+  expect(reglas).toEqual(["User-agent: *", "Disallow: /*?", "Disallow: /api/"]);
+});
+
 test.describe("el CSP", () => {
   // Un solo patrón: Playwright lee un array de dos elementos como [valor, opciones].
   test.use({

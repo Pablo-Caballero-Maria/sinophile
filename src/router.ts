@@ -10,11 +10,15 @@
  * may be the start of a scroll.
  */
 
+import { wayTo, type Way } from "./lib/links";
+
 export interface Route {
   path: string;
   /** "?id=3", or "". */
   search: string;
   params: URLSearchParams;
+  /** The pages gone through to this one, that «Volver» undoes (lib/links.ts). */
+  way: Way;
   /** The address of the page that's left, when going to this one. */
   from?: string;
 }
@@ -23,27 +27,43 @@ export interface Route {
 export type Show = (route: Route) => number | undefined;
 
 /** The page at an address of this site. */
-export const routeOf = ({ pathname, search }: Pick<Location, "pathname" | "search">): Route => ({
+export const routeOf = (
+  { pathname, search }: Pick<Location, "pathname" | "search">,
+  way: Way = [],
+): Route => ({
   path: pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname,
   search,
   params: new URLSearchParams(search),
+  way,
 });
 
 let show: Show = () => undefined;
 /** The page being shown, without the hash. */
 let shown = "";
+let shownWay: Way = [];
 const here = () => location.pathname + location.search;
+
+/** The way to the page that's seen: with its entry of the history, so it's still there if it's loaded again. */
+const wayHere = (): Way => {
+  const { way } = (history.state ?? {}) as { way?: Way };
+  return Array.isArray(way) ? (way as Way) : [];
+};
+const sameWay = (a: Way, b: Way) => a.length === b.length && a.every((page, i) => page === b[i]);
+
+/** The page at the browser's address. */
+export const currentRoute = (): Route => routeOf(location, wayHere());
 
 const draw = () => {
   const from = shown;
   shown = here();
-  return show({ ...routeOf(location), from });
+  shownWay = wayHere();
+  return show({ ...currentRoute(), from });
 };
 
 /** The page that's seen has now another address (the dictionary's has what's being searched). */
 export function readdress(href: string): void {
   try {
-    history.replaceState(null, "", href);
+    history.replaceState(history.state, "", href);
   } catch {
     return; // Safari only takes 100 in a few seconds; the next one will do
   }
@@ -63,7 +83,7 @@ const scrollToHash = (hash: string) =>
 export function navigate(href: string, back = false): void {
   const url = new URL(href, location.href);
   const page = url.pathname + url.search;
-  if (page !== here()) history.pushState(null, "", page);
+  if (page !== here()) history.pushState({ way: wayTo(page, here(), wayHere(), back) }, "", page);
   const height = draw();
   // Any other link opens a page at its top, even if it's still there from before. And so do always the
   // sections of the bar, with nothing after their path.
@@ -75,7 +95,7 @@ export function navigate(href: string, back = false): void {
 const modified = (e: MouseEvent) => e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
 
 /** The page of this site a click there goes to, if it's one the app draws. */
-export function linkedPage(target: Element): string | null {
+function linkedPage(target: Element): string | null {
   const link = target.closest("a");
   if (!link || link.origin !== location.origin || link.target || link.hasAttribute("download")) return null;
   if (link.pathname.includes(".")) return null; // a file
@@ -85,6 +105,14 @@ export function linkedPage(target: Element): string | null {
 }
 
 const goesBack = (target: Element) => target.closest("a[data-back]") !== null;
+
+/** The page that a click there would draw, just as it would be drawn. */
+export function linkedRoute(target: Element): Route | null {
+  const page = linkedPage(target);
+  if (!page) return null;
+  const url = new URL(page);
+  return routeOf(url, wayTo(url.pathname + url.search, here(), wayHere(), goesBack(target)));
+}
 
 const scrolls = () => document.documentElement.scrollHeight > window.innerHeight;
 
@@ -107,6 +135,7 @@ function press(event: PointerEvent): boolean {
 export function startRouter(render: Show): void {
   show = render;
   shown = here();
+  shownWay = wayHere();
   /** The press already did its work: the click it ends in, wherever it falls now, does nothing. */
   let done = false;
   document.addEventListener("pointerdown", (event) => {
@@ -134,7 +163,7 @@ export function startRouter(render: Show): void {
   // Dragging what was pressed would leave the press without its click.
   document.addEventListener("dragstart", (event) => done && event.preventDefault());
   window.addEventListener("popstate", () => {
-    if (here() === shown) return;
+    if (here() === shown && sameWay(wayHere(), shownWay)) return;
     const height = draw();
     if (height !== undefined) window.scrollTo(0, height);
   });

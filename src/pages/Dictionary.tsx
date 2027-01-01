@@ -11,18 +11,9 @@ import { readdress } from "@/router";
 
 let vocabIndex: VocabIndex | undefined;
 
-/** A word found by the search `q` (none in the list of all your words): its page comes back to this row. */
-const rowHtml = ({ hanzi, pinyin, es, id }: VocabEntry, q?: string) =>
-  wordRowHtml(
-    {
-      hanzi,
-      pinyin,
-      meaning: es,
-      href: wordHref(hanzi, id, dictionaryHref({ q, id })),
-      id: wordRowId(id),
-    },
-    2,
-  );
+/** A word, whose page comes back to this row. */
+const rowHtml = ({ hanzi, pinyin, es, id }: VocabEntry) =>
+  wordRowHtml({ hanzi, pinyin, meaning: es, href: wordHref(hanzi, id), id: wordRowId(id) }, 2);
 
 let allWords: HTMLElement | undefined;
 
@@ -36,7 +27,7 @@ export function prepareAllWords(): HTMLElement {
     allWords.innerHTML = LESSONS.map(
       ({ number, words }) =>
         `<div class="pb-4 [content-visibility:auto]" style="contain-intrinsic-size:auto ${words.length * 74 + 20}px"><p class="mb-2 text-sm font-bold text-muted">Lección ${number}</p><ul class="${ROWS_CLASS}">${words
-          .map((word) => rowHtml(word))
+          .map(rowHtml)
           .join("")}</ul></div>`,
     ).join("");
   }
@@ -66,7 +57,7 @@ function DictionarySearch({ initial }: { initial: string }) {
           value={query}
           onInput={({ currentTarget: { value } }) => {
             setQuery(value);
-            readdress(dictionaryHref({ q: value.trim() }));
+            readdress(dictionaryHref(value.trim()));
           }}
           aria-label="Buscar"
           className="h-14 w-full bg-transparent text-lg outline-none"
@@ -86,10 +77,7 @@ function DictionarySearch({ initial }: { initial: string }) {
         <>
           <SectionTitle action={<Badge>{found.length}</Badge>}>En tu vocabulario</SectionTitle>
           {found.length ? (
-            <ul
-              className={ROWS_CLASS}
-              dangerouslySetInnerHTML={{ __html: found.map((word) => rowHtml(word, q)).join("") }}
-            />
+            <ul className={ROWS_CLASS} dangerouslySetInnerHTML={{ __html: found.map(rowHtml).join("") }} />
           ) : (
             <p className="text-sm text-muted">Ninguna de tus palabras coincide.</p>
           )}

@@ -188,7 +188,8 @@ turno del evento:
   siempre montadas, invisibles, y la página de un enlace se monta en cuanto el dedo lo toca o el ratón se
   para en él. Al pulsar solo hay que enseñarla. El diccionario y la lección se quedan como estaban al abrir
   una palabra: al volver siguen lo escrito, la lista y la altura. De una palabra a otra, «Volver» deshace el
-  camino ficha a ficha ([`src/lib/links.ts`](src/lib/links.ts)).
+  camino ficha a ficha; ese camino se guarda en el historial del navegador, nunca en los enlaces
+  ([`src/lib/links.ts`](src/lib/links.ts)).
 - **Sin esperar a soltar** ([`src/router.ts`](src/router.ts)): la barra y los botones de la sesión responden al
   tocar, no al levantar el dedo.
 - **Poco que dibujar**: las listas son texto HTML hecho de una vez, lo que no se ve no se calcula
@@ -206,8 +207,13 @@ turno del evento:
   está autorizado por su _hash_. Nada de esto cuesta tiempo al navegar (está medido).
 - **Firewall de Vercel**: protección DDoS de la plataforma, una regla que registra a los escáneres que
   buscan WordPress, `.env`, `.git` y similares, y _Bot Protection_ y _AI Bots_, de momento en modo
-  registro. El límite de peticiones por IP lo pone Better Auth (más el bloqueo de la cuenta tras 10
-  intentos): el del Firewall no está en el plan Hobby.
+  registro. El límite de intentos de las cuentas lo pone Better Auth (por IP, más el bloqueo de la cuenta
+  tras 10).
+- **Rastreadores**: el plan Hobby incluye un millón de peticiones al mes, y un buscador que encuentre
+  direcciones sin fin lo gasta en un día (pasó el 1 de enero de 2027). Por eso cada palabra tiene una sola
+  dirección, [`robots.txt`](public/robots.txt) solo deja pedir las páginas sin `?`, y el Firewall limita cada
+  rastreador a 100 peticiones cada 10 minutos (lo que bloquea no cuenta como petición). Hobby da 3 reglas
+  propias, una de ellas de límite, y están las tres en uso.
 
 ## Datos (`data/`)
 

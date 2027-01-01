@@ -1,4 +1,8 @@
+import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
+
+/** Los enlaces de una ficha a las de otras palabras (las últimas, las relacionadas). */
+const OTRAS_PALABRAS = 'main > :not([inert]) a[href^="/palabra"]:not([data-back])';
 
 test("busca por español y por pinyin sin tonos", async ({ page }) => {
   await page.goto("/diccionario");
@@ -26,7 +30,7 @@ test("solo busca en el vocabulario; las palabras de la lista del HSK tienen su f
 test("la ficha de una palabra muestra trazos y ejemplos", async ({ page }) => {
   await page.goto("/diccionario");
   await page.getByRole("link", { name: /^你好 nǐ hǎo hola/ }).click();
-  await expect(page).toHaveURL(/\/palabra\?id=ni-hao&/);
+  await expect(page).toHaveURL(/\/palabra\?id=ni-hao$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("你好");
   await expect(page.getByRole("heading", { name: "Caracteres y orden de trazos" })).toBeVisible();
   await expect(page.getByText(/^\d+ trazos$/)).toHaveCount(2);
@@ -109,7 +113,7 @@ test("de palabra en palabra, «Volver» deshace el camino, cada ficha a la altur
 }) => {
   const titulo = page.getByRole("heading", { level: 1 });
   const altura = () => page.evaluate(() => Math.round(window.scrollY));
-  const relacionadas = page.locator('main > :not([inert]) a[href*="desde="]');
+  const relacionadas = page.locator(OTRAS_PALABRAS);
 
   await page.goto("/leccion?id=2");
   const primera = page.getByRole("main").getByRole("listitem").nth(12).getByRole("link");
@@ -186,7 +190,7 @@ test("al volver de una ficha, el diccionario está como se dejó: lo escrito y l
 
   // Pasando por otra ficha.
   const antes = await abrir(25);
-  await page.locator('main > :not([inert]) a[href*="desde="]').first().click();
+  await page.locator(OTRAS_PALABRAS).last().click();
   await volver.click();
   await volver.click();
   await comoEstaba("de", antes);
@@ -204,4 +208,42 @@ test("al volver de una ficha, el diccionario está como se dejó: lo escrito y l
   const enLista = await abrir(60);
   await volver.click();
   await comoEstaba("", enLista);
+});
+
+// Los rastreadores piden cada dirección que encuentran. Cuando el camino recorrido iba en los enlaces, cada ficha
+// llevaba a otras nuevas, sin fin: cientos de miles de peticiones al día.
+test("cada palabra tiene una sola dirección, se llegue a ella como se llegue", async ({ page }) => {
+  const titulo = page.getByRole("heading", { level: 1 });
+  const enlaces = (de: Page) =>
+    de
+      .locator("main > :not([inert]) a[href]:not([data-back])")
+      .evaluateAll((todos) => todos.map((enlace) => enlace.getAttribute("href")!));
+  const fichas = async () => (await enlaces(page)).filter((href) => href.startsWith("/palabra"));
+
+  for (const ruta of ["/", "/progreso", "/leccion?id=2", "/diccionario", "/diccionario?q=ta"]) {
+    await page.goto(ruta);
+    await expect(page.locator("main > :not([inert]) a[href]").first()).toBeVisible();
+    for (const href of await fichas()) expect(href).toMatch(/^\/palabra\?(id|h)=[^&#]+$/);
+  }
+  expect((await fichas()).length).toBeGreaterThan(0);
+
+  // Desde una búsqueda y tras tres saltos, la ficha es la misma que abierta directamente.
+  await page.getByRole("main").getByRole("listitem").first().getByRole("link").click();
+  for (let salto = 0; salto < 3; salto++) {
+    const hanzi = (await titulo.textContent())!;
+    await page.locator(OTRAS_PALABRAS).last().click();
+    await expect(titulo).not.toHaveText(hanzi);
+  }
+  expect(page.url()).toMatch(/\/palabra\?(id|h)=[^&#]+$/);
+  await expect(page.getByRole("heading", { name: "Frases de ejemplo" })).toBeVisible();
+  const trasElCamino = await enlaces(page);
+  const directa = await page.context().newPage();
+  await directa.goto(page.url());
+  await expect(directa.getByRole("heading", { level: 1 })).toHaveText((await titulo.textContent())!);
+  expect(await enlaces(directa)).toEqual(trasElCamino);
+
+  // «Volver» deshace el camino también si la página se carga de nuevo.
+  await page.reload();
+  for (let salto = 0; salto < 4; salto++) await page.getByRole("link", { name: "Volver" }).click();
+  await expect(page).toHaveURL(/\/diccionario\?q=ta$/);
 });
