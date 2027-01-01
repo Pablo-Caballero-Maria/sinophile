@@ -9,6 +9,7 @@ repositorio.
 
 ### Cambiado
 
+- **Node.js 26** en Vercel, en los tests de GitHub y para desarrollar; antes, el 24.
 - **La app responde al instante**: reescrita sin Next.js ni React para que, una vez abierta, cada toque se
   pinte en uno o dos fotogramas. Al abrirse carga y prepara todo (ejercicios, frases y trazos); después no
   pide nada a la red. Es una sola página con Preact, un enrutador propio y un _service

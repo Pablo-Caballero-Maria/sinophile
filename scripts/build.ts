@@ -122,7 +122,7 @@ async function api(): Promise<void> {
     splitting: true,
     platform: "node",
     format: "esm",
-    target: "node24",
+    target: "node26",
     minifySyntax: true,
     minifyWhitespace: true,
     legalComments: "none",
@@ -142,7 +142,7 @@ async function api(): Promise<void> {
   };
   await esbuild(options);
   const config = {
-    runtime: "nodejs24.x",
+    runtime: "nodejs26.x",
     handler: "index.mjs",
     launcherType: "Nodejs",
     regions: ["cdg1"], // next to the database

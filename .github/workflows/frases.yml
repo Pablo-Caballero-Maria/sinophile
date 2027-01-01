@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  NODE_VERSION: 24
+  NODE_VERSION: 26
   # OpenSubtitles (≈1 GB) va por versiones: se descarga una vez y se guarda en la caché de Actions.
   OPUS_CACHE: .cache/phrases/object.pouta.csc.fi
 

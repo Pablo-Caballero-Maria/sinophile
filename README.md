@@ -314,7 +314,7 @@ origen). Más en la wiki:
 
 ## Desarrollo
 
-Requiere **Node.js 24**.
+Requiere **Node.js 26**.
 
 ```bash
 npm install
