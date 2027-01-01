@@ -73,3 +73,13 @@ it("rejects another shape, unless the learner says it was right", async () => {
   await userEvent.click(screen.getByRole("button", { name: "Continuar" }));
   expect(onAnswer).toHaveBeenCalledWith(expect.objectContaining({ correct: true }));
 });
+
+it("draws on an ordinary canvas: a `desynchronized` one was black on phones and tablets", async () => {
+  await show();
+  const { calls } = vi.mocked(HTMLCanvasElement.prototype.getContext).mock;
+  expect(calls.length).toBeGreaterThan(0);
+  for (const [type, options] of calls as unknown[][]) {
+    expect(type).toBe("2d");
+    expect(options ?? {}).not.toHaveProperty("desynchronized", true);
+  }
+});

@@ -187,6 +187,7 @@ repositorio.
 
 ### Corregido
 
+- El lienzo para escribir los caracteres se veía negro, con la tinta casi del mismo color, en Android y en iOS.
 - **Cientos de miles de peticiones al día de los rastreadores de Google**: el camino que deshace «Volver» iba en
   los enlaces de las fichas (`?desde=…`), así que cada una llevaba a direcciones nuevas, sin fin, y se pedían
   todas. Ahora cada palabra tiene una sola dirección y el camino se guarda en el historial del navegador;

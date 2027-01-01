@@ -1,8 +1,8 @@
 /**
  * Free-hand drawing surface for hanzi, tuned for iPad + Apple Pencil: pointer events with
- * coalesced points, only the new piece of the line is painted (and, where the browser can, without
- * waiting for the next frame), no scrolling while drawing, and palm rejection (once a pencil is
- * detected, finger touches are ignored when "solo lápiz" is enabled in settings).
+ * coalesced points, only the new piece of the line is painted, no scrolling while drawing, and palm
+ * rejection (once a pencil is detected, finger touches are ignored when "solo lápiz" is enabled in
+ * settings).
  */
 import type { Ref, TargetedPointerEvent } from "preact";
 import { useImperativeHandle, useLayoutEffect, useRef } from "preact/hooks";
@@ -100,7 +100,9 @@ export function DrawingCanvas({
     const dpr = window.devicePixelRatio || 1;
     el.width = size * dpr;
     el.height = size * dpr;
-    const ctx = el.getContext("2d", { desynchronized: true });
+    // Never `desynchronized` (painting without waiting for the next frame): it isn't for a canvas that shows
+    // what's under it and has something over it, and phones and tablets showed it black.
+    const ctx = el.getContext("2d");
     context.current = ctx;
     if (!ctx) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
